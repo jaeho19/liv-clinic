@@ -9,6 +9,7 @@ import { ScrollLink } from '@/components/ui';
 import EventCard from '@/components/sections/EventCard';
 import { getEventStatus, EventItem } from '@/lib/constants';
 import { fetchPublishedEvents } from '@/lib/eventApi';
+import { sortEventsForList } from '@/lib/eventOrder';
 import { openLivChat, CHAT_VISITOR_LOCALES } from '@/lib/chat/chatApi';
 import { trackPromoClick } from '@/lib/analytics-events';
 
@@ -48,14 +49,14 @@ export default function EventsPageClient({
     { id: 'ended', label: t('endedTab'), count: endedCount },
   ];
 
-  // 필터링 + 최신순 정렬 (startDate 내림차순)
+  // 필터링 + 정렬 (진행 중 먼저, 끝난 이벤트는 뒤로 — 규칙은 sortEventsForList)
   const filteredEvents = useMemo(() => {
-    return allEvents
-      .filter((event) => {
+    return sortEventsForList(
+      allEvents.filter((event) => {
         if (filterStatus === 'all') return true;
         return getEventStatus(event) === filterStatus;
-      })
-      .sort((a, b) => a.sortOrder - b.sortOrder);
+      }),
+    );
   }, [filterStatus, allEvents]);
 
   return (

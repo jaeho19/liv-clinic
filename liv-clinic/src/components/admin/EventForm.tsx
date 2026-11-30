@@ -380,6 +380,9 @@ export default function EventForm({ event, defaults }: EventFormProps) {
             onChange={(e) => updateField('sort_order', parseInt(e.target.value) || 0)}
             className="w-full px-3 py-2 border border-[#e5e5e5] rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#b4988d]"
           />
+          <p className="mt-1 text-xs text-[#b4b4b4]">
+            숫자가 작을수록 앞에 보입니다. 끝난 이벤트는 숫자와 상관없이 맨 뒤로 갑니다.
+          </p>
         </div>
       </div>
 
