@@ -34,6 +34,13 @@ import {
 } from '@/lib/inflow/taxonomy';
 import { buildLeadsCsv } from '@/lib/inflow/csv';
 
+// 리브 CRM 이 상담 신청의 결과를 옮겨 둔 것(050, src/lib/crm/inflowResults.ts). 예약 · 내원 · 노쇼 · 취소만 CRM 이 채우고 결제는 채우지 않는다.
+const CRM_STATE_KO: Record<string, string> = { waiting: '대기', held: '가예약', confirmed: '예약 확정', visited: '내원', no_show: '노쇼', canceled: '취소' };
+function crmChipText(state: string, visitAt: string | null): string {
+  const when = visitAt && /^\d{4}-(\d{2})-(\d{2}) (\d{2}:\d{2})$/.exec(visitAt);
+  return `CRM ${CRM_STATE_KO[state] ?? state}${when ? ` ${Number(when[1])}/${Number(when[2])} ${when[3]}` : ''}`;
+}
+
 // ─── 날짜 유틸 (로컬 기준 YYYY-MM-DD) ────────────────
 function toDateStr(d: Date): string {
   const y = d.getFullYear();
@@ -471,6 +478,14 @@ function LeadRow({
         {lead.outcome && (
           <span className="text-[11px] px-2 py-0.5 rounded-full bg-red-50 text-red-600">
             {LEAD_OUTCOME_LABELS[lead.outcome as (typeof LEAD_OUTCOMES)[number]] ?? lead.outcome}
+          </span>
+        )}
+        {lead.crm_state && (
+          <span
+            className="text-[11px] px-2 py-0.5 rounded-full bg-sky-50 text-sky-700"
+            title="리브 CRM 이 자동으로 채운 예약 · 내원 · 노쇼 · 취소입니다(결제는 채우지 않습니다)"
+          >
+            {crmChipText(lead.crm_state, lead.crm_visit_at)}
           </span>
         )}
         <div className="flex-1" />

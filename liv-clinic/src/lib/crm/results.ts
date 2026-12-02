@@ -7,7 +7,7 @@ import { isCrmInboxEnabled } from './inbox';
 // 리브 CRM 의 결과(crm_results)를 채팅 가예약에 옮기고 손님 방에 알린다 (약속: 리브 CRM 저장소 docs/crm-inbox.md §2).
 // 운영 작업(3분마다)이 부른다. throw 하지 않는다.
 // 결과는 상태와 예약 일시뿐이다 — 이름 · 연락처 · 진료 내용은 CRM 에서 오지 않는다.
-// 상담 신청(consultation)의 결과는 아직 쓰지 않는다 — 유입 통계로 되돌려 주는 일은 다음 묶음(리브 CRM 7번)이다.
+// 상담 신청(consultation)의 결과는 유입 통계로 옮긴다 — src/lib/crm/inflowResults.ts(리브 CRM 7번 묶음).
 
 const STATES: readonly CrmState[] = ['waiting', 'held', 'confirmed', 'visited', 'no_show', 'canceled'];
 const BATCH = 50;

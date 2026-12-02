@@ -8,7 +8,8 @@ import { localeKoName } from '@/lib/chat/slackText';
 import type { ChannelCategory } from '@/lib/inflow/taxonomy';
 import { AI_REFERRAL_MEDIUM } from '@/lib/utm';
 
-export type CrmInboxKind = 'chat_booking' | 'consultation';
+// intake = 접수 양식(리브 CRM 7번 묶음, src/lib/crm/intake.ts) — 따로 저장하지 않고 전달함에만 넣는다
+export type CrmInboxKind = 'chat_booking' | 'consultation' | 'intake';
 
 export interface CrmInboxItem {
   kind: CrmInboxKind;

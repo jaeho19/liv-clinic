@@ -3,7 +3,7 @@
 export interface FakeOp {
   table: string;
   /** rpc 이면 table 자리에 함수 이름, payload 에 인자 */
-  op: 'select' | 'update' | 'insert' | 'rpc';
+  op: 'select' | 'update' | 'insert' | 'delete' | 'rpc';
   /** 마지막 select(...)에 넘긴 컬럼 문자열 — 같은 테이블의 조회를 서로 구분할 때 쓴다 */
   columns?: string;
   filters: Array<[column: string, operator: string, value: unknown]>;
@@ -39,6 +39,7 @@ export function fakeAdmin(handler: (op: FakeOp) => FakeResult) {
         select: (columns?: string) => ((op.columns = columns), b),
         update: (payload: unknown) => ((op.op = 'update'), (op.payload = payload), b),
         insert: (payload: unknown) => ((op.op = 'insert'), (op.payload = payload), b),
+        delete: () => ((op.op = 'delete'), b),
         eq: (c: string, v: unknown) => (op.filters.push([c, 'eq', v]), b),
         is: (c: string, v: unknown) => (op.filters.push([c, 'is', v]), b),
         not: (c: string, o: string, v: unknown) => (op.filters.push([c, `not.${o}`, v]), b),

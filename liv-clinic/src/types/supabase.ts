@@ -1490,6 +1490,9 @@ export type Database = {
           consultation_id: string | null
           contact_date: string
           created_at: string
+          crm_state: string | null
+          crm_updated_at: string | null
+          crm_visit_at: string | null
           id: string
           is_returning: boolean
           kakao_id: string | null
@@ -1521,6 +1524,9 @@ export type Database = {
           consultation_id?: string | null
           contact_date?: string
           created_at?: string
+          crm_state?: string | null
+          crm_updated_at?: string | null
+          crm_visit_at?: string | null
           id?: string
           is_returning?: boolean
           kakao_id?: string | null
@@ -1552,6 +1558,9 @@ export type Database = {
           consultation_id?: string | null
           contact_date?: string
           created_at?: string
+          crm_state?: string | null
+          crm_updated_at?: string | null
+          crm_visit_at?: string | null
           id?: string
           is_returning?: boolean
           kakao_id?: string | null
@@ -1973,6 +1982,22 @@ export type Database = {
           state: string
           updated_at: string
           visit_at: string
+        }[]
+      }
+      crm_consultation_results_pending: {
+        Args: { p_limit?: number }
+        Returns: {
+          lead_id: string
+          outcome: string
+          prev_state: string
+          prev_updated_at: string
+          reserved: boolean
+          reserved_date: string
+          state: string
+          updated_at: string
+          visit_at: string
+          visited: boolean
+          visited_date: string
         }[]
       }
       crm_inbox_put: { Args: { p_items: Json }; Returns: number }

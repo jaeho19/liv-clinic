@@ -51,3 +51,24 @@
 - Vitest: `src/lib/crm/__tests__/`(payload · inbox · results · 양식과 채팅 시작 API), `src/lib/chat/__tests__/slackCrmResult.test.ts`, `aiFollowups.test.ts`, `chat/ops` 라우트.
 - 049: PGlite(PostgreSQL WASM)에서 두 번 적용, `verify-049`(20개), 역할을 실제로 바꾼 권한 시험(19개) — 시험 스크립트는 저장소 밖(세션 임시 폴더)에서 돌렸다.
 - 화면: 로컬 `next start` + headless Chrome(양식 전송은 막고 보기만) — 문의 페이지(ko · en), 빠른 상담(데스크톱 막대 · 모바일 시트), 채팅 시작 칸(10개 언어 측정).
+
+## 7번 묶음 — 접수 양식과 상담 신청 결과를 유입 통계로 (2026-12-02)
+
+리브 CRM 저장소 `docs/HANDOFF.md` §7.31, 약속은 `docs/crm-inbox.md` §1-2·§2·§4-2. 사용자 결정(2026-12-02): 접수 양식은 홈페이지에 둔다, 유입 통계로는 예약·내원·노쇼·취소만(결제 없음), CRM의 새 환자 광고수신 기본값 '미정', 동의는 환자가 가장 최근에 고른 값.
+
+- **접수 양식** `/{locale}/checkin`(`src/app/(viewer)/[locale]/checkin/`, 문구 `src/lib/crm/checkinCopy.ts` 11개 언어 초안). 짧은 주소 `/checkin`은 미들웨어가 기기 언어로 보낸다(쿼리 유지). 접수대 태블릿은 `/checkin?desk=1`(다 쓰면 20초 뒤 빈 양식). 헤더·채팅 위젯 없음, noindex, 사이트맵 제외.
+- **API** `/api/checkin`: GET `{ enabled }`(= `CRM_INBOX=on`), POST는 확인(`src/lib/crm/intake.ts`의 `parseIntake`) 뒤 전달함에 `kind 'intake'`로만 넣는다(따로 저장하지 않음). 꺼져 있으면 503, 화면은 '접수대에 말씀해 주세요'.
+- **지우기**: 운영 작업이 CRM이 가져간 접수 양식 줄은 하루 뒤, 가져가지 않은 줄은 사흘 뒤 지운다(`purgeIntake`, 스위치가 꺼져 있어도).
+- **유입 통계**: 운영 작업이 `crm_consultation_results_pending`(050)으로 상담 신청의 CRM 결과를 `inflow_leads`에 옮긴다(`src/lib/crm/inflowResults.ts`의 `inflowPatchFromCrm` 규칙). 관리자 유입 통계 줄에 `CRM 예약 확정 12/5 14:00`. 결제 칸은 건드리지 않는다.
+- **마이그레이션 050**(`supabase/migrations/050_crm_intake.sql`): `crm_inbox` 종류에 `intake`, 색인, `inflow_leads.crm_*` 3칸, 결과 함수(service_role만). `crm_bridge` 권한은 그대로.
+
+### 적용 순서(운영) — 모두 사용자 확인 뒤
+1. 050 검증: `node scripts/_db/run-050.mjs`(트랜잭션 안에서 적용 → `verify-050` → 되돌림), 통과하면 `--apply`. `.env.local`이 다른 폴더면 `LIV_ENV_FILE=<경로>`.
+2. 코드 배포(`master`로 push → Netlify). `CRM_INBOX`가 꺼져 있으면 접수 양식은 '접수대에 말씀해 주세요'만 보인다.
+3. QR: `https://<홈페이지 주소>/checkin`으로 만든다(저장소에는 QR 도구를 두지 않았다). 태블릿: `…/checkin?desk=1`을 홈 화면에 추가.
+4. 서버 PC 설치 때 위 '적용 순서' 3~5(키, 서버 PC 환경변수, `CRM_INBOX=on`).
+
+### 시험
+- Vitest `src/lib/crm/__tests__/intake.test.ts`(확인 규칙, 전달함 한 줄, 지우기, API, 문구 11개 언어 키), `inflowResults.test.ts`(옮기는 규칙, 조건부 고치기).
+- 050: PGlite에서 049 뒤에 두 번 적용, `verify-050`, 050 뒤의 `verify-049`, 역할을 바꾼 권한 시험(시험 스크립트는 저장소 밖).
+- 화면: 로컬 `next start`(CRM_INBOX=on, 보내기는 브라우저에서 막음) + headless Chrome — 휴대폰(ko), 태블릿(en, desk), 아랍어(가로 넘침 없음), 꺼짐(ja), 짧은 주소(ja, zh-TW) 22개.

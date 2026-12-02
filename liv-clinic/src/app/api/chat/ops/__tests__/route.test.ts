@@ -25,7 +25,7 @@ beforeEach(() => {
   vi.mocked(runEscalations).mockResolvedValue({ escalated: 0 } as never);
   vi.mocked(runFollowupDigest).mockResolvedValue({ window: null, listed: 0 });
   vi.mocked(runAiSummaries).mockResolvedValue({ summarized: 1, fallback: 0 });
-  vi.mocked(runCrmSync).mockResolvedValue({ sweep: { checked: 2, added: 1 }, results: { applied: 1, posted: 1 } });
+  vi.mocked(runCrmSync).mockResolvedValue({ sweep: { checked: 2, added: 1 }, results: { applied: 1, posted: 1 }, inflow: { applied: 0 }, intakePurged: 0 });
 });
 afterEach(() => {
   delete process.env.CHAT_OPS_SECRET;

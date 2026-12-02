@@ -7,6 +7,7 @@ import type { Locale } from './i18n/routing';
 import { resolveLegacyRequest, type LegacyResolution } from './lib/legacyRedirects';
 import { preferTraditionalChinese } from './lib/acceptLanguage';
 import { SURVEY_PUBLIC_PATH, SURVEY_SHARE_PATH } from './lib/survey/questions';
+import { CHECKIN_SHARE_PATH } from './lib/crm/intakeChoices';
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -120,6 +121,13 @@ export default async function middleware(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = SURVEY_PUBLIC_PATH;
     return NextResponse.rewrite(url);
+  }
+
+  // /checkin 짧은 주소(접수대 QR · 태블릿, 리브 CRM 7번 묶음) → 기기 언어의 접수 양식으로. ?desk=1(접수대 태블릿) 같은 쿼리는 그대로 넘긴다.
+  if (pathname === CHECKIN_SHARE_PATH || pathname === `${CHECKIN_SHARE_PATH}/`) {
+    const target = new URL(`/${detectBookLocale(request.headers.get('accept-language'))}${CHECKIN_SHARE_PATH}`, request.url);
+    request.nextUrl.searchParams.forEach((value, key) => target.searchParams.set(key, value));
+    return NextResponse.redirect(target);
   }
 
   // /wechat 안내 페이지는 zh 전용. 다른 로케일 접근은 /zh/wechat으로 redirect.
