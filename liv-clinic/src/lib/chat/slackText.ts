@@ -485,6 +485,73 @@ export function buildBookingNoticeText(args: BookingNoticeArgs & { mention: stri
   return joinHead([[`🗓 *${bookingTitle(args.changed)}*`, args.mention].filter(Boolean).join(' '), withBenefit(args)]);
 }
 
+// ── 리브 CRM 의 결과 (049 · 리브 CRM 저장소 docs/crm-inbox.md §2) ─────────────────────
+
+export type CrmState = 'waiting' | 'held' | 'confirmed' | 'visited' | 'no_show' | 'canceled';
+
+export interface CrmResultNoticeArgs {
+  state: CrmState;
+  /** 지금까지 옮겨 둔 상태 — 처음이면 null */
+  prevState: CrmState | null;
+  /** 'YYYY-MM-DD HH:MM'(한국 시각) */
+  visitAt: string | null;
+  holdUntil: string | null;
+}
+
+const CRM_WEEKDAY_KO = ['일', '월', '화', '수', '목', '금', '토'] as const;
+const CRM_MINUTE_RE = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})$/;
+
+/** 'YYYY-MM-DD HH:MM' → `12/5(금) 14:00`. 꼴이 틀리면 null */
+export function crmWhenKo(v: string | null): string | null {
+  const m = v ? CRM_MINUTE_RE.exec(v) : null;
+  if (!m) return null;
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  if (Number.isNaN(d.getTime()) || d.getUTCDate() !== Number(m[3])) return null;
+  return `${d.getUTCMonth() + 1}/${d.getUTCDate()}(${CRM_WEEKDAY_KO[d.getUTCDay()]}) ${m[4]}`;
+}
+
+/** CRM 결과 알림의 큰 줄 — 손님 방의 막대(가예약 · 확정은 파랑, 그 밖은 회색). 직원 멘션은 하지 않는다 */
+export function crmResultHeadline(args: CrmResultNoticeArgs): string {
+  const when = crmWhenKo(args.visitAt);
+  switch (args.state) {
+    case 'waiting':
+      if (args.prevState === 'held') return '🏥 *CRM · 가예약이 풀렸습니다* · 기한 안에 확정하지 않아 다시 대기';
+      if (args.prevState) return '🏥 *CRM · 다시 대기*';
+      return '🏥 *CRM 통합예약관리에 들어갔습니다* · 대기';
+    case 'held': {
+      const until = crmWhenKo(args.holdUntil);
+      return joinHead(['🏥 *CRM · 가예약을 잡았습니다*', when, until ? `${until}까지 확정하지 않으면 풀림` : null]);
+    }
+    case 'confirmed':
+      return joinHead(['✅ *CRM · 예약 확정*', when, '손님에게 확정을 알려 주세요']);
+    case 'visited':
+      return joinHead(['🏥 *CRM · 내원*', when]);
+    case 'no_show':
+      return joinHead(['🏥 *CRM · 노쇼*', when]);
+    case 'canceled':
+      return '🏥 *CRM · 예약 취소*';
+  }
+}
+
+/** CRM 결과 알림을 글자만으로(스레드 방식 · 꾸민 글 실패). */
+export function buildCrmResultText(args: CrmResultNoticeArgs): string {
+  return crmResultHeadline(args);
+}
+
+/** 관리자 채팅 화면의 가예약 줄 끝 — `CRM: 가예약 12/5(금) 14:00` */
+export function crmResultShortKo(args: Pick<CrmResultNoticeArgs, 'state' | 'visitAt'>): string {
+  const when = crmWhenKo(args.visitAt);
+  const label: Record<CrmState, string> = {
+    waiting: '대기',
+    held: '가예약',
+    confirmed: '예약 확정',
+    visited: '내원',
+    no_show: '노쇼',
+    canceled: '취소',
+  };
+  return `CRM: ${label[args.state]}${when && args.state !== 'waiting' && args.state !== 'canceled' ? ` ${when}` : ''}`;
+}
+
 /** AI가 답을 내지 못했을 때의 사유 (접수 안내가 대신 나갔다) */
 export const AI_FALLBACK_REASON = '자동 응대가 답하지 못했습니다';
 /** 대화 하나에서 AI가 낼 수 있는 답의 한도에 닿았을 때의 사유 */

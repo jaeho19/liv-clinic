@@ -24,12 +24,14 @@ const RETRYABLE = new Set([
 ]);
 
 let botUserIdCache: string | null = null;
+let workspaceUrlCache: string | null = null;
 
 /** 테스트에서 spy 하기 위한 내부 훅. */
 export const _internals = {
   sleep: (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)),
   resetCaches() {
     botUserIdCache = null;
+    workspaceUrlCache = null;
   },
 };
 
@@ -273,6 +275,25 @@ export async function getBotUserId(): Promise<string | null> {
   if (!r.ok || !r.data.user_id) return null;
   botUserIdCache = r.data.user_id;
   return botUserIdCache;
+}
+
+/**
+ * 워크스페이스 주소 'https://<이름>.slack.com' — 리브 CRM 전달함의 슬랙 방 링크에 쓴다.
+ * SLACK_WORKSPACE_URL 이 있으면 그 값, 없으면 auth.test 의 url. 성공하면 인스턴스 수명 동안 캐시(실패는 캐시하지 않는다).
+ */
+export async function getSlackWorkspaceUrl(): Promise<string | null> {
+  if (workspaceUrlCache) return workspaceUrlCache;
+  const fromEnv = (process.env.SLACK_WORKSPACE_URL ?? '').trim();
+  const raw = fromEnv || (await callSlack<{ url?: string }>('auth.test', {}, { form: true }).then((r) => (r.ok ? r.data.url ?? '' : '')));
+  if (!raw) return null;
+  try {
+    const u = new URL(raw);
+    if (u.protocol !== 'https:' || !(u.hostname === 'slack.com' || u.hostname.endsWith('.slack.com'))) return null;
+    workspaceUrlCache = u.origin;
+    return workspaceUrlCache;
+  } catch {
+    return null;
+  }
 }
 
 interface SlackUserPayload {

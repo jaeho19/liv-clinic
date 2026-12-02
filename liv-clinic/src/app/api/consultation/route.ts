@@ -6,6 +6,11 @@ import { hashInquiryPassword } from '@/lib/inquiryPassword';
 import { pickUtmFields } from '@/lib/utm';
 import { importConsultationToInflow, localeFromRequestParts } from '@/lib/inflow/consultationImport';
 import { LOCALES } from '@/i18n/routing';
+import { adConsentColumns, isMissingColumnError } from '@/lib/crm/consent';
+import { syncConsultationToCrm } from '@/lib/crm/inbox';
+import type { Database } from '@/types/supabase';
+
+type ConsultationInsert = Database['public']['Tables']['consultation_requests']['Insert'];
 
 export async function POST(request: NextRequest) {
   try {
@@ -27,7 +32,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { name, password, phone, treatment, agreePrivacy, email, country, preferredDate, preferredTime } =
+    const { name, password, phone, treatment, agreePrivacy, agreeMarketing, email, country, preferredDate, preferredTime } =
       validationResult.data;
 
     // 개인정보 동의 확인
@@ -42,32 +47,42 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // 신청한 페이지의 언어 — 유입 통계(국내/해외)와 리브 CRM 전달함에 쓴다
+    const locale = localeFromRequestParts(request.headers.get('referer'), null, LOCALES);
+
     // Supabase에 데이터 저장 (admin client로 RLS 우회)
     const admin = createAdminClient();
-    const { data, error } = await admin
-      .from('consultation_requests')
-      .insert({
-        name,
-        phone,
-        treatment_type: treatment,
-        agree_privacy: agreePrivacy,
-        status: 'pending',
-        source: 'consultation-form',
-        // 고객 본인 조회용 비밀번호 — 해시로만 저장(평문 저장 안 함)
-        password: password ? hashInquiryPassword(password) : null,
-        // 희망 상담 일시 — 기존 컬럼에 매핑
-        preferred_date: preferredDate || null,
-        preferred_time: preferredTime || null,
-        // 이메일·국가는 전용 컬럼이 없어 message 텍스트로 접어 보관
-        message:
-          [email && `Email: ${email}`, country && `Country: ${country}`].filter(Boolean).join(' / ') || null,
-        // 세션 첫 터치 UTM (없으면 null — 저장 실패 사유가 되지 않는 부가 필드)
-        ...pickUtmFields(body),
-      })
-      .select('id, created_at')
-      .single();
+    const row: ConsultationInsert = {
+      name,
+      phone,
+      treatment_type: treatment,
+      agree_privacy: agreePrivacy,
+      status: 'pending',
+      source: 'consultation-form',
+      // 고객 본인 조회용 비밀번호 — 해시로만 저장(평문 저장 안 함)
+      password: password ? hashInquiryPassword(password) : null,
+      // 희망 상담 일시 — 기존 컬럼에 매핑
+      preferred_date: preferredDate || null,
+      preferred_time: preferredTime || null,
+      // 이메일은 email 칸에도 둔다(리브 CRM 전달함). 국가는 전용 칸이 없어 message 에 이메일과 함께 접어 보관
+      email: email || null,
+      message:
+        [email && `Email: ${email}`, country && `Country: ${country}`].filter(Boolean).join(' / ') || null,
+      // 세션 첫 터치 UTM (없으면 null — 저장 실패 사유가 되지 않는 부가 필드)
+      ...pickUtmFields(body),
+    };
+    const save = (values: ConsultationInsert) =>
+      admin.from('consultation_requests').insert(values).select('id, created_at').single();
+    // 광고 수신 동의(선택)와 페이지 언어 — 049 의 칸. 아직 없는 DB 면 빼고 다시 저장한다(신청은 잃지 않는다)
+    let saved = await save({
+      ...row,
+      ...adConsentColumns(agreeMarketing, new Date()),
+      ...(locale ? { page_locale: locale } : {}),
+    });
+    if (saved.error && isMissingColumnError(saved.error)) saved = await save(row);
+    const { data, error } = saved;
 
-    if (error) {
+    if (error || !data) {
       console.error('Supabase insert error:', error);
       return NextResponse.json<ConsultationResponse>(
         {
@@ -80,7 +95,6 @@ export async function POST(request: NextRequest) {
     }
 
     // 유입 통계 자동 연동 — 응답과 무관하게 백그라운드 처리 (실패해도 폼 흐름 영향 없음)
-    const locale = localeFromRequestParts(request.headers.get('referer'), null, LOCALES);
     after(() =>
       importConsultationToInflow(
         admin,
@@ -96,6 +110,8 @@ export async function POST(request: NextRequest) {
         { formType: 'consultation', locale, utm: pickUtmFields(body) }
       )
     );
+    // 리브 CRM 전달함 — CRM_INBOX=on 일 때만. 실패해도 운영 작업의 다시 훑기가 채운다
+    after(() => syncConsultationToCrm(admin, data.id));
 
     // 성공 응답
     return NextResponse.json<ConsultationResponse>(

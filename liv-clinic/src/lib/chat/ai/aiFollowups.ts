@@ -4,6 +4,7 @@ import { createChatAdminClient } from '@/lib/chat/db';
 import { relayAiTurnToSlack, relayContactToSlack } from '@/lib/chat/slackRelay';
 import { AI_FALLBACK_REASON, AI_SESSION_CAP_REASON } from '@/lib/chat/slackText';
 import { translate } from '@/lib/chat/translation';
+import { isCrmInboxEnabled, syncChatBookingToCrm } from '@/lib/crm/inbox';
 import { bookingSummaryKo, bookingWhenKo } from './booking';
 import { priceQuoteKo } from './knowledge';
 import { benefitKo } from './knowledge/offers';
@@ -80,13 +81,16 @@ export async function finishAiTurn(args: { sessionId: string; locale: VisitorLoc
         await relayContactToSlack({ sessionId, channel: outcome.contactSaved.channel, handle: outcome.contactSaved.handle });
       }
     };
-    // Slack 게시(글 여러 개)와 관리자 화면용 저장은 함께 돈다. 한쪽이 실패해도 다른 쪽은 끝까지 간다.
-    const [posted, saved] = await Promise.allSettled([
+    // Slack 게시(글 여러 개)와 관리자 화면용 저장, 리브 CRM 전달함은 함께 돈다. 한쪽이 실패해도 다른 쪽은 끝까지 간다.
+    // 전달함: 가예약이 '요청됨'이면 넣는다(같은 내용이면 넣지 않는다). CRM_INBOX=on 이 아니면 아무것도 하지 않는다.
+    const [posted, saved, crm] = await Promise.allSettled([
       slack(),
       korean ? saveKoreanTranslation(outcome.messageId, outcome.text, korean) : Promise.resolve(),
+      isCrmInboxEnabled() ? syncChatBookingToCrm(createChatAdminClient(), sessionId) : Promise.resolve(),
     ]);
     if (posted.status === 'rejected') console.warn('[chat ai] slack followups failed:', posted.reason);
     if (saved.status === 'rejected') console.warn('[chat ai] korean translation save failed:', saved.reason);
+    if (crm.status === 'rejected') console.warn('[chat ai] crm inbox sync failed:', crm.reason);
   } catch (e) {
     console.warn('[chat ai] followups failed:', e);
   }

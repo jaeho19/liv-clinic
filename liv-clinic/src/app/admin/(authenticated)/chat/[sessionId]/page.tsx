@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { createChatAdminClient } from '@/lib/chat/db';
 import type { ChatMessage, VisitorLocale } from '@/lib/chat/chatApi';
-import { adminBookingLine } from '@/lib/chat/adminBooking';
+import { adminBookingLine, adminCrmResultOf } from '@/lib/chat/adminBooking';
 import { sessionContactOf } from '@/lib/chat/ai/booking';
 import { loadBooking } from '@/lib/chat/ai/bookingStore';
 import ChatDetailClient from './ChatDetailClient';
@@ -37,7 +37,13 @@ export default async function AdminChatDetailPage({
 
   // 가예약 한 줄 (스펙 2026-10-02 chat-ai-first-response §4.12). 읽지 못하면(043 미적용) 줄 없이 그린다.
   const booking = await loadBooking(admin, sessionId);
-  const bookingLine = adminBookingLine(booking, sessionContactOf(session));
+  // 리브 CRM 의 결과(049). 따로 읽는다 — 049 를 적용하기 전이면 조회만 실패하고 가예약 줄은 그대로 나온다
+  const { data: crmRow } = await admin
+    .from('chat_bookings')
+    .select('crm_state, crm_visit_at')
+    .eq('session_id', sessionId)
+    .maybeSingle();
+  const bookingLine = adminBookingLine(booking, sessionContactOf(session), adminCrmResultOf(crmRow));
 
   return (
     <ChatDetailClient

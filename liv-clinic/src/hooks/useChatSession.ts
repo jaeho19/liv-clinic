@@ -59,7 +59,7 @@ export interface UseChatSessionReturn {
   session: StoredSession | null;
   loading: boolean;
   error: string | null;
-  start: (input?: { name?: string; email?: string }) => Promise<StoredSession | null>;
+  start: (input?: { name?: string; email?: string; adConsent?: boolean }) => Promise<StoredSession | null>;
   reset: () => void;
 }
 
@@ -77,7 +77,7 @@ export function useChatSession(locale: VisitorLocale): UseChatSessionReturn {
   }, [locale]);
 
   const start = useCallback(
-    async (input?: { name?: string; email?: string }) => {
+    async (input?: { name?: string; email?: string; adConsent?: boolean }) => {
       setLoading(true);
       setError(null);
       try {
@@ -85,6 +85,7 @@ export function useChatSession(locale: VisitorLocale): UseChatSessionReturn {
           visitorLocale: locale,
           visitorName: input?.name,
           visitorEmail: input?.email,
+          adConsent: input?.adConsent,
         });
         const next: StoredSession = {
           sessionId: created.sessionId,

@@ -62,6 +62,8 @@ export async function createChatSession(input: {
   visitorLocale: VisitorLocale;
   visitorName?: string;
   visitorEmail?: string;
+  /** 시작 칸의 광고성 정보 수신 동의(선택). 묻지 않았으면 보내지 않는다 */
+  adConsent?: boolean;
 }): Promise<CreateSessionResponse> {
   const res = await fetch('/api/chat/sessions', {
     method: 'POST',

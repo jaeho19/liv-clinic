@@ -59,6 +59,8 @@ export const consultationFormSchema = z.object({
     .refine((val) => val === true, {
       message: '개인정보 수집 및 이용에 동의해주세요',
     }),
+  // 광고성 정보 수신 동의 — 선택 항목(동의하지 않아도 신청된다). 옛 화면은 보내지 않는다
+  agreeMarketing: z.boolean().optional(),
 });
 
 export type ConsultationFormData = z.infer<typeof consultationFormSchema>;

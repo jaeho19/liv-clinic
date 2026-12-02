@@ -47,6 +47,8 @@ export default function QuickConsultBar() {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [privacyAgreed, setPrivacyAgreed] = useState(false);
+  // 광고성 정보 수신 동의 — 선택
+  const [marketingAgreed, setMarketingAgreed] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const [errors, setErrors] = useState<{ name?: string; phone?: string; privacy?: string }>({});
@@ -133,6 +135,7 @@ export default function QuickConsultBar() {
           name: name.trim(),
           phone,
           agreePrivacy: privacyAgreed,
+          agreeMarketing: marketingAgreed,
           source: typeof window !== 'undefined' ? window.location.pathname : 'quick-bar',
           ...storedUtmBody(),
         }),
@@ -151,6 +154,7 @@ export default function QuickConsultBar() {
       setName('');
       setPhone('');
       setPrivacyAgreed(false);
+      setMarketingAgreed(false);
 
       if (successTimerRef.current) clearTimeout(successTimerRef.current);
       successTimerRef.current = setTimeout(() => {
@@ -501,6 +505,21 @@ export default function QuickConsultBar() {
                         <p className="text-xs text-red-500 -mt-2" role="alert">{errors.privacy}</p>
                       )}
 
+                      {/* 광고성 정보 수신 동의 — 선택 */}
+                      <label className="flex items-start gap-3 cursor-pointer group py-2">
+                        <div className="relative flex items-center justify-center w-6 h-6 mt-0.5">
+                          <input
+                            type="checkbox"
+                            checked={marketingAgreed}
+                            onChange={(e) => setMarketingAgreed(e.target.checked)}
+                            className="w-5 h-5 rounded border-border text-primary focus:ring-primary/30 cursor-pointer"
+                          />
+                        </div>
+                        <span className="text-sm leading-relaxed text-mono-light group-hover:text-mono transition-colors">
+                          {t('contact.form.optional')} {t('contact.form.marketingConsent')}
+                        </span>
+                      </label>
+
                       {/* 제출 버튼 */}
                       <button
                         type="submit"
@@ -678,6 +697,25 @@ export default function QuickConsultBar() {
                           className={`text-xs ${errors.privacy ? 'text-red-500' : 'text-mono-light'} group-hover:text-mono transition-colors max-w-none line-clamp-1`}
                         >
                           {t('contact.form.privacyShort')}
+                        </span>
+                      </label>
+
+                      {/* 광고성 정보 수신 동의 — 선택 (전문은 title 과 aria-label 로) */}
+                      <label
+                        className="flex items-center gap-2 cursor-pointer group min-h-[44px]"
+                        title={`${t('contact.form.optional')} ${t('contact.form.marketingConsent')}`}
+                      >
+                        <div className="relative flex items-center justify-center w-6 h-6">
+                          <input
+                            type="checkbox"
+                            checked={marketingAgreed}
+                            onChange={(e) => setMarketingAgreed(e.target.checked)}
+                            className="w-5 h-5 rounded border-border text-primary focus:ring-primary/30 cursor-pointer"
+                            aria-label={`${t('contact.form.optional')} ${t('contact.form.marketingConsent')}`}
+                          />
+                        </div>
+                        <span className="text-xs text-mono-light group-hover:text-mono transition-colors max-w-none line-clamp-1">
+                          {t('contact.form.marketingShort')}
                         </span>
                       </label>
 

@@ -4,6 +4,11 @@ import { z } from 'zod';
 import { pickUtmFields } from '@/lib/utm';
 import { importConsultationToInflow, localeFromRequestParts } from '@/lib/inflow/consultationImport';
 import { LOCALES } from '@/i18n/routing';
+import { adConsentColumns, isMissingColumnError } from '@/lib/crm/consent';
+import { syncConsultationToCrm } from '@/lib/crm/inbox';
+import type { Database } from '@/types/supabase';
+
+type ConsultationInsert = Database['public']['Tables']['consultation_requests']['Insert'];
 
 // 시술 옵션 매핑
 const treatmentLabels: Record<string, string> = {
@@ -28,6 +33,8 @@ const contactFormSchema = z.object({
   preferredDate: z.string().max(50).nullish(),
   preferredTime: z.string().max(50).nullish(),
   message: z.string().max(2000).nullish(),
+  // 광고성 정보 수신 동의 — 선택 항목. 옛 화면은 보내지 않는다
+  agreeMarketing: z.boolean().nullish(),
 });
 
 export async function POST(request: NextRequest) {
@@ -41,31 +48,40 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
-    const { name, phone, email, treatment, preferredDate, preferredTime, message } = parsed.data;
+    const { name, phone, email, treatment, preferredDate, preferredTime, message, agreeMarketing } = parsed.data;
 
     const treatmentLabel = treatmentLabels[treatment] || treatment;
 
+    // 신청한 페이지의 언어 — 유입 통계(국내/해외)와 리브 CRM 전달함에 쓴다
+    const locale = localeFromRequestParts(request.headers.get('referer'), null, LOCALES);
+
     // Supabase에 상담 데이터 저장
     const admin = createAdminClient();
-    const { data, error: dbError } = await admin
-      .from('consultation_requests')
-      .insert({
-        name,
-        phone,
-        email: email || '',
-        treatment_type: treatmentLabel,
-        preferred_date: preferredDate || '',
-        preferred_time: preferredTime || '',
-        message: message || '',
-        status: 'pending',
-        source: 'website',
-        // 세션 첫 터치 UTM (없으면 null)
-        ...pickUtmFields(body),
-      })
-      .select('id, created_at')
-      .single();
+    const row: ConsultationInsert = {
+      name,
+      phone,
+      email: email || '',
+      treatment_type: treatmentLabel,
+      preferred_date: preferredDate || '',
+      preferred_time: preferredTime || '',
+      message: message || '',
+      status: 'pending',
+      source: 'website',
+      // 세션 첫 터치 UTM (없으면 null)
+      ...pickUtmFields(body),
+    };
+    const save = (values: ConsultationInsert) =>
+      admin.from('consultation_requests').insert(values).select('id, created_at').single();
+    // 광고 수신 동의(선택)와 페이지 언어 — 049 의 칸. 아직 없는 DB 면 빼고 다시 저장한다(신청은 잃지 않는다)
+    let saved = await save({
+      ...row,
+      ...adConsentColumns(agreeMarketing, new Date()),
+      ...(locale ? { page_locale: locale } : {}),
+    });
+    if (saved.error && isMissingColumnError(saved.error)) saved = await save(row);
+    const { data, error: dbError } = saved;
 
-    if (dbError) {
+    if (dbError || !data) {
       console.error('Supabase insert error:', dbError);
       return NextResponse.json(
         { error: '상담 신청 저장에 실패했습니다.' },
@@ -75,7 +91,6 @@ export async function POST(request: NextRequest) {
 
     // 유입 통계 자동 연동 — 백그라운드 처리 (실패해도 폼 흐름 영향 없음)
     {
-      const locale = localeFromRequestParts(request.headers.get('referer'), null, LOCALES);
       after(() =>
         importConsultationToInflow(
           admin,
@@ -91,6 +106,8 @@ export async function POST(request: NextRequest) {
           { formType: 'contact', locale, utm: pickUtmFields(body) }
         )
       );
+      // 리브 CRM 전달함 — CRM_INBOX=on 일 때만. 실패해도 운영 작업의 다시 훑기가 채운다
+      after(() => syncConsultationToCrm(admin, data.id));
     }
 
     // Resend 이메일 발송 (키가 설정된 경우에만)

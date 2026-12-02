@@ -53,6 +53,8 @@ export default function ContactPage() {
     preferredTime: z.string().optional(),
     message: z.string().optional(),
     privacy: z.boolean().refine(val => val === true, tContact('form.privacyError')),
+    // 광고성 정보 수신 동의 — 선택
+    marketing: z.boolean().optional(),
   });
 
   type ConsultationForm = z.infer<typeof consultationSchema>;
@@ -110,6 +112,7 @@ export default function ContactPage() {
           preferredDate: data.preferredDate || '',
           preferredTime: data.preferredTime || '',
           message: data.message || '',
+          agreeMarketing: data.marketing === true,
           ...storedUtmBody(),
         }),
       });
@@ -404,6 +407,20 @@ export default function ContactPage() {
                       {errors.privacy && (
                         <p className="text-small text-red-500 mt-1">{errors.privacy.message}</p>
                       )}
+                    </div>
+
+                    {/* 광고성 정보 수신 동의 — 선택. 체크하지 않아도 신청된다 */}
+                    <div>
+                      <label className="flex items-start gap-3 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          {...register('marketing')}
+                          className="mt-1 w-5 h-5 rounded border-border text-primary focus:ring-primary"
+                        />
+                        <span className="text-small text-mono">
+                          <span className="font-medium">{tContact('form.optional')}</span> {tContact('form.marketingConsent')}
+                        </span>
+                      </label>
                     </div>
 
                     {/* Error Message */}

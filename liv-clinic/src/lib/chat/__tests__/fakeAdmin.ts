@@ -2,7 +2,8 @@
 // 각 from() 체인이 끝(maybeSingle/single/await)에 닿으면 handler(op)의 결과를 돌려준다.
 export interface FakeOp {
   table: string;
-  op: 'select' | 'update' | 'insert';
+  /** rpc 이면 table 자리에 함수 이름, payload 에 인자 */
+  op: 'select' | 'update' | 'insert' | 'rpc';
   /** 마지막 select(...)에 넘긴 컬럼 문자열 — 같은 테이블의 조회를 서로 구분할 때 쓴다 */
   columns?: string;
   filters: Array<[column: string, operator: string, value: unknown]>;
@@ -20,6 +21,12 @@ export function fakeAdmin(handler: (op: FakeOp) => FakeResult) {
   const ops: FakeOp[] = [];
   const client = {
     ops,
+    rpc(fn: string, args: unknown) {
+      const op: FakeOp = { table: fn, op: 'rpc', filters: [], payload: args };
+      ops.push(op);
+      const r = handler(op);
+      return Promise.resolve({ data: r.data ?? null, error: r.error ?? null });
+    },
     from(table: string) {
       const op: FakeOp = { table, op: 'select', filters: [] };
       ops.push(op);

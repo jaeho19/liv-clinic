@@ -4,6 +4,11 @@ import { z } from 'zod';
 import { pickUtmFields } from '@/lib/utm';
 import { importConsultationToInflow, localeFromRequestParts } from '@/lib/inflow/consultationImport';
 import { LOCALES } from '@/i18n/routing';
+import { adConsentColumns, isMissingColumnError } from '@/lib/crm/consent';
+import { syncConsultationToCrm } from '@/lib/crm/inbox';
+import type { Database } from '@/types/supabase';
+
+type ConsultationInsert = Database['public']['Tables']['consultation_requests']['Insert'];
 
 // 빠른 상담 폼 스키마 (간소화)
 const quickConsultSchema = z.object({
@@ -24,6 +29,8 @@ const quickConsultSchema = z.object({
       message: '개인정보 수집 및 이용에 동의해주세요',
     }),
   source: z.string().optional(), // 어느 페이지에서 신청했는지
+  // 광고성 정보 수신 동의 — 선택 항목. 옛 화면은 보내지 않는다
+  agreeMarketing: z.boolean().optional(),
 });
 
 export interface QuickConsultResponse {
@@ -55,29 +62,39 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { name, phone, agreePrivacy, source } = validationResult.data;
+    const { name, phone, agreePrivacy, source, agreeMarketing } = validationResult.data;
 
     // 저장 정규화: 공백·하이픈·괄호·점 제거 (국내번호는 기존과 동일한 숫자열, 해외번호는 '+' 보존)
     const cleanPhone = phone.trim().replace(/[\s().-]/g, '');
 
+    // 신청한 페이지의 언어 — 유입 통계(국내/해외)와 리브 CRM 전달함에 쓴다
+    const sourcePath = source && source.startsWith('/') ? source : null;
+    const locale = localeFromRequestParts(request.headers.get('referer'), sourcePath, LOCALES);
+
     // consultation_requests 테이블에 통합 저장 (admin client로 RLS 우회)
     const admin = createAdminClient();
-    const { data, error } = await admin
-      .from('consultation_requests')
-      .insert({
-        name,
-        phone: cleanPhone,
-        treatment_type: '빠른 상담',
-        agree_privacy: agreePrivacy,
-        source: source || 'quick-bar',
-        status: 'pending',
-        // 세션 첫 터치 UTM (없으면 null)
-        ...pickUtmFields(body),
-      })
-      .select('id, created_at')
-      .single();
+    const row: ConsultationInsert = {
+      name,
+      phone: cleanPhone,
+      treatment_type: '빠른 상담',
+      agree_privacy: agreePrivacy,
+      source: source || 'quick-bar',
+      status: 'pending',
+      // 세션 첫 터치 UTM (없으면 null)
+      ...pickUtmFields(body),
+    };
+    const save = (values: ConsultationInsert) =>
+      admin.from('consultation_requests').insert(values).select('id, created_at').single();
+    // 광고 수신 동의(선택)와 페이지 언어 — 049 의 칸. 아직 없는 DB 면 빼고 다시 저장한다(신청은 잃지 않는다)
+    let saved = await save({
+      ...row,
+      ...adConsentColumns(agreeMarketing, new Date()),
+      ...(locale ? { page_locale: locale } : {}),
+    });
+    if (saved.error && isMissingColumnError(saved.error)) saved = await save(row);
+    const { data, error } = saved;
 
-    if (error) {
+    if (error || !data) {
       console.error('Supabase insert error:', error);
       return NextResponse.json<QuickConsultResponse>(
         {
@@ -91,8 +108,6 @@ export async function POST(request: NextRequest) {
 
     // 유입 통계 자동 연동 — 백그라운드 처리 (실패해도 폼 흐름 영향 없음)
     {
-      const sourcePath = source && source.startsWith('/') ? source : null;
-      const locale = localeFromRequestParts(request.headers.get('referer'), sourcePath, LOCALES);
       after(() =>
         importConsultationToInflow(
           admin,
@@ -107,6 +122,8 @@ export async function POST(request: NextRequest) {
           { formType: 'quick', locale, utm: pickUtmFields(body) }
         )
       );
+      // 리브 CRM 전달함 — CRM_INBOX=on 일 때만. 실패해도 운영 작업의 다시 훑기가 채운다
+      after(() => syncConsultationToCrm(admin, data.id));
     }
 
     return NextResponse.json<QuickConsultResponse>(

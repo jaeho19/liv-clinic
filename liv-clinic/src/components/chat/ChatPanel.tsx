@@ -77,6 +77,8 @@ export default function ChatPanel({ locale, open, onClose, sessionState }: Props
   const [dismissedNow, setDismissedNow] = useState<{ sessionId: string; atMs: number } | null>(null);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  // 광고성 정보 수신 동의 — 선택. 시작 칸에 보였으므로 체크하지 않으면 false 로 보낸다
+  const [adConsent, setAdConsent] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const lastMessageRef = useRef<HTMLDivElement>(null);
   // G-03: 패널 열린 시각 추적 — close 이벤트의 duration 산출용
@@ -219,14 +221,14 @@ export default function ChatPanel({ locale, open, onClose, sessionState }: Props
 
   const handleStart = async (e: FormEvent) => {
     e.preventDefault();
-    await start({ name: name.trim() || undefined, email: email.trim() || undefined });
+    await start({ name: name.trim() || undefined, email: email.trim() || undefined, adConsent });
   };
 
   // M2: 프로모션 CTA — 직접예약 초안 메시지를 미리 채운 뒤 세션 시작(방문자는 전송만 하면 됨).
   const handlePromoStart = async () => {
     trackPromoClick('chat_direct_booking', 'cta');
     setText(t('promoDraft'));
-    await start({ name: name.trim() || undefined, email: email.trim() || undefined });
+    await start({ name: name.trim() || undefined, email: email.trim() || undefined, adConsent });
   };
 
   const handleSubmit = async (e: FormEvent) => {
@@ -396,6 +398,17 @@ export default function ChatPanel({ locale, open, onClose, sessionState }: Props
             >
               {starting ? '...' : t('startChat')}
             </button>
+            {/* 광고성 정보 수신 동의 — 선택(리브 CRM 전달함으로 넘어간다). 패널 높이가 600px 로 고정이라
+                [대화 시작] 단추 아래에 작은 글씨(프로모션 약관 줄과 같은 10px)로 둔다 — 글이 긴 언어(fr · vi)에서도 단추가 가려지지 않게 */}
+            <label className="flex items-start gap-2 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={adConsent}
+                onChange={(e) => setAdConsent(e.target.checked)}
+                className="mt-px w-3.5 h-3.5 flex-shrink-0 rounded border-gray-300 accent-[#0f766e] cursor-pointer"
+              />
+              <span className="text-[10px] text-gray-500 leading-snug">{t('adConsent')}</span>
+            </label>
             {startError && <div className="text-[11px] text-red-500">{t('startFailed')}</div>}
           </form>
         </div>

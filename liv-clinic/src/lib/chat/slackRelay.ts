@@ -11,6 +11,7 @@ import {
   styledAiSummary,
   styledBookingNotice,
   styledContactNotice,
+  styledCrmResult,
   styledDeliveryFailure,
   styledEventHint,
   styledFeedReplyCopy,
@@ -49,6 +50,7 @@ import {
   staffChannelLabel,
   type AiReplyArgs,
   type AiSummaryArgs,
+  type CrmResultNoticeArgs,
   type RelaySender,
   type RoomSessionInfo,
 } from '@/lib/chat/slackText';
@@ -753,6 +755,28 @@ export async function relayAiSummaryToSlack(args: {
     return Boolean(result?.ok);
   } catch (e) {
     console.warn('[slack relay] ai summary relay failed:', e);
+    return false;
+  }
+}
+
+// ── 리브 CRM 의 결과 (049 · 리브 CRM 저장소 docs/crm-inbox.md §2) ──────────────────────
+
+/**
+ * CRM 이 바꾼 상태(가예약 · 확정 · 취소 …)를 그 대화의 방(또는 스레드)에 한 줄 올린다. 멘션은 하지 않는다.
+ * 방도 스레드도 없으면 올리지 않는다(관리자 화면의 가예약 줄에는 보인다). 보관된 방이면 실패하고 경고만 남긴다. 올렸으면 true. throw-free.
+ */
+export async function relayCrmResultToSlack(args: { sessionId: string; notice: CrmResultNoticeArgs }): Promise<boolean> {
+  if (!isSlackRelayConfigured()) return false;
+  try {
+    const admin = createChatAdminClient();
+    const session = await loadSession(admin, args.sessionId);
+    if (!session) return false;
+    const target = resolveTarget(session, getSlackChannelId());
+    const result = await postToSessionTarget(target, styledCrmResult(args.notice));
+    if (result && !result.ok) console.warn('[slack relay] crm result post failed:', result.error);
+    return Boolean(result?.ok);
+  } catch (e) {
+    console.warn('[slack relay] crm result relay failed:', e);
     return false;
   }
 }

@@ -8,6 +8,7 @@ import { broadcastToSession } from '@/lib/chat/broadcast';
 import { getChatSystemMessage, VISITOR_LOCALES } from '@/lib/chat/serverI18n';
 import { newSessionAiFlags, sessionAiFlags } from '@/lib/chat/ai/visitorFlags';
 import { createServerClient } from '@/lib/supabase-server';
+import { adConsentColumns, isMissingColumnError } from '@/lib/crm/consent';
 
 export const runtime = 'nodejs';
 
@@ -15,6 +16,8 @@ const CreateSessionSchema = z.object({
   visitorLocale: z.enum(VISITOR_LOCALES),
   visitorName: z.string().trim().max(60).optional().or(z.literal('')),
   visitorEmail: z.string().trim().email().optional().or(z.literal('')),
+  // 광고성 정보 수신 동의(선택) — 시작 칸의 체크 상자. 바로 시작 단추와 옛 화면은 보내지 않는다(= 묻지 않았다)
+  adConsent: z.boolean().optional(),
 });
 
 export async function POST(req: NextRequest) {
@@ -27,7 +30,7 @@ export async function POST(req: NextRequest) {
   if (!parsed.success) {
     return NextResponse.json({ error: 'invalid_input', issues: parsed.error.format() }, { status: 400 });
   }
-  const { visitorLocale, visitorName, visitorEmail } = parsed.data;
+  const { visitorLocale, visitorName, visitorEmail, adConsent } = parsed.data;
 
   const ip = extractIp(req.headers);
   const ipHash = hashIp(ip);
@@ -39,17 +42,19 @@ export async function POST(req: NextRequest) {
   const admin = createChatAdminClient();
   const userAgent = req.headers.get('user-agent')?.slice(0, 500) ?? null;
 
-  const { data: session, error } = await admin
-    .from('chat_sessions')
-    .insert({
-      visitor_locale: visitorLocale,
-      visitor_name: visitorName || null,
-      visitor_email: visitorEmail || null,
-      ip_hash: ipHash,
-      user_agent: userAgent,
-    })
-    .select('id, session_token, visitor_locale, status, created_at')
-    .single();
+  const row = {
+    visitor_locale: visitorLocale,
+    visitor_name: visitorName || null,
+    visitor_email: visitorEmail || null,
+    ip_hash: ipHash,
+    user_agent: userAgent,
+  };
+  const create = (values: typeof row & ReturnType<typeof adConsentColumns>) =>
+    admin.from('chat_sessions').insert(values).select('id, session_token, visitor_locale, status, created_at').single();
+  // 광고 수신 동의는 049 의 칸 — 아직 없는 DB 면 빼고 다시 만든다(대화는 시작된다)
+  let created = await create({ ...row, ...adConsentColumns(adConsent, new Date()) });
+  if (created.error && isMissingColumnError(created.error)) created = await create(row);
+  const { data: session, error } = created;
 
   if (error || !session) {
     console.error('[chat/sessions] insert failed:', error);

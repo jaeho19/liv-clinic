@@ -8,6 +8,7 @@ import {
   buildBodyLines,
   buildBookingNoticeText,
   buildContactText,
+  buildCrmResultText,
   buildDeliveryFailureText,
   buildEscalationText,
   buildEventHintNote,
@@ -20,6 +21,7 @@ import {
   buildStaffNeededText,
   buildTranslationCopyText,
   contactNoticeHeadline,
+  crmResultHeadline,
   deliveryFailureParts,
   escalationNoticeHeadline,
   EVENT_HINT_SHORT,
@@ -33,6 +35,7 @@ import {
   type AiSummaryArgs,
   type BookingNoticeArgs,
   type ContactNoticeArgs,
+  type CrmResultNoticeArgs,
   type MessengerClickArgs,
   type NoticeParts,
   type RoomFirstNoticeArgs,
@@ -297,6 +300,12 @@ export function styledAiSummary(args: AiSummaryArgs): StyledMessage {
 /** 가예약(또는 가예약 변경): 멘션은 최상위 text에, 내용은 파란 막대에. */
 export function styledBookingNotice(args: BookingNoticeArgs & { mention: string }): StyledMessage {
   return notice('booking', bookingNoticeHeadline(args), buildBookingNoticeText(args), { text: args.mention });
+}
+
+/** 리브 CRM 의 결과: 가예약 · 확정은 파란 막대, 그 밖은 회색. 멘션 없음 — CRM 에서 직원이 한 일이다. */
+export function styledCrmResult(args: CrmResultNoticeArgs): StyledMessage {
+  const kind: BarKind = args.state === 'held' || args.state === 'confirmed' ? 'booking' : 'info';
+  return notice(kind, crmResultHeadline(args), buildCrmResultText(args));
 }
 
 /** 직원 확인 필요: 빨간 막대. mention 이 '' 이면(같은 대화에서 이미 알렸다) 막대만 조용히 올라간다. */

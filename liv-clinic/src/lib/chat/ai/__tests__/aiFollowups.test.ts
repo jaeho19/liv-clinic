@@ -3,10 +3,12 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 vi.mock('@/lib/chat/db', () => ({ createChatAdminClient: vi.fn() }));
 vi.mock('@/lib/chat/translation', () => ({ translate: vi.fn() }));
 vi.mock('@/lib/chat/slackRelay', () => ({ relayAiTurnToSlack: vi.fn(), relayContactToSlack: vi.fn() }));
+vi.mock('@/lib/crm/inbox', () => ({ isCrmInboxEnabled: vi.fn(() => false), syncChatBookingToCrm: vi.fn() }));
 
 import { createChatAdminClient } from '@/lib/chat/db';
 import { relayAiTurnToSlack, relayContactToSlack } from '@/lib/chat/slackRelay';
 import { translate } from '@/lib/chat/translation';
+import { isCrmInboxEnabled, syncChatBookingToCrm } from '@/lib/crm/inbox';
 import { fakeAdmin, hasFilter } from '@/lib/chat/__tests__/fakeAdmin';
 import { finishAiTurn } from '../aiFollowups';
 import { EMPTY_BOOKING } from '../booking';
@@ -48,6 +50,8 @@ beforeEach(() => {
   adminMock.mockReturnValue(admin as never);
   relayAi.mockResolvedValue(undefined);
   relayContact.mockResolvedValue(undefined);
+  vi.mocked(isCrmInboxEnabled).mockReturnValue(false);
+  vi.mocked(syncChatBookingToCrm).mockResolvedValue(undefined);
   translateMock.mockResolvedValue({ status: 'success', text: '안녕하세요! 무엇을 도와드릴까요?', latencyMs: 300 });
 });
 afterEach(() => vi.restoreAllMocks());
@@ -163,6 +167,36 @@ describe('finishAiTurn — 답이 나간 차례', () => {
     await finish(SENT);
     const update = admin.ops.find((o) => o.op === 'update')!;
     expect((update.payload as { original_text: string }).original_text).toHaveLength(4000);
+  });
+});
+
+describe('finishAiTurn — 리브 CRM 전달함', () => {
+  it('CRM_INBOX 가 켜져 있으면 답이 나간 차례마다 그 대화의 가예약을 전달함에 맞춘다(요청됨인지는 거기서 본다)', async () => {
+    vi.mocked(isCrmInboxEnabled).mockReturnValue(true);
+    translateMock.mockResolvedValue({ status: 'success', text: '안녕하세요' } as never);
+    await finish(SENT);
+    expect(syncChatBookingToCrm).toHaveBeenCalledWith(admin, SESSION_ID);
+  });
+
+  it('꺼져 있으면 부르지 않고, 전달함이 실패해도 Slack 게시는 그대로 간다', async () => {
+    vi.mocked(isCrmInboxEnabled).mockReturnValue(false);
+    translateMock.mockResolvedValue({ status: 'success', text: '안녕하세요' } as never);
+    await finish(SENT);
+    expect(syncChatBookingToCrm).not.toHaveBeenCalled();
+
+    vi.mocked(isCrmInboxEnabled).mockReturnValue(true);
+    vi.mocked(syncChatBookingToCrm).mockRejectedValue(new Error('db down'));
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await finish(SENT);
+    expect(relayAi).toHaveBeenCalledTimes(2);
+    expect(warn).toHaveBeenCalledWith('[chat ai] crm inbox sync failed:', expect.any(Error));
+  });
+
+  it('답이 나가지 않은 차례(fallback · superseded)에는 부르지 않는다', async () => {
+    vi.mocked(isCrmInboxEnabled).mockReturnValue(true);
+    await finish({ kind: 'fallback', reason: 'call:timeout' });
+    await finish({ kind: 'superseded' });
+    expect(syncChatBookingToCrm).not.toHaveBeenCalled();
   });
 });
 

@@ -43,6 +43,7 @@ export default function ConsultationForm() {
       preferredDate: '',
       preferredTime: '',
       agreePrivacy: false,
+      agreeMarketing: false,
     },
   });
 
@@ -341,6 +342,22 @@ export default function ConsultationForm() {
                 {errors.agreePrivacy.message}
               </p>
             )}
+
+            {/* 광고성 정보 수신 동의 — 선택. 체크하지 않아도 신청된다(리브 CRM 전달함으로 넘어간다) */}
+            <div className="flex items-start gap-3 max-w-3xl mx-auto">
+              <div className="relative flex items-center justify-center w-6 h-6 mt-0.5">
+                <input
+                  {...register('agreeMarketing')}
+                  type="checkbox"
+                  id="agreeMarketing"
+                  className="w-5 h-5 rounded border-border text-primary focus:ring-primary focus:ring-offset-0 cursor-pointer"
+                  disabled={isSubmitting}
+                />
+              </div>
+              <label htmlFor="agreeMarketing" className="text-sm text-mono-light cursor-pointer flex-1 min-h-[44px] flex items-center">
+                <span><span className="text-mono font-medium">{t('optional')}</span> {t('marketingConsent')}</span>
+              </label>
+            </div>
 
             {/* 안심 문구 + 개인정보처리방침 링크 */}
             <p className="text-xs text-mono-light text-center mt-4">

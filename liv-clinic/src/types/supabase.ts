@@ -316,6 +316,10 @@ export type Database = {
           contact_channel: string | null
           contact_handle: string | null
           created_at: string
+          crm_hold_until: string | null
+          crm_state: string | null
+          crm_updated_at: string | null
+          crm_visit_at: string | null
           departure_date: string | null
           id: string
           notified_at: string | null
@@ -338,6 +342,10 @@ export type Database = {
           contact_channel?: string | null
           contact_handle?: string | null
           created_at?: string
+          crm_hold_until?: string | null
+          crm_state?: string | null
+          crm_updated_at?: string | null
+          crm_visit_at?: string | null
           departure_date?: string | null
           id?: string
           notified_at?: string | null
@@ -360,6 +368,10 @@ export type Database = {
           contact_channel?: string | null
           contact_handle?: string | null
           created_at?: string
+          crm_hold_until?: string | null
+          crm_state?: string | null
+          crm_updated_at?: string | null
+          crm_visit_at?: string | null
           departure_date?: string | null
           id?: string
           notified_at?: string | null
@@ -474,6 +486,8 @@ export type Database = {
       }
       chat_sessions: {
         Row: {
+          ad_consent: boolean | null
+          ad_consent_at: string | null
           ai_handoff_at: string | null
           ai_summary_at: string | null
           assigned_admin_id: string | null
@@ -510,6 +524,8 @@ export type Database = {
           visitor_name: string | null
         }
         Insert: {
+          ad_consent?: boolean | null
+          ad_consent_at?: string | null
           ai_handoff_at?: string | null
           ai_summary_at?: string | null
           assigned_admin_id?: string | null
@@ -546,6 +562,8 @@ export type Database = {
           visitor_name?: string | null
         }
         Update: {
+          ad_consent?: boolean | null
+          ad_consent_at?: string | null
           ai_handoff_at?: string | null
           ai_summary_at?: string | null
           assigned_admin_id?: string | null
@@ -672,6 +690,8 @@ export type Database = {
       }
       consultation_requests: {
         Row: {
+          ad_consent: boolean | null
+          ad_consent_at: string | null
           agree_privacy: boolean
           assignee: string | null
           availability: string | null
@@ -683,6 +703,7 @@ export type Database = {
           message: string | null
           name: string
           next_followup_at: string | null
+          page_locale: string | null
           password: string | null
           phone: string
           preferred_date: string | null
@@ -698,6 +719,8 @@ export type Database = {
           utm_source: string | null
         }
         Insert: {
+          ad_consent?: boolean | null
+          ad_consent_at?: string | null
           agree_privacy?: boolean
           assignee?: string | null
           availability?: string | null
@@ -709,6 +732,7 @@ export type Database = {
           message?: string | null
           name: string
           next_followup_at?: string | null
+          page_locale?: string | null
           password?: string | null
           phone: string
           preferred_date?: string | null
@@ -724,6 +748,8 @@ export type Database = {
           utm_source?: string | null
         }
         Update: {
+          ad_consent?: boolean | null
+          ad_consent_at?: string | null
           agree_privacy?: boolean
           assignee?: string | null
           availability?: string | null
@@ -735,6 +761,7 @@ export type Database = {
           message?: string | null
           name?: string
           next_followup_at?: string | null
+          page_locale?: string | null
           password?: string | null
           phone?: string
           preferred_date?: string | null
@@ -794,6 +821,66 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      crm_inbox: {
+        Row: {
+          created_at: string
+          crm_note: string | null
+          delivered_at: string | null
+          external_id: string
+          id: number
+          kind: string
+          payload: Json
+          version: string
+        }
+        Insert: {
+          created_at?: string
+          crm_note?: string | null
+          delivered_at?: string | null
+          external_id: string
+          id?: never
+          kind: string
+          payload: Json
+          version: string
+        }
+        Update: {
+          created_at?: string
+          crm_note?: string | null
+          delivered_at?: string | null
+          external_id?: string
+          id?: never
+          kind?: string
+          payload?: Json
+          version?: string
+        }
+        Relationships: []
+      }
+      crm_results: {
+        Row: {
+          external_id: string
+          hold_until: string | null
+          kind: string
+          state: string
+          updated_at: string
+          visit_at: string | null
+        }
+        Insert: {
+          external_id: string
+          hold_until?: string | null
+          kind: string
+          state: string
+          updated_at: string
+          visit_at?: string | null
+        }
+        Update: {
+          external_id?: string
+          hold_until?: string | null
+          kind?: string
+          state?: string
+          updated_at?: string
+          visit_at?: string | null
+        }
+        Relationships: []
       }
       device_shot_logs: {
         Row: {
@@ -1873,6 +1960,22 @@ export type Database = {
         }
         Returns: Json
       }
+      crm_chat_results_pending: {
+        Args: { p_limit?: number }
+        Returns: {
+          booking_id: string
+          hold_until: string
+          prev_hold_until: string
+          prev_state: string
+          prev_updated_at: string
+          prev_visit_at: string
+          session_id: string
+          state: string
+          updated_at: string
+          visit_at: string
+        }[]
+      }
+      crm_inbox_put: { Args: { p_items: Json }; Returns: number }
       get_inventory_items: {
         Args: {
           p_category?: string
