@@ -855,6 +855,27 @@ export type Database = {
         }
         Relationships: []
       }
+      crm_public_prices: {
+        Row: {
+          amount: number
+          approved_at: string
+          price_key: string
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          approved_at: string
+          price_key: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          approved_at?: string
+          price_key?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       crm_results: {
         Row: {
           external_id: string

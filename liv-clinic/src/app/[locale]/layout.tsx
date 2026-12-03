@@ -12,6 +12,8 @@ import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
 import NaverAnalytics from '@/components/analytics/NaverAnalytics';
 import UtmCapture from '@/components/analytics/UtmCapture';
 import { generatePageMetadata, generateLocalBusinessSchema, generateWebSiteSchema } from '@/lib/seo';
+import { PriceAmountsProvider } from '@/components/prices/PriceAmountsProvider';
+import { loadPagePriceAmounts } from '@/lib/prices/crmPrices.server';
 import '../globals.css';
 
 // ISR: 공개 페이지는 1시간 단위로 재생성하여 TTFB 최소화
@@ -57,6 +59,8 @@ export default async function LocaleLayout({
   // Get messages for the current locale
   const messages = await getMessages();
   const tCommon = await getTranslations({ locale, namespace: 'common' });
+  // 리브 CRM 이 승인해 올린 가격(코드 금액과 다른 줄만). 읽지 못하면 빈 묶음 = 코드 금액(한 시간 캐시, src/lib/prices)
+  const priceAmounts = await loadPagePriceAmounts();
 
   const localBusinessSchema = generateLocalBusinessSchema(locale);
   const webSiteSchema = generateWebSiteSchema(locale);
@@ -151,7 +155,9 @@ export default async function LocaleLayout({
         </a>
         <NextIntlClientProvider messages={messages}>
           <Header />
-          <main id="main-content" className="min-h-[100dvh] page-enter pb-20 overflow-x-clip" role="main">{children}</main>
+          <main id="main-content" className="min-h-[100dvh] page-enter pb-20 overflow-x-clip" role="main">
+            <PriceAmountsProvider amounts={priceAmounts}>{children}</PriceAmountsProvider>
+          </main>
           <Footer />
           <QuickConsultBar />
           <ClientSideWidgets />

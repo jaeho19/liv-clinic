@@ -3,6 +3,8 @@
 import { useTranslations } from 'next-intl';
 import AnimateOnScroll from './AnimateOnScroll';
 import { PRICING, type PriceSuffix } from '@/lib/pricing';
+import { usePriceAmounts } from '@/components/prices/PriceAmountsProvider';
+import { formatTablePrice } from '@/lib/prices/format';
 
 interface PriceTableProps {
   treatmentId: string;
@@ -10,14 +12,17 @@ interface PriceTableProps {
 
 export default function PriceTable({ treatmentId }: PriceTableProps) {
   const t = useTranslations('pricing');
+  // 리브 CRM 이 승인해 올린 금액(코드 금액과 다른 줄만). key 는 채팅 AI 가격 줄과 같다: `${시술}.${묶음}.${줄}`
+  const crmAmounts = usePriceAmounts();
   const data = PRICING[treatmentId];
 
   if (!data) return null;
 
-  const formatPrice = (price: string | null, suffix?: PriceSuffix) => {
+  const formatPrice = (key: string, price: string | null, suffix?: PriceSuffix) => {
     if (price === null) return t('consultRequired');
+    const crm = crmAmounts[key];
     const suffixKey = suffix ?? 'starting';
-    return `${price}${t(`suffix.${suffixKey}`)}`;
+    return `${crm !== undefined ? formatTablePrice(crm) : price}${t(`suffix.${suffixKey}`)}`;
   };
 
   return (
@@ -71,7 +76,7 @@ export default function PriceTable({ treatmentId }: PriceTableProps) {
                           {t(`labels.${treatmentId}.${row.rowKey}`)}
                         </td>
                         <td className="px-4 py-3 text-right text-secondary text-small md:text-body font-medium whitespace-nowrap">
-                          {formatPrice(row.price, row.suffix)}
+                          {formatPrice(`${treatmentId}.${group.groupKey}.${row.rowKey}`, row.price, row.suffix)}
                         </td>
                       </tr>
                     ))

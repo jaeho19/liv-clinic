@@ -8,10 +8,20 @@ import { useTranslations } from 'next-intl';
 import { AnimateOnScroll, Button, ScrollLink } from '@/components/ui';
 import { groupByCategory } from '@/lib/firstVisitTrial';
 import { SITE_INFO } from '@/lib/constants';
+import { usePriceAmounts } from '@/components/prices/PriceAmountsProvider';
 
 export default function FirstVisitTrialSection() {
   const t = useTranslations('firstVisit');
-  const groups = groupByCategory();
+  // 리브 CRM 이 승인해 올린 체험가(코드 금액과 다른 줄만, key = trial.{id}). 바뀐 줄은 할인율 배지를 숨긴다 —
+  // 할인율은 원래 체험가로 적은 값이라 새 체험가와 맞지 않는다.
+  const crmAmounts = usePriceAmounts();
+  const groups = groupByCategory().map((group) => ({
+    ...group,
+    items: group.items.map((item) => {
+      const amount = crmAmounts[`trial.${item.id}`];
+      return amount === undefined ? item : { ...item, trialPrice: amount, discountRate: null };
+    }),
+  }));
 
   // 가격 포맷: 숫자(천단위 콤마, 로케일 무관) + i18n 통화 접미사(unit)
   const fmt = (n: number) => `${n.toLocaleString('en-US')}${t('unit')}`;

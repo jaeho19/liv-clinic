@@ -8,6 +8,7 @@ import { EXTRA_PRICE_ROWS, PROMOTION_PAGES } from './priceRows.extra';
 import { TRIAL_PRICE_ROWS } from './priceRows.trial';
 import { STAFF_ONLY_KEYS } from './scope';
 import type { PriceGroup, PriceRow, PriceRowSource } from './types';
+import { priceAmountsSignature, type PriceAmounts } from '@/lib/prices/amounts';
 
 // AI 응대의 근거 자료를 한데 모은다 (스펙 2026-10-02 chat-ai-first-response §4.3). 순수 함수 — I/O 없음.
 // 가격 줄: 기본(홈페이지 가격표 − 직원에게 넘기는 줄) + 손으로 관리하는 줄(필러·상담비·이달 프로모션) 가운데 오늘 유효한 것.
@@ -44,8 +45,11 @@ export function priceTagPattern(): RegExp {
 /** 꼬리표가 있는 줄에서 꼬리표를 떼고 남아도 되는 것 — 글머리표 · 번호 · 문장부호뿐 */
 export const TAG_LINE_REST_RE = /^[\s•·・\-–—:：,，、.()\d]*$/;
 
-/** 오늘 AI에게 줄 가격 줄 — 꼬리표를 붙여 돌려준다. 첫방문 체험가 줄은 제안형 응대가 켜졌을 때만 넣는다. */
-export function getPriceRows(now: Date, options: { trial?: boolean } = {}): PriceRow[] {
+/**
+ * 오늘 AI에게 줄 가격 줄 — 꼬리표를 붙여 돌려준다. 첫방문 체험가 줄은 제안형 응대가 켜졌을 때만 넣는다.
+ * amounts: 리브 CRM 이 승인해 올린 금액(crm_public_prices, key → 원). 있는 줄은 코드 금액 대신 그 금액을 쓴다(리브 CRM 12번 묶음).
+ */
+export function getPriceRows(now: Date, options: { trial?: boolean; amounts?: PriceAmounts } = {}): PriceRow[] {
   const dateKey = kstDateKey(now);
   const counters: Record<PriceGroup, number> = { base: 0, promo: 0, fee: 0, trial: 0 };
   const rows: PriceRow[] = [];
@@ -54,7 +58,8 @@ export function getPriceRows(now: Date, options: { trial?: boolean } = {}): Pric
     if (!isRowValid(source, dateKey)) continue;
     const style = ID_STYLE[source.group];
     counters[source.group] += 1;
-    rows.push({ ...source, id: `${style.prefix}${String(counters[source.group]).padStart(style.width, '0')}` });
+    const amount = options.amounts?.[source.key] ?? source.amount;
+    rows.push({ ...source, amount, id: `${style.prefix}${String(counters[source.group]).padStart(style.width, '0')}` });
   }
   return rows;
 }
@@ -160,13 +165,20 @@ export interface Knowledge {
 
 const cache = new Map<string, Knowledge>();
 
-/** 그 언어 · 그 날짜(한국)의 근거 자료. 같은 날에는 같은 객체를 돌려준다(프롬프트 앞부분이 글자 하나까지 같아야 캐시된다). */
-export function getKnowledge(locale: VisitorLocale, now: Date, options: { offers?: boolean } = {}): Knowledge {
+/**
+ * 그 언어 · 그 날짜(한국)의 근거 자료. 같은 날 · 같은 금액이면 같은 객체를 돌려준다(프롬프트 앞부분이 글자 하나까지 같아야 캐시된다).
+ * amounts: 리브 CRM 이 승인해 올린 금액 — 캐시 열쇠에 금액 서명이 들어가 금액이 바뀌기 전에는 같은 글이 나온다.
+ */
+export function getKnowledge(
+  locale: VisitorLocale,
+  now: Date,
+  options: { offers?: boolean; amounts?: PriceAmounts } = {},
+): Knowledge {
   const offersOn = options.offers === true;
-  const cacheKey = `${locale}|${kstDateKey(now)}|${offersOn ? 'offers' : 'plain'}`;
+  const cacheKey = `${locale}|${kstDateKey(now)}|${offersOn ? 'offers' : 'plain'}|${priceAmountsSignature(options.amounts)}`;
   const hit = cache.get(cacheKey);
   if (hit) return hit;
-  const rows = getPriceRows(now, { trial: offersOn });
+  const rows = getPriceRows(now, { trial: offersOn, amounts: options.amounts });
   const rowByKey = new Map(rows.map((r) => [r.key, r]));
   const offers = offersOn ? getOffers(rowByKey) : [];
   const knowledge: Knowledge = {

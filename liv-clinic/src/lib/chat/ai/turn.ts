@@ -28,6 +28,7 @@ import { BENEFIT_TAG, benefitBookingLine, benefitSentence, OFFER_SOURCES, type B
 import { ALLOWED_PERCENTS } from './knowledge/scope';
 import { applyOfferCaps, MAX_OFFERS_PER_CONVERSATION, type OfferHistory } from './offerCaps';
 import { callChatAi, readAiCallConfig, type AiMessage, type AiUsage } from './openai';
+import { loadChatPriceAmounts, readCrmPriceRows } from '@/lib/prices/crmPrices.server';
 import { buildHistory, buildSystemPrompt, HISTORY_MAX_MESSAGES, offerStateText, type HistoryMessage } from './prompt';
 
 /** 제안 줄의 key — 기록(shown_keys)에서 가격 줄 key 와 가른다 */
@@ -271,8 +272,8 @@ export async function runAiTurn(admin: ChatAdminClient, args: RunAiTurnArgs): Pr
   };
 
   try {
-    // 1. 대화 이력 · 가예약 · AI가 냈던 답의 이력용 글
-    const [messagesRes, stored, turnsRes] = await Promise.all([
+    // 1. 대화 이력 · 가예약 · AI가 냈던 답의 이력용 글 · 리브 CRM 이 승인한 금액(5분 캐시, 읽지 못하면 코드 금액 — 던지지 않는다)
+    const [messagesRes, stored, turnsRes, crmAmounts] = await Promise.all([
       admin
         .from('chat_messages')
         .select('id, sender, source, original_text, translated_text, created_at')
@@ -287,6 +288,7 @@ export async function runAiTurn(admin: ChatAdminClient, args: RunAiTurnArgs): Pr
         .eq('outcome', 'sent')
         .order('created_at', { ascending: false })
         .limit(HISTORY_MAX_MESSAGES + 10),
+      loadChatPriceAmounts(() => readCrmPriceRows(admin)),
     ]);
     if (messagesRes.error || turnsRes.error || !stored) return fallback('context_read_failed');
 
@@ -314,7 +316,7 @@ export async function runAiTurn(admin: ChatAdminClient, args: RunAiTurnArgs): Pr
 
     // 2. 지시문
     const offersOn = ctx.offersOn;
-    const knowledge = getKnowledge(ctx.locale, now, { offers: offersOn });
+    const knowledge = getKnowledge(ctx.locale, now, { offers: offersOn, amounts: crmAmounts });
     const calendar = currentCalendarContext();
     const promise = replyPromise(now, calendar);
     const offerByKey = new Map(knowledge.offers.map((o) => [o.key, o]));

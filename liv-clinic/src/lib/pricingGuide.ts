@@ -17,6 +17,11 @@ export interface PricingGuideCategory {
   readonly href: string;
   /** 별도 상세 페이지가 있는 행의 경로 */
   readonly rowHrefs?: Readonly<Record<string, string>>;
+  /**
+   * 행 → 가격 줄 key (채팅 AI 가격 줄 · 리브 CRM 공개 가격과 같은 key). 리브 CRM 이 승인해 올린 금액(crm_public_prices)이
+   * 이 key 에 있고 코드 금액과 다르면 번역 문자열 대신 그 금액을 보여 준다(src/lib/prices/). 모든 행에 있어야 한다(테스트).
+   */
+  readonly priceKeys: Readonly<Record<string, string>>;
 }
 
 export const PRICING_GUIDE: readonly PricingGuideCategory[] = [
@@ -29,10 +34,41 @@ export const PRICING_GUIDE: readonly PricingGuideCategory[] = [
       aptosLight25: '/lifting/aptos',
       aptosLight50: '/lifting/aptos',
     },
+    priceKeys: {
+      aptosNamica: 'thread.name.aptosNamica',
+      aptosLight25: 'thread.name.aptosLight25',
+      aptosLight50: 'thread.name.aptosLight50',
+      silhouette: 'thread.name.silhouette',
+      mint: 'thread.name.mint',
+    },
   },
-  { id: 'filler', rows: ['domestic', 'domesticPremium', 'imported'], href: '/antiaging/filler' },
-  { id: 'thermage', rows: ['flx600', 'eye225'], href: '/lifting/thermage' },
-  { id: 'ulthera', rows: ['upperFace', 'lowerFace', 'fullFace', 'fullFaceNeck'], href: '/lifting/ulthera' },
+  {
+    id: 'filler',
+    rows: ['domestic', 'domesticPremium', 'imported'],
+    href: '/antiaging/filler',
+    priceKeys: {
+      domestic: 'guide.filler.domestic',
+      domesticPremium: 'guide.filler.domesticPremium',
+      imported: 'guide.filler.imported',
+    },
+  },
+  {
+    id: 'thermage',
+    rows: ['flx600', 'eye225'],
+    href: '/lifting/thermage',
+    priceKeys: { flx600: 'thermage.name.shot600', eye225: 'thermage.name.eyeTip225' },
+  },
+  {
+    id: 'ulthera',
+    rows: ['upperFace', 'lowerFace', 'fullFace', 'fullFaceNeck'],
+    href: '/lifting/ulthera',
+    priceKeys: {
+      upperFace: 'ulthera.name.upperFace',
+      lowerFace: 'ulthera.name.lowerFace',
+      fullFace: 'ulthera.name.fullFace',
+      fullFaceNeck: 'ulthera.name.fullFaceNeck',
+    },
+  },
 ] as const;
 
 /** 하단 공통 안내문 키 (`pricingGuide.notes.{key}`) */

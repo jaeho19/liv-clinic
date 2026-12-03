@@ -1,11 +1,13 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { AnimateOnScroll, Breadcrumb } from '@/components/ui';
 import { Link } from '@/i18n/routing';
 import { PRICING_GUIDE, PRICING_GUIDE_NOTE_KEYS } from '@/lib/pricingGuide';
 import InternationalPricingNote from './InternationalPricingNote';
 import type { FxReference } from '@/lib/fxReference';
+import { usePriceAmounts } from '@/components/prices/PriceAmountsProvider';
+import { formatGuidePrice } from '@/lib/prices/format';
 
 /**
  * 정식 가격표 페이지 본문.
@@ -15,6 +17,13 @@ import type { FxReference } from '@/lib/fxReference';
 export default function PricingGuide({ fx = null }: { fx?: FxReference | null }) {
   const t = useTranslations('pricingGuide');
   const tNav = useTranslations('nav');
+  const locale = useLocale();
+  // 리브 CRM 이 승인해 올린 금액(코드 금액과 다른 줄만) — 있으면 번역 문자열 대신 그 금액을 언어별 꼴로 보여 준다
+  const crmAmounts = usePriceAmounts();
+  const priceText = (categoryId: string, rowId: string, priceKey: string | undefined) => {
+    const amount = priceKey ? crmAmounts[priceKey] : undefined;
+    return amount !== undefined ? formatGuidePrice(locale, amount) : t(`rows.${categoryId}.${rowId}.price`);
+  };
 
   return (
     <div className="bg-background">
@@ -79,7 +88,7 @@ export default function PricingGuide({ fx = null }: { fx?: FxReference | null })
                               {t(`rows.${category.id}.${rowId}.basis`)}
                             </td>
                             <td className="px-4 py-3 text-end text-secondary text-small md:text-body font-medium whitespace-nowrap">
-                              {t(`rows.${category.id}.${rowId}.price`)}
+                              {priceText(category.id, rowId, category.priceKeys[rowId])}
                             </td>
                           </tr>
                         ))}
