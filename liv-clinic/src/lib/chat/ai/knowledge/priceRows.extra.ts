@@ -62,7 +62,7 @@ export const EXTRA_PRICE_ROWS: PriceRowSource[] = [
     key: 'guide.filler.imported',
     group: 'base',
     labelKo: '필러 · 수입 1cc',
-    amount: 400000,
+    amount: 550000,
     unit: 'starting',
     labels: {
       en: 'Filler · imported 1cc',

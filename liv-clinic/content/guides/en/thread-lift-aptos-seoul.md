@@ -11,7 +11,7 @@ keywords:
   - how long to stay in korea thread lift
 category: treatment
 status: published
-updated: 2026-11-10
+updated: 2026-12-03
 reviewer: clinic
 treatment: /lifting/thread
 ---
@@ -43,8 +43,8 @@ Thread lifts are priced by product and number of threads. These are the starting
 | Thread | Basis | Price (per session) |
 |---|---|---|
 | APTOS NAMICA | 10 threads | KRW 3,000,000~ |
-| APTOS Light Lift 25 | 2 threads | KRW 1,500,000~ |
-| APTOS Light Lift 50 | 2 threads | KRW 2,500,000~ |
+| APTOS Light Lift 25 | 2 threads | KRW 1,000,000~ |
+| APTOS Light Lift 50 | 2 threads | KRW 2,000,000~ |
 | Silhouette Soft | 2 threads | KRW 1,000,000~ |
 | MINT | 8 threads | KRW 800,000~ |
 
@@ -107,7 +107,7 @@ Both are done under local anesthesia in 30–60 minutes with a 3–7 day recover
 
 ### How much does a thread lift cost in Seoul at LIV?
 
-Published starting prices per session are KRW 800,000 for MINT (8 threads), KRW 1,000,000 for Silhouette Soft (2 threads), KRW 1,500,000 for APTOS Light Lift 25 (2 threads), KRW 2,500,000 for APTOS Light Lift 50 (2 threads) and KRW 3,000,000 for APTOS NAMICA (10 threads). VAT is not included, and international patients pay from the same price list.
+Published starting prices per session are KRW 800,000 for MINT (8 threads), KRW 1,000,000 for Silhouette Soft (2 threads), KRW 1,000,000 for APTOS Light Lift 25 (2 threads), KRW 2,000,000 for APTOS Light Lift 50 (2 threads) and KRW 3,000,000 for APTOS NAMICA (10 threads). VAT is not included, and international patients pay from the same price list.
 
 ### How long is the downtime after a thread lift?
 

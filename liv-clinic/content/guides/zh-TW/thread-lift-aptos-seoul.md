@@ -11,7 +11,7 @@ keywords:
   - thread lift Seoul price
 category: treatment
 status: published
-updated: 2026-11-10
+updated: 2026-12-03
 reviewer: clinic
 treatment: /lifting/thread
 ---
@@ -43,8 +43,8 @@ treatment: /lifting/thread
 | 線材 | 計價基準 | 價格（單次） |
 |---|---|---|
 | APTOS NAMICA | 10條 | 3,000,000韓元起 |
-| APTOS Light Lift 25 | 2條 | 1,500,000韓元起 |
-| APTOS Light Lift 50 | 2條 | 2,500,000韓元起 |
+| APTOS Light Lift 25 | 2條 | 1,000,000韓元起 |
+| APTOS Light Lift 50 | 2條 | 2,000,000韓元起 |
 | Silhouette Soft | 2條 | 1,000,000韓元起 |
 | MINT | 8條 | 800,000韓元起 |
 
@@ -107,7 +107,7 @@ treatment: /lifting/thread
 
 ### 在首爾做埋線拉提要多少錢？
 
-LIV公開的單次起價為：MINT（8條）800,000韓元、Silhouette Soft（2條）1,000,000韓元、APTOS Light Lift 25（2條）1,500,000韓元、APTOS Light Lift 50（2條）2,500,000韓元、APTOS NAMICA（10條）3,000,000韓元。價格未含加值稅，外國患者適用同一份價目表。
+LIV公開的單次起價為：MINT（8條）800,000韓元、Silhouette Soft（2條）1,000,000韓元、APTOS Light Lift 25（2條）1,000,000韓元、APTOS Light Lift 50（2條）2,000,000韓元、APTOS NAMICA（10條）3,000,000韓元。價格未含加值稅，外國患者適用同一份價目表。
 
 ### 恢復期多久？什麼時候可以化妝？
 

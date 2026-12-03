@@ -10,7 +10,7 @@ keywords:
   - botox filler sinsa garosu-gil
 category: price
 status: published
-updated: 2026-09-06
+updated: 2026-12-03
 reviewer: clinic
 treatment: /antiaging/botox
 ---
@@ -42,11 +42,11 @@ Dermal filler at LIV is priced per cc, by product tier. The [price list](/pricin
 |---|---|---|
 | Domestic filler | 1 cc | KRW 200,000~ |
 | Domestic Premium filler | 1 cc | KRW 300,000~ |
-| Imported filler | 1 cc | KRW 400,000~ |
-| Chanel Injection (a skin-booster-type injection for skin texture and hydration) | 3 cc | KRW 330,000~ |
+| Imported filler | 1 cc | KRW 550,000~ |
+| Chanel Injection (a skin-booster-type injection for skin texture and hydration) | 3 cc | KRW 300,000~ |
 | Other fillers | — | Detailed pricing provided during consultation |
 
-> Per session · VAT not included · The final cost depends on the number of cc, the area and the product, and is confirmed after your consultation. For reference only: KRW 200,000 ≈ US$150, KRW 400,000 ≈ US$300 and KRW 330,000 ≈ US$245 at 1 USD ≈ 1,350 KRW (4 September 2026). Exchange rates change daily.
+> Per session · VAT not included · The final cost depends on the number of cc, the area and the product, and is confirmed after your consultation. For reference only: KRW 200,000 ≈ US$150, KRW 550,000 ≈ US$405 and KRW 300,000 ≈ US$220 at 1 USD ≈ 1,350 KRW (4 September 2026). Exchange rates change daily.
 
 The 1 cc prices are published by tier rather than by brand name. Apart from the product names that appear on the price list (Xeomin and Allergan for Botox), the domestic products are introduced at the consultation, where the surgeon also decides with you which product suits your face and how many cc you need.
 

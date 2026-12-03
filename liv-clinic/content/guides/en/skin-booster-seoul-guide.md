@@ -11,7 +11,7 @@ keywords:
   - skin booster korea foreigner
 category: treatment
 status: published
-updated: 2026-11-10
+updated: 2026-12-03
 reviewer: clinic
 treatment: /antiaging/skinbooster
 ---
@@ -37,9 +37,9 @@ The skin booster price list is organised by product and by volume (cc). Product 
 |---|---|---|
 | Rejuran | 2 cc | KRW 300,000~ |
 | Rejuran | 4 cc | KRW 460,000~ |
-| Rejuran HB plus | 1 cc | KRW 190,000~ |
-| Rejuran HB plus | 2 cc | KRW 340,000~ |
-| Rejuran HB plus | 4 cc | KRW 600,000~ |
+| Rejuran HB plus | 1 cc | KRW 200,000~ |
+| Rejuran HB plus | 2 cc | KRW 360,000~ |
+| Rejuran HB plus | 4 cc | KRW 700,000~ |
 | Eye Rejuran | 1 cc | KRW 190,000~ |
 | Juvelook Skin Booster | 10 cc | KRW 270,000~ |
 | Stem Cell Skin Booster | 5 cc | KRW 270,000~ |
@@ -121,7 +121,7 @@ Every treatment is planned and performed under Dr. Sooyoung Kim, a board-certifi
 
 ### How much does a skin booster cost in Seoul?
 
-At LIV the published prices start from KRW 190,000 per session (Rejuran HB plus 1 cc or Eye Rejuran 1 cc) and go up to KRW 600,000 (Rejuran HB plus 4 cc), depending on the product and the volume. Prices are per session, exclude VAT, and are the same for international and Korean patients. The exact price is confirmed after the consultation.
+At LIV the published prices start from KRW 190,000 per session (Eye Rejuran 1 cc) and go up to KRW 700,000 (Rejuran HB plus 4 cc), depending on the product and the volume. Prices are per session, exclude VAT, and are the same for international and Korean patients. The exact price is confirmed after the consultation.
 
 ### Is a skin booster the same as a water-glow injection?
 

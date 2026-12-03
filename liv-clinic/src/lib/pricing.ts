@@ -70,8 +70,8 @@ export const PRICING: Record<string, TreatmentPricing> = {
         subKey: 'shurinkAreas',
         rows: [
           { rowKey: 'shot300', price: '200,000', suffix: 'starting' },
-          { rowKey: 'shot600', price: '400,000', suffix: 'starting' },
-          { rowKey: 'shot900', price: '600,000', suffix: 'starting' },
+          { rowKey: 'shot600', price: '300,000', suffix: 'starting' },
+          { rowKey: 'shot900', price: '400,000', suffix: 'starting' },
         ],
       },
       {
@@ -114,8 +114,8 @@ export const PRICING: Record<string, TreatmentPricing> = {
         groupKey: 'name',
         rows: [
           { rowKey: 'aptosNamica', price: '3,000,000', suffix: 'starting' },
-          { rowKey: 'aptosLight25', price: '1,500,000', suffix: 'starting' },
-          { rowKey: 'aptosLight50', price: '2,500,000', suffix: 'starting' },
+          { rowKey: 'aptosLight25', price: '1,000,000', suffix: 'starting' },
+          { rowKey: 'aptosLight50', price: '2,000,000', suffix: 'starting' },
           { rowKey: 'silhouette', price: '1,000,000', suffix: 'starting' },
           { rowKey: 'mint', price: '800,000', suffix: 'starting' },
         ],
@@ -154,7 +154,7 @@ export const PRICING: Record<string, TreatmentPricing> = {
       {
         groupKey: 'chanelInjection',
         rows: [
-          { rowKey: 'volume3cc', price: '330,000', suffix: 'starting' },
+          { rowKey: 'volume3cc', price: '300,000', suffix: 'starting' },
         ],
       },
       {
@@ -208,9 +208,9 @@ export const PRICING: Record<string, TreatmentPricing> = {
       {
         groupKey: 'rejuranHbPlus',
         rows: [
-          { rowKey: 'volume1cc', price: '190,000', suffix: 'starting' },
-          { rowKey: 'volume2cc', price: '340,000', suffix: 'starting' },
-          { rowKey: 'volume4cc', price: '600,000', suffix: 'starting' },
+          { rowKey: 'volume1cc', price: '200,000', suffix: 'starting' },
+          { rowKey: 'volume2cc', price: '360,000', suffix: 'starting' },
+          { rowKey: 'volume4cc', price: '700,000', suffix: 'starting' },
         ],
       },
       {

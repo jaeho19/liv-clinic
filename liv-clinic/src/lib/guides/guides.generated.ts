@@ -367,7 +367,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-11-25",
+    "updated": "2026-12-03",
     "published": "2026-11-25",
     "reviewer": "dr-kim",
     "treatment": "/antiaging/skinbooster",
@@ -491,7 +491,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "p",
-        "text": "2026년 11월 가격표 기준이며, 1회 기준·VAT 별도입니다. 정확한 금액은 상담 후에 정해집니다."
+        "text": "2026년 12월 가격표 기준이며, 1회 기준·VAT 별도입니다. 정확한 금액은 상담 후에 정해집니다."
       },
       {
         "type": "table",
@@ -514,7 +514,7 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "리쥬란 HB plus",
             "2cc",
-            "34만 원부터"
+            "36만 원부터"
           ],
           [
             "아이리쥬란",
@@ -561,7 +561,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-11-25",
+    "updated": "2026-12-03",
     "published": "2026-11-25",
     "reviewer": "dr-kim",
     "treatment": "/lifting/thread",
@@ -722,7 +722,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "p",
-        "text": "2026년 11월 가격표 기준이며, 1회 기준·VAT 별도입니다. 실의 개수와 부위에 따라 달라지므로 정확한 금액은 상담 후에 정해집니다."
+        "text": "2026년 12월 가격표 기준이며, 1회 기준·VAT 별도입니다. 실의 개수와 부위에 따라 달라지므로 정확한 금액은 상담 후에 정해집니다."
       },
       {
         "type": "table",
@@ -745,12 +745,12 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "압토스 라이트 리프트 25",
             "2줄",
-            "150만 원부터"
+            "100만 원부터"
           ],
           [
             "압토스 라이트 리프트 50",
             "2줄",
-            "250만 원부터"
+            "200만 원부터"
           ],
           [
             "압토스 나미카",
@@ -1050,7 +1050,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "price",
     "status": "published",
-    "updated": "2026-09-06",
+    "updated": "2026-12-03",
     "reviewer": "clinic",
     "treatment": "/antiaging/botox",
     "locale": "en",
@@ -1147,12 +1147,12 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "Imported filler",
             "1 cc",
-            "KRW 400,000~"
+            "KRW 550,000~"
           ],
           [
             "Chanel Injection (a skin-booster-type injection for skin texture and hydration)",
             "3 cc",
-            "KRW 330,000~"
+            "KRW 300,000~"
           ],
           [
             "Other fillers",
@@ -1163,7 +1163,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "note",
-        "text": "Per session · VAT not included · The final cost depends on the number of cc, the area and the product, and is confirmed after your consultation. For reference only: KRW 200,000 ≈ US$150, KRW 400,000 ≈ US$300 and KRW 330,000 ≈ US$245 at 1 USD ≈ 1,350 KRW (4 September 2026). Exchange rates change daily."
+        "text": "Per session · VAT not included · The final cost depends on the number of cc, the area and the product, and is confirmed after your consultation. For reference only: KRW 200,000 ≈ US$150, KRW 550,000 ≈ US$405 and KRW 300,000 ≈ US$220 at 1 USD ≈ 1,350 KRW (4 September 2026). Exchange rates change daily."
       },
       {
         "type": "p",
@@ -1361,7 +1361,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "comparison",
     "status": "published",
-    "updated": "2026-11-25",
+    "updated": "2026-12-03",
     "reviewer": "clinic",
     "treatment": "/lifting",
     "locale": "en",
@@ -1441,7 +1441,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "30–60 min",
             "Local anesthesia",
             "3–7 days (bruising and swelling possible)",
-            "KRW 1,500,000~"
+            "KRW 1,000,000~"
           ]
         ]
       },
@@ -2510,7 +2510,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "booking",
     "status": "published",
-    "updated": "2026-11-26",
+    "updated": "2026-12-03",
     "reviewer": "clinic",
     "treatment": "/international",
     "locale": "en",
@@ -2737,7 +2737,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "30–60 min",
             "Local anesthesia",
             "3–7 days (bruising and swelling possible)",
-            "From KRW 1,500,000 (APTOS Light Lift 25, 2 threads)"
+            "From KRW 1,000,000 (APTOS Light Lift 25, 2 threads)"
           ],
           [
             "[Botox](/antiaging/botox)",
@@ -2758,7 +2758,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "30–45 min",
             "Topical anesthetic cream",
             "1–3 days (micro-needle marks)",
-            "From KRW 190,000 (Rejuran HB plus, 1 cc)"
+            "From KRW 190,000 (Eye Rejuran, 1 cc)"
           ],
           [
             "[Skincare programs](/antiaging/skincare)",
@@ -3878,7 +3878,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-11-10",
+    "updated": "2026-12-03",
     "reviewer": "clinic",
     "treatment": "/antiaging/skinbooster",
     "locale": "en",
@@ -3940,17 +3940,17 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "Rejuran HB plus",
             "1 cc",
-            "KRW 190,000~"
+            "KRW 200,000~"
           ],
           [
             "Rejuran HB plus",
             "2 cc",
-            "KRW 340,000~"
+            "KRW 360,000~"
           ],
           [
             "Rejuran HB plus",
             "4 cc",
-            "KRW 600,000~"
+            "KRW 700,000~"
           ],
           [
             "Eye Rejuran",
@@ -4157,7 +4157,7 @@ export const GUIDES: readonly GuideDoc[] = [
     "faq": [
       {
         "q": "How much does a skin booster cost in Seoul?",
-        "a": "At LIV the published prices start from KRW 190,000 per session (Rejuran HB plus 1 cc or Eye Rejuran 1 cc) and go up to KRW 600,000 (Rejuran HB plus 4 cc), depending on the product and the volume. Prices are per session, exclude VAT, and are the same for international and Korean patients. The exact price is confirmed after the consultation."
+        "a": "At LIV the published prices start from KRW 190,000 per session (Eye Rejuran 1 cc) and go up to KRW 700,000 (Rejuran HB plus 4 cc), depending on the product and the volume. Prices are per session, exclude VAT, and are the same for international and Korean patients. The exact price is confirmed after the consultation."
       },
       {
         "q": "Is a skin booster the same as a water-glow injection?",
@@ -4757,7 +4757,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-11-10",
+    "updated": "2026-12-03",
     "reviewer": "clinic",
     "treatment": "/lifting/thread",
     "locale": "en",
@@ -4848,12 +4848,12 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "APTOS Light Lift 25",
             "2 threads",
-            "KRW 1,500,000~"
+            "KRW 1,000,000~"
           ],
           [
             "APTOS Light Lift 50",
             "2 threads",
-            "KRW 2,500,000~"
+            "KRW 2,000,000~"
           ],
           [
             "Silhouette Soft",
@@ -4993,7 +4993,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "q": "How much does a thread lift cost in Seoul at LIV?",
-        "a": "Published starting prices per session are KRW 800,000 for MINT (8 threads), KRW 1,000,000 for Silhouette Soft (2 threads), KRW 1,500,000 for APTOS Light Lift 25 (2 threads), KRW 2,500,000 for APTOS Light Lift 50 (2 threads) and KRW 3,000,000 for APTOS NAMICA (10 threads). VAT is not included, and international patients pay from the same price list."
+        "a": "Published starting prices per session are KRW 800,000 for MINT (8 threads), KRW 1,000,000 for Silhouette Soft (2 threads), KRW 1,000,000 for APTOS Light Lift 25 (2 threads), KRW 2,000,000 for APTOS Light Lift 50 (2 threads) and KRW 3,000,000 for APTOS NAMICA (10 threads). VAT is not included, and international patients pay from the same price list."
       },
       {
         "q": "How long is the downtime after a thread lift?",
@@ -5240,7 +5240,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "comparison",
     "status": "published",
-    "updated": "2026-11-25",
+    "updated": "2026-12-03",
     "reviewer": "clinic",
     "treatment": "/lifting",
     "locale": "en",
@@ -5403,18 +5403,18 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "Shurink",
             "600 shots",
-            "KRW 400,000~"
+            "KRW 300,000~"
           ],
           [
             "Shurink",
             "900 shots",
-            "KRW 600,000~"
+            "KRW 400,000~"
           ]
         ]
       },
       {
         "type": "note",
-        "text": "Per session · VAT not included · The exact price is confirmed after your consultation and may vary with your skin condition, treatment scope and the products used. For reference only: KRW 1,560,000 ≈ US$1,160, KRW 2,400,000 ≈ US$1,780 and KRW 400,000 ≈ US$300 at 1 USD ≈ 1,350 KRW (4 September 2026); the amount charged to your card depends on the exchange rate on the day."
+        "text": "Per session · VAT not included · The exact price is confirmed after your consultation and may vary with your skin condition, treatment scope and the products used. For reference only: KRW 1,560,000 ≈ US$1,160, KRW 2,400,000 ≈ US$1,780 and KRW 300,000 ≈ US$220 at 1 USD ≈ 1,350 KRW (4 September 2026); the amount charged to your card depends on the exchange rate on the day."
       },
       {
         "type": "p",
@@ -5762,7 +5762,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "price",
     "status": "published",
-    "updated": "2026-09-06",
+    "updated": "2026-12-03",
     "reviewer": "clinic",
     "treatment": "/antiaging/botox",
     "locale": "ja",
@@ -5869,12 +5869,12 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "輸入",
             "1cc",
-            "400,000ウォン〜"
+            "550,000ウォン〜"
           ],
           [
             "シャネル注射（肌のキメ・うるおいを目的としたスキンブースター系の注射）",
             "3cc",
-            "330,000ウォン〜"
+            "300,000ウォン〜"
           ],
           [
             "その他フィラー",
@@ -5885,7 +5885,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "note",
-        "text": "1回あたり・税別・cc数、部位、製品により最終金額が変わり、カウンセリング後に確定します。参考換算：200,000ウォン≒約23,300円、400,000ウォン≒約46,500円、330,000ウォン≒約38,400円（2026年9月4日時点、100円≒860ウォン）。為替により変動します。"
+        "text": "1回あたり・税別・cc数、部位、製品により最終金額が変わり、カウンセリング後に確定します。参考換算：200,000ウォン≒約23,300円、550,000ウォン≒約64,000円、300,000ウォン≒約34,900円（2026年9月4日時点、100円≒860ウォン）。為替により変動します。"
       },
       {
         "type": "h2",
@@ -6051,7 +6051,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "comparison",
     "status": "published",
-    "updated": "2026-11-25",
+    "updated": "2026-12-03",
     "reviewer": "clinic",
     "treatment": "/lifting",
     "locale": "ja",
@@ -6131,7 +6131,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "30〜60分",
             "局所麻酔",
             "3〜7日（内出血・腫れの可能性）",
-            "1,500,000ウォン〜"
+            "1,000,000ウォン〜"
           ]
         ]
       },
@@ -7187,7 +7187,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "booking",
     "status": "published",
-    "updated": "2026-11-26",
+    "updated": "2026-12-03",
     "reviewer": "clinic",
     "treatment": "/international",
     "locale": "ja",
@@ -7414,7 +7414,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "30〜60分",
             "局所麻酔",
             "3〜7日（内出血・腫れの可能性）",
-            "1,500,000ウォン〜（APTOS Light Lift 25、2本）"
+            "1,000,000ウォン〜（APTOS Light Lift 25、2本）"
           ],
           [
             "[ボトックス](/antiaging/botox)",
@@ -7435,7 +7435,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "30〜45分",
             "麻酔クリーム",
             "1〜3日（微細な注射跡）",
-            "190,000ウォン〜（リジュラン HB plus、1cc）"
+            "190,000ウォン〜（アイリジュラン、1cc）"
           ],
           [
             "[スキンケア](/antiaging/skincare)",
@@ -8552,7 +8552,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-11-10",
+    "updated": "2026-12-03",
     "reviewer": "clinic",
     "treatment": "/antiaging/skinbooster",
     "locale": "ja",
@@ -8614,17 +8614,17 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "リジュラン HB plus",
             "1cc",
-            "190,000ウォン〜"
+            "200,000ウォン〜"
           ],
           [
             "リジュラン HB plus",
             "2cc",
-            "340,000ウォン〜"
+            "360,000ウォン〜"
           ],
           [
             "リジュラン HB plus",
             "4cc",
-            "600,000ウォン〜"
+            "700,000ウォン〜"
           ],
           [
             "アイリジュラン",
@@ -8831,7 +8831,7 @@ export const GUIDES: readonly GuideDoc[] = [
     "faq": [
       {
         "q": "韓国のスキンブースターはいくらですか？",
-        "a": "LIVの公開料金は、1回190,000ウォン〜（リジュラン HB plus 1cc、アイリジュラン 1cc）から600,000ウォン〜（リジュラン HB plus 4cc）まで、製品と容量によって異なります。1回あたり・税別の表示で、外国人患者も韓国人患者と同じ料金表です。正確な料金はカウンセリング後に確定します。"
+        "a": "LIVの公開料金は、1回190,000ウォン〜（アイリジュラン 1cc）から700,000ウォン〜（リジュラン HB plus 4cc）まで、製品と容量によって異なります。1回あたり・税別の表示で、外国人患者も韓国人患者と同じ料金表です。正確な料金はカウンセリング後に確定します。"
       },
       {
         "q": "スキンブースターと水光注射は同じものですか？",
@@ -9431,7 +9431,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-11-10",
+    "updated": "2026-12-03",
     "reviewer": "clinic",
     "treatment": "/lifting/thread",
     "locale": "ja",
@@ -9522,12 +9522,12 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "APTOS Light Lift 25",
             "2本",
-            "1,500,000ウォン〜"
+            "1,000,000ウォン〜"
           ],
           [
             "APTOS Light Lift 50",
             "2本",
-            "2,500,000ウォン〜"
+            "2,000,000ウォン〜"
           ],
           [
             "シルエットソフト",
@@ -9667,7 +9667,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "q": "韓国の糸リフトはいくらですか？",
-        "a": "LIVの公開料金は1回あたり、ミント（8本）800,000ウォン〜、シルエットソフト（2本）1,000,000ウォン〜、APTOS Light Lift 25（2本）1,500,000ウォン〜、APTOS Light Lift 50（2本）2,500,000ウォン〜、APTOS NAMICA（10本）3,000,000ウォン〜です。いずれも税別で、外国人患者も同じ料金表が適用されます。"
+        "a": "LIVの公開料金は1回あたり、ミント（8本）800,000ウォン〜、シルエットソフト（2本）1,000,000ウォン〜、APTOS Light Lift 25（2本）1,000,000ウォン〜、APTOS Light Lift 50（2本）2,000,000ウォン〜、APTOS NAMICA（10本）3,000,000ウォン〜です。いずれも税別で、外国人患者も同じ料金表が適用されます。"
       },
       {
         "q": "ダウンタイムはどのくらいですか？メイクはいつからできますか？",
@@ -9931,7 +9931,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "comparison",
     "status": "published",
-    "updated": "2026-11-25",
+    "updated": "2026-12-03",
     "reviewer": "clinic",
     "treatment": "/lifting",
     "locale": "ja",
@@ -10090,18 +10090,18 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "シュリンク",
             "600ショット",
-            "400,000ウォン〜"
+            "300,000ウォン〜"
           ],
           [
             "シュリンク",
             "900ショット",
-            "600,000ウォン〜"
+            "400,000ウォン〜"
           ]
         ]
       },
       {
         "type": "note",
-        "text": "1回あたりの料金・VAT（付加価値税）別途・肌の状態や施術範囲、使用製品によりカウンセリング後に確定します。参考換算：1,560,000ウォン≒181,000円、2,400,000ウォン≒279,000円、400,000ウォン≒47,000円（2026年9月4日時点、100円≒860ウォンで計算）。実際の金額は為替レートにより変わります。"
+        "text": "1回あたりの料金・VAT（付加価値税）別途・肌の状態や施術範囲、使用製品によりカウンセリング後に確定します。参考換算：1,560,000ウォン≒181,000円、2,400,000ウォン≒279,000円、300,000ウォン≒35,000円（2026年9月4日時点、100円≒860ウォンで計算）。実際の金額は為替レートにより変わります。"
       },
       {
         "type": "p",
@@ -10444,7 +10444,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "price",
     "status": "published",
-    "updated": "2026-09-06",
+    "updated": "2026-12-03",
     "reviewer": "clinic",
     "treatment": "/antiaging/botox",
     "locale": "zh",
@@ -10541,12 +10541,12 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "进口玻尿酸",
             "1cc",
-            "400,000韩元起"
+            "550,000韩元起"
           ],
           [
             "香奈儿注射（水光针类注射，以改善肤质与补水为目的）",
             "3cc",
-            "330,000韩元起"
+            "300,000韩元起"
           ],
           [
             "其他玻尿酸",
@@ -10557,7 +10557,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "note",
-        "text": "单次价格 · 不含增值税(VAT) · 最终费用取决于使用的cc数、部位和产品，在面诊后确定。参考换算：200,000韩元约合150美元，400,000韩元约合300美元，330,000韩元约合245美元（按2026年9月4日汇率 1美元≈1,350韩元计算）。汇率每天变动。"
+        "text": "单次价格 · 不含增值税(VAT) · 最终费用取决于使用的cc数、部位和产品，在面诊后确定。参考换算：200,000韩元约合150美元，550,000韩元约合405美元，300,000韩元约合220美元（按2026年9月4日汇率 1美元≈1,350韩元计算）。汇率每天变动。"
       },
       {
         "type": "p",
@@ -11050,7 +11050,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "booking",
     "status": "published",
-    "updated": "2026-11-26",
+    "updated": "2026-12-03",
     "reviewer": "clinic",
     "treatment": "/international",
     "locale": "zh",
@@ -11277,7 +11277,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "30–60分钟",
             "局部麻醉",
             "3–7天（可能出现淤青、肿胀）",
-            "1,500,000韩元起（APTOS Light Lift 25，2根）"
+            "1,000,000韩元起（APTOS Light Lift 25，2根）"
           ],
           [
             "[肉毒素](/antiaging/botox)",
@@ -11298,7 +11298,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "30–45分钟",
             "麻醉霜",
             "1–3天（微针痕迹）",
-            "190,000韩元起（Rejuran HB plus，1cc）"
+            "190,000韩元起（眼部Rejuran，1cc）"
           ],
           [
             "[皮肤管理](/antiaging/skincare)",
@@ -11641,7 +11641,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "comparison",
     "status": "published",
-    "updated": "2026-11-25",
+    "updated": "2026-12-03",
     "reviewer": "clinic",
     "treatment": "/lifting",
     "locale": "zh",
@@ -11804,18 +11804,18 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "Shurink",
             "600发",
-            "400,000韩元起"
+            "300,000韩元起"
           ],
           [
             "Shurink",
             "900发",
-            "600,000韩元起"
+            "400,000韩元起"
           ]
         ]
       },
       {
         "type": "note",
-        "text": "单次价格 · 不含增值税(VAT) · 具体金额根据个人皮肤状态、治疗范围和所用产品，在面诊后确定。参考换算：1,560,000韩元约合1,160美元，2,400,000韩元约合1,780美元，400,000韩元约合300美元（按2026年9月4日汇率 1美元≈1,350韩元计算）。实际金额以付款当天的汇率为准。"
+        "text": "单次价格 · 不含增值税(VAT) · 具体金额根据个人皮肤状态、治疗范围和所用产品，在面诊后确定。参考换算：1,560,000韩元约合1,160美元，2,400,000韩元约合1,780美元，300,000韩元约合220美元（按2026年9月4日汇率 1美元≈1,350韩元计算）。实际金额以付款当天的汇率为准。"
       },
       {
         "type": "p",
@@ -12160,7 +12160,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "price",
     "status": "published",
-    "updated": "2026-09-06",
+    "updated": "2026-12-03",
     "reviewer": "clinic",
     "treatment": "/antiaging/botox",
     "locale": "zh-TW",
@@ -12267,12 +12267,12 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "進口玻尿酸",
             "1cc",
-            "400,000韓元起"
+            "550,000韓元起"
           ],
           [
             "香奈兒注射（水光針類注射，以改善膚質與補水為目的）",
             "3cc",
-            "330,000韓元起"
+            "300,000韓元起"
           ],
           [
             "其他玻尿酸",
@@ -12283,7 +12283,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "note",
-        "text": "單次價格 · 未含加值稅(VAT) · 最終費用取決於使用的cc數、部位與產品，於面診後確定。參考換算：200,000韓元約NT$4,700、400,000韓元約NT$9,300、330,000韓元約NT$7,700（依2026年9月4日匯率 1新臺幣≈43韓元計算）。匯率每天變動。"
+        "text": "單次價格 · 未含加值稅(VAT) · 最終費用取決於使用的cc數、部位與產品，於面診後確定。參考換算：200,000韓元約NT$4,700、550,000韓元約NT$12,800、300,000韓元約NT$7,000（依2026年9月4日匯率 1新臺幣≈43韓元計算）。匯率每天變動。"
       },
       {
         "type": "h2",
@@ -12474,7 +12474,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "comparison",
     "status": "published",
-    "updated": "2026-11-25",
+    "updated": "2026-12-03",
     "reviewer": "clinic",
     "treatment": "/lifting",
     "locale": "zh-TW",
@@ -12554,7 +12554,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "30–60分鐘",
             "局部麻醉",
             "3–7天（可能出現瘀青、腫脹）",
-            "1,500,000韓元起"
+            "1,000,000韓元起"
           ]
         ]
       },
@@ -13630,7 +13630,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "booking",
     "status": "published",
-    "updated": "2026-11-26",
+    "updated": "2026-12-03",
     "reviewer": "clinic",
     "treatment": "/international",
     "locale": "zh-TW",
@@ -13857,7 +13857,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "30–60分鐘",
             "局部麻醉",
             "3–7天（可能出現瘀青、腫脹）",
-            "1,500,000韓元起（APTOS Light Lift 25，2條）"
+            "1,000,000韓元起（APTOS Light Lift 25，2條）"
           ],
           [
             "[肉毒桿菌素](/antiaging/botox)",
@@ -13878,7 +13878,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "30–45分鐘",
             "麻醉藥膏",
             "1–3天（細微針痕）",
-            "190,000韓元起（Rejuran HB plus，1cc）"
+            "190,000韓元起（眼部Rejuran，1cc）"
           ],
           [
             "[皮膚管理](/antiaging/skincare)",
@@ -15014,7 +15014,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-11-10",
+    "updated": "2026-12-03",
     "reviewer": "clinic",
     "treatment": "/antiaging/skinbooster",
     "locale": "zh-TW",
@@ -15033,7 +15033,7 @@ export const GUIDES: readonly GuideDoc[] = [
         "type": "ul",
         "items": [
           "療程時間30–45分鐘，使用麻醉藥膏；恢復期1–3天（細微針痕）。",
-          "價目表依產品與容量（cc）公開，單次190,000韓元起至600,000韓元起。",
+          "價目表依產品與容量（cc）公開，單次190,000韓元起至700,000韓元起。",
           "診所建議的基礎療程是每2–4週一次、共3–4次；短期旅行通常只能完成其中一次。",
           "外國患者同價、翻譯免費、預約不需訂金；面診費1萬韓元，當天進行療程時全額抵扣。"
         ]
@@ -15090,17 +15090,17 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "Rejuran HB plus",
             "1cc",
-            "190,000韓元起"
+            "200,000韓元起"
           ],
           [
             "Rejuran HB plus",
             "2cc",
-            "340,000韓元起"
+            "360,000韓元起"
           ],
           [
             "Rejuran HB plus",
             "4cc",
-            "600,000韓元起"
+            "700,000韓元起"
           ],
           [
             "眼部Rejuran",
@@ -15307,7 +15307,7 @@ export const GUIDES: readonly GuideDoc[] = [
     "faq": [
       {
         "q": "在首爾打水光針要多少錢？",
-        "a": "LIV公開的價格從單次190,000韓元起（Rejuran HB plus 1cc、眼部Rejuran 1cc）到600,000韓元起（Rejuran HB plus 4cc），依產品與容量而不同。價格為單次、未含加值稅，外國患者與韓國患者適用同一份價目表，確切金額於面診後確定。"
+        "a": "LIV公開的價格從單次190,000韓元起（眼部Rejuran 1cc）到700,000韓元起（Rejuran HB plus 4cc），依產品與容量而不同。價格為單次、未含加值稅，外國患者與韓國患者適用同一份價目表，確切金額於面診後確定。"
       },
       {
         "q": "Skin Booster 和水光針一樣嗎？",
@@ -15968,7 +15968,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-11-10",
+    "updated": "2026-12-03",
     "reviewer": "clinic",
     "treatment": "/lifting/thread",
     "locale": "zh-TW",
@@ -16059,12 +16059,12 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "APTOS Light Lift 25",
             "2條",
-            "1,500,000韓元起"
+            "1,000,000韓元起"
           ],
           [
             "APTOS Light Lift 50",
             "2條",
-            "2,500,000韓元起"
+            "2,000,000韓元起"
           ],
           [
             "Silhouette Soft",
@@ -16204,7 +16204,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "q": "在首爾做埋線拉提要多少錢？",
-        "a": "LIV公開的單次起價為：MINT（8條）800,000韓元、Silhouette Soft（2條）1,000,000韓元、APTOS Light Lift 25（2條）1,500,000韓元、APTOS Light Lift 50（2條）2,500,000韓元、APTOS NAMICA（10條）3,000,000韓元。價格未含加值稅，外國患者適用同一份價目表。"
+        "a": "LIV公開的單次起價為：MINT（8條）800,000韓元、Silhouette Soft（2條）1,000,000韓元、APTOS Light Lift 25（2條）1,000,000韓元、APTOS Light Lift 50（2條）2,000,000韓元、APTOS NAMICA（10條）3,000,000韓元。價格未含加值稅，外國患者適用同一份價目表。"
       },
       {
         "q": "恢復期多久？什麼時候可以化妝？",
@@ -16489,7 +16489,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "comparison",
     "status": "published",
-    "updated": "2026-11-25",
+    "updated": "2026-12-03",
     "reviewer": "clinic",
     "treatment": "/lifting",
     "locale": "zh-TW",
@@ -16652,18 +16652,18 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "Shurink",
             "600發",
-            "400,000韓元起"
+            "300,000韓元起"
           ],
           [
             "Shurink",
             "900發",
-            "600,000韓元起"
+            "400,000韓元起"
           ]
         ]
       },
       {
         "type": "note",
-        "text": "單次價格 · 未含加值稅(VAT) · 實際金額依個人膚況、治療範圍與所用產品，於面診後確定。參考換算：1,560,000韓元約NT$36,300、2,400,000韓元約NT$55,800、400,000韓元約NT$9,300（依2026年9月4日匯率 1新臺幣≈43韓元計算）。實際金額以付款當天匯率為準。"
+        "text": "單次價格 · 未含加值稅(VAT) · 實際金額依個人膚況、治療範圍與所用產品，於面診後確定。參考換算：1,560,000韓元約NT$36,300、2,400,000韓元約NT$55,800、300,000韓元約NT$7,000（依2026年9月4日匯率 1新臺幣≈43韓元計算）。實際金額以付款當天匯率為準。"
       },
       {
         "type": "p",

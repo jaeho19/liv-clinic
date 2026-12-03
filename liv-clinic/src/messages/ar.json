@@ -331,15 +331,15 @@
     "rows": {
       "thread": {
         "aptosNamica": { "name": "APTOS NAMICA", "basis": "10 خيوط", "price": "KRW 3,000,000~" },
-        "aptosLight25": { "name": "APTOS Light Lift 25", "basis": "2 خيط", "price": "KRW 1,500,000~" },
-        "aptosLight50": { "name": "APTOS Light Lift 50", "basis": "2 خيط", "price": "KRW 2,500,000~" },
+        "aptosLight25": { "name": "APTOS Light Lift 25", "basis": "2 خيط", "price": "KRW 1,000,000~" },
+        "aptosLight50": { "name": "APTOS Light Lift 50", "basis": "2 خيط", "price": "KRW 2,000,000~" },
         "silhouette": { "name": "Silhouette Soft", "basis": "2 خيط", "price": "KRW 1,000,000~" },
         "mint": { "name": "MINT", "basis": "8 خيوط", "price": "KRW 800,000~" }
       },
       "filler": {
         "domestic": { "name": "محلي", "basis": "1cc", "price": "KRW 200,000~" },
         "domesticPremium": { "name": "محلي بريميوم", "basis": "1cc", "price": "KRW 300,000~" },
-        "imported": { "name": "مستورد", "basis": "1cc", "price": "KRW 400,000~" }
+        "imported": { "name": "مستورد", "basis": "1cc", "price": "KRW 550,000~" }
       },
       "thermage": {
         "flx600": { "name": "ثيرماج FLX", "basis": "600 نبضة", "price": "KRW 2,400,000~" },

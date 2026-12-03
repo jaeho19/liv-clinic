@@ -10,7 +10,7 @@ keywords:
   - Gangnam clinic for foreigners
 category: booking
 status: published
-updated: 2026-11-26
+updated: 2026-12-03
 reviewer: clinic
 treatment: /international
 ---
@@ -75,10 +75,10 @@ Prices are the lowest "from" prices on the clinic's published list, in Korean wo
 | [ONDA](/lifting/onda) | Face 15–30 min; about 10 min per body area | No anesthesia required | No downtime | Quoted at consultation |
 | [Shurink](/lifting/shurink) | 30–45 min | Topical anesthetic cream (optional) | Immediate return to daily life | From KRW 200,000 (300 shots) |
 | [Thread lift](/lifting/thread) | 30–60 min | Local anesthesia | 3–7 days (bruising and swelling possible) | From KRW 800,000 (MINT, 8 threads) |
-| [APTOS thread lift](/lifting/aptos) | 30–60 min | Local anesthesia | 3–7 days (bruising and swelling possible) | From KRW 1,500,000 (APTOS Light Lift 25, 2 threads) |
+| [APTOS thread lift](/lifting/aptos) | 30–60 min | Local anesthesia | 3–7 days (bruising and swelling possible) | From KRW 1,000,000 (APTOS Light Lift 25, 2 threads) |
 | [Botox](/antiaging/botox) | 10–20 min | No anesthesia, or topical anesthetic cream on request | Immediate return to daily life | From KRW 60,000 (Korean-made, jaw or temple) |
 | [Filler](/antiaging/filler) | 20–40 min | Topical anesthetic cream or nerve block | Immediate to 3 days (varies by area) | From KRW 200,000 (domestic, 1 cc) |
-| [Skin boosters](/antiaging/skinbooster) | 30–45 min | Topical anesthetic cream | 1–3 days (micro-needle marks) | From KRW 190,000 (Rejuran HB plus, 1 cc) |
+| [Skin boosters](/antiaging/skinbooster) | 30–45 min | Topical anesthetic cream | 1–3 days (micro-needle marks) | From KRW 190,000 (Eye Rejuran, 1 cc) |
 | [Skincare programs](/antiaging/skincare) | 60–90 min | Not applicable | None | Quoted at consultation |
 | [Pigmentation laser](/laser) | 20–40 min | Topical anesthetic cream (optional) | 3–7 days (fine scabs possible) | From KRW 150,000 (single session) |
 | [Vascular laser](/laser) | 15–30 min | — | — | From KRW 150,000 (single session) |

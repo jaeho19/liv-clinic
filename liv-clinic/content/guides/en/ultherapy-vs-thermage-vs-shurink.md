@@ -10,7 +10,7 @@ keywords:
   - ultherapy thermage shurink difference
 category: comparison
 status: published
-updated: 2026-11-25
+updated: 2026-12-03
 reviewer: clinic
 treatment: /lifting
 ---
@@ -63,10 +63,10 @@ Ultherapy Prime and Thermage FLX prices are published on the [price list](/prici
 | Thermage FLX | 600 shots | KRW 2,400,000~ |
 | Eye Thermage | 225 shots | KRW 1,000,000~ |
 | Shurink | 300 shots | KRW 200,000~ |
-| Shurink | 600 shots | KRW 400,000~ |
-| Shurink | 900 shots | KRW 600,000~ |
+| Shurink | 600 shots | KRW 300,000~ |
+| Shurink | 900 shots | KRW 400,000~ |
 
-> Per session · VAT not included · The exact price is confirmed after your consultation and may vary with your skin condition, treatment scope and the products used. For reference only: KRW 1,560,000 ≈ US$1,160, KRW 2,400,000 ≈ US$1,780 and KRW 400,000 ≈ US$300 at 1 USD ≈ 1,350 KRW (4 September 2026); the amount charged to your card depends on the exchange rate on the day.
+> Per session · VAT not included · The exact price is confirmed after your consultation and may vary with your skin condition, treatment scope and the products used. For reference only: KRW 1,560,000 ≈ US$1,160, KRW 2,400,000 ≈ US$1,780 and KRW 300,000 ≈ US$220 at 1 USD ≈ 1,350 KRW (4 September 2026); the amount charged to your card depends on the exchange rate on the day.
 
 The tilde means "from": the surgeon agrees the area and shot count with you at the consultation, and that is when the final figure is set.
 

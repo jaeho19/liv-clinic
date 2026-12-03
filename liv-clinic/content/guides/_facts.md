@@ -1,6 +1,6 @@
 # 가이드 근거 시트 (자동 생성 — 수정하지 말고 `npx tsx scripts/dump-guide-facts.mjs`로 재생성)
 
-생성: 2026-11-26. 출처는 각 표의 머리말에 있다. **여기에 없는 가격·시간·자격·비행 시점은 가이드에 쓰지 않는다.**
+생성: 2026-12-03. 출처는 각 표의 머리말에 있다. **여기에 없는 가격·시간·자격·비행 시점은 가이드에 쓰지 않는다.**
 
 ## 1. 병원 기본 정보 (src/lib/constants.ts SITE_INFO·BUSINESS_HOURS)
 
@@ -21,8 +21,8 @@
 | rowId | en name | ja name | zh name | zh-TW name | basis(en) | price(en) |
 | --- | --- | --- | --- | --- | --- | --- |
 | aptosNamica | APTOS NAMICA | APTOS NAMICA | APTOS NAMICA | APTOS NAMICA | 10 threads | KRW 3,000,000~ |
-| aptosLight25 | APTOS Light Lift 25 | APTOS Light Lift 25 | APTOS Light Lift 25 | APTOS Light Lift 25 | 2 threads | KRW 1,500,000~ |
-| aptosLight50 | APTOS Light Lift 50 | APTOS Light Lift 50 | APTOS Light Lift 50 | APTOS Light Lift 50 | 2 threads | KRW 2,500,000~ |
+| aptosLight25 | APTOS Light Lift 25 | APTOS Light Lift 25 | APTOS Light Lift 25 | APTOS Light Lift 25 | 2 threads | KRW 1,000,000~ |
+| aptosLight50 | APTOS Light Lift 50 | APTOS Light Lift 50 | APTOS Light Lift 50 | APTOS Light Lift 50 | 2 threads | KRW 2,000,000~ |
 | silhouette | Silhouette Soft | シルエットソフト | Silhouette Soft | Silhouette Soft | 2 threads | KRW 1,000,000~ |
 | mint | MINT | ミント | MINT | MINT | 8 threads | KRW 800,000~ |
 
@@ -32,7 +32,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | domestic | Domestic | 国産 | 国产 | 國產 | 1cc | KRW 200,000~ |
 | domesticPremium | Domestic Premium | 国産プレミアム | 国产高端 | 國產高端 | 1cc | KRW 300,000~ |
-| imported | Imported | 輸入 | 进口 | 進口 | 1cc | KRW 400,000~ |
+| imported | Imported | 輸入 | 进口 | 進口 | 1cc | KRW 550,000~ |
 
 ### thermage — Thermage / サーマジ / 热玛吉 / 鳳凰電波
 
@@ -64,8 +64,8 @@
 | thermage | name | shot600 | 600 shots | 2,400,000 | starting |
 | thermage | name | eyeTip225 | Eye Tip 225 shots | 1,000,000 | starting |
 | shurink | shurinkLaser (V-line / Cheeks / Forehead / Double Chin / Neck Wrinkles / Under Eye) | shot300 | 300 shots | 200,000 | starting |
-| shurink | shurinkLaser (V-line / Cheeks / Forehead / Double Chin / Neck Wrinkles / Under Eye) | shot600 | 600 shots | 400,000 | starting |
-| shurink | shurinkLaser (V-line / Cheeks / Forehead / Double Chin / Neck Wrinkles / Under Eye) | shot900 | 900 shots | 600,000 | starting |
+| shurink | shurinkLaser (V-line / Cheeks / Forehead / Double Chin / Neck Wrinkles / Under Eye) | shot600 | 600 shots | 300,000 | starting |
+| shurink | shurinkLaser (V-line / Cheeks / Forehead / Double Chin / Neck Wrinkles / Under Eye) | shot900 | 900 shots | 400,000 | starting |
 | shurink | ultheraLaser (V-line / Cheeks / Double Chin / Neck Wrinkles) | shot300 | 300 shots | 1,200,000 | starting |
 | shurink | ultheraLaser (V-line / Cheeks / Double Chin / Neck Wrinkles) | shot600 | 600 shots | 2,200,000 | starting |
 | density | hiTip | shot300 | 300 shots | 890,000 | starting |
@@ -73,8 +73,8 @@
 | density | alphaTip | shot300 | 300 shots | 990,000 | starting |
 | density | alphaTip | shot600 | 600 shots | 1,800,000 | starting |
 | thread | name | aptosNamica | APTOS NAMICA (10 threads) | 3,000,000 | starting |
-| thread | name | aptosLight25 | APTOS Light Lift 25 (2 threads) | 1,500,000 | starting |
-| thread | name | aptosLight50 | APTOS Light Lift 50 (2 threads) | 2,500,000 | starting |
+| thread | name | aptosLight25 | APTOS Light Lift 25 (2 threads) | 1,000,000 | starting |
+| thread | name | aptosLight50 | APTOS Light Lift 50 (2 threads) | 2,000,000 | starting |
 | thread | name | silhouette | Silhouette Soft (2 threads) | 1,000,000 | starting |
 | thread | name | mint | MINT (8 threads) | 800,000 | starting |
 | botox | botoxContour (Jaw / Temple) | domestic | Korean-made | 60,000 | starting |
@@ -83,7 +83,7 @@
 | botox | botoxContour (Jaw / Temple) | allergan | Allergan | 190,000 | starting |
 | botox | botoxBody (Trapezius / Arms / Calves / Thighs (per 100IU)) | domesticPremium | Korean-made Premium | 220,000 | starting |
 | botox | botoxBody (Trapezius / Arms / Calves / Thighs (per 100IU)) | xeomin | Xeomin | 320,000 | starting |
-| filler | chanelInjection | volume3cc | 3 cc | 330,000 | starting |
+| filler | chanelInjection | volume3cc | 3 cc | 300,000 | starting |
 | filler | otherFillers | consultOnly | Detailed pricing provided during consultation | 상담 후 결정 |  |
 | skinbooster | hilowave | volume2cc | 2 cc | 500,000 | starting |
 | skinbooster | juvelook | volume10cc | 10 cc | 270,000 | starting |
@@ -91,9 +91,9 @@
 | skinbooster | stemcell | volume5cc | 5 cc | 270,000 | starting |
 | skinbooster | melasma | volume4cc | 4 cc | 240,000 | starting |
 | skinbooster | glow | volume2cc | 2 cc | 240,000 | starting |
-| skinbooster | rejuranHbPlus | volume1cc | 1 cc | 190,000 | starting |
-| skinbooster | rejuranHbPlus | volume2cc | 2 cc | 340,000 | starting |
-| skinbooster | rejuranHbPlus | volume4cc | 4 cc | 600,000 | starting |
+| skinbooster | rejuranHbPlus | volume1cc | 1 cc | 200,000 | starting |
+| skinbooster | rejuranHbPlus | volume2cc | 2 cc | 360,000 | starting |
+| skinbooster | rejuranHbPlus | volume4cc | 4 cc | 700,000 | starting |
 | skinbooster | eyeRejuran | volume1cc | 1 cc | 190,000 | starting |
 | skinbooster | rejuran | volume2cc | 2 cc | 300,000 | starting |
 | skinbooster | rejuran | volume4cc | 4 cc | 460,000 | starting |

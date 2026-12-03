@@ -10,7 +10,7 @@ keywords:
   - 首爾 拉提 價格
 category: comparison
 status: published
-updated: 2026-11-25
+updated: 2026-12-03
 reviewer: clinic
 treatment: /lifting
 ---
@@ -27,7 +27,7 @@ treatment: /lifting
 | [ONDA](/lifting/onda) | 2.45GHz微波（不是射頻） | 臉部15–30分鐘 / 身體每部位約10分鐘 | 不需麻醉 | 無恢復期 | 面診時報價 |
 | [Shurink](/lifting/shurink) | HIFU，適合以合理費用定期管理 | 30–45分鐘 | 麻醉藥膏（可選擇） | 可立即恢復日常生活 | 200,000韓元起 |
 | [埋線拉提 Thread Lift](/lifting/thread) | 局部麻醉下置入線材 | 30–60分鐘 | 局部麻醉 | 3–7天（可能出現瘀青、腫脹） | 800,000韓元起 |
-| [APTOS 生物拉提](/lifting/aptos) | APTOS 品牌線材的拉提 | 30–60分鐘 | 局部麻醉 | 3–7天（可能出現瘀青、腫脹） | 1,500,000韓元起 |
+| [APTOS 生物拉提](/lifting/aptos) | APTOS 品牌線材的拉提 | 30–60分鐘 | 局部麻醉 | 3–7天（可能出現瘀青、腫脹） | 1,000,000韓元起 |
 
 > 單次價格 · 未含加值稅(VAT)。「起」是各療程公開的最低項目（例如音波拉提上面部200–300發、眼部鳳凰電波225發、Shurink 300發、MINT 8條、APTOS Light Lift 25 兩條）。實際金額於面診後確定。
 

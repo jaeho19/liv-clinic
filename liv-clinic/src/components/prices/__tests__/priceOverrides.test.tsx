@@ -41,25 +41,25 @@ const render = (node: ReactNode, amounts: PriceAmounts = {}) =>
 describe('시술 페이지 가격표', () => {
   it('CRM 금액이 없으면 코드 금액, 있으면 그 줄만 CRM 금액', () => {
     const plain = render(<PriceTable treatmentId="shurink" />);
-    expect(plain).toContain('400,000원 ~');
-    const crm = render(<PriceTable treatmentId="shurink" />, { 'shurink.shurinkLaser.shot600': 300000 });
-    expect(crm).toContain('300,000원 ~');
-    expect(crm).not.toContain('400,000원 ~');
+    expect(plain).toContain('300,000원 ~');
+    const crm = render(<PriceTable treatmentId="shurink" />, { 'shurink.shurinkLaser.shot600': 350000 });
+    expect(crm).toContain('350,000원 ~');
+    expect(crm).not.toContain('300,000원 ~');
     expect(crm).toContain('200,000원 ~'); // 300샷은 그대로
-    expect(crm.replace('300,000원 ~', '400,000원 ~')).toBe(plain);
+    expect(crm.replace('350,000원 ~', '300,000원 ~')).toBe(plain);
   });
 });
 
 describe('/pricing 가격 안내', () => {
   it('CRM 금액이 없으면 번역 문자열 그대로, 있으면 그 줄만 같은 꼴로', () => {
     const plain = render(<PricingGuide />);
-    expect(plain).toContain('>40만원~<');
-    const crm = render(<PricingGuide />, { 'guide.filler.imported': 550000, 'ulthera.name.fullFace': 1600000 });
-    expect(crm).toContain('>55만원~<');
+    expect(plain).toContain('>55만원~<');
+    const crm = render(<PricingGuide />, { 'guide.filler.imported': 600000, 'ulthera.name.fullFace': 1600000 });
+    expect(crm).toContain('>60만원~<');
     expect(crm).toContain('>160만원~<');
-    expect(crm).not.toContain('>40만원~<');
+    expect(crm).not.toContain('>55만원~<');
     expect(crm).not.toContain('>156만원~<');
-    expect(crm.replace('>55만원~<', '>40만원~<').replace('>160만원~<', '>156만원~<')).toBe(plain);
+    expect(crm.replace('>60만원~<', '>55만원~<').replace('>160만원~<', '>156만원~<')).toBe(plain);
   });
 });
 

@@ -331,15 +331,15 @@
     "rows": {
       "thread": {
         "aptosNamica": { "name": "APTOS NAMICA", "basis": "10根", "price": "300萬韓元～" },
-        "aptosLight25": { "name": "APTOS Light Lift 25", "basis": "2根", "price": "150萬韓元～" },
-        "aptosLight50": { "name": "APTOS Light Lift 50", "basis": "2根", "price": "250萬韓元～" },
+        "aptosLight25": { "name": "APTOS Light Lift 25", "basis": "2根", "price": "100萬韓元～" },
+        "aptosLight50": { "name": "APTOS Light Lift 50", "basis": "2根", "price": "200萬韓元～" },
         "silhouette": { "name": "Silhouette Soft", "basis": "2根", "price": "100萬韓元～" },
         "mint": { "name": "MINT", "basis": "8根", "price": "80萬韓元～" }
       },
       "filler": {
         "domestic": { "name": "國產", "basis": "1cc", "price": "20萬韓元～" },
         "domesticPremium": { "name": "國產高端", "basis": "1cc", "price": "30萬韓元～" },
-        "imported": { "name": "進口", "basis": "1cc", "price": "40萬韓元～" }
+        "imported": { "name": "進口", "basis": "1cc", "price": "55萬韓元～" }
       },
       "thermage": {
         "flx600": { "name": "鳳凰電波 FLX", "basis": "600發", "price": "240萬韓元～" },

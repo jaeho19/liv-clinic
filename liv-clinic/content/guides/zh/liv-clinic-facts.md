@@ -10,7 +10,7 @@ keywords:
   - 江南 医美 外国人
 category: booking
 status: published
-updated: 2026-11-26
+updated: 2026-12-03
 reviewer: clinic
 treatment: /international
 ---
@@ -75,10 +75,10 @@ LIV整形外科 的所有治疗都由整形外科专科医生制定并主持。�
 | [ONDA](/lifting/onda) | 面部15–30分钟；身体每个部位约10分钟 | 无需麻醉 | 无恢复期 | 面诊时报价 |
 | [Shurink](/lifting/shurink) | 30–45分钟 | 麻醉霜（可选） | 即刻可恢复日常生活 | 200,000韩元起（300发） |
 | [线雕](/lifting/thread) | 30–60分钟 | 局部麻醉 | 3–7天（可能出现淤青、肿胀） | 800,000韩元起（MINT，8根） |
-| [APTOS 线雕](/lifting/aptos) | 30–60分钟 | 局部麻醉 | 3–7天（可能出现淤青、肿胀） | 1,500,000韩元起（APTOS Light Lift 25，2根） |
+| [APTOS 线雕](/lifting/aptos) | 30–60分钟 | 局部麻醉 | 3–7天（可能出现淤青、肿胀） | 1,000,000韩元起（APTOS Light Lift 25，2根） |
 | [肉毒素](/antiaging/botox) | 10–20分钟 | 无麻醉或麻醉霜（按需） | 即刻可恢复日常生活 | 60,000韩元起（韩国产，下颌或太阳穴） |
 | [玻尿酸](/antiaging/filler) | 20–40分钟 | 麻醉霜或神经阻滞麻醉 | 即刻至3天（依部位而异） | 200,000韩元起（国产，1cc） |
-| [水光针](/antiaging/skinbooster) | 30–45分钟 | 麻醉霜 | 1–3天（微针痕迹） | 190,000韩元起（Rejuran HB plus，1cc） |
+| [水光针](/antiaging/skinbooster) | 30–45分钟 | 麻醉霜 | 1–3天（微针痕迹） | 190,000韩元起（眼部Rejuran，1cc） |
 | [皮肤管理](/antiaging/skincare) | 60–90分钟 | 不适用 | 无 | 面诊时报价 |
 | [色素激光](/laser) | 20–40分钟 | 麻醉霜（可选） | 3–7天（可能有细小结痂） | 150,000韩元起（单次） |
 | [血管激光](/laser) | 15–30分钟 | — | — | 150,000韩元起（单次） |

@@ -11,7 +11,7 @@ keywords:
   - 韓國 醫美 水光針 中文
 category: treatment
 status: published
-updated: 2026-11-10
+updated: 2026-12-03
 reviewer: clinic
 treatment: /antiaging/skinbooster
 ---
@@ -21,7 +21,7 @@ treatment: /antiaging/skinbooster
 ## 先看重點
 
 - 療程時間30–45分鐘，使用麻醉藥膏；恢復期1–3天（細微針痕）。
-- 價目表依產品與容量（cc）公開，單次190,000韓元起至600,000韓元起。
+- 價目表依產品與容量（cc）公開，單次190,000韓元起至700,000韓元起。
 - 診所建議的基礎療程是每2–4週一次、共3–4次；短期旅行通常只能完成其中一次。
 - 外國患者同價、翻譯免費、預約不需訂金；面診費1萬韓元，當天進行療程時全額抵扣。
 
@@ -44,9 +44,9 @@ treatment: /antiaging/skinbooster
 |---|---|---|
 | Rejuran | 2cc | 300,000韓元起 |
 | Rejuran | 4cc | 460,000韓元起 |
-| Rejuran HB plus | 1cc | 190,000韓元起 |
-| Rejuran HB plus | 2cc | 340,000韓元起 |
-| Rejuran HB plus | 4cc | 600,000韓元起 |
+| Rejuran HB plus | 1cc | 200,000韓元起 |
+| Rejuran HB plus | 2cc | 360,000韓元起 |
+| Rejuran HB plus | 4cc | 700,000韓元起 |
 | 眼部Rejuran | 1cc | 190,000韓元起 |
 | Juvelook Skin Booster | 10cc | 270,000韓元起 |
 | 幹細胞 Skin Booster | 5cc | 270,000韓元起 |
@@ -128,7 +128,7 @@ treatment: /antiaging/skinbooster
 
 ### 在首爾打水光針要多少錢？
 
-LIV公開的價格從單次190,000韓元起（Rejuran HB plus 1cc、眼部Rejuran 1cc）到600,000韓元起（Rejuran HB plus 4cc），依產品與容量而不同。價格為單次、未含加值稅，外國患者與韓國患者適用同一份價目表，確切金額於面診後確定。
+LIV公開的價格從單次190,000韓元起（眼部Rejuran 1cc）到700,000韓元起（Rejuran HB plus 4cc），依產品與容量而不同。價格為單次、未含加值稅，外國患者與韓國患者適用同一份價目表，確切金額於面診後確定。
 
 ### Skin Booster 和水光針一樣嗎？
 

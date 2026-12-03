@@ -10,7 +10,7 @@ keywords:
   - 江南 醫美 外國人
 category: booking
 status: published
-updated: 2026-11-26
+updated: 2026-12-03
 reviewer: clinic
 treatment: /international
 ---
@@ -75,10 +75,10 @@ LIV整形外科 的所有療程都由整形外科專科醫生規劃並主持。�
 | [ONDA](/lifting/onda) | 臉部15–30分鐘；身體每個部位約10分鐘 | 不需麻醉 | 無恢復期 | 面診時報價 |
 | [Shurink](/lifting/shurink) | 30–45分鐘 | 麻醉藥膏（可選擇） | 可立即恢復日常生活 | 200,000韓元起（300發） |
 | [埋線拉提](/lifting/thread) | 30–60分鐘 | 局部麻醉 | 3–7天（可能出現瘀青、腫脹） | 800,000韓元起（MINT，8條） |
-| [APTOS 埋線拉提](/lifting/aptos) | 30–60分鐘 | 局部麻醉 | 3–7天（可能出現瘀青、腫脹） | 1,500,000韓元起（APTOS Light Lift 25，2條） |
+| [APTOS 埋線拉提](/lifting/aptos) | 30–60分鐘 | 局部麻醉 | 3–7天（可能出現瘀青、腫脹） | 1,000,000韓元起（APTOS Light Lift 25，2條） |
 | [肉毒桿菌素](/antiaging/botox) | 10–20分鐘 | 不麻醉或使用麻醉藥膏（依需求） | 可立即恢復日常生活 | 60,000韓元起（韓國製，下顎或太陽穴） |
 | [玻尿酸](/antiaging/filler) | 20–40分鐘 | 麻醉藥膏或神經阻斷麻醉 | 立即至3天（依部位而異） | 200,000韓元起（國產，1cc） |
-| [水光針](/antiaging/skinbooster) | 30–45分鐘 | 麻醉藥膏 | 1–3天（細微針痕） | 190,000韓元起（Rejuran HB plus，1cc） |
+| [水光針](/antiaging/skinbooster) | 30–45分鐘 | 麻醉藥膏 | 1–3天（細微針痕） | 190,000韓元起（眼部Rejuran，1cc） |
 | [皮膚管理](/antiaging/skincare) | 60–90分鐘 | 不適用 | 無 | 面診時報價 |
 | [色素雷射](/laser) | 20–40分鐘 | 麻醉藥膏（可選擇） | 3–7天（可能有細小結痂） | 150,000韓元起（單次） |
 | [血管雷射](/laser) | 15–30分鐘 | — | — | 150,000韓元起（單次） |

@@ -159,23 +159,23 @@ describe('화면 서식', () => {
 describe('채팅 AI 금액 덮어쓰기', () => {
   it('CRM 금액이 있는 줄만 바뀌고 꼬리표 · 이름 · 순서는 그대로', () => {
     const plain = getPriceRows(NOV_10);
-    const crm = getPriceRows(NOV_10, { amounts: { 'shurink.shurinkLaser.shot600': 300000, 'promo.2026-11.01': 500000 } });
+    const crm = getPriceRows(NOV_10, { amounts: { 'shurink.shurinkLaser.shot600': 350000, 'promo.2026-11.01': 500000 } });
     expect(crm.map((r) => [r.id, r.key, r.labelKo])).toEqual(plain.map((r) => [r.id, r.key, r.labelKo]));
     const byKey = new Map(crm.map((r) => [r.key, r]));
-    expect(byKey.get('shurink.shurinkLaser.shot600')?.amount).toBe(300000);
+    expect(byKey.get('shurink.shurinkLaser.shot600')?.amount).toBe(350000);
     expect(byKey.get('promo.2026-11.01')?.amount).toBe(500000);
     expect(byKey.get('shurink.shurinkLaser.shot300')?.amount).toBe(200000);
   });
 
   it('지식은 같은 금액이면 같은 객체, 금액이 바뀌면 새 글', () => {
-    const a = getKnowledge('en', NOV_10, { amounts: { 'shurink.shurinkLaser.shot600': 300000 } });
-    const b = getKnowledge('en', NOV_10, { amounts: { 'shurink.shurinkLaser.shot600': 300000 } });
+    const a = getKnowledge('en', NOV_10, { amounts: { 'shurink.shurinkLaser.shot600': 350000 } });
+    const b = getKnowledge('en', NOV_10, { amounts: { 'shurink.shurinkLaser.shot600': 350000 } });
     const plain = getKnowledge('en', NOV_10);
     expect(b).toBe(a);
     expect(plain).not.toBe(a);
     const shurink600 = (text: string) => text.split('\n').find((l) => l.includes('슈링크 레이저') && l.includes('600샷'));
-    expect(shurink600(a.priceText)).toContain('KRW 300,000');
-    expect(shurink600(plain.priceText)).toContain('KRW 400,000');
+    expect(shurink600(a.priceText)).toContain('KRW 350,000');
+    expect(shurink600(plain.priceText)).toContain('KRW 300,000');
     expect(getKnowledge('en', NOV_10, {})).toBe(plain);
   });
 });

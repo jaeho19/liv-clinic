@@ -10,7 +10,7 @@ keywords:
   - korea lifting treatment price
 category: comparison
 status: published
-updated: 2026-11-25
+updated: 2026-12-03
 reviewer: clinic
 treatment: /lifting
 ---
@@ -27,7 +27,7 @@ A Seoul clinic's lifting menu can run to seven names, and most visitors arrive k
 | [ONDA](/lifting/onda) | 2.45 GHz microwave (not RF) | Face 15–30 min / about 10 min per body area | Not required | No downtime | Quoted at consultation |
 | [Shurink](/lifting/shurink) | HIFU for regular care at a reasonable cost | 30–45 min | Anesthetic cream (optional) | Immediate return to daily life | KRW 200,000~ |
 | [Thread lift](/lifting/thread) | Threads placed under local anesthesia | 30–60 min | Local anesthesia | 3–7 days (bruising and swelling possible) | KRW 800,000~ |
-| [APTOS](/lifting/aptos) | APTOS-brand thread lifting | 30–60 min | Local anesthesia | 3–7 days (bruising and swelling possible) | KRW 1,500,000~ |
+| [APTOS](/lifting/aptos) | APTOS-brand thread lifting | 30–60 min | Local anesthesia | 3–7 days (bruising and swelling possible) | KRW 1,000,000~ |
 
 > Per session · VAT not included · "From" is the lowest published option for each treatment (for example Ultherapy Prime upper face 200–300 shots, Eye Thermage 225 shots, Shurink 300 shots, MINT 8 threads, APTOS Light Lift 25 with 2 threads). The exact price is confirmed after your consultation.
 

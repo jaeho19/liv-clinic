@@ -8,7 +8,7 @@ keywords:
   - 스킨부스터 효과
 category: treatment
 status: published
-updated: 2026-11-25
+updated: 2026-12-03
 published: 2026-11-25
 reviewer: dr-kim
 treatment: /antiaging/skinbooster
@@ -65,13 +65,13 @@ coverVideo: /images/guides/skin-booster-cover.mp4
 
 ## 가격은 어떻게 되나요?
 
-2026년 11월 가격표 기준이며, 1회 기준·VAT 별도입니다. 정확한 금액은 상담 후에 정해집니다.
+2026년 12월 가격표 기준이며, 1회 기준·VAT 별도입니다. 정확한 금액은 상담 후에 정해집니다.
 
 | 제품 | 용량 | 가격 |
 |---|---|---|
 | 리쥬란 | 2cc | 30만 원부터 |
 | 리쥬란 | 4cc | 46만 원부터 |
-| 리쥬란 HB plus | 2cc | 34만 원부터 |
+| 리쥬란 HB plus | 2cc | 36만 원부터 |
 | 아이리쥬란 | 1cc | 19만 원부터 |
 
 전체 가격은 [가격 안내](/pricing)에서, 시술 설명은 [스킨부스터 안내](/antiaging/skinbooster)에서 볼 수 있습니다.

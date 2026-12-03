@@ -331,15 +331,15 @@
     "rows": {
       "thread": {
         "aptosNamica": { "name": "APTOS NAMICA", "basis": "10本", "price": "300万ウォン～" },
-        "aptosLight25": { "name": "APTOS Light Lift 25", "basis": "2本", "price": "150万ウォン～" },
-        "aptosLight50": { "name": "APTOS Light Lift 50", "basis": "2本", "price": "250万ウォン～" },
+        "aptosLight25": { "name": "APTOS Light Lift 25", "basis": "2本", "price": "100万ウォン～" },
+        "aptosLight50": { "name": "APTOS Light Lift 50", "basis": "2本", "price": "200万ウォン～" },
         "silhouette": { "name": "シルエットソフト", "basis": "2本", "price": "100万ウォン～" },
         "mint": { "name": "ミント", "basis": "8本", "price": "80万ウォン～" }
       },
       "filler": {
         "domestic": { "name": "国産", "basis": "1cc", "price": "20万ウォン～" },
         "domesticPremium": { "name": "国産プレミアム", "basis": "1cc", "price": "30万ウォン～" },
-        "imported": { "name": "輸入", "basis": "1cc", "price": "40万ウォン～" }
+        "imported": { "name": "輸入", "basis": "1cc", "price": "55万ウォン～" }
       },
       "thermage": {
         "flx600": { "name": "サーマジFLX", "basis": "600ショット", "price": "240万ウォン～" },

@@ -140,7 +140,7 @@ export const BASE_PRICE_ROWS: PriceRowSource[] = [
     key: "shurink.shurinkLaser.shot600",
     group: 'base',
     labelKo: "슈링크 레이저 (브이라인/앞볼/이마/이중턱/목주름/눈밑눈가) · 600샷",
-    amount: 400000,
+    amount: 300000,
     unit: 'starting',
     labels: {
       en: "Shurink Laser (V-line / Cheeks / Forehead / Double Chin / Neck Wrinkles / Under Eye) · 600 shots",
@@ -159,7 +159,7 @@ export const BASE_PRICE_ROWS: PriceRowSource[] = [
     key: "shurink.shurinkLaser.shot900",
     group: 'base',
     labelKo: "슈링크 레이저 (브이라인/앞볼/이마/이중턱/목주름/눈밑눈가) · 900샷",
-    amount: 600000,
+    amount: 400000,
     unit: 'starting',
     labels: {
       en: "Shurink Laser (V-line / Cheeks / Forehead / Double Chin / Neck Wrinkles / Under Eye) · 900 shots",
@@ -311,7 +311,7 @@ export const BASE_PRICE_ROWS: PriceRowSource[] = [
     key: "thread.name.aptosLight25",
     group: 'base',
     labelKo: "실리프팅 · 압토스 Light Lift 25 (2줄)",
-    amount: 1500000,
+    amount: 1000000,
     unit: 'starting',
     labels: {
       en: "Thread Lifting · APTOS Light Lift 25 (2 threads)",
@@ -330,7 +330,7 @@ export const BASE_PRICE_ROWS: PriceRowSource[] = [
     key: "thread.name.aptosLight50",
     group: 'base',
     labelKo: "실리프팅 · 압토스 Light Lift 50 (2줄)",
-    amount: 2500000,
+    amount: 2000000,
     unit: 'starting',
     labels: {
       en: "Thread Lifting · APTOS Light Lift 50 (2 threads)",
@@ -501,7 +501,7 @@ export const BASE_PRICE_ROWS: PriceRowSource[] = [
     key: "filler.chanelInjection.volume3cc",
     group: 'base',
     labelKo: "사넬주사 · 3cc",
-    amount: 330000,
+    amount: 300000,
     unit: 'starting',
     labels: {
       en: "Chanel Injection · 3 cc",
@@ -634,7 +634,7 @@ export const BASE_PRICE_ROWS: PriceRowSource[] = [
     key: "skinbooster.rejuranHbPlus.volume1cc",
     group: 'base',
     labelKo: "리쥬란 HB plus · 1cc",
-    amount: 190000,
+    amount: 200000,
     unit: 'starting',
     labels: {
       en: "Rejuran HB plus · 1 cc",
@@ -653,7 +653,7 @@ export const BASE_PRICE_ROWS: PriceRowSource[] = [
     key: "skinbooster.rejuranHbPlus.volume2cc",
     group: 'base',
     labelKo: "리쥬란 HB plus · 2cc",
-    amount: 340000,
+    amount: 360000,
     unit: 'starting',
     labels: {
       en: "Rejuran HB plus · 2 cc",
@@ -672,7 +672,7 @@ export const BASE_PRICE_ROWS: PriceRowSource[] = [
     key: "skinbooster.rejuranHbPlus.volume4cc",
     group: 'base',
     labelKo: "리쥬란 HB plus · 4cc",
-    amount: 600000,
+    amount: 700000,
     unit: 'starting',
     labels: {
       en: "Rejuran HB plus · 4 cc",
