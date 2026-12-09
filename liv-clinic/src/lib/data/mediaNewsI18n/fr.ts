@@ -10,6 +10,24 @@ import type { MediaNewsLocaleMap } from './types';
 
 export const FR: MediaNewsLocaleMap = {
   // ── mediaNewsData ──
+  '19': {
+    badge: 'DISTINCTION',
+    source: 'Actualités LIV',
+    title:
+      'LIV Plastic Surgery remporte le Grand Prix « Anti-âge non chirurgical » des Global Medical Services Awards 2026 en Corée',
+    description:
+      'LIV Plastic Surgery a eu l’honneur de recevoir le Grand Prix dans la catégorie « Anti-âge non chirurgical » lors de la 16e édition des Global Medical Services Awards de Corée, organisée par Medical Asia Assembly.',
+    body: [
+      'Bonjour, ici LIV Plastic Surgery.',
+      'LIV Plastic Surgery a eu l’honneur de recevoir le Grand Prix dans la catégorie « Anti-âge non chirurgical » lors de la 16e édition des Global Medical Services Awards de Corée, organisée par Medical Asia Assembly.',
+      'Organisée par Medical Asia Assembly avec le soutien du ministère de la Santé et des Affaires sociales, du ministère de la Sécurité des aliments et des médicaments et de l’Office national du tourisme coréen, cette cérémonie récompense, sur la base d’une analyse des résultats des établissements de santé coréens, ceux qui contribuent à l’essor du tourisme médical et offrent des soins de grande qualité.',
+      'Cette distinction nous tient d’autant plus à cœur qu’elle marque l’aboutissement des valeurs que LIV Plastic Surgery défend depuis longtemps : « le Slow Aging et la beauté naturelle ».',
+      'Au-delà de la simple transformation de l’apparence, LIV Plastic Surgery évalue avec soin l’état de la peau et le degré de vieillissement propres à chaque personne, afin de proposer des solutions anti-âge personnalisées qui préservent naturellement sa beauté.',
+      'LIV Plastic Surgery continuera de proposer des soins de toujours plus haute qualité, fondés sur une recherche et un perfectionnement constants, et mettra tout en œuvre pour obtenir des résultats qui satisfassent chacune des personnes qui nous rendent visite.',
+      'Nous remercions sincèrement toutes celles et ceux qui ont choisi LIV Plastic Surgery et nous ont soutenus jusqu’à cette distinction, et nous nous efforcerons de vous rendre la pareille avec un profond sens des responsabilités.',
+      'Merci.',
+    ],
+  },
   '18': {
     badge: 'ACADÉMIQUE',
     source: 'Actualités LIV',
@@ -176,6 +194,12 @@ export const FR: MediaNewsLocaleMap = {
   },
 
   // ── featuredMediaNews (home) ──
+  f11: {
+    badge: 'DISTINCTION',
+    title: 'Grand Prix des Global Medical Services Awards 2026',
+    description:
+      'Grand Prix dans la catégorie « Anti-âge non chirurgical » lors de la 16e édition des Global Medical Services Awards de Corée : les valeurs de LIV, le Slow Aging et la beauté naturelle, portent leurs fruits.',
+  },
   f10: {
     badge: 'ACADÉMIQUE',
     title: 'Intervenante officielle au symposium MIPS',
@@ -205,11 +229,5 @@ export const FR: MediaNewsLocaleMap = {
     title: 'Participation à l’émission SBS Good Morning',
     description:
       'Des avis d’expert ont été partagés sur l’élasticité de la peau, le vieillissement lié au mode de vie et la régénération du collagène.',
-  },
-  f3: {
-    badge: 'FORMATRICE INTERNATIONALE',
-    title: 'Certification de formatrice officielle APTOS',
-    description:
-      'La Dre Kim Sooyoung, directrice médicale, a obtenu la certification International Trainer d’APTOS, marque internationale du lifting par fils.',
   },
 };

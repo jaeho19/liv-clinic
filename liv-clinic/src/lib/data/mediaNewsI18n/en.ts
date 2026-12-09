@@ -11,6 +11,23 @@ import type { MediaNewsLocaleMap } from './types';
 
 export const EN: MediaNewsLocaleMap = {
   // ── mediaNewsData ──
+  '19': {
+    source: 'LIV News',
+    title:
+      'LIV Plastic Surgery wins the Grand Prize in “Non-Surgical Anti-Aging” at the 2026 Global Medical Services Awards',
+    description:
+      'LIV Plastic Surgery has been honoured with the Grand Prize in the “Non-Surgical Anti-Aging” category at the 16th Global Medical Services Awards, organised by Medical Asia Assembly.',
+    body: [
+      'Hello, this is LIV Plastic Surgery.',
+      'LIV Plastic Surgery has been honoured with the Grand Prize in the “Non-Surgical Anti-Aging” category at the 16th Global Medical Services Awards, organised by Medical Asia Assembly.',
+      'Organised by Medical Asia Assembly and sponsored by the Ministry of Health and Welfare, the Ministry of Food and Drug Safety and the Korea Tourism Organization, the awards analyse the track records of medical institutions in Korea to select those that help promote medical tourism and provide high-quality medical services.',
+      'This award means all the more to us because the values LIV Plastic Surgery has long pursued — “Slow Aging and natural beauty” — have borne real fruit.',
+      'Going beyond simply creating outward change, LIV Plastic Surgery carefully assesses each person’s distinct skin condition and the progression of aging, and proposes personalised anti-aging solutions that help preserve one’s own beauty naturally.',
+      'Going forward, LIV Plastic Surgery will continue to provide even higher-quality medical services built on constant research and development, and will do its utmost to deliver results that satisfy everyone who visits us.',
+      'We are deeply grateful to everyone who has visited and supported LIV Plastic Surgery and made this award possible, and we will strive to repay you with a strong sense of responsibility.',
+      'Thank you.',
+    ],
+  },
   '18': {
     source: 'LIV News',
     title:
@@ -158,6 +175,11 @@ export const EN: MediaNewsLocaleMap = {
   },
 
   // ── featuredMediaNews (home) ──
+  f11: {
+    title: 'Grand Prize at the 2026 Global Medical Services Awards',
+    description:
+      'LIV Plastic Surgery won the Grand Prize in the “Non-Surgical Anti-Aging” category at the 16th Global Medical Services Awards. LIV’s values of Slow Aging and natural beauty have borne fruit.',
+  },
   f10: {
     title: 'Official speaker at the MIPS Symposium',
     description:
@@ -182,10 +204,5 @@ export const EN: MediaNewsLocaleMap = {
     title: 'Appearance on SBS Good Morning',
     description:
       'Shared expert views on skin elasticity, lifestyle-related ageing and collagen regeneration.',
-  },
-  f3: {
-    title: 'Certified as an official APTOS trainer',
-    description:
-      'Dr. Kim Sooyoung, Medical Director, earned International Trainer certification from APTOS, the global thread-lifting brand.',
   },
 };

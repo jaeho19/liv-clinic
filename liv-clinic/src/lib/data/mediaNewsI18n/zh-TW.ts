@@ -14,6 +14,22 @@ import type { MediaNewsLocaleMap } from './types';
 
 export const ZH_TW: MediaNewsLocaleMap = {
   // ── mediaNewsData ──
+  '19': {
+    badge: '獲獎',
+    source: 'LIV資訊',
+    title: 'LIV整形外科榮獲2026大韓民國全球醫療服務大獎「非手術抗老化」領域大獎',
+    description: 'LIV整形外科於 Medical Asia Assembly 承辦的第16屆大韓民國全球醫療服務大獎中，榮獲「非手術抗老化」領域大獎。',
+    body: [
+      '您好，這裡是LIV整形外科。',
+      'LIV整形外科於 Medical Asia Assembly 承辦的第16屆大韓民國全球醫療服務大獎中，榮獲「非手術抗老化」領域大獎。',
+      '本次頒獎典禮由 Medical Asia Assembly 承辦，並由韓國保健福祉部、食品醫藥品安全處及韓國觀光公社支持。評選透過分析韓國國內醫療機構的實績，選出推動醫療觀光發展、提供高水準醫療服務的醫療機構。',
+      '本次獲獎證明了LIV整形外科長久以來堅持的「Slow Aging與自然之美」這項價值已開花結果，對我們而言格外珍貴。',
+      'LIV整形外科不只追求外在的改變，更細心了解每個人各不相同的肌膚狀態與老化程度，提供能自然維持本來之美的客製化抗老化方案。',
+      '未來，LIV整形外科也將以持續不斷的研究與發展為基礎，提供更高水準的醫療服務，並竭盡全力為每一位來診的顧客帶來滿意的成果。',
+      '衷心感謝所有曾到訪並支持LIV整形外科、成就本次獲獎的每一位，我們將懷著責任感努力回報大家。',
+      '謝謝。',
+    ],
+  },
   '18': {
     badge: '學術',
     source: 'LIV資訊',
@@ -178,6 +194,11 @@ export const ZH_TW: MediaNewsLocaleMap = {
   },
 
   // ── featuredMediaNews (home) ──
+  f11: {
+    badge: '獲獎',
+    title: '榮獲2026大韓民國全球醫療服務大獎',
+    description: '於第16屆大韓民國全球醫療服務大獎中榮獲「非手術抗老化」領域大獎。LIV所堅持的 Slow Aging 與自然之美的價值開花結果。',
+  },
   f10: {
     badge: '學術',
     title: '以正式講者身分於 MIPS 研討會發表',
@@ -206,11 +227,5 @@ export const ZH_TW: MediaNewsLocaleMap = {
     badge: '節目出演',
     title: 'SBS Good Morning 節目出演',
     description: '分享了關於皮膚彈性、生活習慣造成的老化與膠原蛋白再生的專業見解。',
-  },
-  f3: {
-    badge: '全球培訓師',
-    title: 'APTOS 官方培訓師認證',
-    description:
-      'Kim Sooyoung 代表院長取得了全球埋線拉提品牌 APTOS 的 International Trainer 資格。',
   },
 };

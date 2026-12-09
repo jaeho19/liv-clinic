@@ -11,6 +11,24 @@ import type { MediaNewsLocaleMap } from './types';
 
 export const VI: MediaNewsLocaleMap = {
   // ── mediaNewsData ──
+  '19': {
+    badge: 'GIẢI THƯỞNG',
+    source: 'Tin LIV',
+    title:
+      'Phòng khám Phẫu thuật Thẩm mỹ LIV nhận Giải Đại thưởng hạng mục “Chống lão hóa không phẫu thuật” tại Giải thưởng Dịch vụ Y tế Toàn cầu Hàn Quốc 2026',
+    description:
+      'Phòng khám Phẫu thuật Thẩm mỹ LIV vinh dự nhận Giải Đại thưởng hạng mục “Chống lão hóa không phẫu thuật” tại Giải thưởng Dịch vụ Y tế Toàn cầu Hàn Quốc lần thứ 16 do Medical Asia Assembly tổ chức.',
+    body: [
+      'Xin chào, đây là Phòng khám Phẫu thuật Thẩm mỹ LIV.',
+      'Phòng khám Phẫu thuật Thẩm mỹ LIV vinh dự nhận Giải Đại thưởng hạng mục “Chống lão hóa không phẫu thuật” tại Giải thưởng Dịch vụ Y tế Toàn cầu Hàn Quốc lần thứ 16 do Medical Asia Assembly tổ chức.',
+      'Lễ trao giải lần này do Medical Asia Assembly tổ chức, với sự bảo trợ của Bộ Y tế và Phúc lợi, Bộ An toàn Thực phẩm và Dược phẩm cùng Tổng cục Du lịch Hàn Quốc. Giải thưởng phân tích thành tích của các cơ sở y tế trong nước để lựa chọn những cơ sở góp phần thúc đẩy du lịch y tế và cung cấp dịch vụ y tế chất lượng cao.',
+      'Giải thưởng này càng thêm ý nghĩa bởi giá trị “Slow Aging và vẻ đẹp tự nhiên” mà Phòng khám Phẫu thuật Thẩm mỹ LIV theo đuổi suốt nhiều năm qua đã đơm hoa kết trái.',
+      'Không chỉ dừng lại ở việc tạo ra thay đổi về ngoại hình, Phòng khám Phẫu thuật Thẩm mỹ LIV còn tỉ mỉ đánh giá tình trạng da và mức độ lão hóa khác nhau của từng người, từ đó đề xuất giải pháp chống lão hóa cá nhân hóa giúp duy trì vẻ đẹp vốn có một cách tự nhiên.',
+      'Trong thời gian tới, Phòng khám Phẫu thuật Thẩm mỹ LIV sẽ tiếp tục mang đến dịch vụ y tế chất lượng cao hơn nữa dựa trên nghiên cứu và phát triển không ngừng, đồng thời nỗ lực hết mình để mọi khách hàng đến với phòng khám đều hài lòng với kết quả.',
+      'Chúng tôi xin chân thành cảm ơn tất cả quý khách đã đến thăm và ủng hộ Phòng khám Phẫu thuật Thẩm mỹ LIV để có được giải thưởng này, và sẽ nỗ lực đáp lại bằng tinh thần trách nhiệm.',
+      'Xin cảm ơn.',
+    ],
+  },
   '18': {
     badge: 'HỌC THUẬT',
     source: 'Tin LIV',
@@ -178,6 +196,12 @@ export const VI: MediaNewsLocaleMap = {
   },
 
   // ── featuredMediaNews (home) ──
+  f11: {
+    badge: 'GIẢI THƯỞNG',
+    title: 'Giải Đại thưởng Dịch vụ Y tế Toàn cầu Hàn Quốc 2026',
+    description:
+      'Nhận Giải Đại thưởng hạng mục “Chống lão hóa không phẫu thuật” tại Giải thưởng Dịch vụ Y tế Toàn cầu Hàn Quốc lần thứ 16. Giá trị Slow Aging và vẻ đẹp tự nhiên của LIV đã đơm hoa kết trái.',
+  },
   f10: {
     badge: 'HỌC THUẬT',
     title: 'Diễn giả chính thức tại hội thảo MIPS',
@@ -207,11 +231,5 @@ export const VI: MediaNewsLocaleMap = {
     title: 'Xuất hiện trên chương trình SBS Good Morning',
     description:
       'Chia sẻ ý kiến chuyên môn về độ đàn hồi da, lão hóa do thói quen sinh hoạt và tái tạo collagen.',
-  },
-  f3: {
-    badge: 'GIẢNG VIÊN TOÀN CẦU',
-    title: 'Chứng nhận giảng viên chính thức của APTOS',
-    description:
-      'Bác sĩ Kim Sooyoung, Giám đốc Y khoa, đã đạt chứng nhận International Trainer của APTOS, thương hiệu căng chỉ toàn cầu.',
   },
 };

@@ -63,6 +63,33 @@ export const MEDIA_YEARS = ['2026', '2025', '2021'] as const;
 export const mediaNewsData: MediaNewsItem[] = [
   // ── 2026 ──
   {
+    // 원고: 드라이브 「26.12.09 메디컬아시아 어셈블리 대상 수상 원고」(원장 확인). 시상식 2026-11-19
+    id: '19',
+    type: 'news',
+    category: 'academic_global',
+    badge: 'AWARD',
+    year: '2026',
+    title: '리브성형외과, 2026 대한민국 글로벌 의료서비스 대상 [비수술 안티에이징] 분야 대상 수상',
+    source: 'LIV 소식',
+    description:
+      '리브성형외과가 메디컬 아시아 어셈블리에서 주관한 제16회 대한민국 글로벌 의료서비스 대상에서 [비수술 안티에이징] 분야 대상을 수상하는 영예를 안았습니다.',
+    body: [
+      '안녕하세요, 리브성형외과입니다.',
+      '리브성형외과가 메디컬 아시아 어셈블리에서 주관한, 제16회 대한민국 글로벌 의료서비스 대상에서 [비수술 안티에이징] 분야 대상을 수상하는 영예를 안았습니다.',
+      '메디컬 아시아 어셈블리가 주관한 이번 시상식은, 보건복지부, 식품의약품안전처, 한국관광공사가 후원하며 국내 의료기관의 실적을 분석하여 의료관광 활성화와 수준 높은 의료서비스를 제공하는 의료기관을 선정하는 시상식입니다.',
+      '이번 수상은 오랜 시간 리브성형외과가 추구해온 “Slow Aging과 자연스러운 아름다움”이라는 가치가 의미 있는 결실로 이어졌다는 점에서 더욱 뜻깊습니다.',
+      '리브성형외과는 단순히 외적인 변화를 만드는 것을 넘어, 개인마다 다른 피부상태와 노화의 진행 정도를 세심하게 살피고, 본연의 아름다움을 자연스럽게 유지할 수 있는 맞춤형 안티에이징 솔루션을 제안하고 있습니다.',
+      '앞으로도 리브성형외과는 끊임없는 연구와 발전을 바탕으로 더욱 수준 높은 의료서비스를 제공해 드리고, 내원하시는 모든 분들이 만족할 수 있는 결과를 위해 최선을 다하겠습니다.',
+      '이번 수상을 위해 리브성형외과를 방문해 주시고 응원해 주신 모든 분들께 더욱 감사드리며 책임감을 가지고 보답하도록 노력하겠습니다.',
+      '감사합니다.',
+    ],
+    images: ['/images/media-news/medical-asia-award-2026.jpg'],
+    imageLayout: 'stack',
+    imagePosition: '50% 8%',
+    link: '/media',
+    isExternal: false,
+  },
+  {
     id: '18',
     type: 'news',
     category: 'academic_global',
@@ -387,6 +414,20 @@ export const mediaNewsData: MediaNewsItem[] = [
  */
 export const featuredMediaNews: FeaturedMediaCard[] = [
   {
+    id: 'f11',
+    type: 'news',
+    badge: 'AWARD',
+    year: '2026',
+    title: '2026 대한민국 글로벌 의료서비스 대상 수상',
+    description:
+      '제16회 대한민국 글로벌 의료서비스 대상에서 [비수술 안티에이징] 분야 대상을 수상했습니다. Slow Aging과 자연스러운 아름다움이라는 리브의 가치가 결실로 이어졌습니다.',
+    image: '/images/media-news/medical-asia-award-2026.jpg',
+    imagePosition: '50% 8%',
+    link: '/media',
+    isExternal: false,
+    newsId: '19',
+  },
+  {
     id: 'f10',
     type: 'news',
     badge: 'ACADEMIC',
@@ -452,18 +493,6 @@ export const featuredMediaNews: FeaturedMediaCard[] = [
     image: '/images/media-news/og/2.png',
     imagePosition: '52% 14%',
     link: 'https://www.vegannews.co.kr/news/article.html?no=354684',
-    isExternal: true,
-  },
-  {
-    id: 'f3',
-    type: 'press',
-    badge: 'GLOBAL TRAINER',
-    year: '2026',
-    title: 'APTOS 공식 트레이너 인증',
-    description: '김수영 대표원장이 글로벌 실리프팅 브랜드 APTOS의 International Trainer 자격을 획득했습니다.',
-    image: '/images/media-news/og/1.jpg',
-    imagePosition: '25% 30%',
-    link: 'https://www.hinews.co.kr/view.php?ud=202604081129541521dacadeb388_48',
     isExternal: true,
   },
 ];
