@@ -25,9 +25,23 @@ export const GUIDE_INDEX: readonly GuideIndexEntry[] = [
   },
   {
     "locale": "ko",
+    "slug": "skin-botox-resistance",
+    "status": "published",
+    "title": "스킨보톡스 내성을 줄이려면? 주기(시술간격) 알아보기",
+    "category": "treatment"
+  },
+  {
+    "locale": "ko",
     "slug": "thread-lift-how-long-it-lasts",
     "status": "published",
     "title": "실리프팅 유지기간, 실 종류별 기간과 효과",
+    "category": "treatment"
+  },
+  {
+    "locale": "ko",
+    "slug": "ulthera-results-timeline",
+    "status": "published",
+    "title": "울쎄라 효과 언제부터 나타날까? 시기별 변화와 유지 기간 총정리",
     "category": "treatment"
   },
   {

@@ -49,6 +49,20 @@ const COVERS = {
     kind: 'single',
     device: { file: DEVICE('onda') },
   },
+  // 2026-12-14 칼럼 2편: 병원이 원고와 함께 드라이브에 올린 사진을 _figures/sources 에 보관하고 16:9로 자른다.
+  // 스킨보톡스 원본은 1000×440이라 두 배쯤 키운다 → 가볍게 선명도만 올린다.
+  'skin-botox-cover': {
+    kind: 'crop',
+    file: path.join(SRC, 'skin-botox-cover.webp'),
+    region: { left: 190, top: 0, width: 782, height: 440 },
+    sharpen: 0.6,
+  },
+  // 울쎄라 원본(1152×864) 오른쪽 아래 구석의 표시는 이 범위 밖이다.
+  'ulthera-cover': {
+    kind: 'crop',
+    file: path.join(SRC, 'ulthera-cover.webp'),
+    region: { left: 0, top: 72, width: 1152, height: 648 },
+  },
 };
 
 /* ── 장비 두 대 나란히 ─────────────────────────────────────────── */
@@ -110,10 +124,12 @@ async function buildSingle({ device: spec }) {
 }
 
 /* ── 사진에서 잘라내기 ─────────────────────────────────────────── */
-async function buildCrop({ file, region }) {
+async function buildCrop({ file, region, sharpen }) {
   let img = sharp(file).rotate(); // EXIF 방향 반영
   if (region) img = img.extract(region);
-  return img.resize(W, H, { fit: 'cover' }).png().toBuffer();
+  img = img.resize(W, H, { fit: 'cover' });
+  if (sharpen) img = img.sharpen({ sigma: sharpen });
+  return img.png().toBuffer();
 }
 
 /* ── 실행 ─────────────────────────────────────────────────────── */
