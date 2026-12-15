@@ -247,6 +247,14 @@ export default function AboutPage() {
               </Card>
             </Link>
           </div>
+          {/* 병원 기본 정보는 한국어 전용 페이지라 한국어에서만 잇는다 */}
+          {locale === 'ko' && (
+            <p className="mt-8 text-center">
+              <Link href="/about/facts" className="text-body text-primary underline underline-offset-4 hover:text-secondary">
+                병원 기본 정보 한눈에 보기
+              </Link>
+            </p>
+          )}
         </div>
       </section>
     </>

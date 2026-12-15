@@ -56,6 +56,10 @@ describe('buildSitemapPaths', () => {
     }
   });
 
+  it('병원 기본 정보는 한국어에만 있다', () => {
+    expect(byPath['/about/facts'].locales).toEqual(['ko']);
+  });
+
   it('keeps the WeChat page zh-only', () => {
     expect(byPath['/wechat'].locales).toEqual(['zh']);
   });

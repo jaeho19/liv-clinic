@@ -16,6 +16,8 @@ const STATIC_PATHS: SitemapPath[] = [
   { path: '/about/staff', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/about/equipment', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/about/location', priority: 0.7, changeFrequency: 'monthly' },
+  // 병원 기본 정보는 한국어 전용 페이지 — 다른 로케일은 404
+  { path: '/about/facts', priority: 0.7, changeFrequency: 'monthly', locales: ['ko'] },
   { path: '/contact', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/international', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/lifting', priority: 0.8, changeFrequency: 'monthly' },
