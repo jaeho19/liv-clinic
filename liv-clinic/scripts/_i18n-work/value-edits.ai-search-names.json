@@ -1,0 +1,114 @@
+[
+  {
+    "file": "ko.json",
+    "find": "리브의 4대 핵심 가치",
+    "replace": "리브성형외과의 4대 핵심 가치"
+  },
+  {
+    "file": "ko.json",
+    "find": "리브만의 시그니처 프로그램",
+    "replace": "리브성형외과의 시그니처 프로그램"
+  },
+  {
+    "file": "ko.json",
+    "find": "\"subtitle\": \"리브 의료진\"",
+    "replace": "\"subtitle\": \"리브성형외과 의료진\""
+  },
+  {
+    "file": "ko.json",
+    "find": "언론과 소식을 통해 전하는 리브의 진료 철학",
+    "replace": "언론과 소식을 통해 전하는 리브성형외과의 진료 철학"
+  },
+  {
+    "file": "ko.json",
+    "find": "리브 리프팅을 선택해야 하는 이유",
+    "replace": "리브성형외과 리프팅을 선택해야 하는 이유"
+  },
+  {
+    "file": "ko.json",
+    "find": "리브만의 울쎄라피 프라임",
+    "replace": "리브성형외과의 울쎄라피 프라임"
+  },
+  {
+    "file": "ko.json",
+    "find": "리브만의 써마지",
+    "replace": "리브성형외과의 써마지"
+  },
+  {
+    "file": "ko.json",
+    "find": "리브만의 온다",
+    "replace": "리브성형외과의 온다"
+  },
+  {
+    "file": "ko.json",
+    "find": "리브만의 덴서티",
+    "replace": "리브성형외과의 덴서티"
+  },
+  {
+    "file": "ko.json",
+    "find": "리브 김수영 원장은",
+    "replace": "리브성형외과 김수영 원장은"
+  },
+  {
+    "file": "ko.json",
+    "find": "리브 피부관리의 차별점",
+    "replace": "리브성형외과 피부관리의 차별점"
+  },
+  {
+    "file": "ko.json",
+    "find": "난치성 기미도 리브의 3단계 시스템으로",
+    "replace": "난치성 기미도 리브성형외과의 3단계 시스템으로"
+  },
+  {
+    "file": "ko.json",
+    "find": "리브의 3단계 색소 치료 시스템",
+    "replace": "리브성형외과의 3단계 색소 치료 시스템"
+  },
+  {
+    "file": "ko.json",
+    "find": "리브의 3단계 시스템은",
+    "replace": "리브성형외과의 3단계 시스템은"
+  },
+  {
+    "file": "ko.json",
+    "find": "리브에서는 시술 후 관리 안내를",
+    "replace": "리브성형외과에서는 시술 후 관리 안내를"
+  },
+  {
+    "file": "ko.json",
+    "find": "리브만의 Anti-Gravity 솔루션으로",
+    "replace": "리브성형외과의 Anti-Gravity 솔루션으로"
+  },
+  {
+    "file": "ko.json",
+    "find": "리브를 처음 방문하시는 분께",
+    "replace": "리브성형외과를 처음 방문하시는 분께"
+  },
+  {
+    "file": "ko.json",
+    "find": "리브에서 경험한 고객님들의",
+    "replace": "리브성형외과에서 경험한 고객님들의"
+  },
+  {
+    "file": "ko.json",
+    "find": "리브는 자연스러운 안티에이징과",
+    "replace": "리브성형외과는 자연스러운 안티에이징과"
+  },
+  {
+    "file": "ko.json",
+    "find": "리브 원장이 직접 설명하는 안티에이징 시술",
+    "replace": "리브성형외과 원장이 직접 설명하는 안티에이징 시술"
+  },
+  {
+    "file": "ko.json",
+    "find": "리브 원장의 시술 이야기",
+    "replace": "리브성형외과 원장의 시술 이야기"
+  },
+  {
+    "file": "en.json",
+    "find": "LIV Clinic",
+    "replace": "LIV Plastic Surgery",
+    "all": true,
+    "expect": 80
+  }
+]

@@ -4,6 +4,8 @@ import type { LocalizedImage, LocalizedImageList } from '@/lib/i18nFallback';
 export const SITE_INFO = {
   name: '리브성형외과',
   nameEn: 'LIV Plastic Surgery',
+  // 개원 연도. 월은 확인되지 않아 연도만 쓴다(구조화 데이터 foundingDate, 병원 기본 정보).
+  foundedYear: 2025,
   slogan: 'Slow Aging, Natural Beauty',
   phone: '02-797-2773',
   phoneInternational: '+82-2-797-2773',

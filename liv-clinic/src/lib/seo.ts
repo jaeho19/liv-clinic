@@ -998,6 +998,7 @@ export function generateLocalBusinessSchema(locale: string = 'ko') {
     alternateName: buildAlternateNames(locale, name),
     description,
     url: BASE_URL,
+    foundingDate: String(SITE_INFO.foundedYear),
     logo: `${BASE_URL}/images/logo.png`,
     image: `${BASE_URL}/images/og-image.jpg`,
     telephone: SITE_INFO.phone,

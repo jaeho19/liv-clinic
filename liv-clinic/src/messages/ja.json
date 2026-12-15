@@ -404,7 +404,7 @@
     },
     "sideText": {
       "left": "Premium Anti-Aging Clinic",
-      "right": "Since 2024 Seoul Sinsa"
+      "right": "Since 2025 Seoul Sinsa"
     }
   },
   "sections": {
@@ -723,7 +723,7 @@
     "saturday": "土曜日",
     "sunday": "日曜日休み",
     "address": "アクセス",
-    "copyright": "© 2025 LIV美容クリニック. All rights reserved.",
+    "copyright": "© {year} LIV美容クリニック. All rights reserved.",
     "quickLinks": "クイックリンク",
     "followUs": "フォローする",
     "slogan": "自然で生き生きとした美しさを取り戻す旅",

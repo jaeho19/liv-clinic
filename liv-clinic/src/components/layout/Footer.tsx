@@ -269,7 +269,10 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="container-custom py-4 md:py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-white/50">
-            <p className="text-center md:text-left">{t('copyright')}</p>
+            {/* 연도는 렌더할 때 정한다. 해가 바뀐 직후 미리 만든 HTML과 어긋나도 경고 없이 넘어가게 한다. */}
+            <p className="text-center md:text-left" suppressHydrationWarning>
+              {t('copyright', { year: String(new Date().getFullYear()) })}
+            </p>
             <div className="flex gap-4 sm:gap-6">
               <Link href="/inquiry" className="hover:text-white transition-colors min-h-[44px] flex items-center py-2">
                 {t('inquiry')}

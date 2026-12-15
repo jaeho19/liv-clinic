@@ -223,7 +223,7 @@
   },
   "mediaNews": {
     "label": "Media & News",
-    "title": "언론과 소식을 통해 전하는 리브의 진료 철학",
+    "title": "언론과 소식을 통해 전하는 리브성형외과의 진료 철학",
     "description": "리브성형외과는 자연스러운 안티에이징, 정밀 리프팅, 재생 중심의 진료 철학을 바탕으로 방송, 전문 매체 인터뷰, 학술 활동, 글로벌 프로그램, LIV 소식을 통해 다양한 이야기를 전하고 있습니다.",
     "description2": "과장된 변화보다 개인의 얼굴 구조와 피부 상태를 고려한 절제된 시술을 지향합니다.",
     "viewAll": "미디어 전체보기",
@@ -231,7 +231,7 @@
     "page": {
       "title": "Media & News",
       "subtitle": "언론보도와 LIV 소식을 통해 전하는 리브의 진료 철학",
-      "description": "리브성형외과의 방송 출연, 전문 매체 인터뷰, 학술 활동, 글로벌 인증, 병원 소식을 한곳에서 확인하실 수 있습니다. 리브는 자연스러운 안티에이징과 정밀한 맞춤 진료를 바탕으로, 국내외 다양한 채널을 통해 진료 철학과 전문 활동을 전하고 있습니다."
+      "description": "리브성형외과의 방송 출연, 전문 매체 인터뷰, 학술 활동, 글로벌 인증, 병원 소식을 한곳에서 확인하실 수 있습니다. 리브성형외과는 자연스러운 안티에이징과 정밀한 맞춤 진료를 바탕으로, 국내외 다양한 채널을 통해 진료 철학과 전문 활동을 전하고 있습니다."
     },
     "filters": {
       "all": "전체",
@@ -404,7 +404,7 @@
     },
     "sideText": {
       "left": "Premium Anti-Aging Clinic",
-      "right": "Since 2024 Seoul Sinsa"
+      "right": "Since 2025 Seoul Sinsa"
     }
   },
   "sections": {
@@ -505,7 +505,7 @@
     },
     "signature": {
       "title": "Signature Programs",
-      "subtitle": "리브만의 시그니처 프로그램",
+      "subtitle": "리브성형외과의 시그니처 프로그램",
       "programs": {
         "lifting": {
           "title": "리프팅",
@@ -544,7 +544,7 @@
     },
     "values": {
       "title": "Core Values",
-      "subtitle": "리브의 4대 핵심 가치",
+      "subtitle": "리브성형외과의 4대 핵심 가치",
       "natural": {
         "title": "Natural Beauty",
         "subtitle": "자연스러운 아름다움",
@@ -568,7 +568,7 @@
     },
     "doctor": {
       "title": "Medical Staff",
-      "subtitle": "리브 의료진",
+      "subtitle": "리브성형외과 의료진",
       "name": "김수영",
       "nameEn": "Dr. Sooyoung Kim",
       "directorTitle": "리브성형외과 대표원장",
@@ -607,14 +607,14 @@
       "viewStaff": "의료진 상세보기",
       "youtube": {
         "title": "LIV TV",
-        "subtitle": "리브 원장의 시술 이야기",
+        "subtitle": "리브성형외과 원장의 시술 이야기",
         "subscribe": "리브 유튜브 채널 구독하기",
         "description": "시술 정보, 원장 인터뷰, Before & After 영상을 확인하세요"
       },
       "ui": {
         "playVideo": "영상 재생"
       },
-      "featuredVideoTitle": "리브 원장이 직접 설명하는 안티에이징 시술"
+      "featuredVideoTitle": "리브성형외과 원장이 직접 설명하는 안티에이징 시술"
     },
     "doctors": {
       "kim": {
@@ -725,7 +725,7 @@
     "saturday": "토요일",
     "sunday": "매주 일요일 및 공휴일 휴진",
     "address": "찾아오시는 길",
-    "copyright": "© 2025 리브성형외과. All rights reserved.",
+    "copyright": "© {year} 리브성형외과. All rights reserved.",
     "quickLinks": "바로가기",
     "followUs": "팔로우하기",
     "slogan": "자연스럽고 생기 넘치는 모습을 찾는 여정",
@@ -1094,7 +1094,7 @@
           "livDifference": {
             "sectionLabel": "LIV Clinic",
             "labelEn": "LIV Difference",
-            "title": "리브만의 울쎄라피 프라임",
+            "title": "리브성형외과의 울쎄라피 프라임",
             "cards": {
               "genuine": {
                 "title": "정품 인증 클리닉",
@@ -1357,7 +1357,7 @@
           },
           "livDifference": {
             "sectionLabel": "LIV Difference",
-            "title": "리브만의 써마지",
+            "title": "리브성형외과의 써마지",
             "cards": {
               "genuine": {
                 "title": "정품 인증 클리닉",
@@ -1574,7 +1574,7 @@
           },
           "livDifference": {
             "sectionLabel": "LIV Difference",
-            "title": "리브만의 온다",
+            "title": "리브성형외과의 온다",
             "cards": {
               "specialist": {
                 "title": "전문의 직접 시술",
@@ -1869,7 +1869,7 @@
           },
           "livDifference": {
             "sectionLabel": "LIV Difference",
-            "title": "리브만의 덴서티",
+            "title": "리브성형외과의 덴서티",
             "cards": {
               "custom": {
                 "title": "맞춤형 에너지 설정",
@@ -2455,7 +2455,7 @@
           },
           "trainingSection": {
             "title": "글로벌 인증 트레이닝",
-            "description": "리브 김수영 원장은 조지아 APTOS 본사에서 Professional Course를 수료하고 직접 시술에 참여하여 최신 기술을 습득했습니다.",
+            "description": "리브성형외과 김수영 원장은 조지아 APTOS 본사에서 Professional Course를 수료하고 직접 시술에 참여하여 최신 기술을 습득했습니다.",
             "certificateTitle": "APTOS Professional Course Certificate",
             "certificateName": "Kim Sooyoung · KR0062025",
             "certificateIssuer": "Certified by G. Sulamanidze MD-PhD, M. Sulamanidze MD-PhD, C. Sulamanidze MD"
@@ -3384,7 +3384,7 @@
           },
           "differentiatorSection": {
             "badge": "Why LIV",
-            "title": "리브 피부관리의 차별점",
+            "title": "리브성형외과 피부관리의 차별점",
             "subtitle": "단순한 피부 관리가 아닌, 의료 수준의 프리미엄 케어",
             "items": [
               {
@@ -3801,11 +3801,11 @@
             "hair-removal": "프리미엄 제모"
           },
           "hero": {
-            "subtitle": "난치성 기미도 리브의 3단계 시스템으로",
+            "subtitle": "난치성 기미도 리브성형외과의 3단계 시스템으로",
             "description": "피코세컨드 레이저부터 저자극 토닝까지, 4가지 프리미엄 장비로 완성하는 맞춤 색소 치료"
           },
           "threeStageSystem": {
-            "title": "리브의 3단계 색소 치료 시스템",
+            "title": "리브성형외과의 3단계 색소 치료 시스템",
             "subtitle": "경증부터 난치성 기미까지, 단계별 맞춤 치료로 효과적인 색소 개선",
             "stages": [
               {
@@ -3907,7 +3907,7 @@
           "faq": [
             {
               "q": "기미는 완치가 가능한가요?",
-              "a": "기미는 완치보다는 \"관리\"의 개념으로 접근해야 합니다. 집중 치료로 크게 개선한 후, 정기적인 유지 관리와 자외선 차단으로 재발을 최소화합니다. 리브의 3단계 시스템은 치료와 유지 관리를 모두 포함합니다."
+              "a": "기미는 완치보다는 \"관리\"의 개념으로 접근해야 합니다. 집중 치료로 크게 개선한 후, 정기적인 유지 관리와 자외선 차단으로 재발을 최소화합니다. 리브성형외과의 3단계 시스템은 치료와 유지 관리를 모두 포함합니다."
             },
             {
               "q": "피코 레이저와 토닝 중 뭐가 좋나요?",
@@ -3915,7 +3915,7 @@
             },
             {
               "q": "레이저 후 색소가 더 진해지기도 하나요?",
-              "a": "일시적 색소 침착(PIH)이 발생할 수 있습니다. 이는 2-4주 내 자연스럽게 개선되며, 자외선 차단을 철저히 하면 예방할 수 있습니다. 리브에서는 시술 후 관리 안내를 철저히 해드립니다."
+              "a": "일시적 색소 침착(PIH)이 발생할 수 있습니다. 이는 2-4주 내 자연스럽게 개선되며, 자외선 차단을 철저히 하면 예방할 수 있습니다. 리브성형외과에서는 시술 후 관리 안내를 철저히 해드립니다."
             },
             {
               "q": "임신 중에도 색소 레이저가 가능한가요?",
@@ -5018,7 +5018,7 @@
     },
     "whyChoose": {
       "subtitle": "Why LIV Lifting?",
-      "title": "리브 리프팅을 선택해야 하는 이유",
+      "title": "리브성형외과 리프팅을 선택해야 하는 이유",
       "certification": {
         "title": "정품 인증",
         "description1": "울쎄라피 프라임, 써마지 공식 인증 병원으로",
@@ -5383,7 +5383,7 @@
   "aboutPage": {
     "hero": {
       "subtitle": "About LIV",
-      "title": "리브 브랜드",
+      "title": "리브성형외과 브랜드",
       "description1": "자연스러움을 추구하는 프리미엄 안티에이징 클리닉,",
       "description2": "리브성형외과를 소개합니다."
     },
@@ -5399,7 +5399,7 @@
     "brandMessage": {
       "title": "Beyond Gravity",
       "description1": "중력을 넘어선 아름다움,",
-      "description2": "리브만의 Anti-Gravity 솔루션으로",
+      "description2": "리브성형외과의 Anti-Gravity 솔루션으로",
       "description3": "자연스러운 리프팅을 경험하세요."
     },
     "coreValues": {
@@ -5684,7 +5684,7 @@
   "firstVisit": {
     "eyebrow": "First Visit",
     "title": "첫방문 1회 체험가",
-    "subtitle": "리브를 처음 방문하시는 분께 드리는 1회 체험 혜택",
+    "subtitle": "리브성형외과를 처음 방문하시는 분께 드리는 1회 체험 혜택",
     "trialOnceNote": "첫방문 1회만 적용됩니다",
     "trialBadge": "체험가",
     "unit": "원",
@@ -6027,7 +6027,7 @@
   "beforeAfter": {
     "ui": {
       "title": "실제 시술 사례",
-      "description": "리브에서 경험한 고객님들의 실제 변화를 확인하세요",
+      "description": "리브성형외과에서 경험한 고객님들의 실제 변화를 확인하세요",
       "consent": "* 모든 사례는 환자분의 동의 하에 게시되었습니다.",
       "viewMore": "더 많은 사례 보기"
     }

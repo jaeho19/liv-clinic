@@ -404,7 +404,7 @@
     },
     "sideText": {
       "left": "Phòng khám chống lão hóa cao cấp",
-      "right": "Từ năm 2024 Seoul Sinsa"
+      "right": "Từ năm 2025 Seoul Sinsa"
     }
   },
   "sections": {
@@ -723,7 +723,7 @@
     "saturday": "Thứ bảy",
     "sunday": "Đóng cửa vào Chủ nhật",
     "address": "Địa chỉ",
-    "copyright": "© 2025 Bệnh viện thẩm mỹ LIV. Mọi quyền được bảo lưu.",
+    "copyright": "© {year} Bệnh viện thẩm mỹ LIV. Mọi quyền được bảo lưu.",
     "quickLinks": "Liên kết nhanh",
     "followUs": "Theo dõi chúng tôi",
     "slogan": "Hành trình tìm lại con người rạng ngời, tự nhiên của bạn",

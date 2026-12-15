@@ -1,0 +1,112 @@
+[
+  {
+    "file": "ko.json",
+    "find": "Since 2024 Seoul Sinsa",
+    "replace": "Since 2025 Seoul Sinsa"
+  },
+  {
+    "file": "ko.json",
+    "find": "\"copyright\": \"© 2025",
+    "replace": "\"copyright\": \"© {year}"
+  },
+  {
+    "file": "en.json",
+    "find": "Since 2024 Seoul Sinsa",
+    "replace": "Since 2025 Seoul Sinsa"
+  },
+  {
+    "file": "en.json",
+    "find": "\"copyright\": \"© 2025",
+    "replace": "\"copyright\": \"© {year}"
+  },
+  {
+    "file": "ja.json",
+    "find": "Since 2024 Seoul Sinsa",
+    "replace": "Since 2025 Seoul Sinsa"
+  },
+  {
+    "file": "ja.json",
+    "find": "\"copyright\": \"© 2025",
+    "replace": "\"copyright\": \"© {year}"
+  },
+  {
+    "file": "zh.json",
+    "find": "Since 2024 Seoul Sinsa",
+    "replace": "Since 2025 Seoul Sinsa"
+  },
+  {
+    "file": "zh.json",
+    "find": "\"copyright\": \"© 2025",
+    "replace": "\"copyright\": \"© {year}"
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "Since 2024 Seoul Sinsa",
+    "replace": "Since 2025 Seoul Sinsa"
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"copyright\": \"© 2025",
+    "replace": "\"copyright\": \"© {year}"
+  },
+  {
+    "file": "fr.json",
+    "find": "Depuis 2024, Séoul Sinsa",
+    "replace": "Depuis 2025, Séoul Sinsa"
+  },
+  {
+    "file": "fr.json",
+    "find": "\"copyright\": \"© 2025",
+    "replace": "\"copyright\": \"© {year}"
+  },
+  {
+    "file": "ru.json",
+    "find": "С 2024 г. Сеул Синса.",
+    "replace": "С 2025 г. Сеул Синса."
+  },
+  {
+    "file": "ru.json",
+    "find": "\"copyright\": \"© 2025",
+    "replace": "\"copyright\": \"© {year}"
+  },
+  {
+    "file": "vi.json",
+    "find": "Từ năm 2024 Seoul Sinsa",
+    "replace": "Từ năm 2025 Seoul Sinsa"
+  },
+  {
+    "file": "vi.json",
+    "find": "\"copyright\": \"© 2025",
+    "replace": "\"copyright\": \"© {year}"
+  },
+  {
+    "file": "th.json",
+    "find": "ตั้งแต่ปี 2024 โซล ซินซา",
+    "replace": "ตั้งแต่ปี 2025 โซล ซินซา"
+  },
+  {
+    "file": "th.json",
+    "find": "\"copyright\": \"© 2025",
+    "replace": "\"copyright\": \"© {year}"
+  },
+  {
+    "file": "mn.json",
+    "find": "2024 оноос Сөүл Шинса",
+    "replace": "2025 оноос Сөүл Шинса"
+  },
+  {
+    "file": "mn.json",
+    "find": "\"copyright\": \"© 2025",
+    "replace": "\"copyright\": \"© {year}"
+  },
+  {
+    "file": "ar.json",
+    "find": "منذ 2024، سيول سينسا",
+    "replace": "منذ 2025، سيول سينسا"
+  },
+  {
+    "file": "ar.json",
+    "find": "\"copyright\": \"© 2025",
+    "replace": "\"copyright\": \"© {year}"
+  }
+]

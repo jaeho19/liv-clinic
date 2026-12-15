@@ -183,3 +183,13 @@ describe('generateWebPageSchema never doubles the locale (GSC /ko/ko/media, /mn/
     expect(stripLocalePrefix('/media', 'ko')).toBe('/media');
   });
 });
+
+describe('병원 구조화 데이터 — 개원 연도와 이름', () => {
+  it('foundingDate 는 2025', () => {
+    expect((generateLocalBusinessSchema('ko') as { foundingDate?: string }).foundingDate).toBe('2025');
+  });
+  it('다른 이름에 다른 병원 이름이 없다', () => {
+    const alt = generateLocalBusinessSchema('ko').alternateName as string[];
+    expect(alt.some((a) => /리브\s?의원|리브\s?클리닉|LIV Clinic/.test(a))).toBe(false);
+  });
+});

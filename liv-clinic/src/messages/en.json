@@ -5,7 +5,7 @@
       "badge": "International Patients Welcome",
       "langLine": "English · 日本語 · 中文",
       "title": "For International Patients",
-      "subtitle": "LIV Clinic is a non-surgical anti-aging clinic in Gangnam, Seoul, one minute from Sinsa Station, next to Garosu-gil. Consultations are available in English, Japanese, and Chinese, with free interpretation arranged on request.",
+      "subtitle": "LIV Plastic Surgery is a non-surgical anti-aging clinic in Gangnam, Seoul, one minute from Sinsa Station, next to Garosu-gil. Consultations are available in English, Japanese, and Chinese, with free interpretation arranged on request.",
       "ctaChat": "Start live chat",
       "ctaContact": "Book a consultation"
     },
@@ -404,7 +404,7 @@
     },
     "sideText": {
       "left": "Premium Anti-Aging Clinic",
-      "right": "Since 2024 Seoul Sinsa"
+      "right": "Since 2025 Seoul Sinsa"
     }
   },
   "sections": {
@@ -723,7 +723,7 @@
     "saturday": "Saturday",
     "sunday": "Closed on Sunday",
     "address": "Address",
-    "copyright": "© 2025 LIV Plastic Surgery. All rights reserved.",
+    "copyright": "© {year} LIV Plastic Surgery. All rights reserved.",
     "quickLinks": "Quick Links",
     "followUs": "Follow Us",
     "slogan": "A journey to rediscover your natural, radiant self",
@@ -1090,7 +1090,7 @@
             }
           },
           "livDifference": {
-            "sectionLabel": "LIV Clinic",
+            "sectionLabel": "LIV Plastic Surgery",
             "labelEn": "LIV Difference",
             "title": "Ultherapy Prime at LIV",
             "cards": {
@@ -3859,7 +3859,7 @@
           },
           "equipment": {
             "title": "Recommended Pigmentation Treatment Devices",
-            "subtitle": "Optimal pigmentation treatment with 4 premium lasers at LIV Clinic",
+            "subtitle": "Optimal pigmentation treatment with 4 premium lasers at LIV Plastic Surgery",
             "featured": "FEATURED"
           },
           "protocol": {
@@ -5391,7 +5391,7 @@
       "description1": "LIV Plastic Surgery pursues natural, understated beauty under the philosophy of \"Slow Aging, Natural Beauty.\"",
       "description2": "Rather than dramatic changes, we help you maintain your beauty over time through natural, gradual improvements.",
       "description3": "We provide personalized solutions based on premium authentic equipment and extensive clinical experience.",
-      "imageAlt": "LIV Clinic Lobby"
+      "imageAlt": "LIV Plastic Surgery Lobby"
     },
     "brandMessage": {
       "title": "Beyond Gravity",
@@ -6110,7 +6110,7 @@
       ]
     },
     "international": {
-      "title": "For International Patients | English·日本語·中文 | LIV Clinic Seoul",
+      "title": "For International Patients | English·日本語·中文 | LIV Plastic Surgery Seoul",
       "description": "Non-surgical anti-aging clinic in Gangnam, Seoul, one minute from Sinsa Station. Board-certified plastic surgeon, official Ultherapy Prime & Thermage FLX partner, same prices as local patients, and consultations in English, Japanese, and Chinese with free interpretation.",
       "keywords": [
         "plastic surgery Seoul English",
@@ -6122,19 +6122,19 @@
       ]
     },
     "privacy": {
-      "title": "Privacy Policy | LIV Clinic",
+      "title": "Privacy Policy | LIV Plastic Surgery",
       "description": "How LIV Plastic Surgery collects, uses, retains, and protects personal information, and your rights under Korea's Personal Information Protection Act.",
       "keywords": [
-        "LIV Clinic privacy policy",
+        "LIV Plastic Surgery privacy policy",
         "personal information",
         "PIPA"
       ]
     },
     "about": {
-      "title": "About LIV Clinic | Anti-Aging Skin Clinic in Gangnam, Seoul",
-      "description": "LIV Clinic is a premium non-surgical anti-aging skin clinic in Gangnam, Seoul, one minute from Sinsa Station, next to Garosu-gil. Board-certified plastic surgeon, authentic devices, English consultation available.",
+      "title": "About LIV Plastic Surgery | Anti-Aging Skin Clinic in Gangnam, Seoul",
+      "description": "LIV Plastic Surgery is a premium non-surgical anti-aging skin clinic in Gangnam, Seoul, one minute from Sinsa Station, next to Garosu-gil. Board-certified plastic surgeon, authentic devices, English consultation available.",
       "keywords": [
-        "LIV Clinic Seoul",
+        "LIV Plastic Surgery Seoul",
         "Gangnam skin clinic",
         "anti-aging clinic Korea",
         "Seoul plastic surgery",
@@ -6144,8 +6144,8 @@
       ]
     },
     "equipment": {
-      "title": "Our Devices | Authentic Ultherapy & Thermage FLX | LIV Clinic",
-      "description": "LIV Clinic in Gangnam, Seoul operates authentic, manufacturer-certified devices including Ultherapy Prime, Thermage FLX and Pico laser, using genuine cartridges and tips.",
+      "title": "Our Devices | Authentic Ultherapy & Thermage FLX | LIV Plastic Surgery",
+      "description": "LIV Plastic Surgery in Gangnam, Seoul operates authentic, manufacturer-certified devices including Ultherapy Prime, Thermage FLX and Pico laser, using genuine cartridges and tips.",
       "keywords": [
         "Ultherapy Prime Seoul",
         "Thermage FLX Korea",
@@ -6156,20 +6156,20 @@
       ]
     },
     "location": {
-      "title": "Directions | 1 min from Sinsa Station, next to Garosu-gil, Gangnam | LIV Clinic",
-      "description": "Find LIV Clinic at Jaeun Building 4F, 80 Naruteo-ro, Seocho-gu, Seoul — one minute from Sinsa Station Exit 4, next to Garosu-gil (Sinsa-dong's tree-lined street). See parking and public transit directions.",
+      "title": "Directions | 1 min from Sinsa Station, next to Garosu-gil, Gangnam | LIV Plastic Surgery",
+      "description": "Find LIV Plastic Surgery at Jaeun Building 4F, 80 Naruteo-ro, Seocho-gu, Seoul — one minute from Sinsa Station Exit 4, next to Garosu-gil (Sinsa-dong's tree-lined street). See parking and public transit directions.",
       "keywords": [
-        "LIV Clinic location",
+        "LIV Plastic Surgery location",
         "Sinsa Station clinic",
         "Gangnam clinic directions",
         "Seoul skin clinic map",
-        "how to get to LIV Clinic",
+        "how to get to LIV Plastic Surgery",
         "Seocho-gu clinic"
       ]
     },
     "antiaging": {
-      "title": "Anti-Aging | Botox, Filler & Skin Booster | LIV Clinic Seoul",
-      "description": "Botox, filler, skin boosters and medical skincare at LIV Clinic in Gangnam, Seoul. Personalized anti-aging plans with authentic products and board-certified care.",
+      "title": "Anti-Aging | Botox, Filler & Skin Booster | LIV Plastic Surgery Seoul",
+      "description": "Botox, filler, skin boosters and medical skincare at LIV Plastic Surgery in Gangnam, Seoul. Personalized anti-aging plans with authentic products and board-certified care.",
       "keywords": [
         "anti-aging Seoul",
         "Botox Korea",
@@ -6181,8 +6181,8 @@
       ]
     },
     "laser": {
-      "title": "Laser Center | Pigmentation, Redness & Hair Removal | LIV Clinic",
-      "description": "Pico laser and Clarity treatments for melasma, pigmentation, redness, pores and hair removal at LIV Clinic's laser center in Gangnam, Seoul.",
+      "title": "Laser Center | Pigmentation, Redness & Hair Removal | LIV Plastic Surgery",
+      "description": "Pico laser and Clarity treatments for melasma, pigmentation, redness, pores and hair removal at LIV Plastic Surgery's laser center in Gangnam, Seoul.",
       "keywords": [
         "laser clinic Seoul",
         "Pico laser Korea",
@@ -6193,8 +6193,8 @@
       ]
     },
     "lifting": {
-      "title": "Lifting | Ultherapy, Thermage & Thread Lift | LIV Clinic",
-      "description": "Non-surgical lifting at LIV Clinic in Gangnam, Seoul — Ultherapy Prime, Thermage FLX, thread lift and Shurink. Authentic, certified devices for sagging and elasticity.",
+      "title": "Lifting | Ultherapy, Thermage & Thread Lift | LIV Plastic Surgery",
+      "description": "Non-surgical lifting at LIV Plastic Surgery in Gangnam, Seoul — Ultherapy Prime, Thermage FLX, thread lift and Shurink. Authentic, certified devices for sagging and elasticity.",
       "keywords": [
         "lifting clinic Seoul",
         "Ultherapy Korea",
@@ -6206,8 +6206,8 @@
       ]
     },
     "signature": {
-      "title": "Signature Program | Bespoke Anti-Aging Plan | LIV Clinic",
-      "description": "The LIV Clinic Signature Program combines lifting, anti-aging and laser into a bespoke total solution tailored to your skin, in Gangnam, Seoul near Sinsa Station.",
+      "title": "Signature Program | Bespoke Anti-Aging Plan | LIV Plastic Surgery",
+      "description": "The LIV Plastic Surgery Signature Program combines lifting, anti-aging and laser into a bespoke total solution tailored to your skin, in Gangnam, Seoul near Sinsa Station.",
       "keywords": [
         "LIV signature program",
         "bespoke anti-aging Seoul",
@@ -6218,10 +6218,10 @@
       ]
     },
     "wechat": {
-      "title": "WeChat Consultation | LIV Clinic Gangnam, Seoul",
-      "description": "Connect with LIV Clinic in Gangnam, Seoul via WeChat for consultations and bookings on Ultherapy, Thermage, skin boosters and more. Chinese consultation available.",
+      "title": "WeChat Consultation | LIV Plastic Surgery Gangnam, Seoul",
+      "description": "Connect with LIV Plastic Surgery in Gangnam, Seoul via WeChat for consultations and bookings on Ultherapy, Thermage, skin boosters and more. Chinese consultation available.",
       "keywords": [
-        "LIV Clinic WeChat",
+        "LIV Plastic Surgery WeChat",
         "Seoul clinic WeChat",
         "Gangnam aesthetic WeChat",
         "Korea beauty booking",
@@ -6229,22 +6229,22 @@
       ]
     },
     "beforeAfter": {
-      "title": "Before & After | Lifting & Anti-Aging Results | LIV Clinic",
-      "description": "Real before-and-after photos of lifting, anti-aging and laser treatments at LIV Clinic in Gangnam, Seoul. Results may vary from person to person.",
+      "title": "Before & After | Lifting & Anti-Aging Results | LIV Plastic Surgery",
+      "description": "Real before-and-after photos of lifting, anti-aging and laser treatments at LIV Plastic Surgery in Gangnam, Seoul. Results may vary from person to person.",
       "keywords": [
         "before after Ultherapy",
         "Thermage before after",
         "lifting results Korea",
-        "LIV Clinic results",
+        "LIV Plastic Surgery results",
         "anti-aging before after Seoul",
         "Gangnam clinic"
       ]
     },
     "contact": {
-      "title": "Contact & Booking | LIV Clinic Gangnam, Seoul",
-      "description": "Book a consultation at LIV Clinic in Gangnam, Seoul. Ask about lifting, anti-aging and laser treatments — English consultation available, 1 min from Sinsa Station.",
+      "title": "Contact & Booking | LIV Plastic Surgery Gangnam, Seoul",
+      "description": "Book a consultation at LIV Plastic Surgery in Gangnam, Seoul. Ask about lifting, anti-aging and laser treatments — English consultation available, 1 min from Sinsa Station.",
       "keywords": [
-        "LIV Clinic booking",
+        "LIV Plastic Surgery booking",
         "Seoul clinic consultation",
         "Gangnam skin clinic appointment",
         "English consultation Seoul",
@@ -6253,10 +6253,10 @@
       ]
     },
     "gallery": {
-      "title": "Gallery | Clinic Interior & Treatment Rooms | LIV Clinic",
-      "description": "Explore the interior, treatment rooms and premium space of LIV Clinic, a non-surgical anti-aging clinic in Gangnam, Seoul, one minute from Sinsa Station.",
+      "title": "Gallery | Clinic Interior & Treatment Rooms | LIV Plastic Surgery",
+      "description": "Explore the interior, treatment rooms and premium space of LIV Plastic Surgery, a non-surgical anti-aging clinic in Gangnam, Seoul, one minute from Sinsa Station.",
       "keywords": [
-        "LIV Clinic gallery",
+        "LIV Plastic Surgery gallery",
         "clinic interior Seoul",
         "Gangnam skin clinic",
         "treatment rooms",
@@ -6265,10 +6265,10 @@
       ]
     },
     "inquiry": {
-      "title": "Inquiry | Ask LIV Clinic, Gangnam Seoul",
-      "description": "Have a question for LIV Clinic in Gangnam, Seoul? Ask about treatments, booking or directions and our team will respond one-to-one. English inquiries welcome.",
+      "title": "Inquiry | Ask LIV Plastic Surgery, Gangnam Seoul",
+      "description": "Have a question for LIV Plastic Surgery in Gangnam, Seoul? Ask about treatments, booking or directions and our team will respond one-to-one. English inquiries welcome.",
       "keywords": [
-        "LIV Clinic inquiry",
+        "LIV Plastic Surgery inquiry",
         "ask Seoul clinic",
         "Gangnam clinic question",
         "treatment inquiry Korea",
@@ -6277,10 +6277,10 @@
       ]
     },
     "staff": {
-      "title": "Medical Team | Board-Certified Plastic Surgeon | LIV Clinic",
-      "description": "Meet Dr. Sooyoung Kim, medical director of LIV Clinic. Explore her specialties, education, experience, publications and academic activities.",
+      "title": "Medical Team | Board-Certified Plastic Surgeon | LIV Plastic Surgery",
+      "description": "Meet Dr. Sooyoung Kim, medical director of LIV Plastic Surgery. Explore her specialties, education, experience, publications and academic activities.",
       "keywords": [
-        "LIV Clinic doctor",
+        "LIV Plastic Surgery doctor",
         "board-certified plastic surgeon Seoul",
         "Gangnam plastic surgeon",
         "Ultherapy specialist Korea",
@@ -6289,8 +6289,8 @@
       ]
     },
     "botox": {
-      "title": "Botox in Gangnam, Seoul | Wrinkles & Jaw | LIV Clinic",
-      "description": "Botox at LIV Clinic in Gangnam, Seoul — forehead, glabella and eye wrinkles plus jaw and trapezius slimming with authentic botulinum toxin. English consultation available.",
+      "title": "Botox in Gangnam, Seoul | Wrinkles & Jaw | LIV Plastic Surgery",
+      "description": "Botox at LIV Plastic Surgery in Gangnam, Seoul — forehead, glabella and eye wrinkles plus jaw and trapezius slimming with authentic botulinum toxin. English consultation available.",
       "keywords": [
         "Botox Seoul",
         "Botox Korea",
@@ -6302,8 +6302,8 @@
       ]
     },
     "filler": {
-      "title": "Filler in Gangnam, Seoul | Volume & Contour | LIV Clinic",
-      "description": "Dermal filler at LIV Clinic in Gangnam, Seoul — authentic hyaluronic acid filler for volume, nose and chin contour, and nasolabial folds. English consultation available.",
+      "title": "Filler in Gangnam, Seoul | Volume & Contour | LIV Plastic Surgery",
+      "description": "Dermal filler at LIV Plastic Surgery in Gangnam, Seoul — authentic hyaluronic acid filler for volume, nose and chin contour, and nasolabial folds. English consultation available.",
       "keywords": [
         "filler Seoul",
         "dermal filler Korea",
@@ -6315,8 +6315,8 @@
       ]
     },
     "skinbooster": {
-      "title": "Skin Booster in Seoul | Rejuran & Juvelook | LIV Clinic",
-      "description": "Skin boosters at LIV Clinic in Gangnam, Seoul — Rejuran, Juvelook and water glow injections to hydrate and firm skin from within. English consultation available.",
+      "title": "Skin Booster in Seoul | Rejuran & Juvelook | LIV Plastic Surgery",
+      "description": "Skin boosters at LIV Plastic Surgery in Gangnam, Seoul — Rejuran, Juvelook and water glow injections to hydrate and firm skin from within. English consultation available.",
       "keywords": [
         "skin booster Korea",
         "Rejuran Korea",
@@ -6328,8 +6328,8 @@
       ]
     },
     "skincare": {
-      "title": "Medical Skincare in Seoul | Aqua & Glow | LIV Clinic",
-      "description": "Medical skincare at LIV Clinic in Gangnam, Seoul — expert esthetician care to refine texture, tone and hydration. Premium programs near Sinsa Station.",
+      "title": "Medical Skincare in Seoul | Aqua & Glow | LIV Plastic Surgery",
+      "description": "Medical skincare at LIV Plastic Surgery in Gangnam, Seoul — expert esthetician care to refine texture, tone and hydration. Premium programs near Sinsa Station.",
       "keywords": [
         "medical skincare Seoul",
         "skin care Gangnam",
@@ -6341,34 +6341,34 @@
       ]
     },
     "hilowave": {
-      "title": "HILO WAVE | Density, Elasticity & Lifting | LIV Clinic Seoul",
-      "description": "HILO WAVE is LIV Clinic's anti-aging program that addresses skin density, elasticity and lifting together, for natural resilience from deep within. Gangnam, Seoul.",
+      "title": "HILO WAVE | Density, Elasticity & Lifting | LIV Plastic Surgery Seoul",
+      "description": "HILO WAVE is LIV Plastic Surgery's anti-aging program that addresses skin density, elasticity and lifting together, for natural resilience from deep within. Gangnam, Seoul.",
       "keywords": [
         "HILO WAVE Korea",
         "skin density treatment Seoul",
         "elasticity treatment Korea",
         "lifting program Gangnam",
         "anti-aging Seoul",
-        "LIV Clinic",
+        "LIV Plastic Surgery",
         "Sinsa Station clinic"
       ]
     },
     "hilowaveV2": {
-      "title": "HILO WAVE v2 | Dual-HA Density & Lifting | LIV Clinic Seoul",
-      "description": "HILO WAVE v2 uses high- and low-molecular Dual-HA to build skin density, elasticity and lifting — LIV Clinic's anti-aging program in Gangnam, Seoul.",
+      "title": "HILO WAVE v2 | Dual-HA Density & Lifting | LIV Plastic Surgery Seoul",
+      "description": "HILO WAVE v2 uses high- and low-molecular Dual-HA to build skin density, elasticity and lifting — LIV Plastic Surgery's anti-aging program in Gangnam, Seoul.",
       "keywords": [
         "HILO WAVE v2",
         "Dual-HA treatment Korea",
         "skin density Seoul",
         "elasticity treatment Korea",
         "anti-aging Gangnam",
-        "LIV Clinic",
+        "LIV Plastic Surgery",
         "Sinsa Station clinic"
       ]
     },
     "laserHairRemoval": {
-      "title": "Laser Hair Removal in Seoul | Alexandrite | LIV Clinic",
-      "description": "Laser hair removal at LIV Clinic in Gangnam, Seoul with the 755nm Alexandrite gold standard and cryogen cooling for safe, even, long-lasting results.",
+      "title": "Laser Hair Removal in Seoul | Alexandrite | LIV Plastic Surgery",
+      "description": "Laser hair removal at LIV Plastic Surgery in Gangnam, Seoul with the 755nm Alexandrite gold standard and cryogen cooling for safe, even, long-lasting results.",
       "keywords": [
         "laser hair removal Seoul",
         "Alexandrite laser Korea",
@@ -6380,8 +6380,8 @@
       ]
     },
     "laserPigmentation": {
-      "title": "Pigmentation & Melasma Laser in Seoul | LIV Clinic",
-      "description": "Pigmentation treatment at LIV Clinic in Gangnam, Seoul — picosecond dual-wavelength (755/1064nm) laser targeting melasma, spots and freckles with minimal downtime.",
+      "title": "Pigmentation & Melasma Laser in Seoul | LIV Plastic Surgery",
+      "description": "Pigmentation treatment at LIV Plastic Surgery in Gangnam, Seoul — picosecond dual-wavelength (755/1064nm) laser targeting melasma, spots and freckles with minimal downtime.",
       "keywords": [
         "melasma treatment Korea",
         "pigmentation laser Seoul",
@@ -6394,8 +6394,8 @@
       ]
     },
     "laserSkintone": {
-      "title": "Skin Texture & Tone Laser in Seoul | LIV Clinic",
-      "description": "Skin texture treatment at LIV Clinic in Gangnam, Seoul — laser toning and brightening synergy to refine pores, scars, texture and tone with little to no downtime.",
+      "title": "Skin Texture & Tone Laser in Seoul | LIV Plastic Surgery",
+      "description": "Skin texture treatment at LIV Plastic Surgery in Gangnam, Seoul — laser toning and brightening synergy to refine pores, scars, texture and tone with little to no downtime.",
       "keywords": [
         "laser toning Seoul",
         "skin texture treatment Korea",
@@ -6407,8 +6407,8 @@
       ]
     },
     "laserVascular": {
-      "title": "Vascular & Redness Treatment in Seoul | Laser | LIV Clinic",
-      "description": "Vascular treatment at LIV Clinic in Gangnam, Seoul — selectively treating dilated vessels, facial redness, spider veins and acne redness for an even skin tone. 1 min from Sinsa Station.",
+      "title": "Vascular & Redness Treatment in Seoul | Laser | LIV Plastic Surgery",
+      "description": "Vascular treatment at LIV Plastic Surgery in Gangnam, Seoul — selectively treating dilated vessels, facial redness, spider veins and acne redness for an even skin tone. 1 min from Sinsa Station.",
       "keywords": [
         "redness treatment Seoul",
         "vascular laser Korea",
@@ -6420,8 +6420,8 @@
       ]
     },
     "aptos": {
-      "title": "APTOS Thread Lift in Seoul | Bio Lifting | LIV Clinic",
-      "description": "APTOS bio thread lifting at LIV Clinic in Gangnam, Seoul — globally certified threads for immediate lifting and collagen regeneration with natural contour.",
+      "title": "APTOS Thread Lift in Seoul | Bio Lifting | LIV Plastic Surgery",
+      "description": "APTOS bio thread lifting at LIV Plastic Surgery in Gangnam, Seoul — globally certified threads for immediate lifting and collagen regeneration with natural contour.",
       "keywords": [
         "APTOS thread lift Korea",
         "thread lift Seoul",
@@ -6433,8 +6433,8 @@
       ]
     },
     "density": {
-      "title": "Density RF Lifting in Seoul | Skin Tightening | LIV Clinic",
-      "description": "Density RF lifting at LIV Clinic in Gangnam, Seoul — radiofrequency energy stimulates the dermis for firmer, tighter skin and natural lifting.",
+      "title": "Density RF Lifting in Seoul | Skin Tightening | LIV Plastic Surgery",
+      "description": "Density RF lifting at LIV Plastic Surgery in Gangnam, Seoul — radiofrequency energy stimulates the dermis for firmer, tighter skin and natural lifting.",
       "keywords": [
         "Density RF lifting Korea",
         "RF lifting Seoul",
@@ -6446,8 +6446,8 @@
       ]
     },
     "onda": {
-      "title": "ONDA Microwave Contouring in Seoul | Face & Body | LIV Clinic",
-      "description": "ONDA at LIV Clinic in Gangnam, Seoul — 2.45GHz microwave energy acts selectively on the subcutaneous fat layer for fat reduction and firmer skin. No anesthesia, no downtime. 1 min from Sinsa Station Exit 4.",
+      "title": "ONDA Microwave Contouring in Seoul | Face & Body | LIV Plastic Surgery",
+      "description": "ONDA at LIV Plastic Surgery in Gangnam, Seoul — 2.45GHz microwave energy acts selectively on the subcutaneous fat layer for fat reduction and firmer skin. No anesthesia, no downtime. 1 min from Sinsa Station Exit 4.",
       "keywords": [
         "ONDA Korea",
         "ONDA lifting Seoul",
@@ -6460,8 +6460,8 @@
       ]
     },
     "shurink": {
-      "title": "Shurink HIFU Lifting in Seoul | LIV Clinic",
-      "description": "Shurink HIFU lifting at LIV Clinic in Gangnam, Seoul — focused ultrasound reaches the SMAS layer to lift sagging skin, a non-surgical option for regular care.",
+      "title": "Shurink HIFU Lifting in Seoul | LIV Plastic Surgery",
+      "description": "Shurink HIFU lifting at LIV Plastic Surgery in Gangnam, Seoul — focused ultrasound reaches the SMAS layer to lift sagging skin, a non-surgical option for regular care.",
       "keywords": [
         "Shurink Korea",
         "HIFU lifting Seoul",
@@ -6473,8 +6473,8 @@
       ]
     },
     "thermage": {
-      "title": "Thermage FLX in Seoul | RF Skin Tightening | LIV Clinic",
-      "description": "Thermage FLX at LIV Clinic: radiofrequency technology, treatment tips, procedure steps, recovery, precautions and frequently asked questions.",
+      "title": "Thermage FLX in Seoul | RF Skin Tightening | LIV Plastic Surgery",
+      "description": "Thermage FLX at LIV Plastic Surgery: radiofrequency technology, treatment tips, procedure steps, recovery, precautions and frequently asked questions.",
       "keywords": [
         "Thermage FLX Seoul",
         "Thermage Korea",
@@ -6486,8 +6486,8 @@
       ]
     },
     "thread": {
-      "title": "Thread Lifting | Thread Types & Precautions | LIV Clinic",
-      "description": "Thread lifting at LIV Clinic: thread types, procedure steps, recovery, precautions and related medical questions and answers.",
+      "title": "Thread Lifting | Thread Types & Precautions | LIV Plastic Surgery",
+      "description": "Thread lifting at LIV Plastic Surgery: thread types, procedure steps, recovery, precautions and related medical questions and answers.",
       "keywords": [
         "thread lift Seoul",
         "PDO thread lift Korea",
@@ -6499,8 +6499,8 @@
       ]
     },
     "ulthera": {
-      "title": "Ultherapy Prime | Procedure & Precautions | LIV Clinic",
-      "description": "Ultherapy Prime at LIV Clinic: ultrasound visualization technology, treatment steps, recovery, precautions, frequently asked questions and references.",
+      "title": "Ultherapy Prime | Procedure & Precautions | LIV Plastic Surgery",
+      "description": "Ultherapy Prime at LIV Plastic Surgery: ultrasound visualization technology, treatment steps, recovery, precautions, frequently asked questions and references.",
       "keywords": [
         "Ultherapy Korea",
         "Ulthera Seoul",
@@ -6512,8 +6512,8 @@
       ]
     },
     "medical": {
-      "title": "Medical Q&A | Ultherapy, Thermage, Botox & Filler | LIV Clinic",
-      "description": "Frequently asked questions about Ultherapy, Thermage, Botox, filler and more, answered by a board-certified plastic surgeon at LIV Clinic in Gangnam, Seoul.",
+      "title": "Medical Q&A | Ultherapy, Thermage, Botox & Filler | LIV Plastic Surgery",
+      "description": "Frequently asked questions about Ultherapy, Thermage, Botox, filler and more, answered by a board-certified plastic surgeon at LIV Plastic Surgery in Gangnam, Seoul.",
       "keywords": [
         "Ultherapy FAQ Korea",
         "Thermage FAQ",

@@ -404,7 +404,7 @@
     },
     "sideText": {
       "left": "Clinique anti-âge premium",
-      "right": "Depuis 2024, Séoul Sinsa"
+      "right": "Depuis 2025, Séoul Sinsa"
     }
   },
   "sections": {
@@ -723,7 +723,7 @@
     "saturday": "Samedi",
     "sunday": "Fermé le dimanche et les jours fériés",
     "address": "Plan d'accès",
-    "copyright": "© 2025 LIV Chirurgie Esthétique. Tous droits réservés.",
+    "copyright": "© {year} LIV Chirurgie Esthétique. Tous droits réservés.",
     "quickLinks": "Liens rapides",
     "followUs": "Suivez-nous",
     "slogan": "Le voyage pour retrouver un visage naturel et radieux",
