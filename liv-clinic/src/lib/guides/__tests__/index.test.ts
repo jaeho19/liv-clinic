@@ -9,6 +9,11 @@ describe('localeSwitchPath', () => {
     expect(localeSwitchPath('/about', 'mn')).toBe('/about');
     expect(localeSwitchPath('/', 'vi')).toBe('/');
   });
+  it('한 언어에만 있는 페이지는 다른 언어로 바꿀 때 대신할 페이지로 보낸다', () => {
+    expect(localeSwitchPath('/about/facts', 'ko')).toBe('/about/facts');
+    expect(localeSwitchPath('/about/facts', 'en')).toBe('/about');
+    expect(localeSwitchPath('/about/facts', 'ja')).toBe('/about');
+  });
   it('sends locales without articles to the international page from any guide path', () => {
     expect(localeSwitchPath('/guides', 'mn')).toBe('/international');
     // 한국어는 게시된 칼럼이 생기면 허브로, 그 전에는 국제환자 페이지로

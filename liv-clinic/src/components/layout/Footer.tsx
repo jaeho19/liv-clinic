@@ -10,12 +10,16 @@ import { trackCTAClick } from '@/lib/analytics-events';
 import { isArticleLocale } from '@/lib/guides/types';
 import { publishedGuideCount, isGuidePublished } from '@/lib/guides/publicIndex';
 import { GUIDE_UI } from '@/lib/guides/ui';
+import { localeOnlyPage } from '@/lib/localeOnlyPages';
 
 /**
  * 언어 버전 링크를 낼지 — 글(/guides…)은 한국어 칼럼과 en·ja·zh·zh-TW 가이드뿐이고, 상세는 게시된 언어에만 있다.
  * 없는 페이지로 가는 <a>는 크롤러에 404 링크가 되므로 현재 로케일과 실제 존재하는 언어만 남긴다.
  */
 function languageLinkExists(code: string, pathname: string, current: string): boolean {
+  // 한 언어에만 있는 페이지(예: 한국어 병원 기본 정보)는 그 언어 링크만 남긴다
+  const only = localeOnlyPage(pathname);
+  if (only) return code === only.locale;
   if (!pathname.startsWith('/guides')) return true;
   if (code === current) return true;
   const slug = pathname.split('/')[2];

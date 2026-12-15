@@ -1,6 +1,7 @@
 /** 클라이언트 안전 — 제목·상태만 담긴 작은 색인. 본문은 포함하지 않는다. */
 import { GUIDE_INDEX } from './guides.index.generated';
 import { COLUMN_LOCALE, type GuideIndexEntry } from './types';
+import { localeOnlyPage } from '../localeOnlyPages';
 
 type Index = readonly GuideIndexEntry[];
 
@@ -26,6 +27,9 @@ export function hasKoreanColumns(locale: string, index: Index = GUIDE_INDEX): bo
  * 같은 글이 그 언어에 없으면 그 언어의 허브로 보낸다. 가이드 밖 경로는 그대로 돌려준다.
  */
 export function localeSwitchPath(pathname: string, targetLocale: string, index: Index = GUIDE_INDEX): string {
+  // 한 언어에만 있는 페이지(예: 한국어 병원 기본 정보)는 다른 언어를 고르면 대신할 페이지로
+  const only = localeOnlyPage(pathname);
+  if (only) return targetLocale === only.locale ? pathname : only.fallback;
   if (!pathname.startsWith('/guides')) return pathname;
   if (publishedGuideCount(targetLocale, index) === 0) return '/international';
   const slug = pathname.split('/')[2];
