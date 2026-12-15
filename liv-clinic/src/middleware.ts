@@ -1,5 +1,5 @@
 import createMiddleware from 'next-intl/middleware';
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse, type NextFetchEvent } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 import { routing } from './i18n/routing';
 import { LOCALES } from './i18n/routing';
@@ -8,6 +8,7 @@ import { resolveLegacyRequest, type LegacyResolution } from './lib/legacyRedirec
 import { preferTraditionalChinese } from './lib/acceptLanguage';
 import { SURVEY_PUBLIC_PATH, SURVEY_SHARE_PATH } from './lib/survey/questions';
 import { CHECKIN_SHARE_PATH } from './lib/crm/intakeChoices';
+import { classifyAiBot } from './lib/aiBots';
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -98,8 +99,31 @@ function legacyRedirect(request: NextRequest, resolution: Extract<LegacyResoluti
   return NextResponse.redirect(url, 301);
 }
 
-export default async function middleware(request: NextRequest) {
+/**
+ * AI·검색 로봇 방문을 날짜별로 센다(053_ai_bot_hits). 응답을 기다리게 하지 않고, 실패해도 페이지는 그대로 나간다.
+ * 우리 점검 스크립트(x-liv-check 머리말)와 로컬 실행은 세지 않는다.
+ */
+function logAiBotHit(request: NextRequest, event: NextFetchEvent) {
+  if (request.method !== 'GET' || request.headers.has('x-liv-check')) return;
+  const { hostname, pathname } = request.nextUrl;
+  if (hostname === 'localhost' || hostname === '127.0.0.1') return;
+  const bot = classifyAiBot(request.headers.get('user-agent'));
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!bot || !url || !key) return;
+  event.waitUntil(
+    fetch(`${url}/rest/v1/rpc/log_ai_bot_hit`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: key, Authorization: `Bearer ${key}` },
+      body: JSON.stringify({ p_bot: bot, p_path: pathname.slice(0, 200) }),
+    }).catch(() => undefined),
+  );
+}
+
+export default async function middleware(request: NextRequest, event: NextFetchEvent) {
   const { pathname } = request.nextUrl;
+
+  logAiBotHit(request, event);
 
   // 옛 워드프레스 URL(`?lang=cn`, /notice?…, /staff, /feed …) — 다른 어떤 처리보다 먼저.
   // Netlify에서는 이 미들웨어(엣지 함수)가 netlify.toml의 [[redirects]]보다 먼저 실행되므로

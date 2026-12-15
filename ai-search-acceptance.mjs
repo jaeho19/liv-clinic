@@ -13,6 +13,7 @@ const args = process.argv.slice(2);
 const BASE = (args.find((a) => /^https?:\/\//.test(a)) ?? 'https://liv-clinic.net').replace(/\/$/, '');
 const onlyArg = args.includes('--only') ? args[args.indexOf('--only') + 1] : null;
 const ONLY = onlyArg ? new Set(onlyArg.split(',').map((s) => s.trim().toUpperCase())) : null;
+// 로봇 이름표로 받되 x-liv-check 머리말을 붙여 방문 기록(053_ai_bot_hits)에는 세지 않게 한다.
 const UA = 'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.2; +https://openai.com/gptbot';
 
 const cache = new Map();
@@ -20,7 +21,7 @@ async function get(path) {
   if (cache.has(path)) return cache.get(path);
   let res;
   try {
-    const r = await fetch(BASE + path, { headers: { 'User-Agent': UA, 'Accept-Language': 'ko' }, redirect: 'follow' });
+    const r = await fetch(BASE + path, { headers: { 'User-Agent': UA, 'Accept-Language': 'ko', 'x-liv-check': '1' }, redirect: 'follow' });
     const html = await r.text();
     res = { status: r.status, html, text: toText(html), ld: jsonLd(html) };
   } catch (e) {
