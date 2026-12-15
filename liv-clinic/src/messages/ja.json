@@ -330,7 +330,7 @@
     },
     "rows": {
       "thread": {
-        "aptosNamica": { "name": "APTOS NAMICA", "basis": "10本", "price": "300万ウォン～" },
+        "aptosNamica": { "name": "APTOS NAMICA", "basis": "10本", "price": "350万ウォン～" },
         "aptosLight25": { "name": "APTOS Light Lift 25", "basis": "2本", "price": "100万ウォン～" },
         "aptosLight50": { "name": "APTOS Light Lift 50", "basis": "2本", "price": "200万ウォン～" },
         "silhouette": { "name": "シルエットソフト", "basis": "2本", "price": "100万ウォン～" },
@@ -346,6 +346,9 @@
         "eye225": { "name": "アイサーマジ", "basis": "225ショット", "price": "100万ウォン～" }
       },
       "ulthera": {
+        "shot100": { "name": "ウルセラピープライム", "basis": "100ショット", "price": "49万ウォン～" },
+        "shot400": { "name": "ウルセラピープライム", "basis": "400ショット", "price": "180万ウォン～" },
+        "shot600": { "name": "ウルセラピープライム", "basis": "600ショット", "price": "250万ウォン～" },
         "upperFace": { "name": "上顔面", "basis": "200~300ショット", "price": "78万ウォン～" },
         "lowerFace": { "name": "下顔面", "basis": "300~400ショット", "price": "117万ウォン～" },
         "fullFace": { "name": "全顔", "basis": "400~800ショット", "price": "156万ウォン～" },
@@ -483,8 +486,8 @@
           "desc": "デュアル波長レーザーで色素&血管治療"
         },
         "lucas": {
-          "subTitle": "ルカス",
-          "desc": "高出力Qスイッチで難治性色素治療"
+          "subTitle": "PicoLO",
+          "desc": "ピコ秒パルス(450ps)で難治性色素治療"
         },
         "co2": {
           "subTitle": "CO2レーザー",
@@ -3705,8 +3708,8 @@
           "categoryName": "シミ・色素改善",
           "equipmentCards": {
             "lucas": {
-              "name": "ルーカスレーザー",
-              "nameEn": "Lucas Laser",
+              "name": "PicoLO",
+              "nameEn": "PicoLO",
               "tagline": "ピコ秒技術で難治性の色素まで – 1000倍速いパルス",
               "benefits": [
                 {
@@ -3809,7 +3812,7 @@
               {
                 "stage": "1段階",
                 "title": "集中治療",
-                "equipment": "ルーカス ピコ",
+                "equipment": "PicoLO",
                 "description": "ピコセカンドパルスで深い色素を集中分解"
               },
               {
@@ -3881,14 +3884,14 @@
             "severe": {
               "level": "重度 / 難治性",
               "description": "深いシミ、難治性",
-              "treatment": "ルーカス ピコ + トーニング",
+              "treatment": "PicoLO + トーニング",
               "sessions": "5-10回",
               "interval": "2-4週間隔"
             },
             "cosmetic": {
               "level": "アートメイク",
               "description": "眉・アイラインのアートメイク除去",
-              "treatment": "ルーカス ピコ",
+              "treatment": "PicoLO",
               "sessions": "3-6回",
               "interval": "4-6週間隔"
             }
@@ -3921,7 +3924,7 @@
             },
             {
               "q": "アートメイク（眉・アイライン）も消せますか？",
-              "a": "はい。ルーカス ピコレーザーで眉・アイラインのアートメイクを除去します。一般のタトゥーより浅く施術されているため、通常3-6回、4-6週間隔で行い、目元の施術時は特殊な保護具を使用します。ボディタトゥーの除去は行っておりません。"
+              "a": "はい。PicoLO レーザーで眉・アイラインのアートメイクを除去します。一般のタトゥーより浅く施術されているため、通常3-6回、4-6週間隔で行い、目元の施術時は特殊な保護具を使用します。ボディタトゥーの除去は行っておりません。"
             }
           ],
           "cta": {
@@ -4112,7 +4115,7 @@
                 "solution": "レーザートーニング集中治療 + ピコレーザー併用",
                 "equipment": [
                   "レーザートーニング",
-                  "Lucas"
+                  "PicoLO"
                 ]
               },
               {
@@ -5216,7 +5219,7 @@
     "hero": {
       "title": "レーザーセンター",
       "subtitle": "肌悩み別カスタムレーザーソリューション",
-      "description1": "Clarity II + Lucasの組み合わせで、",
+      "description1": "Clarity II + PicoLO の組み合わせで、",
       "description2": "色素から血管、脱毛までワンストップケア"
     },
     "highlights": {
@@ -5265,7 +5268,7 @@
         ]
       },
       "lucas": {
-        "name": "ルーカス",
+        "name": "PicoLO",
         "spec": "ピコ秒パルス (450ps)",
         "tags": [
           "シミ",
@@ -5291,7 +5294,7 @@
       }
     },
     "synergy": {
-      "title": "Clarity II + Lucas シナジー効果",
+      "title": "Clarity II + PicoLO シナジー効果",
       "description": "2つのプレミアム機器の組み合わせで、単独施術よりも早く効果的な結果が期待できます",
       "multiWave": {
         "title": "多波長カバレッジ",
@@ -5579,11 +5582,11 @@
         "certification": "FDA承認"
       },
       "lucas": {
-        "name": "Lucas",
-        "nameKo": "ルーカス",
+        "name": "PicoLO",
+        "nameKo": "PicoLO",
         "description": "肌の奥から明るく透明に – 色素治療の新基準",
         "features": [
-          "高出力Qスイッチ",
+          "ピコ秒パルス (450ps)",
           "シミ/くすみ治療"
         ],
         "certification": "KFDA承認"
@@ -5772,6 +5775,9 @@
     "labels": {
       "ulthera": {
         "name": "ウルセラピープライム",
+        "shot100": "100ショット",
+        "shot400": "400ショット",
+        "shot600": "600ショット",
         "upperFace": "上顔面 (200~300ショット)",
         "lowerFace": "下顔面 (300~400ショット)",
         "fullFace": "全顔 (400~800ショット)",
@@ -5838,12 +5844,12 @@
         "volume10cc": "10 cc"
       },
       "pigmentation": {
-        "dualToning": "デュアルトーニングレーザー (クラリティ + ルカス)",
+        "dualToning": "デュアルトーニングレーザー (クラリティ + PicoLO)",
         "dualToningDesc": "シミ/くすみ/毛穴/ニキビ跡",
         "potenza": "ポテンツァ",
         "single": "1回",
         "pumpingTip": "パンピングチップ",
-        "semiPermanent": "アートメイク除去 (ルカス ピコ)",
+        "semiPermanent": "アートメイク除去 (PicoLO)",
         "semiPermanentDesc": "眉 / アイライン",
         "semiPermanentOnePart": "1箇所",
         "co2Laser": "CO2レーザー",
@@ -5855,17 +5861,22 @@
         "neckFull": "首全体 (50個以上)"
       },
       "vascular": {
-        "dualToning": "デュアルトーニングレーザー (クラリティ + ルカス)",
+        "dualToning": "デュアルトーニングレーザー (クラリティ + PicoLO)",
         "dualToningDesc": "赤ら顔/血管改善",
         "single": "1回"
       },
       "skintone": {
-        "dualToning": "デュアルトーニングレーザー (クラリティ + ルカス)",
+        "dualToning": "デュアルトーニングレーザー (クラリティ + PicoLO)",
         "dualToningDesc": "肌トーン改善",
         "single": "1回"
       },
       "hairRemoval": {
-        "dualToning": "デュアルトーニングレーザー (クラリティ + ルカス)",
+        "female": "女性の脱毛",
+        "male": "男性の脱毛",
+        "philtrum": "鼻下",
+        "underarm": "ワキ",
+        "philtrumChin": "鼻下 + あご",
+        "dualToning": "デュアルトーニングレーザー (クラリティ + PicoLO)",
         "dualToningDesc": "脱毛ケア",
         "single": "1回"
       }
@@ -6381,7 +6392,7 @@
     },
     "laserPigmentation": {
       "title": "色素治療 | シミ・そばかす ピコレーザー | LIV美容クリニック（江南）",
-      "description": "韓国・江南のLIV美容クリニックの色素治療。ピコ秒デュアル波長(755・1064nm)でシミ・くすみ・そばかすを深さ別にターゲット。ダウンタイム最小。新沙駅徒歩1分。",
+      "description": "韓国・江南のLIV美容クリニックの色素治療。ピコ秒デュアル波長(532・1064nm)でシミ・くすみ・そばかすを深さ別にターゲット。ダウンタイム最小。新沙駅徒歩1分。",
       "keywords": [
         "シミ治療 韓国",
         "色素 レーザー ソウル",

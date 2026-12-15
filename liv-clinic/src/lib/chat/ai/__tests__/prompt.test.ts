@@ -30,7 +30,7 @@ describe('buildStaticPrompt', () => {
     expect(at('# Output')).toBeGreaterThan(at('# Hard rules'));
     expect(at('# CLINIC FACTS (Korean)')).toBeGreaterThan(at('# Output'));
     expect(at('# PRICE ROWS (Korean; amounts exclude VAT)')).toBeGreaterThan(at('# CLINIC FACTS (Korean)'));
-    expect(text).toContain('{{P001}} 울쎄라피 프라임 · 상안면 (200~300샷) — KRW 780,000 부터');
+    expect(text).toContain('{{P001}} 울쎄라피 프라임 · 100샷 — KRW 490,000 부터');
     expect(text).toContain('"identity_question": boolean');
   });
 

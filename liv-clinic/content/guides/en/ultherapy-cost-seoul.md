@@ -1,6 +1,6 @@
 ---
 title: "Ultherapy in Seoul: 2026 price guide, what's included and how to plan your visit"
-description: Ultherapy Prime prices at LIV Plastic Surgery in Sinsa, Seoul, by area and shot count, what the price covers, same-day treatment and how to book from abroad.
+description: Ultherapy Prime prices at LIV Plastic Surgery in Sinsa, Seoul, by shot count, what the price covers, same-day treatment and how to book from abroad.
 keywords:
   - ultherapy korea price
   - ultherapy seoul cost
@@ -19,16 +19,15 @@ Thinking about Ultherapy while you are in Seoul for a holiday or a business trip
 
 ## Ultherapy Prime prices at LIV (2026)
 
-LIV treats with [Ultherapy Prime](/lifting/ulthera) and publishes its prices on the [price list](/pricing). The figures below are the starting prices per session; the shot range shows how the price scales with the area you treat.
+LIV treats with [Ultherapy Prime](/lifting/ulthera) and publishes its prices on the [price list](/pricing). The figures below are the list prices per session by shot count; the more shots your treatment needs, the higher the price.
 
-| Area | Shots | Price (per session) |
-|---|---|---|
-| Upper face | 200–300 | KRW 780,000~ |
-| Lower face | 300–400 | KRW 1,170,000~ |
-| Full face | 400–800 | KRW 1,560,000~ |
-| Full face + neck | 600~ | KRW 2,340,000~ |
+| Shots | Price (per session) |
+|---|---|
+| 100 shots | KRW 490,000~ |
+| 400 shots | KRW 1,800,000~ |
+| 600 shots | KRW 2,500,000~ |
 
-> Per session · VAT not included · The exact price is confirmed after your consultation and depends on your skin condition and the area treated. For reference only: KRW 780,000 ≈ US$580, KRW 1,560,000 ≈ US$1,160 and KRW 2,340,000 ≈ US$1,730 at 1 USD ≈ 1,350 KRW (4 September 2026). The amount charged to your card depends on the exchange rate on the day.
+> Per session · VAT not included · The exact price is confirmed after your consultation and depends on your skin condition and the area treated. For reference only: KRW 490,000 ≈ US$360, KRW 1,800,000 ≈ US$1,330 and KRW 2,500,000 ≈ US$1,850 at 1 USD ≈ 1,350 KRW (4 September 2026). The amount charged to your card depends on the exchange rate on the day.
 
 Two things to know about the numbers. The tilde means "from": the final price is set once the surgeon has seen your face and agreed the shot count with you, so a larger area or more shots means a higher final price. And VAT is added on top of the listed price. The VAT refund scheme for international patients depends on Korean tax law at the time of your visit, so please check with the clinic before you travel.
 

@@ -9,7 +9,7 @@ keywords:
   - 압토스 실리프팅
 category: treatment
 status: published
-updated: 2026-12-03
+updated: 2026-12-15
 published: 2026-11-25
 reviewer: dr-kim
 treatment: /lifting/thread
@@ -81,7 +81,7 @@ coverVideo: /images/guides/thread-lift-cover.mp4
 | 실루엣 소프트 | 2줄 | 100만 원부터 |
 | 압토스 라이트 리프트 25 | 2줄 | 100만 원부터 |
 | 압토스 라이트 리프트 50 | 2줄 | 200만 원부터 |
-| 압토스 나미카 | 10줄 | 300만 원부터 |
+| 압토스 나미카 | 10줄 | 350만 원부터 |
 
 전체 가격은 [가격 안내](/pricing)에서, 시술 설명은 [실리프팅 안내](/lifting/thread)와 [압토스 안내](/lifting/aptos)에서 볼 수 있습니다.
 

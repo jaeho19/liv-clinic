@@ -21,7 +21,7 @@ A Seoul clinic's lifting menu can run to seven names, and most visitors arrive k
 
 | Treatment | What it is, as the site describes it | Time | Anesthesia | Recovery | From (per session) |
 |---|---|---|---|---|---|
-| [Ultherapy Prime](/lifting/ulthera) | HIFU (focused ultrasound) reaching the SMAS layer | 60–90 min | Anesthetic cream (30 min) | Immediate return to daily life | KRW 780,000~ |
+| [Ultherapy Prime](/lifting/ulthera) | HIFU (focused ultrasound) reaching the SMAS layer | 60–90 min | Anesthetic cream (30 min) | Immediate return to daily life | KRW 490,000~ |
 | [Thermage FLX](/lifting/thermage) | RF (radiofrequency) for the dermal layer | 45–60 min | No anesthesia, numbing cream, local anesthesia or sedation (chosen at consultation) | Immediate return to daily life | KRW 1,000,000~ |
 | [Density](/lifting/density) | Entry-level RF lifting device | 40–60 min | Anesthetic cream (optional) | Immediate return to daily life | KRW 890,000~ |
 | [ONDA](/lifting/onda) | 2.45 GHz microwave (not RF) | Face 15–30 min / about 10 min per body area | Not required | No downtime | Quoted at consultation |

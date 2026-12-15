@@ -330,7 +330,7 @@
     },
     "rows": {
       "thread": {
-        "aptosNamica": { "name": "APTOS NAMICA", "basis": "10根", "price": "300萬韓元～" },
+        "aptosNamica": { "name": "APTOS NAMICA", "basis": "10根", "price": "350萬韓元～" },
         "aptosLight25": { "name": "APTOS Light Lift 25", "basis": "2根", "price": "100萬韓元～" },
         "aptosLight50": { "name": "APTOS Light Lift 50", "basis": "2根", "price": "200萬韓元～" },
         "silhouette": { "name": "Silhouette Soft", "basis": "2根", "price": "100萬韓元～" },
@@ -346,6 +346,9 @@
         "eye225": { "name": "眼部鳳凰電波", "basis": "225發", "price": "100萬韓元～" }
       },
       "ulthera": {
+        "shot100": { "name": "音波拉提 Prime", "basis": "100發", "price": "49萬韓元～" },
+        "shot400": { "name": "音波拉提 Prime", "basis": "400發", "price": "180萬韓元～" },
+        "shot600": { "name": "音波拉提 Prime", "basis": "600發", "price": "250萬韓元～" },
         "upperFace": { "name": "上面部", "basis": "200~300發", "price": "78萬韓元～" },
         "lowerFace": { "name": "下面部", "basis": "300~400發", "price": "117萬韓元～" },
         "fullFace": { "name": "全面部", "basis": "400~800發", "price": "156萬韓元～" },
@@ -483,8 +486,8 @@
           "desc": "雙波長激光治療色素和血管"
         },
         "lucas": {
-          "subTitle": "Lucas",
-          "desc": "高功率Q開關治療頑固色素"
+          "subTitle": "PicoLO",
+          "desc": "皮秒脈衝(450ps)治療頑固色素"
         },
         "co2": {
           "subTitle": "CO2激光",
@@ -3705,8 +3708,8 @@
           "categoryName": "黃褐斑/色素改善",
           "equipmentCards": {
             "lucas": {
-              "name": "Lucas 雷射",
-              "nameEn": "Lucas Laser",
+              "name": "PicoLO",
+              "nameEn": "PicoLO",
               "tagline": "皮秒技術攻克頑固色素 – 快1000倍的脈衝",
               "benefits": [
                 {
@@ -3809,7 +3812,7 @@
               {
                 "stage": "第1階段",
                 "title": "集中治療",
-                "equipment": "Lucas皮秒",
+                "equipment": "PicoLO",
                 "description": "皮秒脈衝集中分解深層色素"
               },
               {
@@ -3881,14 +3884,14 @@
             "severe": {
               "level": "重度 / 頑固性",
               "description": "深層黃褐斑、頑固性",
-              "treatment": "Lucas皮秒 + 調光",
+              "treatment": "PicoLO + 調光",
               "sessions": "5-10次",
               "interval": "2-4周間隔"
             },
             "cosmetic": {
               "level": "半永久化妝",
               "description": "眉毛、眼線半永久去除",
-              "treatment": "Lucas皮秒",
+              "treatment": "PicoLO",
               "sessions": "3-6次",
               "interval": "4-6周間隔"
             }
@@ -3921,7 +3924,7 @@
             },
             {
               "q": "半永久眉毛、眼線也能去除嗎？",
-              "a": "可以。我們使用Lucas皮秒激光去除眉毛、眼線半永久化妝。由於比一般紋身更淺，通常需要3-6次，每4-6週一次，眼部治療時會使用特殊防護設備。本院不提供身體紋身去除。"
+              "a": "可以。我們使用PicoLO皮秒激光去除眉毛、眼線半永久化妝。由於比一般紋身更淺，通常需要3-6次，每4-6週一次，眼部治療時會使用特殊防護設備。本院不提供身體紋身去除。"
             }
           ],
           "cta": {
@@ -4112,7 +4115,7 @@
                 "solution": "激光嫩膚密集治療 + 皮秒激光聯合",
                 "equipment": [
                   "激光嫩膚",
-                  "Lucas"
+                  "PicoLO"
                 ]
               },
               {
@@ -5215,7 +5218,7 @@
     "hero": {
       "title": "激光中心",
       "subtitle": "針對皮膚問題的定製激光方案",
-      "description1": "通過Clarity II + Lucas組合，",
+      "description1": "通過Clarity II + PicoLO組合，",
       "description2": "從色素到血管、脫毛一站式護理"
     },
     "highlights": {
@@ -5264,7 +5267,7 @@
         ]
       },
       "lucas": {
-        "name": "Lucas",
+        "name": "PicoLO",
         "spec": "皮秒脈衝 (450ps)",
         "tags": [
           "黃褐斑",
@@ -5290,7 +5293,7 @@
       }
     },
     "synergy": {
-      "title": "Clarity II + Lucas協同效應",
+      "title": "Clarity II + PicoLO 協同效果",
       "description": "兩種高端設備的組合比單獨治療更快更有效",
       "multiWave": {
         "title": "多波長覆蓋",
@@ -5578,11 +5581,11 @@
         "certification": "FDA認證"
       },
       "lucas": {
-        "name": "Lucas",
-        "nameKo": "Lucas",
+        "name": "PicoLO",
+        "nameKo": "PicoLO",
         "description": "從皮膚深處明亮清透 – 色素治療的新標準",
         "features": [
-          "高功率Q開關",
+          "皮秒脈衝 (450ps)",
           "黃褐斑/色斑治療"
         ],
         "certification": "KFDA認證"
@@ -5771,6 +5774,9 @@
     "labels": {
       "ulthera": {
         "name": "音波拉提 Prime",
+        "shot100": "100發",
+        "shot400": "400發",
+        "shot600": "600發",
         "upperFace": "上面部 (200~300發)",
         "lowerFace": "下面部 (300~400發)",
         "fullFace": "全面部 (400~800發)",
@@ -5837,12 +5843,12 @@
         "volume10cc": "10 cc"
       },
       "pigmentation": {
-        "dualToning": "雙波長雷射 (Clarity + Lucas)",
+        "dualToning": "雙波長雷射 (Clarity + PicoLO)",
         "dualToningDesc": "色斑/雀斑/毛孔/痘印",
         "potenza": "Potenza",
         "single": "單次",
         "pumpingTip": "Pumping 探頭",
-        "semiPermanent": "半永久化妝去除 (Lucas皮秒)",
+        "semiPermanent": "半永久化妝去除 (PicoLO)",
         "semiPermanentDesc": "眉毛 / 眼線",
         "semiPermanentOnePart": "1部位",
         "co2Laser": "CO2雷射",
@@ -5854,17 +5860,22 @@
         "neckFull": "全頸 (50個以上)"
       },
       "vascular": {
-        "dualToning": "雙波長雷射 (Clarity + Lucas)",
+        "dualToning": "雙波長雷射 (Clarity + PicoLO)",
         "dualToningDesc": "紅血絲/血管改善",
         "single": "單次"
       },
       "skintone": {
-        "dualToning": "雙波長雷射 (Clarity + Lucas)",
+        "dualToning": "雙波長雷射 (Clarity + PicoLO)",
         "dualToningDesc": "膚色改善",
         "single": "單次"
       },
       "hairRemoval": {
-        "dualToning": "雙波長雷射 (Clarity + Lucas)",
+        "female": "女士脫毛",
+        "male": "男士脫毛",
+        "philtrum": "唇上",
+        "underarm": "腋下",
+        "philtrumChin": "唇上 + 下巴",
+        "dualToning": "雙波長雷射 (Clarity + PicoLO)",
         "dualToningDesc": "脫毛護理",
         "single": "單次"
       }
@@ -6389,7 +6400,7 @@
     },
     "laserPigmentation": {
       "title": "色素治療 | 黃褐斑·色斑·雀斑 皮秒 | LIV整形外科",
-      "description": "首爾江南LIV整形外科色素治療。皮秒雙波長(755/1064nm)按深度針對黃褐斑、色斑與雀斑，恢復期短。新沙站步行1分鐘。",
+      "description": "首爾江南LIV整形外科色素治療。皮秒雙波長(532/1064nm)按深度針對黃褐斑、色斑與雀斑，恢復期短。新沙站步行1分鐘。",
       "keywords": [
         "黃褐斑治療 韓國",
         "色素激光 首爾",

@@ -465,7 +465,7 @@ export default function LaserCenterDetail() {
         </div>
       </section>
 
-      {/* Clarity II + Lucas 시너지 */}
+      {/* Clarity II + 피콜로(PicoLO) 시너지 */}
       <section className="py-16 md:py-24 bg-gradient-to-r from-[var(--color-primary)]/10 to-[var(--color-secondary)]/10">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">

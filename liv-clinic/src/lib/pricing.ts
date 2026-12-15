@@ -39,16 +39,17 @@ export const PRICING: Record<string, TreatmentPricing> = {
   // ===== Lifting =====
   // 가격은 /pricing(pricingGuide.ts)의 공개값과 동일하게 유지한다.
   // 전부 null이라 시술 페이지에서 '상담 후 결정'만 나오던 것을 2026-09-03 정정.
+  // 2026-12-15 병원 확인: 부위별 금액(상안면 78만 … 전안면+목 234만)은 예전에 다른 병원을 참고해 올린 값이고,
+  // 정상가는 샷 수별이다 — 100샷당 49만 원(부가세 별도). 수가표의 정상가 줄(100 · 400 · 600샷)을 그대로 쓴다.
   ulthera: {
     id: 'ulthera',
     groups: [
       {
         groupKey: 'name',
         rows: [
-          { rowKey: 'upperFace', price: '780,000', suffix: 'starting' },
-          { rowKey: 'lowerFace', price: '1,170,000', suffix: 'starting' },
-          { rowKey: 'fullFace', price: '1,560,000', suffix: 'starting' },
-          { rowKey: 'fullFaceNeck', price: '2,340,000', suffix: 'starting' },
+          { rowKey: 'shot100', price: '490,000', suffix: 'starting' },
+          { rowKey: 'shot400', price: '1,800,000', suffix: 'starting' },
+          { rowKey: 'shot600', price: '2,500,000', suffix: 'starting' },
         ],
       },
     ],
@@ -112,7 +113,8 @@ export const PRICING: Record<string, TreatmentPricing> = {
       {
         groupKey: 'name',
         rows: [
-          { rowKey: 'aptosNamica', price: '3,000,000', suffix: 'starting' },
+          // 압토스 NAMICA19 정상가 350만 원(2026-12-15 병원 확인 — 10월 포스터의 정가와 같다). 수가표에는 300만 원으로 들어 있다
+          { rowKey: 'aptosNamica', price: '3,500,000', suffix: 'starting' },
           { rowKey: 'aptosLight25', price: '1,000,000', suffix: 'starting' },
           { rowKey: 'aptosLight50', price: '2,000,000', suffix: 'starting' },
           { rowKey: 'silhouette', price: '1,000,000', suffix: 'starting' },
@@ -296,14 +298,22 @@ export const PRICING: Record<string, TreatmentPricing> = {
     ],
   },
 
+  // 2026-12-15 병원 확인: 제모 페이지에는 듀얼토닝(색소 레이저) 금액이 아니라 제모 금액을 올린다. 수가표의 1회 금액.
   hairRemoval: {
     id: 'hairRemoval',
     groups: [
       {
-        groupKey: 'dualToning',
-        subKey: 'dualToningDesc',
+        groupKey: 'female',
         rows: [
-          { rowKey: 'single', price: '150,000', suffix: 'starting' },
+          { rowKey: 'philtrum', price: '15,000', suffix: 'starting' },
+          { rowKey: 'underarm', price: '30,000', suffix: 'starting' },
+        ],
+      },
+      {
+        groupKey: 'male',
+        rows: [
+          { rowKey: 'philtrum', price: '50,000', suffix: 'starting' },
+          { rowKey: 'philtrumChin', price: '70,000', suffix: 'starting' },
         ],
       },
     ],

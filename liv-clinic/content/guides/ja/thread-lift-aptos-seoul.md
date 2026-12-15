@@ -11,7 +11,7 @@ keywords:
   - 韓国 糸リフト 日本語
 category: treatment
 status: published
-updated: 2026-12-03
+updated: 2026-12-15
 reviewer: clinic
 treatment: /lifting/thread
 ---
@@ -42,7 +42,7 @@ treatment: /lifting/thread
 
 | 糸 | 基準 | 料金（1回・税別） |
 |---|---|---|
-| APTOS NAMICA | 10本 | 3,000,000ウォン〜 |
+| APTOS NAMICA | 10本 | 3,500,000ウォン〜 |
 | APTOS Light Lift 25 | 2本 | 1,000,000ウォン〜 |
 | APTOS Light Lift 50 | 2本 | 2,000,000ウォン〜 |
 | シルエットソフト | 2本 | 1,000,000ウォン〜 |
@@ -107,7 +107,7 @@ treatment: /lifting/thread
 
 ### 韓国の糸リフトはいくらですか？
 
-LIVの公開料金は1回あたり、ミント（8本）800,000ウォン〜、シルエットソフト（2本）1,000,000ウォン〜、APTOS Light Lift 25（2本）1,000,000ウォン〜、APTOS Light Lift 50（2本）2,000,000ウォン〜、APTOS NAMICA（10本）3,000,000ウォン〜です。いずれも税別で、外国人患者も同じ料金表が適用されます。
+LIVの公開料金は1回あたり、ミント（8本）800,000ウォン〜、シルエットソフト（2本）1,000,000ウォン〜、APTOS Light Lift 25（2本）1,000,000ウォン〜、APTOS Light Lift 50（2本）2,000,000ウォン〜、APTOS NAMICA（10本）3,500,000ウォン〜です。いずれも税別で、外国人患者も同じ料金表が適用されます。
 
 ### ダウンタイムはどのくらいですか？メイクはいつからできますか？
 

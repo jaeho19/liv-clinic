@@ -330,7 +330,7 @@
     },
     "rows": {
       "thread": {
-        "aptosNamica": { "name": "APTOS NAMICA", "basis": "10 threads", "price": "KRW 3,000,000~" },
+        "aptosNamica": { "name": "APTOS NAMICA", "basis": "10 threads", "price": "KRW 3,500,000~" },
         "aptosLight25": { "name": "APTOS Light Lift 25", "basis": "2 threads", "price": "KRW 1,000,000~" },
         "aptosLight50": { "name": "APTOS Light Lift 50", "basis": "2 threads", "price": "KRW 2,000,000~" },
         "silhouette": { "name": "Silhouette Soft", "basis": "2 threads", "price": "KRW 1,000,000~" },
@@ -346,6 +346,9 @@
         "eye225": { "name": "Eye Thermage", "basis": "225 shots", "price": "KRW 1,000,000~" }
       },
       "ulthera": {
+        "shot100": { "name": "Ultherapy Prime", "basis": "100 shots", "price": "KRW 490,000~" },
+        "shot400": { "name": "Ultherapy Prime", "basis": "400 shots", "price": "KRW 1,800,000~" },
+        "shot600": { "name": "Ultherapy Prime", "basis": "600 shots", "price": "KRW 2,500,000~" },
         "upperFace": { "name": "Upper face", "basis": "200-300 shots", "price": "KRW 780,000~" },
         "lowerFace": { "name": "Lower face", "basis": "300-400 shots", "price": "KRW 1,170,000~" },
         "fullFace": { "name": "Full face", "basis": "400-800 shots", "price": "KRW 1,560,000~" },
@@ -483,8 +486,8 @@
           "desc": "Dual-wavelength laser for pigment & vascular treatment"
         },
         "lucas": {
-          "subTitle": "Lucas",
-          "desc": "High-power Q-switch for stubborn pigmentation"
+          "subTitle": "PicoLO",
+          "desc": "Picosecond pulses (450ps) for stubborn pigmentation"
         },
         "co2": {
           "subTitle": "CO2 Laser",
@@ -3705,8 +3708,8 @@
           "categoryName": "Melasma & Pigment Improvement",
           "equipmentCards": {
             "lucas": {
-              "name": "Lucas Laser",
-              "nameEn": "Lucas Laser",
+              "name": "PicoLO",
+              "nameEn": "PicoLO",
               "tagline": "Picosecond technology for even stubborn pigmentation – 1,000x faster pulses",
               "benefits": [
                 {
@@ -3809,7 +3812,7 @@
               {
                 "stage": "Stage 1",
                 "title": "Intensive Treatment",
-                "equipment": "Lucas Pico",
+                "equipment": "PicoLO",
                 "description": "Deep pigment breakdown with picosecond pulse"
               },
               {
@@ -3881,14 +3884,14 @@
             "severe": {
               "level": "Severe / Stubborn",
               "description": "Deep melasma, stubborn",
-              "treatment": "Lucas Pico + Toning",
+              "treatment": "PicoLO + Toning",
               "sessions": "5-10 sessions",
               "interval": "2-4 week interval"
             },
             "cosmetic": {
               "level": "Semi-permanent Makeup",
               "description": "Eyebrow & eyeliner removal",
-              "treatment": "Lucas Pico",
+              "treatment": "PicoLO",
               "sessions": "3-6 sessions",
               "interval": "4-6 week interval"
             }
@@ -3921,7 +3924,7 @@
             },
             {
               "q": "Can semi-permanent eyebrow or eyeliner makeup be removed?",
-              "a": "Yes. We remove semi-permanent eyebrow and eyeliner makeup with the Lucas pico laser. Because it sits shallower than a regular tattoo, it usually takes 3-6 sessions at 4-6 week intervals, and special protective equipment is used around the eyes. We do not offer body tattoo removal."
+              "a": "Yes. We remove semi-permanent eyebrow and eyeliner makeup with the PicoLO laser. Because it sits shallower than a regular tattoo, it usually takes 3-6 sessions at 4-6 week intervals, and special protective equipment is used around the eyes. We do not offer body tattoo removal."
             }
           ],
           "cta": {
@@ -4112,7 +4115,7 @@
                 "solution": "Intensive laser toning + pico laser combination",
                 "equipment": [
                   "Laser Toning",
-                  "Lucas"
+                  "PicoLO"
                 ]
               },
               {
@@ -5215,7 +5218,7 @@
     "hero": {
       "title": "Laser Center",
       "subtitle": "Customized Laser Solutions for Your Skin Concerns",
-      "description1": "With Clarity II + Lucas combination,",
+      "description1": "With Clarity II + PicoLO combination,",
       "description2": "one-stop care from pigmentation to vascular and hair removal at our Seoul skin clinic"
     },
     "highlights": {
@@ -5264,7 +5267,7 @@
         ]
       },
       "lucas": {
-        "name": "Lucas",
+        "name": "PicoLO",
         "spec": "Picosecond Pulse (450ps)",
         "tags": [
           "Melasma",
@@ -5290,7 +5293,7 @@
       }
     },
     "synergy": {
-      "title": "Clarity II + Lucas Synergy Effect",
+      "title": "Clarity II + PicoLO Synergy Effect",
       "description": "The combination of two premium devices delivers faster and more effective results than standalone treatments",
       "multiWave": {
         "title": "Multi-Wavelength Coverage",
@@ -5578,11 +5581,11 @@
         "certification": "FDA Approved"
       },
       "lucas": {
-        "name": "Lucas",
-        "nameKo": "Lucas",
+        "name": "PicoLO",
+        "nameKo": "PicoLO",
         "description": "Bright and clear from within – a new standard in pigment treatment",
         "features": [
-          "High-power Q-switch",
+          "Picosecond Pulse (450ps)",
           "Melasma/spot treatment"
         ],
         "certification": "KFDA Approved"
@@ -5771,6 +5774,9 @@
     "labels": {
       "ulthera": {
         "name": "Ultherapy Prime",
+        "shot100": "100 shots",
+        "shot400": "400 shots",
+        "shot600": "600 shots",
         "upperFace": "Upper face (200-300 shots)",
         "lowerFace": "Lower face (300-400 shots)",
         "fullFace": "Full face (400-800 shots)",
@@ -5837,12 +5843,12 @@
         "volume10cc": "10 cc"
       },
       "pigmentation": {
-        "dualToning": "Dual Toning Laser (Clarity + Lucas)",
+        "dualToning": "Dual Toning Laser (Clarity + PicoLO)",
         "dualToningDesc": "Melasma / Blemishes / Pores / Acne Scars",
         "potenza": "Potenza",
         "single": "Single Session",
         "pumpingTip": "Pumping Tip",
-        "semiPermanent": "Semi-permanent Makeup Removal (Lucas Pico)",
+        "semiPermanent": "Semi-permanent Makeup Removal (PicoLO)",
         "semiPermanentDesc": "Eyebrows / Eyeliner",
         "semiPermanentOnePart": "Per Area",
         "co2Laser": "CO2 Laser",
@@ -5854,17 +5860,22 @@
         "neckFull": "Full Neck (50+ spots)"
       },
       "vascular": {
-        "dualToning": "Dual Toning Laser (Clarity + Lucas)",
+        "dualToning": "Dual Toning Laser (Clarity + PicoLO)",
         "dualToningDesc": "Redness / Vascular Relief",
         "single": "Single Session"
       },
       "skintone": {
-        "dualToning": "Dual Toning Laser (Clarity + Lucas)",
+        "dualToning": "Dual Toning Laser (Clarity + PicoLO)",
         "dualToningDesc": "Skin Tone Improvement",
         "single": "Single Session"
       },
       "hairRemoval": {
-        "dualToning": "Dual Toning Laser (Clarity + Lucas)",
+        "female": "Hair removal (women)",
+        "male": "Hair removal (men)",
+        "philtrum": "Upper lip",
+        "underarm": "Underarms",
+        "philtrumChin": "Upper lip + chin",
+        "dualToning": "Dual Toning Laser (Clarity + PicoLO)",
         "dualToningDesc": "Hair Removal Care",
         "single": "Single Session"
       }
@@ -6381,7 +6392,7 @@
     },
     "laserPigmentation": {
       "title": "Pigmentation & Melasma Laser in Seoul | LIV Plastic Surgery",
-      "description": "Pigmentation treatment at LIV Plastic Surgery in Gangnam, Seoul — picosecond dual-wavelength (755/1064nm) laser targeting melasma, spots and freckles with minimal downtime.",
+      "description": "Pigmentation treatment at LIV Plastic Surgery in Gangnam, Seoul — picosecond dual-wavelength (532/1064nm) laser targeting melasma, spots and freckles with minimal downtime.",
       "keywords": [
         "melasma treatment Korea",
         "pigmentation laser Seoul",

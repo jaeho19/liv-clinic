@@ -330,7 +330,7 @@
     },
     "rows": {
       "thread": {
-        "aptosNamica": { "name": "APTOS NAMICA", "basis": "10 fils", "price": "KRW 3,000,000~" },
+        "aptosNamica": { "name": "APTOS NAMICA", "basis": "10 fils", "price": "KRW 3,500,000~" },
         "aptosLight25": { "name": "APTOS Light Lift 25", "basis": "2 fils", "price": "KRW 1,000,000~" },
         "aptosLight50": { "name": "APTOS Light Lift 50", "basis": "2 fils", "price": "KRW 2,000,000~" },
         "silhouette": { "name": "Silhouette Soft", "basis": "2 fils", "price": "KRW 1,000,000~" },
@@ -346,6 +346,9 @@
         "eye225": { "name": "Thermage Yeux", "basis": "225 tirs", "price": "KRW 1,000,000~" }
       },
       "ulthera": {
+        "shot100": { "name": "Ultherapy Prime", "basis": "100 tirs", "price": "KRW 490,000~" },
+        "shot400": { "name": "Ultherapy Prime", "basis": "400 tirs", "price": "KRW 1,800,000~" },
+        "shot600": { "name": "Ultherapy Prime", "basis": "600 tirs", "price": "KRW 2,500,000~" },
         "upperFace": { "name": "Visage supérieur", "basis": "200-300 tirs", "price": "KRW 780,000~" },
         "lowerFace": { "name": "Visage inférieur", "basis": "300-400 tirs", "price": "KRW 1,170,000~" },
         "fullFace": { "name": "Visage entier", "basis": "400-800 tirs", "price": "KRW 1,560,000~" },
@@ -483,8 +486,8 @@
           "desc": "Laser bi-longueur d'onde pour pigments et vaisseaux"
         },
         "lucas": {
-          "subTitle": "Lucas",
-          "desc": "Q-switch haute puissance pour pigmentations tenaces"
+          "subTitle": "PicoLO",
+          "desc": "Impulsions picosecondes (450 ps) pour pigmentations tenaces"
         },
         "co2": {
           "subTitle": "Laser CO2",
@@ -3705,8 +3708,8 @@
           "categoryName": "Amélioration du mélasma et de la pigmentation",
           "equipmentCards": {
             "lucas": {
-              "name": "Laser Lucas",
-              "nameEn": "Lucas Laser",
+              "name": "PicoLO",
+              "nameEn": "PicoLO",
               "tagline": "Technologie picoseconde jusqu’aux pigments résistants – impulsions 1000x plus rapides",
               "benefits": [
                 {
@@ -3809,7 +3812,7 @@
               {
                 "stage": "Stage 1",
                 "title": "Intensive Treatment",
-                "equipment": "Lucas Pico",
+                "equipment": "PicoLO",
                 "description": "Deep pigment breakdown with picosecond pulse"
               },
               {
@@ -3881,14 +3884,14 @@
             "severe": {
               "level": "Sévère / Tenace",
               "description": "Mélasma profond, tenace",
-              "treatment": "Lucas Pico + Toning",
+              "treatment": "PicoLO + Toning",
               "sessions": "5-10 séances",
               "interval": "Intervalle de 2-4 semaines"
             },
             "cosmetic": {
               "level": "Maquillage semi-permanent",
               "description": "Retrait sourcils et eye-liner",
-              "treatment": "Lucas Pico",
+              "treatment": "PicoLO",
               "sessions": "3-6 séances",
               "interval": "Intervalle de 4-6 semaines"
             }
@@ -3921,7 +3924,7 @@
             },
             {
               "q": "Can semi-permanent eyebrow or eyeliner makeup be removed?",
-              "a": "Yes. We remove semi-permanent eyebrow and eyeliner makeup with the Lucas pico laser. Because it sits shallower than a regular tattoo, it usually takes 3-6 sessions at 4-6 week intervals, and special protective equipment is used around the eyes. We do not offer body tattoo removal."
+              "a": "Yes. We remove semi-permanent eyebrow and eyeliner makeup with the PicoLO laser. Because it sits shallower than a regular tattoo, it usually takes 3-6 sessions at 4-6 week intervals, and special protective equipment is used around the eyes. We do not offer body tattoo removal."
             }
           ],
           "cta": {
@@ -4112,7 +4115,7 @@
                 "solution": "Intensive laser toning + pico laser combination",
                 "equipment": [
                   "Laser Toning",
-                  "Lucas"
+                  "PicoLO"
                 ]
               },
               {
@@ -5215,7 +5218,7 @@
     "hero": {
       "title": "Centre laser",
       "subtitle": "Solutions laser personnalisées pour vos préoccupations cutanées",
-      "description1": "Grâce à la combinaison Clarity II + Lucas,",
+      "description1": "Grâce à la combinaison Clarity II + PicoLO,",
       "description2": "soin tout-en-un, de la pigmentation aux vaisseaux, en passant par l'épilation"
     },
     "highlights": {
@@ -5264,7 +5267,7 @@
         ]
       },
       "lucas": {
-        "name": "Lucas",
+        "name": "PicoLO",
         "spec": "Impulsion picoseconde (450 ps)",
         "tags": [
           "Melasma",
@@ -5290,7 +5293,7 @@
       }
     },
     "synergy": {
-      "title": "Effet synergique Clarity II + Lucas",
+      "title": "Effet synergique Clarity II + PicoLO",
       "description": "La combinaison de deux appareils premium offre des résultats plus rapides et plus efficaces qu'un traitement isolé",
       "multiWave": {
         "title": "Couverture multi-longueurs d'onde",
@@ -5578,11 +5581,11 @@
         "certification": "Approuvé FDA"
       },
       "lucas": {
-        "name": "Lucas",
-        "nameKo": "Lucas",
+        "name": "PicoLO",
+        "nameKo": "PicoLO",
         "description": "Lumineux et clair de l'intérieur – une nouvelle norme dans le traitement des pigments",
         "features": [
-          "Q-switch haute puissance",
+          "Picosecond Pulse (450ps)",
           "Traitement du mélasma et des taches"
         ],
         "certification": "Approuvé KFDA"
@@ -5771,6 +5774,9 @@
     "labels": {
       "ulthera": {
         "name": "Ultherapy Prime",
+        "shot100": "100 tirs",
+        "shot400": "400 tirs",
+        "shot600": "600 tirs",
         "upperFace": "Visage supérieur (200-300 tirs)",
         "lowerFace": "Visage inférieur (300-400 tirs)",
         "fullFace": "Visage entier (400-800 tirs)",
@@ -5837,12 +5843,12 @@
         "volume10cc": "10 cc"
       },
       "pigmentation": {
-        "dualToning": "Laser Dual Toning (Clarity + Lucas)",
+        "dualToning": "Laser Dual Toning (Clarity + PicoLO)",
         "dualToningDesc": "Mélasma / taches / pores / cicatrices d'acné",
         "potenza": "Potenza",
         "single": "1 séance",
         "pumpingTip": "Pumping Tip",
-        "semiPermanent": "Retrait de maquillage semi-permanent (Lucas Pico)",
+        "semiPermanent": "Retrait de maquillage semi-permanent (PicoLO)",
         "semiPermanentDesc": "Sourcils / eye-liner",
         "semiPermanentOnePart": "1 zone",
         "co2Laser": "Laser CO2",
@@ -5854,17 +5860,22 @@
         "neckFull": "Cou entier (50 unités et plus)"
       },
       "vascular": {
-        "dualToning": "Laser Dual Toning (Clarity + Lucas)",
+        "dualToning": "Laser Dual Toning (Clarity + PicoLO)",
         "dualToningDesc": "Rougeurs / vaisseaux",
         "single": "1 séance"
       },
       "skintone": {
-        "dualToning": "Laser Dual Toning (Clarity + Lucas)",
+        "dualToning": "Laser Dual Toning (Clarity + PicoLO)",
         "dualToningDesc": "Amélioration du teint",
         "single": "1 séance"
       },
       "hairRemoval": {
-        "dualToning": "Laser Dual Toning (Clarity + Lucas)",
+        "female": "Épilation (femme)",
+        "male": "Épilation (homme)",
+        "philtrum": "Lèvre supérieure",
+        "underarm": "Aisselles",
+        "philtrumChin": "Lèvre supérieure + menton",
+        "dualToning": "Laser Dual Toning (Clarity + PicoLO)",
         "dualToningDesc": "Épilation",
         "single": "1 séance"
       }
@@ -6383,7 +6394,7 @@
     },
     "laserPigmentation": {
       "title": "Taches & mélasma laser à Séoul | LIV Chirurgie Esthétique",
-      "description": "Traitement des taches chez LIV, à Gangnam, Séoul : laser picoseconde double longueur d'onde (755/1064 nm) ciblant mélasma, taches et taches de rousseur.",
+      "description": "Traitement des taches chez LIV, à Gangnam, Séoul : laser picoseconde double longueur d'onde (532/1064 nm) ciblant mélasma, taches et taches de rousseur.",
       "keywords": [
         "traitement mélasma Corée",
         "laser taches pigmentaires Séoul",

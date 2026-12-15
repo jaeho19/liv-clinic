@@ -134,7 +134,7 @@ export const OFFER_SOURCES: readonly OfferSource[] = [
     forKo: '울쎄라피 프라임',
     slot: 'lighter',
     kind: 'light',
-    rowKeys: ['ulthera.name.upperFace', 'shurink.shurinkLaser.shot300'],
+    rowKeys: ['ulthera.name.shot100', 'shurink.shurinkLaser.shot300'],
   },
   // 3 써마지 (아이 써마지 포함)
   {

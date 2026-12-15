@@ -552,7 +552,7 @@ export default function PigmentationDetail() {
           </motion.div>
 
           <div className="max-w-5xl mx-auto space-y-6">
-            {/* Featured: 루카스 레이저 */}
+            {/* Featured: 피콜로(PicoLO) — 번역 키는 equipmentCards.lucas 그대로 */}
             <EquipmentCard
               equipment={detail.equipmentCards.lucas}
               isFeatured={true}

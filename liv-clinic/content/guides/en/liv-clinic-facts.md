@@ -10,7 +10,7 @@ keywords:
   - Gangnam clinic for foreigners
 category: booking
 status: published
-updated: 2026-12-03
+updated: 2026-12-15
 reviewer: clinic
 treatment: /international
 ---
@@ -60,7 +60,7 @@ Every treatment at LIV Plastic Surgery is planned and performed under a board-ce
 - LIV Plastic Surgery is an official Ultherapy Prime certified clinic.
 - LIV Plastic Surgery is a Thermage FLX partner clinic.
 - LIV Plastic Surgery treats using only genuine, certified handpieces (tips). Patients can verify this before treatment.
-- Laser treatments at LIV Plastic Surgery use the Clarity II and Lucas lasers.
+- Laser treatments at LIV Plastic Surgery use the Clarity II and PicoLO lasers.
 - The devices are listed on the [equipment page](/about/equipment).
 
 ## Treatments
@@ -69,7 +69,7 @@ Prices are the lowest "from" prices on the clinic's published list, in Korean wo
 
 | Treatment | Time | Anesthesia | Recovery | Lowest listed price |
 |---|---|---|---|---|
-| [Ultherapy Prime](/lifting/ulthera) | 60–90 min | Topical anesthetic cream (30 min) | Immediate return to daily life | From KRW 780,000 (upper face, 200–300 shots) |
+| [Ultherapy Prime](/lifting/ulthera) | 60–90 min | Topical anesthetic cream (30 min) | Immediate return to daily life | From KRW 490,000 (100 shots) |
 | [Thermage FLX](/lifting/thermage) | 45–60 min | No anesthesia, numbing cream, local anesthesia or sedation (chosen at consultation) | Immediate return to daily life | From KRW 1,000,000 (Eye Tip 225 shots) |
 | [Density](/lifting/density) | 40–60 min | Topical anesthetic cream (optional) | Immediate return to daily life | From KRW 890,000 (Hi-Tip, 300 shots) |
 | [ONDA](/lifting/onda) | Face 15–30 min; about 10 min per body area | No anesthesia required | No downtime | Quoted at consultation |
@@ -83,7 +83,7 @@ Prices are the lowest "from" prices on the clinic's published list, in Korean wo
 | [Pigmentation laser](/laser) | 20–40 min | Topical anesthetic cream (optional) | 3–7 days (fine scabs possible) | From KRW 150,000 (single session) |
 | [Vascular laser](/laser) | 15–30 min | — | — | From KRW 150,000 (single session) |
 | [Skin-tone laser](/laser) | 30–45 min | — | Immediate return to daily life | From KRW 150,000 (single session) |
-| [Laser hair removal](/laser) | 15–60 min (varies by area) | — | Immediate return to daily life | From KRW 150,000 (single session) |
+| [Laser hair removal](/laser) | 15–60 min (varies by area) | — | Immediate return to daily life | From KRW 15,000 (upper lip, women, single session) |
 
 > Times, anesthesia and recovery are general guidance from the clinic's treatment pages and are confirmed during consultation. The full list is on the [price list](/pricing).
 

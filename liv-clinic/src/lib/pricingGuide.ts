@@ -60,13 +60,13 @@ export const PRICING_GUIDE: readonly PricingGuideCategory[] = [
   },
   {
     id: 'ulthera',
-    rows: ['upperFace', 'lowerFace', 'fullFace', 'fullFaceNeck'],
+    // 샷 수별 정상가(2026-12-15 병원 확인). 번역의 옛 부위별 줄(upperFace …)은 남아 있지만 쓰지 않는다
+    rows: ['shot100', 'shot400', 'shot600'],
     href: '/lifting/ulthera',
     priceKeys: {
-      upperFace: 'ulthera.name.upperFace',
-      lowerFace: 'ulthera.name.lowerFace',
-      fullFace: 'ulthera.name.fullFace',
-      fullFaceNeck: 'ulthera.name.fullFaceNeck',
+      shot100: 'ulthera.name.shot100',
+      shot400: 'ulthera.name.shot400',
+      shot600: 'ulthera.name.shot600',
     },
   },
 ] as const;

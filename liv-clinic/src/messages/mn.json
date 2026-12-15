@@ -330,7 +330,7 @@
     },
     "rows": {
       "thread": {
-        "aptosNamica": { "name": "APTOS NAMICA", "basis": "10 утас", "price": "KRW 3,000,000~" },
+        "aptosNamica": { "name": "APTOS NAMICA", "basis": "10 утас", "price": "KRW 3,500,000~" },
         "aptosLight25": { "name": "APTOS Light Lift 25", "basis": "2 утас", "price": "KRW 1,000,000~" },
         "aptosLight50": { "name": "APTOS Light Lift 50", "basis": "2 утас", "price": "KRW 2,000,000~" },
         "silhouette": { "name": "Silhouette Soft", "basis": "2 утас", "price": "KRW 1,000,000~" },
@@ -346,6 +346,9 @@
         "eye225": { "name": "Нүдний Thermage", "basis": "225 цохилт", "price": "KRW 1,000,000~" }
       },
       "ulthera": {
+        "shot100": { "name": "Ultherapy Prime", "basis": "100 цохилт", "price": "KRW 490,000~" },
+        "shot400": { "name": "Ultherapy Prime", "basis": "400 цохилт", "price": "KRW 1,800,000~" },
+        "shot600": { "name": "Ultherapy Prime", "basis": "600 цохилт", "price": "KRW 2,500,000~" },
         "upperFace": { "name": "Нүүрний дээд хэсэг", "basis": "200-300 цохилт", "price": "KRW 780,000~" },
         "lowerFace": { "name": "Нүүрний доод хэсэг", "basis": "300-400 цохилт", "price": "KRW 1,170,000~" },
         "fullFace": { "name": "Бүх нүүр", "basis": "400-800 цохилт", "price": "KRW 1,560,000~" },
@@ -483,8 +486,8 @@
           "desc": "Пигмент ба судасны эмчилгээний хос долгионы лазер"
         },
         "lucas": {
-          "subTitle": "Lucas",
-          "desc": "Тууштай пигменттэй өндөр чадлын Q-switch"
+          "subTitle": "PicoLO",
+          "desc": "Тууштай пигментэд зориулсан пикосекундын импульс (450ps)"
         },
         "co2": {
           "subTitle": "CO2 лазер",
@@ -3705,8 +3708,8 @@
           "categoryName": "Мелазма ба пигментацийн сайжруулалт",
           "equipmentCards": {
             "lucas": {
-              "name": "Lucas Laser",
-              "nameEn": "Lucas Laser",
+              "name": "PicoLO",
+              "nameEn": "PicoLO",
               "tagline": "Пикосекундын технологи хүнд хэлбэрийн пигмент хүртэл – 1000 дахин хурдан импульс",
               "benefits": [
                 {
@@ -3809,7 +3812,7 @@
               {
                 "stage": "Stage 1",
                 "title": "Intensive Treatment",
-                "equipment": "Lucas Pico",
+                "equipment": "PicoLO",
                 "description": "Deep pigment breakdown with picosecond pulse"
               },
               {
@@ -3881,14 +3884,14 @@
             "severe": {
               "level": "Хүнд / Тууштай",
               "description": "Гүн мелазма, тууштай",
-              "treatment": "Lucas Pico + Toning",
+              "treatment": "PicoLO + Toning",
               "sessions": "5-10 удаа",
               "interval": "2-4 долоо хоногийн зайтай"
             },
             "cosmetic": {
               "level": "Хагас байнгын будалт",
               "description": "Хөмсөг, нүдний шугамын будалт арилгах",
-              "treatment": "Lucas Pico",
+              "treatment": "PicoLO",
               "sessions": "3-6 удаа",
               "interval": "4-6 долоо хоногийн зайтай"
             }
@@ -3921,7 +3924,7 @@
             },
             {
               "q": "Can semi-permanent eyebrow or eyeliner makeup be removed?",
-              "a": "Yes. We remove semi-permanent eyebrow and eyeliner makeup with the Lucas pico laser. Because it sits shallower than a regular tattoo, it usually takes 3-6 sessions at 4-6 week intervals, and special protective equipment is used around the eyes. We do not offer body tattoo removal."
+              "a": "Yes. We remove semi-permanent eyebrow and eyeliner makeup with the PicoLO laser. Because it sits shallower than a regular tattoo, it usually takes 3-6 sessions at 4-6 week intervals, and special protective equipment is used around the eyes. We do not offer body tattoo removal."
             }
           ],
           "cta": {
@@ -4112,7 +4115,7 @@
                 "solution": "Intensive laser toning + pico laser combination",
                 "equipment": [
                   "Laser Toning",
-                  "Lucas"
+                  "PicoLO"
                 ]
               },
               {
@@ -5215,7 +5218,7 @@
     "hero": {
       "title": "Лазер төв",
       "subtitle": "Таны арьсны асуудалд тохирсон лазерийн шийдэл",
-      "description1": "Clarity II + Lucas хослолтой,",
+      "description1": "Clarity II + PicoLO хослолтой,",
       "description2": "пигментациас эхлээд судас, үс арилгах хүртэлх нэг цэгийн арчилгаа"
     },
     "highlights": {
@@ -5264,7 +5267,7 @@
         ]
       },
       "lucas": {
-        "name": "Lucas",
+        "name": "PicoLO",
         "spec": "Пикосекундын импульс (450 пс)",
         "tags": [
           "Melasma",
@@ -5290,7 +5293,7 @@
       }
     },
     "synergy": {
-      "title": "Clarity II + Lucas-ийн синерги нөлөө",
+      "title": "Clarity II + PicoLO синергийн нөлөө",
       "description": "Хоёр премиум төхөөрөмжийн хослол нь ганц эмчилгээтэй харьцуулахад илүү хурдан, илүү үр дүнтэй үр дүн өгдөг",
       "multiWave": {
         "title": "Олон долгионы уртын хамрах хүрээ",
@@ -5578,11 +5581,11 @@
         "certification": "FDA баталгаажсан"
       },
       "lucas": {
-        "name": "Lucas",
-        "nameKo": "Lucas",
+        "name": "PicoLO",
+        "nameKo": "PicoLO",
         "description": "Дотроосоо гэрэлтэх тунгалаг – пигментийн эмчилгээний шинэ стандарт",
         "features": [
-          "Өндөр чадлын Q-switch",
+          "Picosecond Pulse (450ps)",
           "Мелазма/толбоны эмчилгээ"
         ],
         "certification": "KFDA баталгаажсан"
@@ -5771,6 +5774,9 @@
     "labels": {
       "ulthera": {
         "name": "Ultherapy Prime",
+        "shot100": "100 цохилт",
+        "shot400": "400 цохилт",
+        "shot600": "600 цохилт",
         "upperFace": "Нүүрний дээд хэсэг (200-300 цохилт)",
         "lowerFace": "Нүүрний доод хэсэг (300-400 цохилт)",
         "fullFace": "Бүх нүүр (400-800 цохилт)",
@@ -5837,12 +5843,12 @@
         "volume10cc": "10 cc"
       },
       "pigmentation": {
-        "dualToning": "Dual Toning лазер (Clarity + Lucas)",
+        "dualToning": "Dual Toning лазер (Clarity + PicoLO)",
         "dualToningDesc": "Меласма / толбо / нүх сүв / батганы сорви",
         "potenza": "Potenza",
         "single": "1 удаа",
         "pumpingTip": "Pumping Tip",
-        "semiPermanent": "Хагас байнгын будалт арилгах (Lucas Pico)",
+        "semiPermanent": "Хагас байнгын будалт арилгах (PicoLO)",
         "semiPermanentDesc": "Хөмсөг / нүдний шугам",
         "semiPermanentOnePart": "1 хэсэг",
         "co2Laser": "CO2 лазер",
@@ -5854,17 +5860,22 @@
         "neckFull": "Бүх хүзүү (50+ цэг)"
       },
       "vascular": {
-        "dualToning": "Dual Toning лазер (Clarity + Lucas)",
+        "dualToning": "Dual Toning лазер (Clarity + PicoLO)",
         "dualToningDesc": "Улайлт / судас",
         "single": "1 удаа"
       },
       "skintone": {
-        "dualToning": "Dual Toning лазер (Clarity + Lucas)",
+        "dualToning": "Dual Toning лазер (Clarity + PicoLO)",
         "dualToningDesc": "Арьсны өнгийг сайжруулах",
         "single": "1 удаа"
       },
       "hairRemoval": {
-        "dualToning": "Dual Toning лазер (Clarity + Lucas)",
+        "female": "Үс авалт (эмэгтэй)",
+        "male": "Үс авалт (эрэгтэй)",
+        "philtrum": "Уруулын дээд хэсэг",
+        "underarm": "Суга",
+        "philtrumChin": "Уруулын дээд хэсэг + эрүү",
+        "dualToning": "Dual Toning лазер (Clarity + PicoLO)",
         "dualToningDesc": "Үс арилгах",
         "single": "1 удаа"
       }
@@ -6383,7 +6394,7 @@
     },
     "laserPigmentation": {
       "title": "Пигмент·Мелазм лазер Сөүл | LIV Гоо Заслын Эмнэлэг",
-      "description": "Сөүлийн Каннам дахь LIV эмнэлгийн пигмент эмчилгээ — пикосекунд хос долгион (755/1064nm) мелазм, толбо, сэгсийг оновчтой эмчилнэ. Сэргэх хугацаа бага.",
+      "description": "Сөүлийн Каннам дахь LIV эмнэлгийн пигмент эмчилгээ — пикосекунд хос долгион (532/1064nm) мелазм, толбо, сэгсийг оновчтой эмчилнэ. Сэргэх хугацаа бага.",
       "keywords": [
         "мелазм эмчилгээ Солонгос",
         "пигмент лазер Сөүл",

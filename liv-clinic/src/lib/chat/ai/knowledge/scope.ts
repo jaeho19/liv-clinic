@@ -8,16 +8,20 @@
  * 원장님이 엑셀 시트 2에서 "금액은 직원이"로 정한 시술의 줄도 여기에 더한다.
  */
 export const STAFF_ONLY_KEYS: ReadonlySet<string> = new Set([
-  // 울쎄라피 프라임 하안면(300~400샷) 117만 원부터 — 첫방문 체험가 표에는 300샷 정가가 147만 원이다
-  'ulthera.name.lowerFace',
-  // 압토스 NAMICA 300만 원부터 — 10월 포스터에는 정가 350만 원 → 300만 원
+  // 울쎄라피 프라임은 2026-12-15 에 샷 수별 정상가(100 · 400 · 600샷)로 바꿨다 — 부위별 줄(하안면 117만 원)이 없어져 여기서도 뺐다.
+  // 100샷당 49만 원은 첫방문 체험가 표의 300샷 정가 147만 원과 맞는다.
+  // 압토스 NAMICA 정상가 350만 원(2026-12-15 병원 확인, 10월 포스터의 정가와 같다). AI가 금액을 말해도 되는지는 원장님 엑셀 기준 그대로 둔다
   'thread.name.aptosNamica',
   // 표기를 수가표대로 '샤넬주사'로 고쳤다(2026-12-15). AI가 금액을 말해도 되는지는 원장님 엑셀 기준 그대로 둔다
   'skinbooster.chanelInjection.volume3cc',
   // 힐로웨이브 2cc 50만 원부터 — 소개 페이지도 정상가 50만 원으로 맞췄다(2026-12-15). AI가 금액을 말해도 되는지는 원장님 엑셀 기준 그대로 둔다
   'skinbooster.hilowave.volume2cc',
-  // 제모 페이지에 듀얼토닝 금액이 그대로 들어가 있다
-  'hairRemoval.dualToning.single',
+  // 제모 — 2026-12-15 에 듀얼토닝 줄 대신 수가표의 부위별 1회 금액을 올렸다. 원장님 엑셀에 없던 줄이라
+  // AI는 금액을 말하지 않는다(엑셀에 답이 없는 줄은 "상담 후 결정" — 사용자 결정). 엑셀에서 정해지면 여기서 뺀다.
+  'hairRemoval.female.philtrum',
+  'hairRemoval.female.underarm',
+  'hairRemoval.male.philtrum',
+  'hairRemoval.male.philtrumChin',
 ]);
 
 /**

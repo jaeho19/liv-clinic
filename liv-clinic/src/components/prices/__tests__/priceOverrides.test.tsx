@@ -56,14 +56,14 @@ describe('/pricing 가격 안내', () => {
   it('CRM 금액이 없으면 번역 문자열 그대로, 있으면 그 줄만 같은 꼴로', () => {
     const plain = render(<PricingGuide />);
     expect(plain).toContain('>55만원~<');
-    const crm = render(<PricingGuide />, { 'guide.filler.imported': 600000, 'ulthera.name.fullFace': 1600000 });
+    const crm = render(<PricingGuide />, { 'guide.filler.imported': 600000, 'ulthera.name.shot600': 2600000 });
     expect(crm).toContain('>60만원~<');
-    expect(crm).toContain('>160만원~<');
+    expect(crm).toContain('>260만원~<');
     expect(crm).not.toContain('>55만원~<');
-    expect(crm).not.toContain('>156만원~<');
+    expect(crm).not.toContain('>250만원~<');
     // 같은 금액 키가 아래 전체 가격표(시술 페이지와 같은 표)에도 걸린다
-    expect(crm).toContain('>1,600,000원 ~<');
-    expect(crm.replace('>60만원~<', '>55만원~<').replace('>160만원~<', '>156만원~<').replace('>1,600,000원 ~<', '>1,560,000원 ~<')).toBe(plain);
+    expect(crm).toContain('>2,600,000원 ~<');
+    expect(crm.replace('>60만원~<', '>55만원~<').replace('>260만원~<', '>250만원~<').replace('>2,600,000원 ~<', '>2,500,000원 ~<')).toBe(plain);
   });
 });
 
@@ -85,11 +85,11 @@ describe('/pricing 전체 가격표 (시술 페이지의 가격을 한곳에)', 
   const priced = Object.values(PRICING).flatMap((t) => t.groups.flatMap((g) => g.rows)).filter((r) => r.price);
 
   it('가격 안내에 12개 시술의 가격이 모두 나온다', () => {
-    // 금액이 있는 줄 수 — 슈링크 표의 '울쎄라 레이저' 두 줄을 뺀 뒤 48줄(2026-12-15)
+    // 금액이 있는 줄 수 — 슈링크 표의 '울쎄라 레이저' 두 줄을 뺀 뒤 48줄, 같은 날 울쎄라 3줄 · 제모 4줄로 바꿔 50줄(2026-12-15)
     const html = render(<PricingGuide fx={null} />);
-    expect(priced).toHaveLength(48);
+    expect(priced).toHaveLength(50);
     for (const r of priced) expect(html).toContain(`${r.price}원 ~`);
-    expect(html.match(/\d{1,3}(?:,\d{3})+원 ~/g)?.length).toBe(48);
+    expect(html.match(/\d{1,3}(?:,\d{3})+원 ~/g)?.length).toBe(50);
     expect(html).toMatch(/2026년 12월 기준/);
     expect(html).toContain('부가세 별도');
   });

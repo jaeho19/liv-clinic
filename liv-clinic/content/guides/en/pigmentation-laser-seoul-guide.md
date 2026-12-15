@@ -11,7 +11,7 @@ keywords:
   - pigmentation treatment korea foreigner
 category: treatment
 status: published
-updated: 2026-11-10
+updated: 2026-12-15
 reviewer: clinic
 treatment: /laser
 ---
@@ -37,7 +37,7 @@ LIV describes its approach as a three-stage pigmentation system, moving from int
 
 | Stage | Purpose | Device | What the clinic says it does |
 |---|---|---|---|
-| Stage 1 | Intensive treatment | Lucas Pico | Deep pigment breakdown with a picosecond pulse |
+| Stage 1 | Intensive treatment | PicoLO | Deep pigment breakdown with a picosecond pulse |
 | Stage 2 | Precision targeting | Clarity II 755nm | Precise treatment of shallow pigment with the alexandrite wavelength |
 | Stage 3 | Maintenance | Toning + Ulblanc | Gentle repeated treatment to maintain the effect and help prevent recurrence |
 
@@ -51,7 +51,7 @@ This is the table to read before you book flights. These are the clinic's publis
 |---|---|---|---|---|
 | Mild | Light melasma, spots | Laser Toning | 5–10 sessions | 2 weeks |
 | Moderate | Medium-depth pigmentation | Clarity II 755nm | 3–5 sessions | 3–4 weeks |
-| Severe / stubborn | Deep, stubborn melasma | Lucas Pico + Toning | 5–10 sessions | 2–4 weeks |
+| Severe / stubborn | Deep, stubborn melasma | PicoLO + Toning | 5–10 sessions | 2–4 weeks |
 
 For laser toning specifically, the clinic recommends ten or more cumulative sessions and says the effect is usually felt from the third or fourth session.
 
@@ -62,7 +62,7 @@ For laser toning specifically, the clinic recommends ten or more cumulative sess
 | Laser Toning | 5–15 minutes | None | None; back to daily life immediately |
 | Ulblanc | 15–20 minutes | None | None; back to daily life immediately |
 | Clarity II | 15–30 minutes | None (cryogen cooling to minimise discomfort) | 3–5 days; fine scabs possible on pigmented areas |
-| Lucas laser | 20–40 minutes | Topical anesthetic cream (optional) | 3–7 days; fine scabs possible |
+| PicoLO | 20–40 minutes | Topical anesthetic cream (optional) | 3–7 days; fine scabs possible |
 
 After surface pigment is treated with Clarity II, the pigment may look darker or thin scabs may form for about 3–5 days before coming away naturally. If your trip includes photos or events, plan those days accordingly.
 
@@ -72,7 +72,7 @@ Prices on the pigmentation page are per session. Item names appear as on the cli
 
 | Item | Basis | Price (per session) |
 |---|---|---|
-| Dual Toning Laser (Clarity + Lucas) — melasma / blemishes / pores / acne scars | Single session | KRW 150,000~ |
+| Dual Toning Laser (Clarity + PicoLO) — melasma / blemishes / pores / acne scars | Single session | KRW 150,000~ |
 | Potenza | Pumping Tip | KRW 200,000~ |
 | CO2 Laser — moles / flat warts / age spots, etc. | Diameter ≤ 3 mm (1 spot) | KRW 10,000~ |
 | CO2 Laser | 3 mm < diameter ≤ 5 mm (1 spot) | KRW 30,000~ |
@@ -127,7 +127,7 @@ The clinic's answer is that melasma should be approached as management rather th
 
 ### How many sessions does pigmentation laser take?
 
-By the clinic's published protocols: 5–10 sessions of laser toning at 2-week intervals for mild pigmentation, 3–5 sessions of Clarity II 755nm at 3–4 week intervals for moderate pigmentation, and 5–10 sessions of Lucas Pico plus toning at 2–4 week intervals for deep or stubborn melasma. Your own number is set at the consultation.
+By the clinic's published protocols: 5–10 sessions of laser toning at 2-week intervals for mild pigmentation, 3–5 sessions of Clarity II 755nm at 3–4 week intervals for moderate pigmentation, and 5–10 sessions of PicoLO plus toning at 2–4 week intervals for deep or stubborn melasma. Your own number is set at the consultation.
 
 ### Can pigmentation get darker after laser?
 
@@ -135,7 +135,7 @@ Temporary post-inflammatory hyperpigmentation (PIH) can occur. The clinic states
 
 ### How much does pigmentation laser cost in Seoul?
 
-At LIV, a single session of Dual Toning Laser (Clarity + Lucas) is listed from KRW 150,000, and CO2 laser for moles and age spots from KRW 10,000 per spot of 3 mm or less. Prices are per session, exclude VAT, and are the same for international patients.
+At LIV, a single session of Dual Toning Laser (Clarity + PicoLO) is listed from KRW 150,000, and CO2 laser for moles and age spots from KRW 10,000 per spot of 3 mm or less. Prices are per session, exclude VAT, and are the same for international patients.
 
 ### Can I have pigmentation laser while pregnant?
 

@@ -65,7 +65,7 @@ describe('기본 가격 줄 (생성 파일)', () => {
         }
       }
     }
-    expect(expected).toHaveLength(48); // 2026-11-25 써마지 300·900·아이 450샷, 인모드 3줄 삭제 (56 → 50) · 2026-12-15 슈링크 표의 '울쎄라 레이저' 2줄을 뺌
+    expect(expected).toHaveLength(50); // 2026-11-25 써마지 300·900·아이 450샷, 인모드 3줄 삭제 (56 → 50) · 2026-12-15 슈링크 표의 '울쎄라 레이저' 2줄을 뺌(48) → 같은 날 울쎄라 부위별 4줄을 샷 수별 3줄로, 제모 듀얼토닝 1줄을 부위별 4줄로(50)
     expect(BASE_PRICE_ROWS.map((r) => ({ key: r.key, amount: r.amount, labelKo: r.labelKo, labels: r.labels }))).toEqual(
       expected
     );
@@ -124,7 +124,7 @@ describe('손으로 관리하는 가격 줄', () => {
   it('직원에게 넘기는 줄(STAFF_ONLY_KEYS)은 모두 실제로 있는 줄이다', () => {
     const keys = new Set(BASE_PRICE_ROWS.map((r) => r.key));
     for (const key of STAFF_ONLY_KEYS) expect(keys.has(key), key).toBe(true);
-    expect(STAFF_ONLY_KEYS.size).toBe(5);
+    expect(STAFF_ONLY_KEYS.size).toBe(7); // 압토스 NAMICA · 샤넬주사 · 힐로웨이브 2cc · 제모 4줄
   });
 
   it('공통 규칙의 값', () => {
@@ -252,7 +252,7 @@ describe('promoRowsIncluding — 기본 가격 줄의 시술이 든 이달 프�
 
   it('써마지 600샷 · 울쎄라 · 리쥬란 · 압토스 — 자료 순서대로', () => {
     expect(keysFor('thermage.name.shot600')).toEqual(['promo.2026-10.16', 'promo.2026-10.20']);
-    expect(keysFor('ulthera.name.fullFace')).toEqual(['promo.2026-10.16', 'promo.2026-10.19']);
+    expect(keysFor('ulthera.name.shot400')).toEqual(['promo.2026-10.16', 'promo.2026-10.19']);
     expect(keysFor('skinbooster.rejuran.volume2cc')).toEqual(['promo.2026-10.12']);
     expect(keysFor('skinbooster.rejuranHbPlus.volume2cc')).toEqual(['promo.2026-10.13']);
     expect(keysFor('thread.name.aptosLight25')).toEqual(['promo.2026-10.26']);
@@ -294,7 +294,7 @@ describe('11월 프로모션 줄 (2026-11 포스터 4장)', () => {
   it('물은 시술이 든 11월 묶음 — 자료 순서대로', () => {
     expect(keysFor('thermage.name.shot600')).toEqual([n(28), n(30), n(31)]);
     expect(keysFor('thermage.name.eyeTip225')).toEqual([n(29), n(30)]);
-    expect(keysFor('ulthera.name.fullFace')).toEqual([n(2), n(3), n(25), n(27), n(28), n(33)]);
+    expect(keysFor('ulthera.name.shot400')).toEqual([n(2), n(3), n(25), n(27), n(28), n(33)]);
     expect(keysFor('density.alphaTip.shot300')).toEqual([n(4), n(5), n(6), n(7), n(8), n(9), n(32), n(34)]);
     expect(keysFor('shurink.shurinkLaser.shot300')).toEqual([n(1)]);
     expect(keysFor('skinbooster.rejuran.volume4cc')).toEqual([n(12)]);

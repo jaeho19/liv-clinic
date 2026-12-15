@@ -58,7 +58,7 @@ const devicesConfig = [
   { id: '05', title: 'Shurink', translationKey: 'shurink', image: '/images/equipment/shurink.png', link: '/lifting/shurink' },
   { id: '06', title: 'Potenza', translationKey: 'potenza', image: '/images/equipment/potenza.png', link: '/laser' },
   { id: '07', title: 'Clarity II', translationKey: 'clarity', image: '/images/equipment/clarity-ii.png', link: '/laser' },
-  { id: '08', title: 'Lucas', translationKey: 'lucas', image: '/images/000.jpg', link: '/laser' },
+  { id: '08', title: 'PicoLO', translationKey: 'lucas', image: '/images/000.jpg', link: '/laser' },
   { id: '09', title: 'CO2 Laser', translationKey: 'co2', image: '/images/equipment/processed/equipment_co2.png', link: '/laser' },
   { id: '10', title: 'Ulblanc', translationKey: 'ulblanc', image: '/images/equipment/ulblanc.png', link: '/laser' },
 ];

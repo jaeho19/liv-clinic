@@ -20,7 +20,7 @@
 
 | rowId | en name | ja name | zh name | zh-TW name | basis(en) | price(en) |
 | --- | --- | --- | --- | --- | --- | --- |
-| aptosNamica | APTOS NAMICA | APTOS NAMICA | APTOS NAMICA | APTOS NAMICA | 10 threads | KRW 3,000,000~ |
+| aptosNamica | APTOS NAMICA | APTOS NAMICA | APTOS NAMICA | APTOS NAMICA | 10 threads | KRW 3,500,000~ |
 | aptosLight25 | APTOS Light Lift 25 | APTOS Light Lift 25 | APTOS Light Lift 25 | APTOS Light Lift 25 | 2 threads | KRW 1,000,000~ |
 | aptosLight50 | APTOS Light Lift 50 | APTOS Light Lift 50 | APTOS Light Lift 50 | APTOS Light Lift 50 | 2 threads | KRW 2,000,000~ |
 | silhouette | Silhouette Soft | シルエットソフト | Silhouette Soft | Silhouette Soft | 2 threads | KRW 1,000,000~ |
@@ -45,10 +45,9 @@
 
 | rowId | en name | ja name | zh name | zh-TW name | basis(en) | price(en) |
 | --- | --- | --- | --- | --- | --- | --- |
-| upperFace | Upper face | 上顔面 | 上面部 | 上面部 | 200-300 shots | KRW 780,000~ |
-| lowerFace | Lower face | 下顔面 | 下面部 | 下面部 | 300-400 shots | KRW 1,170,000~ |
-| fullFace | Full face | 全顔 | 全面部 | 全面部 | 400-800 shots | KRW 1,560,000~ |
-| fullFaceNeck | Full face + neck | 全顔 + 首 | 全面部 + 颈部 | 全面部 + 頸部 | 600 shots~ | KRW 2,340,000~ |
+| shot100 | Ultherapy Prime | ウルセラピープライム | 超声刀 Prime | 音波拉提 Prime | 100 shots | KRW 490,000~ |
+| shot400 | Ultherapy Prime | ウルセラピープライム | 超声刀 Prime | 音波拉提 Prime | 400 shots | KRW 1,800,000~ |
+| shot600 | Ultherapy Prime | ウルセラピープライム | 超声刀 Prime | 音波拉提 Prime | 600 shots | KRW 2,500,000~ |
 
 안내문(en): ※ All prices are exclusive of VAT. ※ The prices above are per session; the exact price is determined after consultation. ※ The final cost may vary depending on individual skin condition, treatment scope, and products used.
 안내문(ko): ※ 모든 가격은 VAT 별도 기준입니다. ※ 위 가격은 1회 기준이며, 정확한 가격은 상담 후 결정됩니다. ※ 개인의 피부 상태, 시술 범위, 사용 제품에 따라 최종 비용은 달라질 수 있습니다.
@@ -57,10 +56,9 @@
 
 | treatment | group | row | label(en) | price(KRW) | suffix |
 | --- | --- | --- | --- | --- | --- |
-| ulthera | name | upperFace | Upper face (200-300 shots) | 780,000 | starting |
-| ulthera | name | lowerFace | Lower face (300-400 shots) | 1,170,000 | starting |
-| ulthera | name | fullFace | Full face (400-800 shots) | 1,560,000 | starting |
-| ulthera | name | fullFaceNeck | Full face + neck (600 shots~) | 2,340,000 | starting |
+| ulthera | name | shot100 | 100 shots | 490,000 | starting |
+| ulthera | name | shot400 | 400 shots | 1,800,000 | starting |
+| ulthera | name | shot600 | 600 shots | 2,500,000 | starting |
 | thermage | name | shot600 | 600 shots | 2,400,000 | starting |
 | thermage | name | eyeTip225 | Eye Tip 225 shots | 1,000,000 | starting |
 | shurink | shurinkLaser (V-line / Cheeks / Forehead / Double Chin / Neck Wrinkles / Under Eye) | shot300 | 300 shots | 200,000 | starting |
@@ -70,7 +68,7 @@
 | density | hiTip | shot600 | 600 shots | 1,500,000 | starting |
 | density | alphaTip | shot300 | 300 shots | 990,000 | starting |
 | density | alphaTip | shot600 | 600 shots | 1,800,000 | starting |
-| thread | name | aptosNamica | APTOS NAMICA (10 threads) | 3,000,000 | starting |
+| thread | name | aptosNamica | APTOS NAMICA (10 threads) | 3,500,000 | starting |
 | thread | name | aptosLight25 | APTOS Light Lift 25 (2 threads) | 1,000,000 | starting |
 | thread | name | aptosLight50 | APTOS Light Lift 50 (2 threads) | 2,000,000 | starting |
 | thread | name | silhouette | Silhouette Soft (2 threads) | 1,000,000 | starting |
@@ -105,7 +103,10 @@
 | pigmentation | co2Laser (Moles / Flat Warts / Age Spots, etc.) | neckFull | Full Neck (50+ spots) | 500,000 | starting |
 | vascular | dualToning (Redness / Vascular Relief) | single | Single Session | 150,000 | starting |
 | skintone | dualToning (Skin Tone Improvement) | single | Single Session | 150,000 | starting |
-| hairRemoval | dualToning (Hair Removal Care) | single | Single Session | 150,000 | starting |
+| hairRemoval | female | philtrum | Upper lip | 15,000 | starting |
+| hairRemoval | female | underarm | Underarms | 30,000 | starting |
+| hairRemoval | male | philtrum | Upper lip | 50,000 | starting |
+| hairRemoval | male | philtrumChin | Upper lip + chin | 70,000 | starting |
 
 접미사(en pricing.suffix): {"starting":" KRW ~","perPiece":" KRW ~ / piece","per100iu":" KRW ~ / 100IU"} / 안내(en): * Prices are per session. Final pricing is determined after consultation.
 
@@ -328,10 +329,10 @@
 - skintone: Skin Tone Enhancement — 칙칙한 피부톤, 피부 투명감, 전체 화이트닝 울블랑과 토닝의 시너지로 맑고 투명한 피부톤
 - hair-removal: Premium Hair Removal — 얼굴, 겨드랑이, 팔다리, 비키니라인 영구 제모 755nm 알렉산드라이트 - 제모의 골드 스탠다드
 - layout serviceData(ko): pigmentation 20-40분·마취 크림(선택)·3-7일(미세 딱지 가능) / vascular 15-30분 / skintone 30-45분·즉시 일상 복귀 / hair-removal 15-60분(부위에 따라)·즉시 일상 복귀
-- laser/pigmentation (en, Pigmentation Treatment) FAQ: Q Can melasma be completely cured? → Melasma should be approached as 'management' rather than 'cure'. After significant improvement with intensive treatment, regular maintenance and sun protection minimize recurrence. LIV's 3-stage system includes both treatment and maintenance. | Q Should I choose pico laser or toning? → It depends on your goals. Stubborn melasma or deep pigmentation requires pico laser intensive treatment, while mild pigmentation or maintenance suits toning. Often, a combination protocol of pico treatment followed by toning maintenance is most effective. | Q Can pigmentation get darker after laser? → Temporary post-inflammatory hyperpigmentation (PIH) can occur. This naturally improves within 2-4 weeks and can be prevented with thorough sun protection. LIV provides comprehensive post-treatment care guidance. | Q Can I get pigmentation laser during pregnancy? → Laser treatments are not recommended during pregnancy or breastfeeding. We recommend treatment after completing pregnancy and breastfeeding. During pregnancy, focus on sun protection and moisturizing. | Q Can semi-permanent eyebrow or eyeliner makeup be removed? → Yes. We remove semi-permanent eyebrow and eyeliner makeup with the Lucas pico laser. Because it sits shallower than a regular tattoo, it usually takes 3-6 sessions at 4-6 week intervals, and special protective equipment is used around the eyes. We do not offer body tattoo removal.
-- laser/pigmentation (ja, 色素治療) FAQ: Q シミは完治可能ですか？ → シミは完治より「管理」の概念でアプローチする必要があります。集中治療で大きく改善した後、定期的な維持管理と紫外線遮断で再発を最小化します。LIVの3段階システムは治療と維持管理の両方を含みます。 | Q ピコレーザーとトーニング、どちらが良いですか？ → 目的によって異なります。難治性シミや深い色素はピコレーザーで集中治療し、軽微な色素や維持管理はトーニングが適しています。多くの場合、ピコ治療後トーニングで維持する複合プロトコルが効果的です。 | Q レーザー後に色素が濃くなることもありますか？ → 一時的な色素沈着（PIH）が発生する可能性があります。これは2-4週以内に自然に改善され、紫外線遮断を徹底すれば予防できます。LIVでは施術後のケア案内を徹底しています。 | Q 妊娠中でも色素レーザーは可能ですか？ → 妊娠中や授乳中はレーザー施術をお勧めしません。出産および授乳完了後の施術をお勧めします。妊娠中は紫外線遮断と保湿に集中してください。 | Q アートメイク（眉・アイライン）も消せますか？ → はい。ルーカス ピコレーザーで眉・アイラインのアートメイクを除去します。一般のタトゥーより浅く施術されているため、通常3-6回、4-6週間隔で行い、目元の施術時は特殊な保護具を使用します。ボディタトゥーの除去は行っておりません。
-- laser/pigmentation (zh, 色素治疗) FAQ: Q 黄褐斑可以根治吗？ → 黄褐斑需要以'管理'而非根治的理念来对待。集中治疗后大幅改善，通过定期维护和防晒将复发降到最低。LIV的三阶段系统包含治疗和维护两个环节。 | Q 皮秒激光和调光，哪个更好？ → 取决于目的。顽固性黄褐斑或深层色素用皮秒激光集中治疗，轻微色素或维护则调光更合适。很多情况下，皮秒治疗后用调光维护的复合方案最为有效。 | Q 激光后色素会加深吗？ → 可能出现暂时性色素沉着（PIH）。这会在2-4周内自然改善，做好防晒可以预防。LIV会彻底做好术后护理指导。 | Q 怀孕期间可以做色素激光吗？ → 不建议在怀孕或哺乳期间做激光治疗。建议在分娩和哺乳结束后进行治疗。怀孕期间请专注于防晒和保湿。 | Q 半永久眉毛、眼线也能去除吗？ → 可以。我们使用Lucas皮秒激光去除眉毛、眼线半永久化妆。由于比一般纹身更浅，通常需要3-6次，每4-6周一次，眼部治疗时会使用特殊防护设备。本院不提供身体纹身去除。
-- laser/pigmentation (zh-TW, 色素治療) FAQ: Q 黃褐斑可以根治嗎？ → 黃褐斑需要以'管理'而非根治的理念來對待。集中治療後大幅改善，通過定期維護和防曬將復發降到最低。LIV的三階段系統包含治療和維護兩個環節。 | Q 皮秒激光和調光，哪個更好？ → 取決於目的。頑固性黃褐斑或深層色素用皮秒激光集中治療，輕微色素或維護則調光更合適。很多情況下，皮秒治療後用調光維護的複合方案最為有效。 | Q 激光後色素會加深嗎？ → 可能出現暫時性色素沉著（PIH）。這會在2-4周內自然改善，做好防曬可以預防。LIV會徹底做好術後護理指導。 | Q 懷孕期間可以做色素激光嗎？ → 不建議在懷孕或哺乳期間做激光治療。建議在分娩和哺乳結束後進行治療。懷孕期間請專注於防曬和保溼。 | Q 半永久眉毛、眼線也能去除嗎？ → 可以。我們使用Lucas皮秒激光去除眉毛、眼線半永久化妝。由於比一般紋身更淺，通常需要3-6次，每4-6週一次，眼部治療時會使用特殊防護設備。本院不提供身體紋身去除。
+- laser/pigmentation (en, Pigmentation Treatment) FAQ: Q Can melasma be completely cured? → Melasma should be approached as 'management' rather than 'cure'. After significant improvement with intensive treatment, regular maintenance and sun protection minimize recurrence. LIV's 3-stage system includes both treatment and maintenance. | Q Should I choose pico laser or toning? → It depends on your goals. Stubborn melasma or deep pigmentation requires pico laser intensive treatment, while mild pigmentation or maintenance suits toning. Often, a combination protocol of pico treatment followed by toning maintenance is most effective. | Q Can pigmentation get darker after laser? → Temporary post-inflammatory hyperpigmentation (PIH) can occur. This naturally improves within 2-4 weeks and can be prevented with thorough sun protection. LIV provides comprehensive post-treatment care guidance. | Q Can I get pigmentation laser during pregnancy? → Laser treatments are not recommended during pregnancy or breastfeeding. We recommend treatment after completing pregnancy and breastfeeding. During pregnancy, focus on sun protection and moisturizing. | Q Can semi-permanent eyebrow or eyeliner makeup be removed? → Yes. We remove semi-permanent eyebrow and eyeliner makeup with the PicoLO laser. Because it sits shallower than a regular tattoo, it usually takes 3-6 sessions at 4-6 week intervals, and special protective equipment is used around the eyes. We do not offer body tattoo removal.
+- laser/pigmentation (ja, 色素治療) FAQ: Q シミは完治可能ですか？ → シミは完治より「管理」の概念でアプローチする必要があります。集中治療で大きく改善した後、定期的な維持管理と紫外線遮断で再発を最小化します。LIVの3段階システムは治療と維持管理の両方を含みます。 | Q ピコレーザーとトーニング、どちらが良いですか？ → 目的によって異なります。難治性シミや深い色素はピコレーザーで集中治療し、軽微な色素や維持管理はトーニングが適しています。多くの場合、ピコ治療後トーニングで維持する複合プロトコルが効果的です。 | Q レーザー後に色素が濃くなることもありますか？ → 一時的な色素沈着（PIH）が発生する可能性があります。これは2-4週以内に自然に改善され、紫外線遮断を徹底すれば予防できます。LIVでは施術後のケア案内を徹底しています。 | Q 妊娠中でも色素レーザーは可能ですか？ → 妊娠中や授乳中はレーザー施術をお勧めしません。出産および授乳完了後の施術をお勧めします。妊娠中は紫外線遮断と保湿に集中してください。 | Q アートメイク（眉・アイライン）も消せますか？ → はい。PicoLO レーザーで眉・アイラインのアートメイクを除去します。一般のタトゥーより浅く施術されているため、通常3-6回、4-6週間隔で行い、目元の施術時は特殊な保護具を使用します。ボディタトゥーの除去は行っておりません。
+- laser/pigmentation (zh, 色素治疗) FAQ: Q 黄褐斑可以根治吗？ → 黄褐斑需要以'管理'而非根治的理念来对待。集中治疗后大幅改善，通过定期维护和防晒将复发降到最低。LIV的三阶段系统包含治疗和维护两个环节。 | Q 皮秒激光和调光，哪个更好？ → 取决于目的。顽固性黄褐斑或深层色素用皮秒激光集中治疗，轻微色素或维护则调光更合适。很多情况下，皮秒治疗后用调光维护的复合方案最为有效。 | Q 激光后色素会加深吗？ → 可能出现暂时性色素沉着（PIH）。这会在2-4周内自然改善，做好防晒可以预防。LIV会彻底做好术后护理指导。 | Q 怀孕期间可以做色素激光吗？ → 不建议在怀孕或哺乳期间做激光治疗。建议在分娩和哺乳结束后进行治疗。怀孕期间请专注于防晒和保湿。 | Q 半永久眉毛、眼线也能去除吗？ → 可以。我们使用PicoLO皮秒激光去除眉毛、眼线半永久化妆。由于比一般纹身更浅，通常需要3-6次，每4-6周一次，眼部治疗时会使用特殊防护设备。本院不提供身体纹身去除。
+- laser/pigmentation (zh-TW, 色素治療) FAQ: Q 黃褐斑可以根治嗎？ → 黃褐斑需要以'管理'而非根治的理念來對待。集中治療後大幅改善，通過定期維護和防曬將復發降到最低。LIV的三階段系統包含治療和維護兩個環節。 | Q 皮秒激光和調光，哪個更好？ → 取決於目的。頑固性黃褐斑或深層色素用皮秒激光集中治療，輕微色素或維護則調光更合適。很多情況下，皮秒治療後用調光維護的複合方案最為有效。 | Q 激光後色素會加深嗎？ → 可能出現暫時性色素沉著（PIH）。這會在2-4周內自然改善，做好防曬可以預防。LIV會徹底做好術後護理指導。 | Q 懷孕期間可以做色素激光嗎？ → 不建議在懷孕或哺乳期間做激光治療。建議在分娩和哺乳結束後進行治療。懷孕期間請專注於防曬和保溼。 | Q 半永久眉毛、眼線也能去除嗎？ → 可以。我們使用PicoLO皮秒激光去除眉毛、眼線半永久化妝。由於比一般紋身更淺，通常需要3-6次，每4-6週一次，眼部治療時會使用特殊防護設備。本院不提供身體紋身去除。
 - laser/vascular (en, Vascular Treatment) FAQ: Q Will I see results immediately after redness treatment? → Redness may appear temporarily worse immediately after treatment. This is a normal reaction and subsides within 2-3 days. Actual effects gradually appear from 3-4 weeks and progressively improve with repeated sessions. | Q Can redness be completely eliminated? → Results vary depending on the cause and severity of redness. Most cases can expect 50-80% improvement, with the goal of significantly reducing symptoms rather than complete elimination. Maintenance treatments help sustain results. | Q Can rosacea be treated with laser? → Vascular dilation symptoms of rosacea can be effectively treated with laser. However, rosacea is a complex skin condition, so combining laser treatment with skincare and medication is most effective. | Q Are there post-treatment precautions? → Avoid saunas, alcohol, and intense exercise for 2-3 days after treatment. Apply thorough sun protection and avoid irritating cosmetics. Temporary redness or swelling at the treatment site is normal.
 - laser/vascular (ja, 血管治療) FAQ: Q 赤ら顔治療後すぐに効果が出ますか？ → 施術直後は一時的に赤みがひどく見えることがあります。これは正常な反応で、2-3日以内に落ち着きます。実際の効果は3-4週後から徐々に現れ、繰り返し施術により段階的に改善されます。 | Q 赤みは完全になくなりますか？ → 赤みの原因と深刻度によって異なります。ほとんどの場合50-80%改善が期待でき、完全に無くすよりは症状を大幅に緩和させることが目標です。維持管理施術で効果を持続させることができます。 | Q 酒さもレーザーで治療できますか？ → 酒さの血管拡張症状はレーザーで効果的に治療できます。ただし酒さは複合的な皮膚疾患なので、レーザー治療とともにスキンケア、薬物治療を併用することが効果的です。 | Q 施術後の注意点はありますか？ → 施術後2-3日間はサウナ、飲酒、激しい運動を避けてください。紫外線遮断を徹底し、刺激的な化粧品の使用を控えてください。施術部位が一時的に赤くなったり腫れることは正常です。
 - laser/vascular (zh, 血管治疗) FAQ: Q 红血丝治疗后马上见效吗？ → 治疗后可能暂时看起来更红。这是正常反应，2-3天内会消退。实际效果会在3-4周后逐渐显现，随着重复治疗会逐步改善。 | Q 红血丝能完全消除吗？ → 取决于发红的原因和严重程度。大多数情况下可期待50-80%的改善，目标是大幅缓解症状而非完全消除。通过维护治疗可以保持效果。 | Q 酒糟鼻也能用激光治疗吗？ → 酒糟鼻的血管扩张症状可以用激光有效治疗。但酒糟鼻是复杂的皮肤病，激光治疗配合皮肤护理、药物治疗效果更好。 | Q 治疗后有什么注意事项？ → 治疗后2-3天内避免桑拿、饮酒、剧烈运动。做好防晒，避免使用刺激性化妆品。治疗部位暂时发红或肿胀是正常的。
@@ -626,7 +627,7 @@
 - threeStageSystem.subtitle: From mild to stubborn melasma, effective pigmentation improvement with step-by-step customized treatment
 - threeStageSystem.stages[0].stage: Stage 1
 - threeStageSystem.stages[0].title: Intensive Treatment
-- threeStageSystem.stages[0].equipment: Lucas Pico
+- threeStageSystem.stages[0].equipment: PicoLO
 - threeStageSystem.stages[0].description: Deep pigment breakdown with picosecond pulse
 - threeStageSystem.stages[1].stage: Stage 2
 - threeStageSystem.stages[1].title: Precision Targeting
@@ -679,12 +680,12 @@
 - protocol.moderate.interval: 3-4 week interval
 - protocol.severe.level: Severe / Stubborn
 - protocol.severe.description: Deep melasma, stubborn
-- protocol.severe.treatment: Lucas Pico + Toning
+- protocol.severe.treatment: PicoLO + Toning
 - protocol.severe.sessions: 5-10 sessions
 - protocol.severe.interval: 2-4 week interval
 - protocol.cosmetic.level: Semi-permanent Makeup
 - protocol.cosmetic.description: Eyebrow & eyeliner removal
-- protocol.cosmetic.treatment: Lucas Pico
+- protocol.cosmetic.treatment: PicoLO
 - protocol.cosmetic.sessions: 3-6 sessions
 - protocol.cosmetic.interval: 4-6 week interval
 - idealFor[0]: Those whose melasma is getting darker and wider
@@ -701,7 +702,7 @@
 - threeStageSystem.subtitle: 軽度から難治性シミまで、段階別カスタム治療で効果的な色素改善
 - threeStageSystem.stages[0].stage: 1段階
 - threeStageSystem.stages[0].title: 集中治療
-- threeStageSystem.stages[0].equipment: ルーカス ピコ
+- threeStageSystem.stages[0].equipment: PicoLO
 - threeStageSystem.stages[0].description: ピコセカンドパルスで深い色素を集中分解
 - threeStageSystem.stages[1].stage: 2段階
 - threeStageSystem.stages[1].title: 精密ターゲット
@@ -754,12 +755,12 @@
 - protocol.moderate.interval: 3-4週間隔
 - protocol.severe.level: 重度 / 難治性
 - protocol.severe.description: 深いシミ、難治性
-- protocol.severe.treatment: ルーカス ピコ + トーニング
+- protocol.severe.treatment: PicoLO + トーニング
 - protocol.severe.sessions: 5-10回
 - protocol.severe.interval: 2-4週間隔
 - protocol.cosmetic.level: アートメイク
 - protocol.cosmetic.description: 眉・アイラインのアートメイク除去
-- protocol.cosmetic.treatment: ルーカス ピコ
+- protocol.cosmetic.treatment: PicoLO
 - protocol.cosmetic.sessions: 3-6回
 - protocol.cosmetic.interval: 4-6週間隔
 - idealFor[0]: シミが濃くなり広がっている方
@@ -776,7 +777,7 @@
 - threeStageSystem.subtitle: 从轻度到顽固性黄褐斑，分阶段定制治疗实现有效色素改善
 - threeStageSystem.stages[0].stage: 第1阶段
 - threeStageSystem.stages[0].title: 集中治疗
-- threeStageSystem.stages[0].equipment: Lucas皮秒
+- threeStageSystem.stages[0].equipment: PicoLO
 - threeStageSystem.stages[0].description: 皮秒脉冲集中分解深层色素
 - threeStageSystem.stages[1].stage: 第2阶段
 - threeStageSystem.stages[1].title: 精准靶向
@@ -829,12 +830,12 @@
 - protocol.moderate.interval: 3-4周间隔
 - protocol.severe.level: 重度 / 顽固性
 - protocol.severe.description: 深层黄褐斑、顽固性
-- protocol.severe.treatment: Lucas皮秒 + 调光
+- protocol.severe.treatment: PicoLO + 调光
 - protocol.severe.sessions: 5-10次
 - protocol.severe.interval: 2-4周间隔
 - protocol.cosmetic.level: 半永久化妆
 - protocol.cosmetic.description: 眉毛、眼线半永久去除
-- protocol.cosmetic.treatment: Lucas皮秒
+- protocol.cosmetic.treatment: PicoLO
 - protocol.cosmetic.sessions: 3-6次
 - protocol.cosmetic.interval: 4-6周间隔
 - idealFor[0]: 黄褐斑越来越深且扩大的人
@@ -851,7 +852,7 @@
 - threeStageSystem.subtitle: 從輕度到頑固性黃褐斑，分階段定製治療實現有效色素改善
 - threeStageSystem.stages[0].stage: 第1階段
 - threeStageSystem.stages[0].title: 集中治療
-- threeStageSystem.stages[0].equipment: Lucas皮秒
+- threeStageSystem.stages[0].equipment: PicoLO
 - threeStageSystem.stages[0].description: 皮秒脈衝集中分解深層色素
 - threeStageSystem.stages[1].stage: 第2階段
 - threeStageSystem.stages[1].title: 精準靶向
@@ -904,12 +905,12 @@
 - protocol.moderate.interval: 3-4周間隔
 - protocol.severe.level: 重度 / 頑固性
 - protocol.severe.description: 深層黃褐斑、頑固性
-- protocol.severe.treatment: Lucas皮秒 + 調光
+- protocol.severe.treatment: PicoLO + 調光
 - protocol.severe.sessions: 5-10次
 - protocol.severe.interval: 2-4周間隔
 - protocol.cosmetic.level: 半永久化妝
 - protocol.cosmetic.description: 眉毛、眼線半永久去除
-- protocol.cosmetic.treatment: Lucas皮秒
+- protocol.cosmetic.treatment: PicoLO
 - protocol.cosmetic.sessions: 3-6次
 - protocol.cosmetic.interval: 4-6周間隔
 - idealFor[0]: 黃褐斑越來越深且擴大的人
@@ -1218,7 +1219,7 @@
 - concernsSection.concerns[1].description: Dark pigmentation deposited on cheeks, forehead, or around cheekbones
 - concernsSection.concerns[1].solution: Intensive laser toning + pico laser combination
 - concernsSection.concerns[1].equipment[0]: Laser Toning
-- concernsSection.concerns[1].equipment[1]: Lucas
+- concernsSection.concerns[1].equipment[1]: PicoLO
 - concernsSection.concerns[2].title: Pores/Skin Texture Issues
 - concernsSection.concerns[2].description: Uneven skin tone due to enlarged pores and rough texture
 - concernsSection.concerns[2].solution: Utilizing laser toning's collagen remodeling effect
@@ -1309,7 +1310,7 @@
 - concernsSection.concerns[1].description: 頬、額、頬骨周辺に部分的に暗い色素が沈着している状態
 - concernsSection.concerns[1].solution: レーザートーニング集中治療 + ピコレーザー併用
 - concernsSection.concerns[1].equipment[0]: レーザートーニング
-- concernsSection.concerns[1].equipment[1]: Lucas
+- concernsSection.concerns[1].equipment[1]: PicoLO
 - concernsSection.concerns[2].title: 毛穴/肌質の悩み
 - concernsSection.concerns[2].description: 広がった毛穴と荒れた肌質により肌トーンが不均一に見える状態
 - concernsSection.concerns[2].solution: レーザートーニングのコラーゲンリモデリング効果を活用
@@ -1400,7 +1401,7 @@
 - concernsSection.concerns[1].description: 脸颊、额头、颧骨周围局部出现深色色素沉着
 - concernsSection.concerns[1].solution: 激光嫩肤密集治疗 + 皮秒激光联合
 - concernsSection.concerns[1].equipment[0]: 激光嫩肤
-- concernsSection.concerns[1].equipment[1]: Lucas
+- concernsSection.concerns[1].equipment[1]: PicoLO
 - concernsSection.concerns[2].title: 毛孔/肤质问题
 - concernsSection.concerns[2].description: 因毛孔粗大、肤质粗糙导致肤色看起来不均匀
 - concernsSection.concerns[2].solution: 利用激光嫩肤的胶原蛋白重塑效果
@@ -1491,7 +1492,7 @@
 - concernsSection.concerns[1].description: 臉頰、額頭、顴骨周圍局部出現深色色素沉著
 - concernsSection.concerns[1].solution: 激光嫩膚密集治療 + 皮秒激光聯合
 - concernsSection.concerns[1].equipment[0]: 激光嫩膚
-- concernsSection.concerns[1].equipment[1]: Lucas
+- concernsSection.concerns[1].equipment[1]: PicoLO
 - concernsSection.concerns[2].title: 毛孔/膚質問題
 - concernsSection.concerns[2].description: 因毛孔粗大、膚質粗糙導致膚色看起來不均勻
 - concernsSection.concerns[2].solution: 利用激光嫩膚的膠原蛋白重塑效果
@@ -1570,12 +1571,12 @@
 
 ### LASER_CATEGORIES treatmentProtocol / TREATMENTS.laser 회수 (ko 원문)
 
-- pigmentation.treatmentProtocol: {"mild":{"treatment":"레이저 토닝","sessions":"5-10회","interval":"2주"},"moderate":{"treatment":"클라리티 II 755nm","sessions":"3-5회","interval":"3-4주"},"severe":{"treatment":"루카스 피코 + 토닝","sessions":"5-10회","interval":"2-4주"}}
+- pigmentation.treatmentProtocol: {"mild":{"treatment":"레이저 토닝","sessions":"5-10회","interval":"2주"},"moderate":{"treatment":"클라리티 II 755nm","sessions":"3-5회","interval":"3-4주"},"severe":{"treatment":"피콜로 + 토닝","sessions":"5-10회","interval":"2-4주"}}
 - vascular.treatmentProtocol: {"mild":{"treatment":"클라리티 II 1064nm","sessions":"3-5회","interval":"3-4주"},"moderate":{"treatment":"클라리티 II 1064nm","sessions":"5-8회","interval":"3-4주"},"severe":{"treatment":"클라리티 II 집중 치료","sessions":"8-10회","interval":"2-3주"}}
 - skintone.treatmentProtocol: {"mild":{"treatment":"울블랑 + 토닝","sessions":"5회","interval":"2주"},"moderate":{"treatment":"울블랑 + 토닝 + 클라리티","sessions":"10회","interval":"2주"},"severe":{"treatment":"집중 복합 관리","sessions":"15회+","interval":"1-2주"}}
 - hair-removal.treatmentProtocol: {"face":{"treatment":"클라리티 II 755nm","sessions":"6-8회","interval":"4-6주"},"body":{"treatment":"클라리티 II 755nm","sessions":"6-10회","interval":"6-8주"},"bikini":{"treatment":"클라리티 II 755nm/1064nm","sessions":"8-10회","interval":"6-8주"}}
 - laser.clarity: {"name":"클라리티 II","nameEn":"Clarity II","duration":"15-30분","anesthesia":"무마취 (크라이오겐 쿨링으로 통증 최소화)","recovery":"3-5일 (색소 부위 미세 딱지 가능)","results":"2-4주 간격 3-5회 시술 권장"}
-- laser.lucas: {"name":"루카스 레이저","nameEn":"Lucas Laser","duration":"20-40분","anesthesia":"마취 크림 (선택)","recovery":"3-7일 (미세 딱지 가능)","results":"2-4주 간격 3-5회 시술 권장"}
+- laser.lucas: {"name":"피콜로","nameEn":"PicoLO","duration":"20-40분","anesthesia":"마취 크림 (선택)","recovery":"3-7일 (미세 딱지 가능)","results":"2-4주 간격 3-5회 시술 권장"}
 - laser.toning: {"name":"레이저 토닝","nameEn":"Laser Toning","duration":"5-15분","anesthesia":"무마취","recovery":"없음 (즉시 일상 복귀)","results":"10회 이상 누적 시술 권장, 3-4회부터 효과 체감"}
 - laser.ulblanc: {"name":"울블랑","nameEn":"Ulblanc","duration":"15-20분","anesthesia":"무마취","recovery":"없음 (즉시 일상 복귀)","results":"5-10회 누적 시술 권장"}
 

@@ -752,7 +752,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-12-03",
+    "updated": "2026-12-15",
     "published": "2026-11-25",
     "reviewer": "dr-kim",
     "treatment": "/lifting/thread",
@@ -946,7 +946,7 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "압토스 나미카",
             "10줄",
-            "300만 원부터"
+            "350만 원부터"
           ]
         ]
       },
@@ -1709,7 +1709,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "60–90 min",
             "Anesthetic cream (30 min)",
             "Immediate return to daily life",
-            "KRW 780,000~"
+            "KRW 490,000~"
           ],
           [
             "[Thermage FLX](/lifting/thermage)",
@@ -2826,7 +2826,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "booking",
     "status": "published",
-    "updated": "2026-12-03",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/international",
     "locale": "en",
@@ -2983,7 +2983,7 @@ export const GUIDES: readonly GuideDoc[] = [
           "LIV Plastic Surgery is an official Ultherapy Prime certified clinic.",
           "LIV Plastic Surgery is a Thermage FLX partner clinic.",
           "LIV Plastic Surgery treats using only genuine, certified handpieces (tips). Patients can verify this before treatment.",
-          "Laser treatments at LIV Plastic Surgery use the Clarity II and Lucas lasers.",
+          "Laser treatments at LIV Plastic Surgery use the Clarity II and PicoLO lasers.",
           "The devices are listed on the [equipment page](/about/equipment)."
         ]
       },
@@ -3011,7 +3011,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "60–90 min",
             "Topical anesthetic cream (30 min)",
             "Immediate return to daily life",
-            "From KRW 780,000 (upper face, 200–300 shots)"
+            "From KRW 490,000 (100 shots)"
           ],
           [
             "[Thermage FLX](/lifting/thermage)",
@@ -3109,7 +3109,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "15–60 min (varies by area)",
             "—",
             "Immediate return to daily life",
-            "From KRW 150,000 (single session)"
+            "From KRW 15,000 (upper lip, women, single session)"
           ]
         ]
       },
@@ -3202,7 +3202,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-11-10",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/laser",
     "locale": "en",
@@ -3257,7 +3257,7 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "Stage 1",
             "Intensive treatment",
-            "Lucas Pico",
+            "PicoLO",
             "Deep pigment breakdown with a picosecond pulse"
           ],
           [
@@ -3314,7 +3314,7 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "Severe / stubborn",
             "Deep, stubborn melasma",
-            "Lucas Pico + Toning",
+            "PicoLO + Toning",
             "5–10 sessions",
             "2–4 weeks"
           ]
@@ -3357,7 +3357,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "3–5 days; fine scabs possible on pigmented areas"
           ],
           [
-            "Lucas laser",
+            "PicoLO",
             "20–40 minutes",
             "Topical anesthetic cream (optional)",
             "3–7 days; fine scabs possible"
@@ -3386,7 +3386,7 @@ export const GUIDES: readonly GuideDoc[] = [
         ],
         "rows": [
           [
-            "Dual Toning Laser (Clarity + Lucas) — melasma / blemishes / pores / acne scars",
+            "Dual Toning Laser (Clarity + PicoLO) — melasma / blemishes / pores / acne scars",
             "Single session",
             "KRW 150,000~"
           ],
@@ -3515,7 +3515,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "q": "How many sessions does pigmentation laser take?",
-        "a": "By the clinic's published protocols: 5–10 sessions of laser toning at 2-week intervals for mild pigmentation, 3–5 sessions of Clarity II 755nm at 3–4 week intervals for moderate pigmentation, and 5–10 sessions of Lucas Pico plus toning at 2–4 week intervals for deep or stubborn melasma. Your own number is set at the consultation."
+        "a": "By the clinic's published protocols: 5–10 sessions of laser toning at 2-week intervals for mild pigmentation, 3–5 sessions of Clarity II 755nm at 3–4 week intervals for moderate pigmentation, and 5–10 sessions of PicoLO plus toning at 2–4 week intervals for deep or stubborn melasma. Your own number is set at the consultation."
       },
       {
         "q": "Can pigmentation get darker after laser?",
@@ -3523,7 +3523,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "q": "How much does pigmentation laser cost in Seoul?",
-        "a": "At LIV, a single session of Dual Toning Laser (Clarity + Lucas) is listed from KRW 150,000, and CO2 laser for moles and age spots from KRW 10,000 per spot of 3 mm or less. Prices are per session, exclude VAT, and are the same for international patients."
+        "a": "At LIV, a single session of Dual Toning Laser (Clarity + PicoLO) is listed from KRW 150,000, and CO2 laser for moles and age spots from KRW 10,000 per spot of 3 mm or less. Prices are per session, exclude VAT, and are the same for international patients."
       },
       {
         "q": "Can I have pigmentation laser while pregnant?",
@@ -3546,7 +3546,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "price",
     "status": "published",
-    "updated": "2026-11-10",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/pricing",
     "locale": "en",
@@ -3590,11 +3590,11 @@ export const GUIDES: readonly GuideDoc[] = [
         ],
         "rows": [
           [
-            "KRW 1,560,000~",
+            "KRW 1,800,000~",
             "A starting price in Korean won. The tilde means \"from\"."
           ],
           [
-            "A basis such as \"400-800 shots\", \"1cc\", \"8 threads\", \"per 100IU\", \"single session\"",
+            "A basis such as \"400 shots\", \"1cc\", \"8 threads\", \"per 100IU\", \"single session\"",
             "What the price covers. The amount you actually need is set at the consultation."
           ],
           [
@@ -3624,9 +3624,9 @@ export const GUIDES: readonly GuideDoc[] = [
         ],
         "rows": [
           [
-            "Ultherapy — full face",
-            "400-800 shots",
-            "KRW 1,560,000~"
+            "Ultherapy Prime",
+            "400 shots",
+            "KRW 1,800,000~"
           ],
           [
             "Thermage FLX",
@@ -3769,7 +3769,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "p",
-        "text": "**Example 3 — Two treatments in one visit.** Full-face Ultherapy and one session of laser toning for skin tone."
+        "text": "**Example 3 — Two treatments in one visit.** Ultherapy Prime (400 shots) and one session of laser toning for skin tone."
       },
       {
         "type": "table",
@@ -3779,8 +3779,8 @@ export const GUIDES: readonly GuideDoc[] = [
         ],
         "rows": [
           [
-            "Ultherapy, full face (400-800 shots)",
-            "KRW 1,560,000~"
+            "Ultherapy Prime, 400 shots",
+            "KRW 1,800,000~"
           ],
           [
             "Laser toning for skin tone, single session",
@@ -3788,7 +3788,7 @@ export const GUIDES: readonly GuideDoc[] = [
           ],
           [
             "Listed starting prices combined",
-            "KRW 1,710,000~"
+            "KRW 1,950,000~"
           ],
           [
             "1:1 consultation",
@@ -3800,7 +3800,7 @@ export const GUIDES: readonly GuideDoc[] = [
           ],
           [
             "You pay",
-            "KRW 1,710,000~ plus VAT"
+            "KRW 1,950,000~ plus VAT"
           ]
         ]
       },
@@ -4508,7 +4508,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-11-10",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/laser",
     "locale": "en",
@@ -4559,7 +4559,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "Partial pigmentation",
             "Darker pigment on the cheeks, forehead or around the cheekbones",
             "Intensive laser toning combined with a pico laser",
-            "Laser Toning, Lucas"
+            "Laser Toning, PicoLO"
           ],
           [
             "Pores and skin texture",
@@ -4630,7 +4630,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "p",
-        "text": "Two other devices appear when pigment is the main issue. Lucas is the clinic's pico laser (20–40 minutes, topical anesthetic cream optional, 3–7 days of recovery with possible fine scabs). Clarity II is used in the moderate skin-tone protocol (15–30 minutes, no anesthesia thanks to cryogen cooling, 3–5 days during which pigment may darken or thin scabs may form before falling off naturally). If either is part of your plan, your downtime is no longer \"none\", which matters for a trip."
+        "text": "Two other devices appear when pigment is the main issue. PicoLO is the clinic's pico laser (20–40 minutes, topical anesthetic cream optional, 3–7 days of recovery with possible fine scabs). Clarity II is used in the moderate skin-tone protocol (15–30 minutes, no anesthesia thanks to cryogen cooling, 3–5 days during which pigment may darken or thin scabs may form before falling off naturally). If either is part of your plan, your downtime is no longer \"none\", which matters for a trip."
       },
       {
         "type": "h2",
@@ -4754,7 +4754,7 @@ export const GUIDES: readonly GuideDoc[] = [
           "**One session fits easily.** Laser toning and Ulblanc need no anesthesia and no recovery period, and the page describes returning to daily activities immediately. A session takes well under an hour.",
           "**One session is one step of a course.** The program is built on weekly or two-weekly sessions, and the clinic says a difference from laser toning is usually noticed from the 3rd or 4th session. A visitor on a one-week trip will not complete a course in Seoul. Treat a single session as exactly that, and ask at the remote consultation whether it makes sense for your skin.",
           "**Longer stays and repeat visitors.** If you are in Seoul for several weeks, or come back regularly, the weekly and two-weekly schedules above become realistic. Tell the clinic your dates so the doctor can plan around them.",
-          "**If a pigment laser is added, plan for scabs.** With Clarity II or Lucas, allow for 3–7 days in which treated spots may darken or form fine scabs. Put that session early in your trip, or leave it for a visit when you have the time.",
+          "**If a pigment laser is added, plan for scabs.** With Clarity II or PicoLO, allow for 3–7 days in which treated spots may darken or form fine scabs. Put that session early in your trip, or leave it for a visit when you have the time.",
           "**Sun is the real scheduling issue.** The clinic advises thorough sun protection for at least 2–4 weeks after any laser treatment and suggests avoiding laser treatment in periods with a lot of outdoor activity. If the rest of your holiday is beaches or hiking, say so."
         ]
       },
@@ -4802,7 +4802,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "q": "Is there downtime after laser toning?",
-        "a": "The clinic describes laser toning as having almost no downtime, with an immediate return to daily activities; the same is stated for Ulblanc. If Clarity II or Lucas is added for pigment, allow 3–7 days in which fine scabs or darkening may appear."
+        "a": "The clinic describes laser toning as having almost no downtime, with an immediate return to daily activities; the same is stated for Ulblanc. If Clarity II or PicoLO is added for pigment, allow 3–7 days in which fine scabs or darkening may appear."
       },
       {
         "q": "How much does laser toning cost at LIV?",
@@ -5073,7 +5073,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-12-03",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/lifting/thread",
     "locale": "en",
@@ -5159,7 +5159,7 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "APTOS NAMICA",
             "10 threads",
-            "KRW 3,000,000~"
+            "KRW 3,500,000~"
           ],
           [
             "APTOS Light Lift 25",
@@ -5309,7 +5309,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "q": "How much does a thread lift cost in Seoul at LIV?",
-        "a": "Published starting prices per session are KRW 800,000 for MINT (8 threads), KRW 1,000,000 for Silhouette Soft (2 threads), KRW 1,000,000 for APTOS Light Lift 25 (2 threads), KRW 2,000,000 for APTOS Light Lift 50 (2 threads) and KRW 3,000,000 for APTOS NAMICA (10 threads). VAT is not included, and international patients pay from the same price list."
+        "a": "Published starting prices per session are KRW 800,000 for MINT (8 threads), KRW 1,000,000 for Silhouette Soft (2 threads), KRW 1,000,000 for APTOS Light Lift 25 (2 threads), KRW 2,000,000 for APTOS Light Lift 50 (2 threads) and KRW 3,500,000 for APTOS NAMICA (10 threads). VAT is not included, and international patients pay from the same price list."
       },
       {
         "q": "How long is the downtime after a thread lift?",
@@ -5329,7 +5329,7 @@ export const GUIDES: readonly GuideDoc[] = [
   },
   {
     "title": "Ultherapy in Seoul: 2026 price guide, what's included and how to plan your visit",
-    "description": "Ultherapy Prime prices at LIV Plastic Surgery in Sinsa, Seoul, by area and shot count, what the price covers, same-day treatment and how to book from abroad.",
+    "description": "Ultherapy Prime prices at LIV Plastic Surgery in Sinsa, Seoul, by shot count, what the price covers, same-day treatment and how to book from abroad.",
     "keywords": [
       "ultherapy korea price",
       "ultherapy seoul cost",
@@ -5357,41 +5357,32 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "p",
-        "text": "LIV treats with [Ultherapy Prime](/lifting/ulthera) and publishes its prices on the [price list](/pricing). The figures below are the starting prices per session; the shot range shows how the price scales with the area you treat."
+        "text": "LIV treats with [Ultherapy Prime](/lifting/ulthera) and publishes its prices on the [price list](/pricing). The figures below are the list prices per session by shot count; the more shots your treatment needs, the higher the price."
       },
       {
         "type": "table",
         "header": [
-          "Area",
           "Shots",
           "Price (per session)"
         ],
         "rows": [
           [
-            "Upper face",
-            "200–300",
-            "KRW 780,000~"
+            "100 shots",
+            "KRW 490,000~"
           ],
           [
-            "Lower face",
-            "300–400",
-            "KRW 1,170,000~"
+            "400 shots",
+            "KRW 1,800,000~"
           ],
           [
-            "Full face",
-            "400–800",
-            "KRW 1,560,000~"
-          ],
-          [
-            "Full face + neck",
-            "600~",
-            "KRW 2,340,000~"
+            "600 shots",
+            "KRW 2,500,000~"
           ]
         ]
       },
       {
         "type": "note",
-        "text": "Per session · VAT not included · The exact price is confirmed after your consultation and depends on your skin condition and the area treated. For reference only: KRW 780,000 ≈ US$580, KRW 1,560,000 ≈ US$1,160 and KRW 2,340,000 ≈ US$1,730 at 1 USD ≈ 1,350 KRW (4 September 2026). The amount charged to your card depends on the exchange rate on the day."
+        "text": "Per session · VAT not included · The exact price is confirmed after your consultation and depends on your skin condition and the area treated. For reference only: KRW 490,000 ≈ US$360, KRW 1,800,000 ≈ US$1,330 and KRW 2,500,000 ≈ US$1,850 at 1 USD ≈ 1,350 KRW (4 September 2026). The amount charged to your card depends on the exchange rate on the day."
       },
       {
         "type": "p",
@@ -5683,23 +5674,18 @@ export const GUIDES: readonly GuideDoc[] = [
         "rows": [
           [
             "Ultherapy Prime",
-            "Upper face · 200–300 shots",
-            "KRW 780,000~"
+            "100 shots",
+            "KRW 490,000~"
           ],
           [
             "Ultherapy Prime",
-            "Lower face · 300–400 shots",
-            "KRW 1,170,000~"
+            "400 shots",
+            "KRW 1,800,000~"
           ],
           [
             "Ultherapy Prime",
-            "Full face · 400–800 shots",
-            "KRW 1,560,000~"
-          ],
-          [
-            "Ultherapy Prime",
-            "Full face + neck · 600 shots~",
-            "KRW 2,340,000~"
+            "600 shots",
+            "KRW 2,500,000~"
           ],
           [
             "Thermage FLX",
@@ -5730,7 +5716,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "note",
-        "text": "Per session · VAT not included · The exact price is confirmed after your consultation and may vary with your skin condition, treatment scope and the products used. For reference only: KRW 1,560,000 ≈ US$1,160, KRW 2,400,000 ≈ US$1,780 and KRW 300,000 ≈ US$220 at 1 USD ≈ 1,350 KRW (4 September 2026); the amount charged to your card depends on the exchange rate on the day."
+        "text": "Per session · VAT not included · The exact price is confirmed after your consultation and may vary with your skin condition, treatment scope and the products used. For reference only: KRW 1,800,000 ≈ US$1,330, KRW 2,400,000 ≈ US$1,780 and KRW 300,000 ≈ US$220 at 1 USD ≈ 1,350 KRW (4 September 2026); the amount charged to your card depends on the exchange rate on the day."
       },
       {
         "type": "p",
@@ -5823,7 +5809,7 @@ export const GUIDES: readonly GuideDoc[] = [
         "a": "The 1:1 consultation fee is KRW 10,000, fully deducted from the treatment cost if you proceed with treatment on the same day. You can also have the consultation only and decide later."
       }
     ],
-    "readingMinutes": 10,
+    "readingMinutes": 9,
     "reviewMarkers": 0
   },
   {
@@ -6399,7 +6385,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "60〜90分",
             "麻酔クリーム（30分）",
             "すぐに日常復帰可能",
-            "780,000ウォン〜"
+            "490,000ウォン〜"
           ],
           [
             "[サーマクール（サーマジ）FLX](/lifting/thermage)",
@@ -7503,7 +7489,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "booking",
     "status": "published",
-    "updated": "2026-12-03",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/international",
     "locale": "ja",
@@ -7660,7 +7646,7 @@ export const GUIDES: readonly GuideDoc[] = [
           "LIV美容クリニックはウルセラプライムの正規認証院です。",
           "LIV美容クリニックはサーマジFLXのパートナー院です。",
           "LIV美容クリニックは正規認証のハンドピース（チップ）のみを使用します。正規品の使用は施術前に確認できます。",
-          "LIV美容クリニックのレーザー施術にはクラリティIIとルーカスレーザーを使用します。",
+          "LIV美容クリニックのレーザー施術にはクラリティIIとPicoLOレーザーを使用します。",
           "機器の一覧は[機器紹介](/about/equipment)にあります。"
         ]
       },
@@ -7688,7 +7674,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "60〜90分",
             "麻酔クリーム（30分）",
             "すぐに日常復帰可能",
-            "780,000ウォン〜（上顔面、200〜300ショット）"
+            "490,000ウォン〜（100ショット）"
           ],
           [
             "[サーマジFLX](/lifting/thermage)",
@@ -7786,7 +7772,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "15〜60分（部位による）",
             "—",
             "すぐに日常復帰可能",
-            "150,000ウォン〜（1回）"
+            "15,000ウォン〜（女性・鼻下、1回）"
           ]
         ]
       },
@@ -7879,7 +7865,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-11-10",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/laser",
     "locale": "ja",
@@ -7934,7 +7920,7 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "1段階",
             "集中治療",
-            "ルーカス ピコ",
+            "PicoLO",
             "ピコセカンドパルスで深い色素を集中分解"
           ],
           [
@@ -7991,7 +7977,7 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "重度・難治性",
             "深い肝斑、難治性",
-            "ルーカス ピコ + トーニング",
+            "PicoLO + トーニング",
             "5〜10回",
             "2〜4週間隔"
           ]
@@ -8034,7 +8020,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "3〜5日（色素部位に薄いかさぶたができることがあります）"
           ],
           [
-            "ルーカスレーザー",
+            "PicoLO",
             "20〜40分",
             "麻酔クリーム（希望により）",
             "3〜7日（薄いかさぶたができることがあります）"
@@ -8063,7 +8049,7 @@ export const GUIDES: readonly GuideDoc[] = [
         ],
         "rows": [
           [
-            "デュアルトーニングレーザー（クラリティ + ルーカス）— シミ/くすみ/毛穴/ニキビ跡",
+            "デュアルトーニングレーザー（クラリティ + PicoLO）— シミ/くすみ/毛穴/ニキビ跡",
             "1回",
             "150,000ウォン〜"
           ],
@@ -8192,7 +8178,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "q": "シミ取りレーザーは何回必要ですか？",
-        "a": "公開されている推奨プロトコルでは、軽度はレーザートーニングを2週間隔で5〜10回、中等度はクラリティII 755nmを3〜4週間隔で3〜5回、深い・難治性の肝斑はルーカス ピコとトーニングを2〜4週間隔で5〜10回です。実際の回数はカウンセリングで決まります。"
+        "a": "公開されている推奨プロトコルでは、軽度はレーザートーニングを2週間隔で5〜10回、中等度はクラリティII 755nmを3〜4週間隔で3〜5回、深い・難治性の肝斑はPicoLOとトーニングを2〜4週間隔で5〜10回です。実際の回数はカウンセリングで決まります。"
       },
       {
         "q": "レーザー後にシミが濃くなることはありますか？",
@@ -8200,7 +8186,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "q": "韓国のシミ取りレーザーの料金はいくらですか？",
-        "a": "LIVでは、デュアルトーニングレーザー（クラリティ + ルーカス）が1回150,000ウォン〜、ほくろやシミなどのCO2レーザーが直径3mm以下1個10,000ウォン〜です。1回あたり・税別の表示で、外国人患者も同じ料金表です。"
+        "a": "LIVでは、デュアルトーニングレーザー（クラリティ + PicoLO）が1回150,000ウォン〜、ほくろやシミなどのCO2レーザーが直径3mm以下1個10,000ウォン〜です。1回あたり・税別の表示で、外国人患者も同じ料金表です。"
       },
       {
         "q": "妊娠中でも色素レーザーは受けられますか？",
@@ -8224,7 +8210,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "price",
     "status": "published",
-    "updated": "2026-11-10",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/pricing",
     "locale": "ja",
@@ -8268,11 +8254,11 @@ export const GUIDES: readonly GuideDoc[] = [
         ],
         "rows": [
           [
-            "1,560,000ウォン〜",
+            "1,800,000ウォン〜",
             "韓国ウォン建ての開始料金。「〜」は「から」。"
           ],
           [
-            "「400-800ショット」「1cc」「8本」「100IUあたり」「1回」などの基準",
+            "「400ショット」「1cc」「8本」「100IUあたり」「1回」などの基準",
             "その料金が何に対するものか。実際に必要な量はカウンセリングで決まります。"
           ],
           [
@@ -8302,9 +8288,9 @@ export const GUIDES: readonly GuideDoc[] = [
         ],
         "rows": [
           [
-            "ウルセラ 全顔",
-            "400-800ショット",
-            "1,560,000ウォン〜"
+            "ウルセラプライム",
+            "400ショット",
+            "1,800,000ウォン〜"
           ],
           [
             "サーマジFLX",
@@ -8447,7 +8433,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "p",
-        "text": "**例3：1回の来院で2つの施術。** ウルセラ全顔と、肌トーン改善のレーザートーニング1回。"
+        "text": "**例3：1回の来院で2つの施術。** ウルセラプライム400ショットと、肌トーン改善のレーザートーニング1回。"
       },
       {
         "type": "table",
@@ -8457,8 +8443,8 @@ export const GUIDES: readonly GuideDoc[] = [
         ],
         "rows": [
           [
-            "ウルセラ 全顔（400-800ショット）",
-            "1,560,000ウォン〜"
+            "ウルセラプライム 400ショット",
+            "1,800,000ウォン〜"
           ],
           [
             "肌トーン改善のレーザートーニング 1回",
@@ -8466,7 +8452,7 @@ export const GUIDES: readonly GuideDoc[] = [
           ],
           [
             "公開開始料金の合計",
-            "1,710,000ウォン〜"
+            "1,950,000ウォン〜"
           ],
           [
             "1:1カウンセリング",
@@ -8478,7 +8464,7 @@ export const GUIDES: readonly GuideDoc[] = [
           ],
           [
             "お支払い",
-            "1,710,000ウォン〜 ＋ VAT"
+            "1,950,000ウォン〜 ＋ VAT"
           ]
         ]
       },
@@ -9183,7 +9169,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-11-10",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/laser",
     "locale": "ja",
@@ -9234,7 +9220,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "部分的な色素沈着",
             "頬・額・頬骨まわりに部分的に暗い色素がある",
             "レーザートーニングの集中治療＋ピコレーザー併用",
-            "レーザートーニング、Lucas"
+            "レーザートーニング、PicoLO"
           ],
           [
             "毛穴・肌質",
@@ -9305,7 +9291,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "p",
-        "text": "色素が主なお悩みの場合は、別の機器が加わることがあります。Lucas（ルーカス）はピコレーザーで、施術時間20〜40分、麻酔クリームは選択制、回復期間は3〜7日（細かいかさぶたができることがあります）。クラリティII（Clarity II）は中等度のプロトコルで使われ、施術時間15〜30分、冷却ガスで痛みを抑えるため無麻酔、3〜5日ほど色素が濃くなったり薄いかさぶたができたりしてから自然に剥がれます。これらが入る場合は「ダウンタイムなし」ではなくなるので、旅行日程に影響します。"
+        "text": "色素が主なお悩みの場合は、別の機器が加わることがあります。PicoLO はピコレーザーで、施術時間20〜40分、麻酔クリームは選択制、回復期間は3〜7日（細かいかさぶたができることがあります）。クラリティII（Clarity II）は中等度のプロトコルで使われ、施術時間15〜30分、冷却ガスで痛みを抑えるため無麻酔、3〜5日ほど色素が濃くなったり薄いかさぶたができたりしてから自然に剥がれます。これらが入る場合は「ダウンタイムなし」ではなくなるので、旅行日程に影響します。"
       },
       {
         "type": "h2",
@@ -9429,7 +9415,7 @@ export const GUIDES: readonly GuideDoc[] = [
           "**1回なら日程に入れやすい。** レーザートーニングとウルブランは無麻酔・ダウンタイムなしで、施術直後から日常生活が可能と案内されています。所要時間も1時間かかりません。",
           "**ただし1回は「コースの1回分」。** プログラムは週1回または2週間間隔で回数を重ねる設計で、レーザートーニングは3〜4回目から変化を感じやすいとされています。数日〜1週間の旅行でコースを終えることはできません。1回は1回として考え、ご自身の肌に意味があるかどうかは事前のオンライン相談で確認してください。",
           "**長期滞在・定期的に渡韓する方。** 数週間滞在する方や定期的にソウルに来る方なら、上の週1回・2週間間隔のスケジュールが現実的になります。滞在日程を伝えていただければ、それに合わせて計画します。",
-          "**色素用レーザーが加わる場合はかさぶたを想定。** クラリティIIやLucasを使う場合、3〜7日ほど施術部位が濃くなったり細かいかさぶたができたりすることがあります。旅行の前半に入れるか、余裕のある次回に回すのが無難です。",
+          "**色素用レーザーが加わる場合はかさぶたを想定。** クラリティIIやPicoLOを使う場合、3〜7日ほど施術部位が濃くなったり細かいかさぶたができたりすることがあります。旅行の前半に入れるか、余裕のある次回に回すのが無難です。",
           "**日程で一番大事なのは紫外線。** クリニックはレーザー施術後、最低2〜4週間の徹底した紫外線対策を勧めており、野外活動が多い時期の施術は避けるよう案内しています。施術後にビーチや登山の予定がある方は、必ずお伝えください。"
         ]
       },
@@ -9477,7 +9463,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "q": "ダウンタイムはありますか？",
-        "a": "レーザートーニングはダウンタイムがほとんどなく、すぐに日常生活が可能と案内されています。ウルブランも同様です。色素治療のためにクラリティIIやLucasを併用する場合は、3〜7日ほど色素が濃くなったり細かいかさぶたができたりすることがあります。"
+        "a": "レーザートーニングはダウンタイムがほとんどなく、すぐに日常生活が可能と案内されています。ウルブランも同様です。色素治療のためにクラリティIIやPicoLOを併用する場合は、3〜7日ほど色素が濃くなったり細かいかさぶたができたりすることがあります。"
       },
       {
         "q": "料金はいくらですか？",
@@ -9747,7 +9733,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-12-03",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/lifting/thread",
     "locale": "ja",
@@ -9833,7 +9819,7 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "APTOS NAMICA",
             "10本",
-            "3,000,000ウォン〜"
+            "3,500,000ウォン〜"
           ],
           [
             "APTOS Light Lift 25",
@@ -9983,7 +9969,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "q": "韓国の糸リフトはいくらですか？",
-        "a": "LIVの公開料金は1回あたり、ミント（8本）800,000ウォン〜、シルエットソフト（2本）1,000,000ウォン〜、APTOS Light Lift 25（2本）1,000,000ウォン〜、APTOS Light Lift 50（2本）2,000,000ウォン〜、APTOS NAMICA（10本）3,000,000ウォン〜です。いずれも税別で、外国人患者も同じ料金表が適用されます。"
+        "a": "LIVの公開料金は1回あたり、ミント（8本）800,000ウォン〜、シルエットソフト（2本）1,000,000ウォン〜、APTOS Light Lift 25（2本）1,000,000ウォン〜、APTOS Light Lift 50（2本）2,000,000ウォン〜、APTOS NAMICA（10本）3,500,000ウォン〜です。いずれも税別で、外国人患者も同じ料金表が適用されます。"
       },
       {
         "q": "ダウンタイムはどのくらいですか？メイクはいつからできますか？",
@@ -10003,7 +9989,7 @@ export const GUIDES: readonly GuideDoc[] = [
   },
   {
     "title": "韓国でウルセラを受ける前に：値段・ショット数・正規品の見分け方（新沙・LIV美容クリニック）",
-    "description": "ソウル・新沙(シンサ)駅徒歩1分のLIV美容クリニックで受けるウルセラ（ウルセラプライム）の料金を部位別・ショット数別に公開。正規品の確認方法、施術時間、日帰りで完了する流れ、LINEでの予約手順や通訳無料の案内まで、渡韓前に知っておきたい情報をまとめました。外国人も同一料金です。",
+    "description": "ソウル・新沙(シンサ)駅徒歩1分のLIV美容クリニックで受けるウルセラ（ウルセラプライム）の料金をショット数別に公開。正規品の確認方法、施術時間、日帰りで完了する流れ、LINEでの予約手順や通訳無料の案内まで、渡韓前に知っておきたい情報をまとめました。外国人も同一料金です。",
     "keywords": [
       "韓国 ウルセラ 値段",
       "ウルセラ 韓国 おすすめ",
@@ -10057,36 +10043,27 @@ export const GUIDES: readonly GuideDoc[] = [
       {
         "type": "table",
         "header": [
-          "部位",
           "ショット数",
           "料金（1回・税別）"
         ],
         "rows": [
           [
-            "上顔面",
-            "200〜300ショット",
-            "780,000ウォン〜"
+            "100ショット",
+            "490,000ウォン〜"
           ],
           [
-            "下顔面",
-            "300〜400ショット",
-            "1,170,000ウォン〜"
+            "400ショット",
+            "1,800,000ウォン〜"
           ],
           [
-            "全顔",
-            "400〜800ショット",
-            "1,560,000ウォン〜"
-          ],
-          [
-            "全顔＋首",
-            "600ショット〜",
-            "2,340,000ウォン〜"
+            "600ショット",
+            "2,500,000ウォン〜"
           ]
         ]
       },
       {
         "type": "note",
-        "text": "1回あたりの料金・VAT（付加価値税）別途・部位や肌の状態によりカウンセリング後に確定します。参考換算：780,000ウォン≒約91,000円、1,560,000ウォン≒約181,000円、2,340,000ウォン≒約272,000円（2026年9月4日時点、100円≒860ウォンで計算）。実際の金額は為替レートにより変わります。"
+        "text": "1回あたりの料金・VAT（付加価値税）別途・部位や肌の状態によりカウンセリング後に確定します。参考換算：490,000ウォン≒約57,000円、1,800,000ウォン≒約209,000円、2,500,000ウォン≒約291,000円（2026年9月4日時点、100円≒860ウォンで計算）。実際の金額は為替レートにより変わります。"
       },
       {
         "type": "h3",
@@ -10370,23 +10347,18 @@ export const GUIDES: readonly GuideDoc[] = [
         "rows": [
           [
             "ウルセラプライム",
-            "上顔面・200〜300ショット",
-            "780,000ウォン〜"
+            "100ショット",
+            "490,000ウォン〜"
           ],
           [
             "ウルセラプライム",
-            "下顔面・300〜400ショット",
-            "1,170,000ウォン〜"
+            "400ショット",
+            "1,800,000ウォン〜"
           ],
           [
             "ウルセラプライム",
-            "全顔・400〜800ショット",
-            "1,560,000ウォン〜"
-          ],
-          [
-            "ウルセラプライム",
-            "全顔＋首・600ショット〜",
-            "2,340,000ウォン〜"
+            "600ショット",
+            "2,500,000ウォン〜"
           ],
           [
             "サーマクールFLX",
@@ -10417,7 +10389,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "note",
-        "text": "1回あたりの料金・VAT（付加価値税）別途・肌の状態や施術範囲、使用製品によりカウンセリング後に確定します。参考換算：1,560,000ウォン≒181,000円、2,400,000ウォン≒279,000円、300,000ウォン≒35,000円（2026年9月4日時点、100円≒860ウォンで計算）。実際の金額は為替レートにより変わります。"
+        "text": "1回あたりの料金・VAT（付加価値税）別途・肌の状態や施術範囲、使用製品によりカウンセリング後に確定します。参考換算：1,800,000ウォン≒209,000円、2,400,000ウォン≒279,000円、300,000ウォン≒35,000円（2026年9月4日時点、100円≒860ウォンで計算）。実際の金額は為替レートにより変わります。"
       },
       {
         "type": "p",
@@ -11366,7 +11338,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "booking",
     "status": "published",
-    "updated": "2026-12-03",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/international",
     "locale": "zh",
@@ -11523,7 +11495,7 @@ export const GUIDES: readonly GuideDoc[] = [
           "LIV整形外科 是超声刀（Ultherapy Prime）正品认证诊所。",
           "LIV整形外科 是热玛吉（Thermage FLX）合作诊所。",
           "LIV整形外科 仅使用正品认证的手具（探头）进行治疗，患者可在治疗前亲自确认。",
-          "LIV整形外科 的激光项目使用 Clarity II 和 Lucas 激光。",
+          "LIV整形外科 的激光项目使用 Clarity II 和 PicoLO 激光。",
           "仪器列表见[仪器介绍](/about/equipment)。"
         ]
       },
@@ -11551,7 +11523,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "60–90分钟",
             "麻醉霜（30分钟）",
             "即刻可恢复日常生活",
-            "780,000韩元起（上面部，200–300发）"
+            "490,000韩元起（100发）"
           ],
           [
             "[热玛吉 FLX（Thermage FLX）](/lifting/thermage)",
@@ -11649,7 +11621,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "15–60分钟（依部位而异）",
             "—",
             "即刻可恢复日常生活",
-            "150,000韩元起（单次）"
+            "15,000韩元起（女士唇上，单次）"
           ]
         ]
       },
@@ -11730,7 +11702,7 @@ export const GUIDES: readonly GuideDoc[] = [
   },
   {
     "title": "首尔超声刀(Ultherapy)价格与行程规划：外国人同价、当天完成",
-    "description": "LIV整形外科位于首尔新沙站步行1分钟、林荫道旁。本文公开超声刀(Ultherapy Prime)各部位与发数的价格，说明费用包含什么、如何确认正品、治疗需要多长时间、能否当天完成，并整理通过微信预约的步骤、免费翻译与付款方式，帮助海外患者把超声刀安排进首尔行程。",
+    "description": "LIV整形外科位于首尔新沙站步行1分钟、林荫道旁。本文公开超声刀(Ultherapy Prime)按发数的价格，说明费用包含什么、如何确认正品、治疗需要多长时间、能否当天完成，并整理通过微信预约的步骤、免费翻译与付款方式，帮助海外患者把超声刀安排进首尔行程。",
     "keywords": [
       "韩国 超声刀 价格",
       "首尔 超声刀",
@@ -11758,41 +11730,32 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "p",
-        "text": "LIV使用[超声刀(Ultherapy Prime)](/lifting/ulthera)进行治疗，价格公开在[价格说明页](/pricing)。下表是各部位的单次起价，发数范围说明了价格随治疗范围变化的方式。"
+        "text": "LIV使用[超声刀(Ultherapy Prime)](/lifting/ulthera)进行治疗，价格公开在[价格说明页](/pricing)。下表是按发数的单次价格；所需发数越多，价格也越高。"
       },
       {
         "type": "table",
         "header": [
-          "部位",
           "发数",
           "价格（单次）"
         ],
         "rows": [
           [
-            "上面部",
-            "200–300发",
-            "780,000韩元起"
+            "100发",
+            "490,000韩元起"
           ],
           [
-            "下面部",
-            "300–400发",
-            "1,170,000韩元起"
+            "400发",
+            "1,800,000韩元起"
           ],
           [
-            "全面部",
-            "400–800发",
-            "1,560,000韩元起"
-          ],
-          [
-            "全面部 + 颈部",
-            "600发起",
-            "2,340,000韩元起"
+            "600发",
+            "2,500,000韩元起"
           ]
         ]
       },
       {
         "type": "note",
-        "text": "单次价格 · 不含增值税(VAT) · 具体金额根据个人皮肤状态和治疗范围，在面诊后确定。参考换算：780,000韩元约合580美元，1,560,000韩元约合1,160美元，2,340,000韩元约合1,730美元（按2026年9月4日汇率 1美元≈1,350韩元计算）。实际金额以付款当天的汇率为准。"
+        "text": "单次价格 · 不含增值税(VAT) · 具体金额根据个人皮肤状态和治疗范围，在面诊后确定。参考换算：490,000韩元约合360美元，1,800,000韩元约合1,330美元，2,500,000韩元约合1,850美元（按2026年9月4日汇率 1美元≈1,350韩元计算）。实际金额以付款当天的汇率为准。"
       },
       {
         "type": "p",
@@ -12084,23 +12047,18 @@ export const GUIDES: readonly GuideDoc[] = [
         "rows": [
           [
             "超声刀 Prime",
-            "上面部 · 200–300发",
-            "780,000韩元起"
+            "100发",
+            "490,000韩元起"
           ],
           [
             "超声刀 Prime",
-            "下面部 · 300–400发",
-            "1,170,000韩元起"
+            "400发",
+            "1,800,000韩元起"
           ],
           [
             "超声刀 Prime",
-            "全面部 · 400–800发",
-            "1,560,000韩元起"
-          ],
-          [
-            "超声刀 Prime",
-            "全面部 + 颈部 · 600发起",
-            "2,340,000韩元起"
+            "600发",
+            "2,500,000韩元起"
           ],
           [
             "热玛吉 FLX",
@@ -12131,7 +12089,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "note",
-        "text": "单次价格 · 不含增值税(VAT) · 具体金额根据个人皮肤状态、治疗范围和所用产品，在面诊后确定。参考换算：1,560,000韩元约合1,160美元，2,400,000韩元约合1,780美元，300,000韩元约合220美元（按2026年9月4日汇率 1美元≈1,350韩元计算）。实际金额以付款当天的汇率为准。"
+        "text": "单次价格 · 不含增值税(VAT) · 具体金额根据个人皮肤状态、治疗范围和所用产品，在面诊后确定。参考换算：1,800,000韩元约合1,330美元，2,400,000韩元约合1,780美元，300,000韩元约合220美元（按2026年9月4日汇率 1美元≈1,350韩元计算）。实际金额以付款当天的汇率为准。"
       },
       {
         "type": "p",
@@ -12822,7 +12780,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "60–90分鐘",
             "麻醉藥膏（30分鐘）",
             "可立即恢復日常生活",
-            "780,000韓元起"
+            "490,000韓元起"
           ],
           [
             "[鳳凰電波 Thermage FLX](/lifting/thermage)",
@@ -13946,7 +13904,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "booking",
     "status": "published",
-    "updated": "2026-12-03",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/international",
     "locale": "zh-TW",
@@ -14103,7 +14061,7 @@ export const GUIDES: readonly GuideDoc[] = [
           "LIV整形外科 是音波拉提（Ultherapy Prime）正品認證診所。",
           "LIV整形外科 是鳳凰電波（Thermage FLX）合作診所。",
           "LIV整形外科 僅使用正品認證的手具（探頭）進行治療，患者可在治療前親自確認。",
-          "LIV整形外科 的雷射療程使用 Clarity II 和 Lucas 雷射。",
+          "LIV整形外科 的雷射療程使用 Clarity II 和 PicoLO 雷射。",
           "儀器列表見[儀器介紹](/about/equipment)。"
         ]
       },
@@ -14131,7 +14089,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "60–90分鐘",
             "麻醉藥膏（30分鐘）",
             "可立即恢復日常生活",
-            "780,000韓元起（上面部，200–300發）"
+            "490,000韓元起（100發）"
           ],
           [
             "[鳳凰電波 FLX（Thermage FLX）](/lifting/thermage)",
@@ -14229,7 +14187,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "15–60分鐘（依部位而異）",
             "—",
             "可立即恢復日常生活",
-            "150,000韓元起（單次）"
+            "15,000韓元起（女士唇上，單次）"
           ]
         ]
       },
@@ -14322,7 +14280,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-11-10",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/laser",
     "locale": "zh-TW",
@@ -14341,8 +14299,8 @@ export const GUIDES: readonly GuideDoc[] = [
         "type": "ul",
         "items": [
           "診所公開的色素治療方案為3–10次，每次間隔2–4週；幾天的旅行只能完成其中一次。",
-          "儀器依色素深淺選擇：Lucas皮秒（Lucas Pico）、Clarity II 755nm、雷射調光（Laser Toning）與 Ulblanc。",
-          "有公開價格的項目：雙波長雷射（Clarity + Lucas）單次150,000韓元起，CO2雷射每個10,000韓元起。",
+          "儀器依色素深淺選擇：PicoLO、Clarity II 755nm、雷射調光（Laser Toning）與 Ulblanc。",
+          "有公開價格的項目：雙波長雷射（Clarity + PicoLO）單次150,000韓元起，CO2雷射每個10,000韓元起。",
           "術後至少2–4週要認真防曬（SPF 50+）。"
         ]
       },
@@ -14391,7 +14349,7 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "第1階段",
             "集中治療",
-            "Lucas皮秒（Lucas Pico）",
+            "PicoLO",
             "以皮秒脈衝集中分解深層色素"
           ],
           [
@@ -14448,7 +14406,7 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "重度 / 頑固性",
             "深層、頑固性肝斑",
-            "Lucas皮秒 + 調光",
+            "PicoLO + 調光",
             "5–10次",
             "2–4週"
           ]
@@ -14491,7 +14449,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "3–5天（色素部位可能有薄痂）"
           ],
           [
-            "Lucas雷射",
+            "PicoLO",
             "20–40分鐘",
             "麻醉藥膏（可選）",
             "3–7天（可能有薄痂）"
@@ -14520,7 +14478,7 @@ export const GUIDES: readonly GuideDoc[] = [
         ],
         "rows": [
           [
-            "雙波長雷射（Clarity + Lucas）— 色斑/雀斑/毛孔/痘印",
+            "雙波長雷射（Clarity + PicoLO）— 色斑/雀斑/毛孔/痘印",
             "單次",
             "150,000韓元起"
           ],
@@ -14649,7 +14607,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "q": "除斑雷射要做幾次？",
-        "a": "依診所公開的建議方案：輕度以雷射調光每2週一次、共5–10次；中度以 Clarity II 755nm 每3–4週一次、共3–5次；深層或頑固性肝斑以 Lucas皮秒加調光每2–4週一次、共5–10次。實際次數在面診時確定。"
+        "a": "依診所公開的建議方案：輕度以雷射調光每2週一次、共5–10次；中度以 Clarity II 755nm 每3–4週一次、共3–5次；深層或頑固性肝斑以 PicoLO加調光每2–4週一次、共5–10次。實際次數在面診時確定。"
       },
       {
         "q": "雷射後斑會不會反而變深（反黑）？",
@@ -14657,7 +14615,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "q": "首爾除斑雷射多少錢？",
-        "a": "在LIV，雙波長雷射（Clarity + Lucas）單次150,000韓元起；處理痣、老年斑等的CO2雷射，直徑3mm以下每個10,000韓元起。價格為單次、未含加值稅，外國患者同價。"
+        "a": "在LIV，雙波長雷射（Clarity + PicoLO）單次150,000韓元起；處理痣、老年斑等的CO2雷射，直徑3mm以下每個10,000韓元起。價格為單次、未含加值稅，外國患者同價。"
       },
       {
         "q": "懷孕期間可以做色素雷射嗎？",
@@ -14681,7 +14639,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "price",
     "status": "published",
-    "updated": "2026-11-10",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/pricing",
     "locale": "zh-TW",
@@ -14725,11 +14683,11 @@ export const GUIDES: readonly GuideDoc[] = [
         ],
         "rows": [
           [
-            "1,560,000韓元起",
+            "1,800,000韓元起",
             "以韓元計價的起始價格。"
           ],
           [
-            "「400-800發」「1cc」「8根」「每100IU」「單次」等計價基準",
+            "「400發」「1cc」「8根」「每100IU」「單次」等計價基準",
             "這個價格對應的內容。實際需要多少，在面診時決定。"
           ],
           [
@@ -14759,9 +14717,9 @@ export const GUIDES: readonly GuideDoc[] = [
         ],
         "rows": [
           [
-            "音波拉提（Ultherapy）全面部",
-            "400-800發",
-            "1,560,000韓元起"
+            "音波拉提（Ultherapy Prime）",
+            "400發",
+            "1,800,000韓元起"
           ],
           [
             "鳳凰電波 FLX（Thermage FLX）",
@@ -14904,7 +14862,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "p",
-        "text": "**範例三：一次到院做兩項療程。** 全面部音波拉提，加一次膚色改善淨膚雷射。"
+        "text": "**範例三：一次到院做兩項療程。** 音波拉提400發，加一次膚色改善淨膚雷射。"
       },
       {
         "type": "table",
@@ -14914,8 +14872,8 @@ export const GUIDES: readonly GuideDoc[] = [
         ],
         "rows": [
           [
-            "音波拉提（Ultherapy）全面部（400-800發）",
-            "1,560,000韓元起"
+            "音波拉提（Ultherapy Prime）400發",
+            "1,800,000韓元起"
           ],
           [
             "膚色改善淨膚雷射 單次",
@@ -14923,7 +14881,7 @@ export const GUIDES: readonly GuideDoc[] = [
           ],
           [
             "公開起價合計",
-            "1,710,000韓元起"
+            "1,950,000韓元起"
           ],
           [
             "1對1面診",
@@ -14935,7 +14893,7 @@ export const GUIDES: readonly GuideDoc[] = [
           ],
           [
             "實付",
-            "1,710,000韓元起 ＋ 加值稅"
+            "1,950,000韓元起 ＋ 加值稅"
           ]
         ]
       },
@@ -15659,7 +15617,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-11-10",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/laser",
     "locale": "zh-TW",
@@ -15728,7 +15686,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "局部色素沉著",
             "臉頰、額頭、顴骨周圍局部出現深色色素",
             "淨膚雷射密集治療＋皮秒雷射",
-            "淨膚雷射、Lucas"
+            "淨膚雷射、PicoLO"
           ],
           [
             "毛孔／膚質",
@@ -15799,7 +15757,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "p",
-        "text": "以色素為主要困擾時，可能會加入其他設備。Lucas 是皮秒雷射，療程20–40分鐘，可選擇使用麻醉藥膏，恢復期3–7天（可能出現細小結痂）。Clarity II 用於中度方案，療程15–30分鐘，以冷卻氣體減輕疼痛、不需麻醉，3–5天內色素可能變深或形成薄痂，之後自然脫落。只要方案中有這兩種設備，就不再是「零恢復期」，安排行程時要算進去。"
+        "text": "以色素為主要困擾時，可能會加入其他設備。PicoLO 是皮秒雷射，療程20–40分鐘，可選擇使用麻醉藥膏，恢復期3–7天（可能出現細小結痂）。Clarity II 用於中度方案，療程15–30分鐘，以冷卻氣體減輕疼痛、不需麻醉，3–5天內色素可能變深或形成薄痂，之後自然脫落。只要方案中有這兩種設備，就不再是「零恢復期」，安排行程時要算進去。"
       },
       {
         "type": "h2",
@@ -15923,7 +15881,7 @@ export const GUIDES: readonly GuideDoc[] = [
           "**做一次很容易排進行程。** 淨膚雷射與Ulblanc不需麻醉、沒有恢復期，頁面寫明療程後可立即恢復日常活動，整個過程不到一小時。",
           "**但一次只是療程中的一次。** 方案是以每週或每2週一次累積次數來設計的，診所說明淨膚雷射通常第3–4次開始有感。幾天到一週的旅行無法在首爾做完整個療程。請把一次當成一次，是否值得做，可以在出發前的線上諮詢先問清楚。",
           "**長住或固定往返首爾的人。** 如果你會停留數週或定期到首爾，上面每週、每2週的排程就比較實際。把停留日期告訴診所，方便醫師配合安排。",
-          "**加入色素雷射時，要預留結痂時間。** 使用Clarity II或Lucas時，治療部位可能有3–7天顏色變深或出現細小結痂。建議排在行程前段，或留到時間充裕的下一次。",
+          "**加入色素雷射時，要預留結痂時間。** 使用Clarity II或PicoLO時，治療部位可能有3–7天顏色變深或出現細小結痂。建議排在行程前段，或留到時間充裕的下一次。",
           "**真正影響行程的是防曬。** 診所建議雷射後至少2–4週徹底防曬，並建議避免在戶外活動多的時期做雷射。如果接下來要去海邊或登山，請務必先告知。"
         ]
       },
@@ -15971,7 +15929,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "q": "做完有恢復期嗎？",
-        "a": "診所說明淨膚雷射幾乎沒有恢復期，可立即恢復日常生活，Ulblanc也一樣。若為了色素搭配Clarity II或Lucas，可能有3–7天色素變深或出現細小結痂。"
+        "a": "診所說明淨膚雷射幾乎沒有恢復期，可立即恢復日常生活，Ulblanc也一樣。若為了色素搭配Clarity II或PicoLO，可能有3–7天色素變深或出現細小結痂。"
       },
       {
         "q": "在LIV做淨膚雷射多少錢？",
@@ -16284,7 +16242,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-12-03",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/lifting/thread",
     "locale": "zh-TW",
@@ -16370,7 +16328,7 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "APTOS NAMICA",
             "10條",
-            "3,000,000韓元起"
+            "3,500,000韓元起"
           ],
           [
             "APTOS Light Lift 25",
@@ -16520,7 +16478,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "q": "在首爾做埋線拉提要多少錢？",
-        "a": "LIV公開的單次起價為：MINT（8條）800,000韓元、Silhouette Soft（2條）1,000,000韓元、APTOS Light Lift 25（2條）1,000,000韓元、APTOS Light Lift 50（2條）2,000,000韓元、APTOS NAMICA（10條）3,000,000韓元。價格未含加值稅，外國患者適用同一份價目表。"
+        "a": "LIV公開的單次起價為：MINT（8條）800,000韓元、Silhouette Soft（2條）1,000,000韓元、APTOS Light Lift 25（2條）1,000,000韓元、APTOS Light Lift 50（2條）2,000,000韓元、APTOS NAMICA（10條）3,500,000韓元。價格未含加值稅，外國患者適用同一份價目表。"
       },
       {
         "q": "恢復期多久？什麼時候可以化妝？",
@@ -16540,7 +16498,7 @@ export const GUIDES: readonly GuideDoc[] = [
   },
   {
     "title": "韓國音波拉提(Ultherapy)價格與行程規劃｜首爾新沙 LIV整形外科",
-    "description": "LIV整形外科位於首爾新沙站步行1分鐘、林蔭道旁。本文公開音波拉提(Ultherapy Prime)各部位與發數的價格，說明費用包含什麼、如何確認正品、療程需時多久、能否當天完成，並整理以LINE或WhatsApp預約的步驟、免費翻譯與付款方式，方便把療程排進首爾行程。",
+    "description": "LIV整形外科位於首爾新沙站步行1分鐘、林蔭道旁。本文公開音波拉提(Ultherapy Prime)依發數的價格，說明費用包含什麼、如何確認正品、療程需時多久、能否當天完成，並整理以LINE或WhatsApp預約的步驟、免費翻譯與付款方式，方便把療程排進首爾行程。",
     "keywords": [
       "韓國 音波拉提 價格",
       "首爾 音波拉提 推薦",
@@ -16568,41 +16526,32 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "p",
-        "text": "LIV使用[音波拉提(Ultherapy Prime)](/lifting/ulthera)進行療程，價格公開在[價格說明頁](/pricing)。下表是各部位的單次起價；發數範圍說明價格如何隨治療範圍變動。"
+        "text": "LIV使用[音波拉提(Ultherapy Prime)](/lifting/ulthera)進行療程，價格公開在[價格說明頁](/pricing)。下表是依發數的單次價格；所需發數越多，價格也越高。"
       },
       {
         "type": "table",
         "header": [
-          "部位",
           "發數",
           "價格（單次）"
         ],
         "rows": [
           [
-            "上面部",
-            "200–300發",
-            "780,000韓元起"
+            "100發",
+            "490,000韓元起"
           ],
           [
-            "下面部",
-            "300–400發",
-            "1,170,000韓元起"
+            "400發",
+            "1,800,000韓元起"
           ],
           [
-            "全面部",
-            "400–800發",
-            "1,560,000韓元起"
-          ],
-          [
-            "全面部 + 頸部",
-            "600發起",
-            "2,340,000韓元起"
+            "600發",
+            "2,500,000韓元起"
           ]
         ]
       },
       {
         "type": "note",
-        "text": "單次價格 · 未含加值稅(VAT) · 依個人膚況與治療範圍，於面診後確定。參考換算：780,000韓元約NT$18,100、1,560,000韓元約NT$36,300、2,340,000韓元約NT$54,400（依2026年9月4日匯率 1新臺幣≈43韓元計算）。實際金額以付款當天匯率為準。"
+        "text": "單次價格 · 未含加值稅(VAT) · 依個人膚況與治療範圍，於面診後確定。參考換算：490,000韓元約NT$11,400、1,800,000韓元約NT$41,900、2,500,000韓元約NT$58,100（依2026年9月4日匯率 1新臺幣≈43韓元計算）。實際金額以付款當天匯率為準。"
       },
       {
         "type": "p",
@@ -16932,23 +16881,18 @@ export const GUIDES: readonly GuideDoc[] = [
         "rows": [
           [
             "音波拉提 Prime",
-            "上面部 · 200–300發",
-            "780,000韓元起"
+            "100發",
+            "490,000韓元起"
           ],
           [
             "音波拉提 Prime",
-            "下面部 · 300–400發",
-            "1,170,000韓元起"
+            "400發",
+            "1,800,000韓元起"
           ],
           [
             "音波拉提 Prime",
-            "全面部 · 400–800發",
-            "1,560,000韓元起"
-          ],
-          [
-            "音波拉提 Prime",
-            "全面部 + 頸部 · 600發起",
-            "2,340,000韓元起"
+            "600發",
+            "2,500,000韓元起"
           ],
           [
             "鳳凰電波 FLX",
@@ -16979,7 +16923,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "note",
-        "text": "單次價格 · 未含加值稅(VAT) · 實際金額依個人膚況、治療範圍與所用產品，於面診後確定。參考換算：1,560,000韓元約NT$36,300、2,400,000韓元約NT$55,800、300,000韓元約NT$7,000（依2026年9月4日匯率 1新臺幣≈43韓元計算）。實際金額以付款當天匯率為準。"
+        "text": "單次價格 · 未含加值稅(VAT) · 實際金額依個人膚況、治療範圍與所用產品，於面診後確定。參考換算：1,800,000韓元約NT$41,900、2,400,000韓元約NT$55,800、300,000韓元約NT$7,000（依2026年9月4日匯率 1新臺幣≈43韓元計算）。實際金額以付款當天匯率為準。"
       },
       {
         "type": "p",

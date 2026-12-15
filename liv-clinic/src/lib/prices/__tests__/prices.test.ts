@@ -42,8 +42,8 @@ describe('가격 목록 (GET /api/crm/price-catalog)', () => {
 
   it('shownIn: 직원에게 넘기는 줄은 채팅에 없고, 시술 페이지 · 가격 안내 · 첫방문 체험가는 실제로 보이는 줄만', () => {
     const byKey = new Map(priceCatalogRows().map((r) => [r.key, r]));
-    expect(byKey.get('ulthera.name.upperFace')?.shownIn).toEqual(['chat', 'treatment', 'pricing']);
-    expect(byKey.get('ulthera.name.lowerFace')).toMatchObject({ staffOnly: true, shownIn: ['treatment', 'pricing'] });
+    expect(byKey.get('ulthera.name.shot100')?.shownIn).toEqual(['chat', 'treatment', 'pricing']);
+    expect(byKey.get('thread.name.aptosNamica')).toMatchObject({ staffOnly: true, shownIn: ['treatment', 'pricing'] });
     expect(byKey.get('guide.filler.imported')?.shownIn).toEqual(['chat', 'pricing']);
     expect(byKey.get('fee.consult')?.shownIn).toEqual(['chat']);
     expect(byKey.get('trial.ulthera300')?.shownIn).toEqual(['chat', 'firstVisit']);
@@ -65,8 +65,8 @@ describe('가격 목록 (GET /api/crm/price-catalog)', () => {
     expect(body.version).toBe(PRICE_CATALOG_VERSION);
     expect(Number.isNaN(Date.parse(body.generatedAt))).toBe(false);
     expect(body.rows).toEqual(JSON.parse(JSON.stringify(priceCatalogRows())));
-    expect(body.rows.find((r: { key: string }) => r.key === 'ulthera.name.upperFace')).toEqual({
-      key: 'ulthera.name.upperFace', group: 'base', labelKo: '울쎄라피 프라임 · 상안면 (200~300샷)', amount: 780000,
+    expect(body.rows.find((r: { key: string }) => r.key === 'ulthera.name.shot100')).toEqual({
+      key: 'ulthera.name.shot100', group: 'base', labelKo: '울쎄라피 프라임 · 100샷', amount: 490000,
       unit: 'starting', validFrom: null, validUntil: null, staffOnly: false, shownIn: ['chat', 'treatment', 'pricing'],
     });
   });
@@ -77,7 +77,7 @@ describe('CRM 금액 거르기', () => {
 
   it('목록에 없는 key, 정수가 아니거나 범위 밖인 금액은 버린다', () => {
     const got = sanitizePriceRows([
-      { price_key: 'ulthera.name.upperFace', amount: 800000 },
+      { price_key: 'ulthera.name.shot100', amount: 800000 },
       { price_key: 'guide.filler.imported', amount: '550000' }, // PostgREST 가 bigint 를 글자로 줄 때
       { price_key: 'no.such.key', amount: 1000 },
       { price_key: 'thermage.name.shot600', amount: 0 },
@@ -89,14 +89,14 @@ describe('CRM 금액 거르기', () => {
       null,
       'x',
     ], code);
-    expect(got).toEqual({ 'ulthera.name.upperFace': 800000, 'guide.filler.imported': 550000 });
+    expect(got).toEqual({ 'ulthera.name.shot100': 800000, 'guide.filler.imported': 550000 });
     expect(sanitizePriceRows({ not: 'a list' }, code)).toEqual({});
   });
 
   it('onlyChanged 이면 코드 금액과 같은 줄을 뺀다', () => {
-    const rows = [{ price_key: 'ulthera.name.upperFace', amount: 780000 }, { price_key: 'ulthera.name.fullFace', amount: 1600000 }];
-    expect(sanitizePriceRows(rows, code, { onlyChanged: true })).toEqual({ 'ulthera.name.fullFace': 1600000 });
-    expect(sanitizePriceRows(rows, code)).toEqual({ 'ulthera.name.upperFace': 780000, 'ulthera.name.fullFace': 1600000 });
+    const rows = [{ price_key: 'ulthera.name.shot100', amount: 490000 }, { price_key: 'ulthera.name.shot400', amount: 1600000 }];
+    expect(sanitizePriceRows(rows, code, { onlyChanged: true })).toEqual({ 'ulthera.name.shot400': 1600000 });
+    expect(sanitizePriceRows(rows, code)).toEqual({ 'ulthera.name.shot100': 490000, 'ulthera.name.shot400': 1600000 });
   });
 
   it('서명은 순서와 상관없고 금액이 바뀌면 달라진다', () => {
@@ -127,7 +127,7 @@ describe('화면 서식', () => {
         }
       }
     }
-    expect(checked).toBe(LOCALES.length * 14);
+    expect(checked).toBe(LOCALES.length * 13); // 실리프팅 5 · 필러 3 · 써마지 2 · 울쎄라 3(2026-12-15 샷 수별 3줄)
   });
 
   it('/pricing: 만 원 단위가 아니면 원 단위 그대로', () => {

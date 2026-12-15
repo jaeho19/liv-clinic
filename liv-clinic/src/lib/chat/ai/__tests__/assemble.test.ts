@@ -182,7 +182,7 @@ describe('assembleReply — 이달 프로모션 줄을 붙인다 (2026-10-23)', 
   });
 
   it('한 답의 금액 줄은 6개를 넘지 않는다 — 넘치는 프로모션 줄은 붙이지 않는다', () => {
-    const tags = ['thermage.name.shot600', 'thermage.name.eyeTip225', 'ulthera.name.upperFace', 'ulthera.name.fullFace', 'ulthera.name.fullFaceNeck']
+    const tags = ['thermage.name.shot600', 'thermage.name.eyeTip225', 'ulthera.name.shot100', 'ulthera.name.shot400', 'ulthera.name.shot600']
       .map((k) => `{{${idOf(k)}}}`)
       .join('\n');
     const a = assembleReply({ ...full, reply: tags });
@@ -192,8 +192,8 @@ describe('assembleReply — 이달 프로모션 줄을 붙인다 (2026-10-23)', 
 
   it('제안 줄 안에 나온 기본 가격 줄로는 붙이지 않는다', () => {
     const KO = getKnowledge('en', NOW, { offers: true });
-    // 울쎄라 '가볍게' 제안 — 울쎄라피 프라임 상안면 + 슈링크 300샷 (울쎄라는 이달 프로모션 묶음 둘에 들어 있다)
-    const offer = KO.offers.find((o) => o.rowKeys.includes('ulthera.name.upperFace'))!;
+    // 울쎄라 '가볍게' 제안 — 울쎄라피 프라임 100샷 + 슈링크 300샷 (울쎄라는 이달 프로모션 묶음 둘에 들어 있다)
+    const offer = KO.offers.find((o) => o.rowKeys.includes('ulthera.name.shot100'))!;
     expect(offer).toBeDefined();
     const a = assembleReply({ ...full, rowById: KO.rowById, offerById: KO.offerById, reply: `{{${offer.id}}}` });
     expect(a.usedRows.map((r) => r.key)).toEqual(offer.rowKeys);

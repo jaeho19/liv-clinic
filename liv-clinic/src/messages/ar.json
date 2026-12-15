@@ -330,7 +330,7 @@
     },
     "rows": {
       "thread": {
-        "aptosNamica": { "name": "APTOS NAMICA", "basis": "10 خيوط", "price": "KRW 3,000,000~" },
+        "aptosNamica": { "name": "APTOS NAMICA", "basis": "10 خيوط", "price": "KRW 3,500,000~" },
         "aptosLight25": { "name": "APTOS Light Lift 25", "basis": "2 خيط", "price": "KRW 1,000,000~" },
         "aptosLight50": { "name": "APTOS Light Lift 50", "basis": "2 خيط", "price": "KRW 2,000,000~" },
         "silhouette": { "name": "Silhouette Soft", "basis": "2 خيط", "price": "KRW 1,000,000~" },
@@ -346,6 +346,9 @@
         "eye225": { "name": "ثيرماج للعيون", "basis": "225 نبضة", "price": "KRW 1,000,000~" }
       },
       "ulthera": {
+        "shot100": { "name": "Ultherapy Prime", "basis": "100 نبضة", "price": "KRW 490,000~" },
+        "shot400": { "name": "Ultherapy Prime", "basis": "400 نبضة", "price": "KRW 1,800,000~" },
+        "shot600": { "name": "Ultherapy Prime", "basis": "600 نبضة", "price": "KRW 2,500,000~" },
         "upperFace": { "name": "الوجه العلوي", "basis": "200-300 نبضة", "price": "KRW 780,000~" },
         "lowerFace": { "name": "الوجه السفلي", "basis": "300-400 نبضة", "price": "KRW 1,170,000~" },
         "fullFace": { "name": "الوجه بالكامل", "basis": "400-800 نبضة", "price": "KRW 1,560,000~" },
@@ -483,8 +486,8 @@
           "desc": "ليزر مزدوج الموجة لعلاج التصبغ والأوعية"
         },
         "lucas": {
-          "subTitle": "Lucas",
-          "desc": "Q-switch عالي القدرة للتصبغات العنيدة"
+          "subTitle": "PicoLO",
+          "desc": "نبضات بيكوثانية (450ps) للتصبغات العنيدة"
         },
         "co2": {
           "subTitle": "ليزر CO2",
@@ -3705,8 +3708,8 @@
           "categoryName": "تحسين الكلف والتصبغات",
           "equipmentCards": {
             "lucas": {
-              "name": "ليزر لوكاس",
-              "nameEn": "Lucas Laser",
+              "name": "PicoLO",
+              "nameEn": "PicoLO",
               "tagline": "تقنية البيكوسيكند حتى للتصبغات العنيدة – نبضات أسرع بـ1000 مرة",
               "benefits": [
                 {
@@ -3809,7 +3812,7 @@
               {
                 "stage": "Stage 1",
                 "title": "Intensive Treatment",
-                "equipment": "Lucas Pico",
+                "equipment": "PicoLO",
                 "description": "Deep pigment breakdown with picosecond pulse"
               },
               {
@@ -3881,14 +3884,14 @@
             "severe": {
               "level": "شديدة / عنيدة",
               "description": "كلف عميق، عنيد",
-              "treatment": "Lucas Pico + Toning",
+              "treatment": "PicoLO + Toning",
               "sessions": "5-10 جلسات",
               "interval": "بفاصل 2-4 أسابيع"
             },
             "cosmetic": {
               "level": "المكياج شبه الدائم",
               "description": "إزالة تاتو الحواجب والآيلاينر",
-              "treatment": "Lucas Pico",
+              "treatment": "PicoLO",
               "sessions": "3-6 جلسات",
               "interval": "بفاصل 4-6 أسابيع"
             }
@@ -3921,7 +3924,7 @@
             },
             {
               "q": "Can semi-permanent eyebrow or eyeliner makeup be removed?",
-              "a": "Yes. We remove semi-permanent eyebrow and eyeliner makeup with the Lucas pico laser. Because it sits shallower than a regular tattoo, it usually takes 3-6 sessions at 4-6 week intervals, and special protective equipment is used around the eyes. We do not offer body tattoo removal."
+              "a": "Yes. We remove semi-permanent eyebrow and eyeliner makeup with the PicoLO laser. Because it sits shallower than a regular tattoo, it usually takes 3-6 sessions at 4-6 week intervals, and special protective equipment is used around the eyes. We do not offer body tattoo removal."
             }
           ],
           "cta": {
@@ -4112,7 +4115,7 @@
                 "solution": "Intensive laser toning + pico laser combination",
                 "equipment": [
                   "Laser Toning",
-                  "Lucas"
+                  "PicoLO"
                 ]
               },
               {
@@ -5215,7 +5218,7 @@
     "hero": {
       "title": "مركز الليزر",
       "subtitle": "حلول ليزر مخصصة لمشكلات بشرتك",
-      "description1": "مع دمج Clarity II + Lucas،",
+      "description1": "مع دمج Clarity II + PicoLO،",
       "description2": "عناية شاملة في مكان واحد، من التصبغات إلى الأوعية وإزالة الشعر"
     },
     "highlights": {
@@ -5264,7 +5267,7 @@
         ]
       },
       "lucas": {
-        "name": "Lucas",
+        "name": "PicoLO",
         "spec": "نبضة بيكوسيكند (450 ps)",
         "tags": [
           "Melasma",
@@ -5290,7 +5293,7 @@
       }
     },
     "synergy": {
-      "title": "أثر تآزر Clarity II + Lucas",
+      "title": "أثر تآزر Clarity II + PicoLO",
       "description": "يقدّم دمج جهازين فاخرين نتائج أسرع وأكثر فاعلية من العلاج المنفرد",
       "multiWave": {
         "title": "تغطية متعددة الأطوال الموجية",
@@ -5578,11 +5581,11 @@
         "certification": "معتمد من FDA"
       },
       "lucas": {
-        "name": "Lucas",
-        "nameKo": "Lucas",
+        "name": "PicoLO",
+        "nameKo": "PicoLO",
         "description": "ساطع وصافٍ من الداخل – معيار جديد في علاج التصبغات",
         "features": [
-          "Q-switch عالي الطاقة",
+          "Picosecond Pulse (450ps)",
           "علاج الكلف والبقع"
         ],
         "certification": "معتمد من KFDA"
@@ -5771,6 +5774,9 @@
     "labels": {
       "ulthera": {
         "name": "Ultherapy Prime",
+        "shot100": "100 نبضة",
+        "shot400": "400 نبضة",
+        "shot600": "600 نبضة",
         "upperFace": "الوجه العلوي (200-300 نبضة)",
         "lowerFace": "الوجه السفلي (300-400 نبضة)",
         "fullFace": "الوجه بالكامل (400-800 نبضة)",
@@ -5837,12 +5843,12 @@
         "volume10cc": "10 سم³"
       },
       "pigmentation": {
-        "dualToning": "ليزر Dual Toning (Clarity + Lucas)",
+        "dualToning": "ليزر Dual Toning (Clarity + PicoLO)",
         "dualToningDesc": "الكلف / البقع / المسام / ندبات حب الشباب",
         "potenza": "Potenza",
         "single": "جلسة واحدة",
         "pumpingTip": "Pumping Tip",
-        "semiPermanent": "إزالة المكياج شبه الدائم (Lucas Pico)",
+        "semiPermanent": "إزالة المكياج شبه الدائم (PicoLO)",
         "semiPermanentDesc": "الحواجب / الآيلاينر",
         "semiPermanentOnePart": "منطقة واحدة",
         "co2Laser": "ليزر CO2",
@@ -5854,17 +5860,22 @@
         "neckFull": "الرقبة بالكامل (أكثر من 50 نقطة)"
       },
       "vascular": {
-        "dualToning": "ليزر Dual Toning (Clarity + Lucas)",
+        "dualToning": "ليزر Dual Toning (Clarity + PicoLO)",
         "dualToningDesc": "الاحمرار / الشعيرات الدموية",
         "single": "جلسة واحدة"
       },
       "skintone": {
-        "dualToning": "ليزر Dual Toning (Clarity + Lucas)",
+        "dualToning": "ليزر Dual Toning (Clarity + PicoLO)",
         "dualToningDesc": "تحسين لون البشرة",
         "single": "جلسة واحدة"
       },
       "hairRemoval": {
-        "dualToning": "ليزر Dual Toning (Clarity + Lucas)",
+        "female": "إزالة الشعر (نساء)",
+        "male": "إزالة الشعر (رجال)",
+        "philtrum": "ما فوق الشفة",
+        "underarm": "الإبط",
+        "philtrumChin": "ما فوق الشفة + الذقن",
+        "dualToning": "ليزر Dual Toning (Clarity + PicoLO)",
         "dualToningDesc": "إزالة الشعر",
         "single": "جلسة واحدة"
       }
@@ -6383,7 +6394,7 @@
     },
     "laserPigmentation": {
       "title": "علاج التصبغات والكلف بالليزر في سيول | مستشفى ليف للتجميل",
-      "description": "علاج التصبغات في مستشفى ليف للتجميل بغانغنام، سيول — ليزر بيكوثانية مزدوج الطول الموجي (755/1064nm) يستهدف الكلف والبقع والنمش بأقل فترة نقاهة.",
+      "description": "علاج التصبغات في مستشفى ليف للتجميل بغانغنام، سيول — ليزر بيكوثانية مزدوج الطول الموجي (532/1064nm) يستهدف الكلف والبقع والنمش بأقل فترة نقاهة.",
       "keywords": [
         "علاج الكلف في كوريا",
         "ليزر التصبغات سيول",

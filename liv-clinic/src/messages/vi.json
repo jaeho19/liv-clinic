@@ -330,7 +330,7 @@
     },
     "rows": {
       "thread": {
-        "aptosNamica": { "name": "APTOS NAMICA", "basis": "10 sợi", "price": "KRW 3,000,000~" },
+        "aptosNamica": { "name": "APTOS NAMICA", "basis": "10 sợi", "price": "KRW 3,500,000~" },
         "aptosLight25": { "name": "APTOS Light Lift 25", "basis": "2 sợi", "price": "KRW 1,000,000~" },
         "aptosLight50": { "name": "APTOS Light Lift 50", "basis": "2 sợi", "price": "KRW 2,000,000~" },
         "silhouette": { "name": "Silhouette Soft", "basis": "2 sợi", "price": "KRW 1,000,000~" },
@@ -346,6 +346,9 @@
         "eye225": { "name": "Thermage mắt", "basis": "225 shots", "price": "KRW 1,000,000~" }
       },
       "ulthera": {
+        "shot100": { "name": "Ultherapy Prime", "basis": "100 shots", "price": "KRW 490,000~" },
+        "shot400": { "name": "Ultherapy Prime", "basis": "400 shots", "price": "KRW 1,800,000~" },
+        "shot600": { "name": "Ultherapy Prime", "basis": "600 shots", "price": "KRW 2,500,000~" },
         "upperFace": { "name": "Vùng mặt trên", "basis": "200-300 shots", "price": "KRW 780,000~" },
         "lowerFace": { "name": "Vùng mặt dưới", "basis": "300-400 shots", "price": "KRW 1,170,000~" },
         "fullFace": { "name": "Toàn mặt", "basis": "400-800 shots", "price": "KRW 1,560,000~" },
@@ -483,8 +486,8 @@
           "desc": "Laser bước sóng kép để điều trị sắc tố và mạch máu"
         },
         "lucas": {
-          "subTitle": "Lucas",
-          "desc": "Q-switch công suất cao xử lý sắc tố cứng đầu"
+          "subTitle": "PicoLO",
+          "desc": "Xung pico giây (450ps) xử lý sắc tố cứng đầu"
         },
         "co2": {
           "subTitle": "Laser CO2",
@@ -3705,8 +3708,8 @@
           "categoryName": "Cải thiện nám & sắc tố",
           "equipmentCards": {
             "lucas": {
-              "name": "Laser Lucas",
-              "nameEn": "Lucas Laser",
+              "name": "PicoLO",
+              "nameEn": "PicoLO",
               "tagline": "Công nghệ picosecond cho cả sắc tố khó trị – xung nhanh gấp 1000 lần",
               "benefits": [
                 {
@@ -3809,7 +3812,7 @@
               {
                 "stage": "Giai đoạn 1",
                 "title": "Điều trị chuyên sâu",
-                "equipment": "Lucas Pico",
+                "equipment": "PicoLO",
                 "description": "Phá vỡ sắc tố sâu với xung picosecond"
               },
               {
@@ -3881,14 +3884,14 @@
             "severe": {
               "level": "Nghiêm trọng/Cứng đầu",
               "description": "Nám sâu, cứng đầu",
-              "treatment": "Lucas Pico + Toning",
+              "treatment": "PicoLO + Toning",
               "sessions": "5-10 buổi",
               "interval": "khoảng thời gian 2-4 tuần"
             },
             "cosmetic": {
               "level": "Trang điểm bán vĩnh viễn",
               "description": "Xóa phun lông mày, kẻ mắt",
-              "treatment": "Lucas Pico",
+              "treatment": "PicoLO",
               "sessions": "3-6 buổi",
               "interval": "khoảng thời gian 4-6 tuần"
             }
@@ -3921,7 +3924,7 @@
             },
             {
               "q": "Có xóa được trang điểm bán vĩnh viễn ở lông mày, kẻ mắt không?",
-              "a": "Có. Chúng tôi xóa trang điểm bán vĩnh viễn ở lông mày và kẻ mắt bằng laser Lucas Pico. Vì nông hơn hình xăm thông thường nên thường cần 3-6 buổi, cách nhau 4-6 tuần, và dùng thiết bị bảo vệ đặc biệt cho vùng mắt. Chúng tôi không xóa hình xăm trên cơ thể."
+              "a": "Có. Chúng tôi xóa trang điểm bán vĩnh viễn ở lông mày và kẻ mắt bằng laser PicoLO. Vì nông hơn hình xăm thông thường nên thường cần 3-6 buổi, cách nhau 4-6 tuần, và dùng thiết bị bảo vệ đặc biệt cho vùng mắt. Chúng tôi không xóa hình xăm trên cơ thể."
             }
           ],
           "cta": {
@@ -4112,7 +4115,7 @@
                 "solution": "Toning laser chuyên sâu + kết hợp laser pico",
                 "equipment": [
                   "Làm săn chắc da bằng laser",
-                  "Lucas"
+                  "PicoLO"
                 ]
               },
               {
@@ -5215,7 +5218,7 @@
     "hero": {
       "title": "Trung tâm Laser",
       "subtitle": "Giải pháp Laser tùy chỉnh cho mối quan tâm về làn da của bạn",
-      "description1": "Với sự kết hợp Clarity II + Lucas,",
+      "description1": "Với sự kết hợp Clarity II + PicoLO,",
       "description2": "chăm sóc toàn diện từ sắc tố đến mạch máu và tẩy lông"
     },
     "highlights": {
@@ -5264,7 +5267,7 @@
         ]
       },
       "lucas": {
-        "name": "Lucas",
+        "name": "PicoLO",
         "spec": "Xung Pico giây (450ps)",
         "tags": [
           "Nám",
@@ -5290,7 +5293,7 @@
       }
     },
     "synergy": {
-      "title": "Clarity II + Hiệu ứng tổng hợp Lucas",
+      "title": "Hiệu ứng cộng hưởng Clarity II + PicoLO",
       "description": "Sự kết hợp của hai thiết bị cao cấp mang lại kết quả nhanh hơn và hiệu quả hơn so với các phương pháp điều trị độc lập",
       "multiWave": {
         "title": "Vùng phủ sóng đa bước sóng",
@@ -5578,11 +5581,11 @@
         "certification": "FDA chấp thuận"
       },
       "lucas": {
-        "name": "Lucas",
-        "nameKo": "Lucas",
+        "name": "PicoLO",
+        "nameKo": "PicoLO",
         "description": "Sáng và rõ ràng từ bên trong – tiêu chuẩn mới trong điều trị sắc tố",
         "features": [
-          "Công tắc Q công suất cao",
+          "Xung Pico giây (450ps)",
           "Điều trị nám/điểm"
         ],
         "certification": "KFDA phê duyệt"
@@ -5771,6 +5774,9 @@
     "labels": {
       "ulthera": {
         "name": "Ultherapy Prime",
+        "shot100": "100 shots",
+        "shot400": "400 shots",
+        "shot600": "600 shots",
         "upperFace": "Vùng mặt trên (200-300 shots)",
         "lowerFace": "Vùng mặt dưới (300-400 shots)",
         "fullFace": "Toàn mặt (400-800 shots)",
@@ -5837,12 +5843,12 @@
         "volume10cc": "10 cc"
       },
       "pigmentation": {
-        "dualToning": "Laser Dual Toning (Clarity + Lucas)",
+        "dualToning": "Laser Dual Toning (Clarity + PicoLO)",
         "dualToningDesc": "Nám / Đốm sắc tố / Lỗ chân lông / Sẹo mụn",
         "potenza": "Potenza",
         "single": "1 lần",
         "pumpingTip": "Pumping Tip",
-        "semiPermanent": "Xóa trang điểm bán vĩnh viễn (Lucas Pico)",
+        "semiPermanent": "Xóa trang điểm bán vĩnh viễn (PicoLO)",
         "semiPermanentDesc": "Lông mày / Kẻ mắt",
         "semiPermanentOnePart": "1 vùng",
         "co2Laser": "Laser CO2",
@@ -5854,17 +5860,22 @@
         "neckFull": "Toàn cổ (từ 50 nốt)"
       },
       "vascular": {
-        "dualToning": "Laser Dual Toning (Clarity + Lucas)",
+        "dualToning": "Laser Dual Toning (Clarity + PicoLO)",
         "dualToningDesc": "Đỏ da / Giãn mao mạch",
         "single": "1 lần"
       },
       "skintone": {
-        "dualToning": "Laser Dual Toning (Clarity + Lucas)",
+        "dualToning": "Laser Dual Toning (Clarity + PicoLO)",
         "dualToningDesc": "Cải thiện tông da",
         "single": "1 lần"
       },
       "hairRemoval": {
-        "dualToning": "Laser Dual Toning (Clarity + Lucas)",
+        "female": "Triệt lông (nữ)",
+        "male": "Triệt lông (nam)",
+        "philtrum": "Ria mép",
+        "underarm": "Nách",
+        "philtrumChin": "Ria mép + cằm",
+        "dualToning": "Laser Dual Toning (Clarity + PicoLO)",
         "dualToningDesc": "Triệt lông",
         "single": "1 lần"
       }
@@ -6381,7 +6392,7 @@
     },
     "laserPigmentation": {
       "title": "Laser trị nám & sắc tố tại Seoul | Phẫu thuật Thẩm mỹ LIV",
-      "description": "Điều trị sắc tố tại Phẫu thuật Thẩm mỹ LIV, Gangnam, Seoul — laser picosecond hai bước sóng (755/1064nm) nhắm vào nám, đốm nâu và tàn nhang, ít downtime.",
+      "description": "Điều trị sắc tố tại Phẫu thuật Thẩm mỹ LIV, Gangnam, Seoul — laser picosecond hai bước sóng (532/1064nm) nhắm vào nám, đốm nâu và tàn nhang, ít downtime.",
       "keywords": [
         "trị nám Hàn Quốc",
         "laser trị sắc tố Seoul",

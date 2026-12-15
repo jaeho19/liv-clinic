@@ -10,7 +10,7 @@ keywords:
   - korea skin clinic laser foreigner
 category: treatment
 status: published
-updated: 2026-11-10
+updated: 2026-12-15
 reviewer: clinic
 treatment: /laser
 ---
@@ -30,7 +30,7 @@ The skin-tone page groups concerns into four types and names the devices used fo
 | Concern | How the page describes it | Approach | Devices named |
 |---|---|---|---|
 | Overall dull skin | Skin looks dark and lifeless from sun exposure, stress or fatigue | Laser toning for overall brightness | Laser Toning, Ulblanc |
-| Partial pigmentation | Darker pigment on the cheeks, forehead or around the cheekbones | Intensive laser toning combined with a pico laser | Laser Toning, Lucas |
+| Partial pigmentation | Darker pigment on the cheeks, forehead or around the cheekbones | Intensive laser toning combined with a pico laser | Laser Toning, PicoLO |
 | Pores and skin texture | Tone looks uneven because of enlarged pores and rough texture | Laser toning's collagen remodeling effect | Laser Toning |
 | Reduced transparency | Skin looks dull and lacks clarity | Ulblanc, with laser toning | Ulblanc, Laser Toning |
 
@@ -49,7 +49,7 @@ Which type you are, and whether a second device is added, is decided at your con
 
 > The skin-tone page gives 30–45 minutes for a session overall, and describes laser toning itself as a "lunchtime treatment" of 15–20 minutes. Times are general guidance; how long your visit takes depends on what is combined.
 
-Two other devices appear when pigment is the main issue. Lucas is the clinic's pico laser (20–40 minutes, topical anesthetic cream optional, 3–7 days of recovery with possible fine scabs). Clarity II is used in the moderate skin-tone protocol (15–30 minutes, no anesthesia thanks to cryogen cooling, 3–5 days during which pigment may darken or thin scabs may form before falling off naturally). If either is part of your plan, your downtime is no longer "none", which matters for a trip.
+Two other devices appear when pigment is the main issue. PicoLO is the clinic's pico laser (20–40 minutes, topical anesthetic cream optional, 3–7 days of recovery with possible fine scabs). Clarity II is used in the moderate skin-tone protocol (15–30 minutes, no anesthesia thanks to cryogen cooling, 3–5 days during which pigment may darken or thin scabs may form before falling off naturally). If either is part of your plan, your downtime is no longer "none", which matters for a trip.
 
 ## Sessions and intervals
 
@@ -90,7 +90,7 @@ What the facts support, plainly:
 - **One session fits easily.** Laser toning and Ulblanc need no anesthesia and no recovery period, and the page describes returning to daily activities immediately. A session takes well under an hour.
 - **One session is one step of a course.** The program is built on weekly or two-weekly sessions, and the clinic says a difference from laser toning is usually noticed from the 3rd or 4th session. A visitor on a one-week trip will not complete a course in Seoul. Treat a single session as exactly that, and ask at the remote consultation whether it makes sense for your skin.
 - **Longer stays and repeat visitors.** If you are in Seoul for several weeks, or come back regularly, the weekly and two-weekly schedules above become realistic. Tell the clinic your dates so the doctor can plan around them.
-- **If a pigment laser is added, plan for scabs.** With Clarity II or Lucas, allow for 3–7 days in which treated spots may darken or form fine scabs. Put that session early in your trip, or leave it for a visit when you have the time.
+- **If a pigment laser is added, plan for scabs.** With Clarity II or PicoLO, allow for 3–7 days in which treated spots may darken or form fine scabs. Put that session early in your trip, or leave it for a visit when you have the time.
 - **Sun is the real scheduling issue.** The clinic advises thorough sun protection for at least 2–4 weeks after any laser treatment and suggests avoiding laser treatment in periods with a lot of outdoor activity. If the rest of your holiday is beaches or hiking, say so.
 
 Most non-surgical treatments at LIV are done on the same day as the in-person consultation.
@@ -114,7 +114,7 @@ The clinic recommends 10 or more sessions of laser toning in total, with a diffe
 
 ### Is there downtime after laser toning?
 
-The clinic describes laser toning as having almost no downtime, with an immediate return to daily activities; the same is stated for Ulblanc. If Clarity II or Lucas is added for pigment, allow 3–7 days in which fine scabs or darkening may appear.
+The clinic describes laser toning as having almost no downtime, with an immediate return to daily activities; the same is stated for Ulblanc. If Clarity II or PicoLO is added for pigment, allow 3–7 days in which fine scabs or darkening may appear.
 
 ### How much does laser toning cost at LIV?
 

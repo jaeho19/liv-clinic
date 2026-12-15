@@ -10,7 +10,7 @@ keywords:
   - seoul aesthetic clinic total cost
 category: price
 status: published
-updated: 2026-11-10
+updated: 2026-12-15
 reviewer: clinic
 treatment: /pricing
 ---
@@ -33,8 +33,8 @@ The [pricing page](/pricing) publishes four groups — thread lift, filler, Ther
 
 | What you see | What it means |
 |---|---|
-| KRW 1,560,000~ | A starting price in Korean won. The tilde means "from". |
-| A basis such as "400-800 shots", "1cc", "8 threads", "per 100IU", "single session" | What the price covers. The amount you actually need is set at the consultation. |
+| KRW 1,800,000~ | A starting price in Korean won. The tilde means "from". |
+| A basis such as "400 shots", "1cc", "8 threads", "per 100IU", "single session" | What the price covers. The amount you actually need is set at the consultation. |
 | "Per session" | One treatment visit, not a course. |
 | "All prices are exclusive of VAT" | VAT is added to the listed price when you pay. |
 | "Detailed pricing provided during consultation" | The item is not priced publicly; you get a quote in person or by message. |
@@ -43,7 +43,7 @@ Some rows as they appear on the clinic's lists:
 
 | Treatment | Basis | Listed price (per session, excluding VAT) |
 |---|---|---|
-| Ultherapy — full face | 400-800 shots | KRW 1,560,000~ |
+| Ultherapy Prime | 400 shots | KRW 1,800,000~ |
 | Thermage FLX | 600 shots | KRW 2,400,000~ |
 | Thread lift — MINT | 8 threads | KRW 800,000~ |
 | Filler — Domestic | 1cc | KRW 200,000~ |
@@ -85,16 +85,16 @@ These examples use only prices from the clinic's published lists. They show how 
 | VAT | plus VAT |
 | You pay | KRW 60,000~ plus VAT |
 
-**Example 3 — Two treatments in one visit.** Full-face Ultherapy and one session of laser toning for skin tone.
+**Example 3 — Two treatments in one visit.** Ultherapy Prime (400 shots) and one session of laser toning for skin tone.
 
 | Line | Amount |
 |---|---|
-| Ultherapy, full face (400-800 shots) | KRW 1,560,000~ |
+| Ultherapy Prime, 400 shots | KRW 1,800,000~ |
 | Laser toning for skin tone, single session | KRW 150,000~ |
-| Listed starting prices combined | KRW 1,710,000~ |
+| Listed starting prices combined | KRW 1,950,000~ |
 | 1:1 consultation | KRW 10,000, fully deducted from the treatment cost |
 | VAT | plus VAT |
-| You pay | KRW 1,710,000~ plus VAT |
+| You pay | KRW 1,950,000~ plus VAT |
 
 In each case the consultation fee does not sit on top of the treatment: once you proceed the same day, it is credited in full. What moves the real figure is the part the list cannot know in advance — how many shots, cc or threads you need, and which product is chosen.
 

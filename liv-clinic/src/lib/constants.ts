@@ -143,7 +143,8 @@ export const EQUIPMENT_LIST = [
   { id: 'shurink', name: 'Shurink', nameKo: '슈링크' },
   { id: 'potenza', name: 'Potenza', nameKo: '포텐자' },
   { id: 'clarity', name: 'Clarity II', nameKo: '클라리티 II' },
-  { id: 'lucas', name: 'Lucas', nameKo: '루카스' },
+  // id 'lucas' 는 번역 키로 쓰여 그대로 둔다 — 장비는 피콜로(PicoLO)로 바뀌었다(2026-12-15 병원 확인)
+  { id: 'lucas', name: 'PicoLO', nameKo: '피콜로' },
   { id: 'co2', name: 'CO2 Laser', nameKo: 'CO2 레이저' },
   { id: 'ulblanc', name: 'Ulblanc', nameKo: '울블랑' },
 ] as const;
@@ -723,12 +724,12 @@ export const TREATMENTS = {
     lucas: {
       id: 'lucas',
       category: 'laser',
-      name: '루카스 레이저',
-      nameEn: 'Lucas Laser',
+      name: '피콜로',
+      nameEn: 'PicoLO',
       tagline: '피코세컨드 기술로 난치성 색소까지 – 1000배 빠른 펄스',
       shortDesc: '피코초(10⁻¹²) 초단펄스로 색소를 미세하게 분해',
       heroImage: '/images/treatments/lucas-hero.jpg',
-      description: '루카스 레이저는 피코세컨드(10⁻¹²초) 기술을 적용한 최신 레이저입니다. 기존 나노초(10⁻⁹초) 레이저보다 1000배 빠른 펄스로 색소를 미세하게 분해하여, 주변 조직 손상을 최소화하면서 효과적인 치료가 가능합니다. 특히 난치성 기미에 탁월한 효과를 보입니다.',
+      description: '피콜로는 피코세컨드(10⁻¹²초) 기술을 적용한 최신 레이저입니다. 기존 나노초(10⁻⁹초) 레이저보다 1000배 빠른 펄스로 색소를 미세하게 분해하여, 주변 조직 손상을 최소화하면서 효과적인 치료가 가능합니다. 특히 난치성 기미에 탁월한 효과를 보입니다.',
       benefits: [
         { title: '피코세컨드 펄스', desc: '1조분의 1초(10⁻¹²) 초단펄스로 나노초 대비 1000배 빠름' },
         { title: '미세 색소 분해', desc: '색소를 나노 레이저보다 더 미세하게 분해하여 빠른 배출' },
@@ -1253,10 +1254,10 @@ export const LASER_EQUIPMENT = {
     downtime: '3-5일',
   },
   lucas: {
-    name: 'Lucas',
-    nameKo: '루카스',
-    manufacturer: 'Lutronic',
-    wavelength: '532nm / 755nm / 1064nm',
+    name: 'PicoLO',
+    nameKo: '피콜로',
+    manufacturer: 'LASEROPTEK',
+    wavelength: '532nm + 1064nm',
     feature: '피코초 펄스 (450ps) - 나노초 대비 1000배 빠름',
     advantage: '광음향 효과로 색소 미세 분쇄, 흉터 위험 최소화',
     targets: ['기미', '색소', '잡티', '검버섯'],
@@ -1303,7 +1304,7 @@ export const LASER_CATEGORIES = [
     treatmentProtocol: {
       mild: { treatment: '레이저 토닝', sessions: '5-10회', interval: '2주' },
       moderate: { treatment: '클라리티 II 755nm', sessions: '3-5회', interval: '3-4주' },
-      severe: { treatment: '루카스 피코 + 토닝', sessions: '5-10회', interval: '2-4주' },
+      severe: { treatment: '피콜로 + 토닝', sessions: '5-10회', interval: '2-4주' },
     },
   },
   {

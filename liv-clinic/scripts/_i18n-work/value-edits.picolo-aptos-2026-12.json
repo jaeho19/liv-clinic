@@ -1,0 +1,1042 @@
+[
+  {
+    "file": "ko.json",
+    "find": "\"aptosNamica\": { \"name\": \"압토스 NAMICA\", \"basis\": \"10줄\", \"price\": \"300만원~\" }",
+    "replace": "\"aptosNamica\": { \"name\": \"압토스 NAMICA\", \"basis\": \"10줄\", \"price\": \"350만원~\" }"
+  },
+  {
+    "file": "ko.json",
+    "find": "\"subTitle\": \"루카스\"",
+    "replace": "\"subTitle\": \"피콜로\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"desc\": \"고출력 Q스위치로 난치성 색소 치료\"",
+    "replace": "\"desc\": \"피코초 펄스(450ps)로 난치성 색소 치료\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"name\": \"루카스 레이저\"",
+    "replace": "\"name\": \"피콜로\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"nameEn\": \"Lucas Laser\"",
+    "replace": "\"nameEn\": \"PicoLO\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"equipment\": \"루카스 피코\"",
+    "replace": "\"equipment\": \"피콜로\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"treatment\": \"루카스 피코 + 토닝\"",
+    "replace": "\"treatment\": \"피콜로 + 토닝\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"treatment\": \"루카스 피코\"",
+    "replace": "\"treatment\": \"피콜로\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"a\": \"네. 루카스 피코 레이저로 눈썹·아이라인 반영구 화장을 제거합니다. 일반 문신보다 얕게 시술되어 있어 보통 3-6회, 4-6주 간격으로 진행하며, 눈가 시술 시에는 특수 보호 장비를 사용합니다. 바디 타투 제거는 하지 않습니다.\"",
+    "replace": "\"a\": \"네. 피콜로 레이저로 눈썹·아이라인 반영구 화장을 제거합니다. 일반 문신보다 얕게 시술되어 있어 보통 3-6회, 4-6주 간격으로 진행하며, 눈가 시술 시에는 특수 보호 장비를 사용합니다. 바디 타투 제거는 하지 않습니다.\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"description1\": \"Clarity II + Lucas 조합으로\"",
+    "replace": "\"description1\": \"Clarity II + 피콜로 조합으로\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"name\": \"루카스\"",
+    "replace": "\"name\": \"피콜로\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"title\": \"Clarity II + Lucas 시너지 효과\"",
+    "replace": "\"title\": \"Clarity II + 피콜로 시너지 효과\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"name\": \"Lucas\"",
+    "replace": "\"name\": \"PicoLO\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"nameKo\": \"루카스\"",
+    "replace": "\"nameKo\": \"피콜로\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"dualToning\": \"듀얼토닝 레이저 (클라리티 + 루카스)\"",
+    "replace": "\"dualToning\": \"듀얼토닝 레이저 (클라리티 + 피콜로)\"",
+    "all": true,
+    "expect": 4
+  },
+  {
+    "file": "ko.json",
+    "find": "\"semiPermanent\": \"반영구 화장 제거 (루카스 피코)\"",
+    "replace": "\"semiPermanent\": \"반영구 화장 제거 (피콜로)\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"description\": \"리브성형외과 색소 치료. 피코세컨드 듀얼 파장(755·1064nm)으로 기미·잡티·주근깨를 깊이별로 타겟. 최소 다운타임. 신사역 4번 출구 도보 1분.\"",
+    "replace": "\"description\": \"리브성형외과 색소 치료. 피코세컨드 듀얼 파장(532·1064nm)으로 기미·잡티·주근깨를 깊이별로 타겟. 최소 다운타임. 신사역 4번 출구 도보 1분.\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"Lucas\"",
+    "replace": "\"피콜로\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"고출력 Q스위치\"",
+    "replace": "\"피코초 펄스 (450ps)\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"aptosNamica\": { \"name\": \"APTOS NAMICA\", \"basis\": \"10 threads\", \"price\": \"KRW 3,000,000~\" }",
+    "replace": "\"aptosNamica\": { \"name\": \"APTOS NAMICA\", \"basis\": \"10 threads\", \"price\": \"KRW 3,500,000~\" }"
+  },
+  {
+    "file": "en.json",
+    "find": "\"subTitle\": \"Lucas\"",
+    "replace": "\"subTitle\": \"PicoLO\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"desc\": \"High-power Q-switch for stubborn pigmentation\"",
+    "replace": "\"desc\": \"Picosecond pulses (450ps) for stubborn pigmentation\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"name\": \"Lucas Laser\"",
+    "replace": "\"name\": \"PicoLO\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"nameEn\": \"Lucas Laser\"",
+    "replace": "\"nameEn\": \"PicoLO\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"equipment\": \"Lucas Pico\"",
+    "replace": "\"equipment\": \"PicoLO\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"treatment\": \"Lucas Pico + Toning\"",
+    "replace": "\"treatment\": \"PicoLO + Toning\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"treatment\": \"Lucas Pico\"",
+    "replace": "\"treatment\": \"PicoLO\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"a\": \"Yes. We remove semi-permanent eyebrow and eyeliner makeup with the Lucas pico laser. Because it sits shallower than a regular tattoo, it usually takes 3-6 sessions at 4-6 week intervals, and special protective equipment is used around the eyes. We do not offer body tattoo removal.\"",
+    "replace": "\"a\": \"Yes. We remove semi-permanent eyebrow and eyeliner makeup with the PicoLO laser. Because it sits shallower than a regular tattoo, it usually takes 3-6 sessions at 4-6 week intervals, and special protective equipment is used around the eyes. We do not offer body tattoo removal.\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"description1\": \"With Clarity II + Lucas combination,\"",
+    "replace": "\"description1\": \"With Clarity II + PicoLO combination,\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"name\": \"Lucas\"",
+    "replace": "\"name\": \"PicoLO\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "en.json",
+    "find": "\"title\": \"Clarity II + Lucas Synergy Effect\"",
+    "replace": "\"title\": \"Clarity II + PicoLO Synergy Effect\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"nameKo\": \"Lucas\"",
+    "replace": "\"nameKo\": \"PicoLO\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"dualToning\": \"Dual Toning Laser (Clarity + Lucas)\"",
+    "replace": "\"dualToning\": \"Dual Toning Laser (Clarity + PicoLO)\"",
+    "all": true,
+    "expect": 4
+  },
+  {
+    "file": "en.json",
+    "find": "\"semiPermanent\": \"Semi-permanent Makeup Removal (Lucas Pico)\"",
+    "replace": "\"semiPermanent\": \"Semi-permanent Makeup Removal (PicoLO)\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"description\": \"Pigmentation treatment at LIV Plastic Surgery in Gangnam, Seoul — picosecond dual-wavelength (755/1064nm) laser targeting melasma, spots and freckles with minimal downtime.\"",
+    "replace": "\"description\": \"Pigmentation treatment at LIV Plastic Surgery in Gangnam, Seoul — picosecond dual-wavelength (532/1064nm) laser targeting melasma, spots and freckles with minimal downtime.\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"Lucas\"",
+    "replace": "\"PicoLO\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"High-power Q-switch\"",
+    "replace": "\"Picosecond Pulse (450ps)\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"aptosNamica\": { \"name\": \"APTOS NAMICA\", \"basis\": \"10本\", \"price\": \"300万ウォン～\" }",
+    "replace": "\"aptosNamica\": { \"name\": \"APTOS NAMICA\", \"basis\": \"10本\", \"price\": \"350万ウォン～\" }"
+  },
+  {
+    "file": "ja.json",
+    "find": "\"subTitle\": \"ルカス\"",
+    "replace": "\"subTitle\": \"PicoLO\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"desc\": \"高出力Qスイッチで難治性色素治療\"",
+    "replace": "\"desc\": \"ピコ秒パルス(450ps)で難治性色素治療\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"name\": \"ルーカスレーザー\"",
+    "replace": "\"name\": \"PicoLO\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"nameEn\": \"Lucas Laser\"",
+    "replace": "\"nameEn\": \"PicoLO\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"equipment\": \"ルーカス ピコ\"",
+    "replace": "\"equipment\": \"PicoLO\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"treatment\": \"ルーカス ピコ + トーニング\"",
+    "replace": "\"treatment\": \"PicoLO + トーニング\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"treatment\": \"ルーカス ピコ\"",
+    "replace": "\"treatment\": \"PicoLO\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"a\": \"はい。ルーカス ピコレーザーで眉・アイラインのアートメイクを除去します。一般のタトゥーより浅く施術されているため、通常3-6回、4-6週間隔で行い、目元の施術時は特殊な保護具を使用します。ボディタトゥーの除去は行っておりません。\"",
+    "replace": "\"a\": \"はい。PicoLO レーザーで眉・アイラインのアートメイクを除去します。一般のタトゥーより浅く施術されているため、通常3-6回、4-6週間隔で行い、目元の施術時は特殊な保護具を使用します。ボディタトゥーの除去は行っておりません。\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"description1\": \"Clarity II + Lucasの組み合わせで、\"",
+    "replace": "\"description1\": \"Clarity II + PicoLO の組み合わせで、\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"name\": \"ルーカス\"",
+    "replace": "\"name\": \"PicoLO\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"title\": \"Clarity II + Lucas シナジー効果\"",
+    "replace": "\"title\": \"Clarity II + PicoLO シナジー効果\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"name\": \"Lucas\"",
+    "replace": "\"name\": \"PicoLO\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"nameKo\": \"ルーカス\"",
+    "replace": "\"nameKo\": \"PicoLO\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"dualToning\": \"デュアルトーニングレーザー (クラリティ + ルカス)\"",
+    "replace": "\"dualToning\": \"デュアルトーニングレーザー (クラリティ + PicoLO)\"",
+    "all": true,
+    "expect": 4
+  },
+  {
+    "file": "ja.json",
+    "find": "\"semiPermanent\": \"アートメイク除去 (ルカス ピコ)\"",
+    "replace": "\"semiPermanent\": \"アートメイク除去 (PicoLO)\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"description\": \"韓国・江南のLIV美容クリニックの色素治療。ピコ秒デュアル波長(755・1064nm)でシミ・くすみ・そばかすを深さ別にターゲット。ダウンタイム最小。新沙駅徒歩1分。\"",
+    "replace": "\"description\": \"韓国・江南のLIV美容クリニックの色素治療。ピコ秒デュアル波長(532・1064nm)でシミ・くすみ・そばかすを深さ別にターゲット。ダウンタイム最小。新沙駅徒歩1分。\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"Lucas\"",
+    "replace": "\"PicoLO\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"高出力Qスイッチ\"",
+    "replace": "\"ピコ秒パルス (450ps)\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"aptosNamica\": { \"name\": \"APTOS NAMICA\", \"basis\": \"10根\", \"price\": \"300万韩元~\" }",
+    "replace": "\"aptosNamica\": { \"name\": \"APTOS NAMICA\", \"basis\": \"10根\", \"price\": \"350万韩元~\" }"
+  },
+  {
+    "file": "zh.json",
+    "find": "\"subTitle\": \"Lucas\"",
+    "replace": "\"subTitle\": \"PicoLO\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"desc\": \"高功率Q开关治疗顽固色素\"",
+    "replace": "\"desc\": \"皮秒脉冲(450ps)治疗顽固色素\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"name\": \"Lucas 激光\"",
+    "replace": "\"name\": \"PicoLO\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"nameEn\": \"Lucas Laser\"",
+    "replace": "\"nameEn\": \"PicoLO\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"equipment\": \"Lucas皮秒\"",
+    "replace": "\"equipment\": \"PicoLO\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"treatment\": \"Lucas皮秒 + 调光\"",
+    "replace": "\"treatment\": \"PicoLO + 调光\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"treatment\": \"Lucas皮秒\"",
+    "replace": "\"treatment\": \"PicoLO\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"a\": \"可以。我们使用Lucas皮秒激光去除眉毛、眼线半永久化妆。由于比一般纹身更浅，通常需要3-6次，每4-6周一次，眼部治疗时会使用特殊防护设备。本院不提供身体纹身去除。\"",
+    "replace": "\"a\": \"可以。我们使用PicoLO皮秒激光去除眉毛、眼线半永久化妆。由于比一般纹身更浅，通常需要3-6次，每4-6周一次，眼部治疗时会使用特殊防护设备。本院不提供身体纹身去除。\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"description1\": \"通过Clarity II + Lucas组合，\"",
+    "replace": "\"description1\": \"通过Clarity II + PicoLO组合，\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"name\": \"Lucas\"",
+    "replace": "\"name\": \"PicoLO\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "zh.json",
+    "find": "\"title\": \"Clarity II + Lucas协同效应\"",
+    "replace": "\"title\": \"Clarity II + PicoLO 协同效果\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"nameKo\": \"Lucas\"",
+    "replace": "\"nameKo\": \"PicoLO\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"dualToning\": \"双波长激光 (Clarity + Lucas)\"",
+    "replace": "\"dualToning\": \"双波长激光 (Clarity + PicoLO)\"",
+    "all": true,
+    "expect": 4
+  },
+  {
+    "file": "zh.json",
+    "find": "\"semiPermanent\": \"半永久化妆去除 (Lucas皮秒)\"",
+    "replace": "\"semiPermanent\": \"半永久化妆去除 (PicoLO)\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"description\": \"首尔江南LIV整形外科色素治疗。皮秒双波长(755/1064nm)按深度针对黄褐斑、色斑与雀斑，恢复期短。新沙站步行1分钟。\"",
+    "replace": "\"description\": \"首尔江南LIV整形外科色素治疗。皮秒双波长(532/1064nm)按深度针对黄褐斑、色斑与雀斑，恢复期短。新沙站步行1分钟。\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"Lucas\"",
+    "replace": "\"PicoLO\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"高功率Q开关\"",
+    "replace": "\"皮秒脉冲 (450ps)\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"aptosNamica\": { \"name\": \"APTOS NAMICA\", \"basis\": \"10根\", \"price\": \"300萬韓元～\" }",
+    "replace": "\"aptosNamica\": { \"name\": \"APTOS NAMICA\", \"basis\": \"10根\", \"price\": \"350萬韓元～\" }"
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"subTitle\": \"Lucas\"",
+    "replace": "\"subTitle\": \"PicoLO\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"desc\": \"高功率Q開關治療頑固色素\"",
+    "replace": "\"desc\": \"皮秒脈衝(450ps)治療頑固色素\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"name\": \"Lucas 雷射\"",
+    "replace": "\"name\": \"PicoLO\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"nameEn\": \"Lucas Laser\"",
+    "replace": "\"nameEn\": \"PicoLO\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"equipment\": \"Lucas皮秒\"",
+    "replace": "\"equipment\": \"PicoLO\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"treatment\": \"Lucas皮秒 + 調光\"",
+    "replace": "\"treatment\": \"PicoLO + 調光\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"treatment\": \"Lucas皮秒\"",
+    "replace": "\"treatment\": \"PicoLO\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"a\": \"可以。我們使用Lucas皮秒激光去除眉毛、眼線半永久化妝。由於比一般紋身更淺，通常需要3-6次，每4-6週一次，眼部治療時會使用特殊防護設備。本院不提供身體紋身去除。\"",
+    "replace": "\"a\": \"可以。我們使用PicoLO皮秒激光去除眉毛、眼線半永久化妝。由於比一般紋身更淺，通常需要3-6次，每4-6週一次，眼部治療時會使用特殊防護設備。本院不提供身體紋身去除。\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"description1\": \"通過Clarity II + Lucas組合，\"",
+    "replace": "\"description1\": \"通過Clarity II + PicoLO組合，\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"name\": \"Lucas\"",
+    "replace": "\"name\": \"PicoLO\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"title\": \"Clarity II + Lucas協同效應\"",
+    "replace": "\"title\": \"Clarity II + PicoLO 協同效果\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"nameKo\": \"Lucas\"",
+    "replace": "\"nameKo\": \"PicoLO\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"dualToning\": \"雙波長雷射 (Clarity + Lucas)\"",
+    "replace": "\"dualToning\": \"雙波長雷射 (Clarity + PicoLO)\"",
+    "all": true,
+    "expect": 4
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"semiPermanent\": \"半永久化妝去除 (Lucas皮秒)\"",
+    "replace": "\"semiPermanent\": \"半永久化妝去除 (PicoLO)\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"description\": \"首爾江南LIV整形外科色素治療。皮秒雙波長(755/1064nm)按深度針對黃褐斑、色斑與雀斑，恢復期短。新沙站步行1分鐘。\"",
+    "replace": "\"description\": \"首爾江南LIV整形外科色素治療。皮秒雙波長(532/1064nm)按深度針對黃褐斑、色斑與雀斑，恢復期短。新沙站步行1分鐘。\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"Lucas\"",
+    "replace": "\"PicoLO\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"高功率Q開關\"",
+    "replace": "\"皮秒脈衝 (450ps)\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"aptosNamica\": { \"name\": \"APTOS NAMICA\", \"basis\": \"10 sợi\", \"price\": \"KRW 3,000,000~\" }",
+    "replace": "\"aptosNamica\": { \"name\": \"APTOS NAMICA\", \"basis\": \"10 sợi\", \"price\": \"KRW 3,500,000~\" }"
+  },
+  {
+    "file": "vi.json",
+    "find": "\"subTitle\": \"Lucas\"",
+    "replace": "\"subTitle\": \"PicoLO\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"desc\": \"Q-switch công suất cao xử lý sắc tố cứng đầu\"",
+    "replace": "\"desc\": \"Xung pico giây (450ps) xử lý sắc tố cứng đầu\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"name\": \"Laser Lucas\"",
+    "replace": "\"name\": \"PicoLO\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"nameEn\": \"Lucas Laser\"",
+    "replace": "\"nameEn\": \"PicoLO\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"equipment\": \"Lucas Pico\"",
+    "replace": "\"equipment\": \"PicoLO\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"treatment\": \"Lucas Pico + Toning\"",
+    "replace": "\"treatment\": \"PicoLO + Toning\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"treatment\": \"Lucas Pico\"",
+    "replace": "\"treatment\": \"PicoLO\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"a\": \"Có. Chúng tôi xóa trang điểm bán vĩnh viễn ở lông mày và kẻ mắt bằng laser Lucas Pico. Vì nông hơn hình xăm thông thường nên thường cần 3-6 buổi, cách nhau 4-6 tuần, và dùng thiết bị bảo vệ đặc biệt cho vùng mắt. Chúng tôi không xóa hình xăm trên cơ thể.\"",
+    "replace": "\"a\": \"Có. Chúng tôi xóa trang điểm bán vĩnh viễn ở lông mày và kẻ mắt bằng laser PicoLO. Vì nông hơn hình xăm thông thường nên thường cần 3-6 buổi, cách nhau 4-6 tuần, và dùng thiết bị bảo vệ đặc biệt cho vùng mắt. Chúng tôi không xóa hình xăm trên cơ thể.\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"description1\": \"Với sự kết hợp Clarity II + Lucas,\"",
+    "replace": "\"description1\": \"Với sự kết hợp Clarity II + PicoLO,\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"name\": \"Lucas\"",
+    "replace": "\"name\": \"PicoLO\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "vi.json",
+    "find": "\"title\": \"Clarity II + Hiệu ứng tổng hợp Lucas\"",
+    "replace": "\"title\": \"Hiệu ứng cộng hưởng Clarity II + PicoLO\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"nameKo\": \"Lucas\"",
+    "replace": "\"nameKo\": \"PicoLO\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"dualToning\": \"Laser Dual Toning (Clarity + Lucas)\"",
+    "replace": "\"dualToning\": \"Laser Dual Toning (Clarity + PicoLO)\"",
+    "all": true,
+    "expect": 4
+  },
+  {
+    "file": "vi.json",
+    "find": "\"semiPermanent\": \"Xóa trang điểm bán vĩnh viễn (Lucas Pico)\"",
+    "replace": "\"semiPermanent\": \"Xóa trang điểm bán vĩnh viễn (PicoLO)\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"description\": \"Điều trị sắc tố tại Phẫu thuật Thẩm mỹ LIV, Gangnam, Seoul — laser picosecond hai bước sóng (755/1064nm) nhắm vào nám, đốm nâu và tàn nhang, ít downtime.\"",
+    "replace": "\"description\": \"Điều trị sắc tố tại Phẫu thuật Thẩm mỹ LIV, Gangnam, Seoul — laser picosecond hai bước sóng (532/1064nm) nhắm vào nám, đốm nâu và tàn nhang, ít downtime.\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Lucas\"",
+    "replace": "\"PicoLO\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Công tắc Q công suất cao\"",
+    "replace": "\"Xung Pico giây (450ps)\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"aptosNamica\": { \"name\": \"APTOS NAMICA\", \"basis\": \"10 เส้น\", \"price\": \"KRW 3,000,000~\" }",
+    "replace": "\"aptosNamica\": { \"name\": \"APTOS NAMICA\", \"basis\": \"10 เส้น\", \"price\": \"KRW 3,500,000~\" }"
+  },
+  {
+    "file": "th.json",
+    "find": "\"subTitle\": \"ลูคัส\"",
+    "replace": "\"subTitle\": \"PicoLO\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"desc\": \"Q-switch พลังงานสูงสำหรับการสร้างเม็ดสีที่ติดทนนาน\"",
+    "replace": "\"desc\": \"พิโควินาทีพัลส์ (450ps) สำหรับการสร้างเม็ดสีที่ติดทนนาน\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"name\": \"เลเซอร์ลูคัส\"",
+    "replace": "\"name\": \"PicoLO\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"nameEn\": \"Lucas Laser\"",
+    "replace": "\"nameEn\": \"PicoLO\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"equipment\": \"ลูคัส พิโก\"",
+    "replace": "\"equipment\": \"PicoLO\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"treatment\": \"ลูคัส พิโก + โทนนิ่ง\"",
+    "replace": "\"treatment\": \"PicoLO + โทนนิ่ง\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"treatment\": \"ลูคัส พิโก\"",
+    "replace": "\"treatment\": \"PicoLO\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"a\": \"ได้ เราลบเมคอัพกึ่งถาวรบริเวณคิ้วและอายไลเนอร์ด้วยเลเซอร์ Lucas Pico เนื่องจากตื้นกว่ารอยสักทั่วไป โดยปกติใช้ 3-6 ครั้ง ห่างกัน 4-6 สัปดาห์ และใช้อุปกรณ์ป้องกันพิเศษบริเวณรอบดวงตา ทั้งนี้เราไม่ให้บริการลบรอยสักตามร่างกาย\"",
+    "replace": "\"a\": \"ได้ เราลบเมคอัพกึ่งถาวรบริเวณคิ้วและอายไลเนอร์ด้วยเลเซอร์ PicoLO เนื่องจากตื้นกว่ารอยสักทั่วไป โดยปกติใช้ 3-6 ครั้ง ห่างกัน 4-6 สัปดาห์ และใช้อุปกรณ์ป้องกันพิเศษบริเวณรอบดวงตา ทั้งนี้เราไม่ให้บริการลบรอยสักตามร่างกาย\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"description1\": \"ด้วยการผสมผสาน Clarity II + Lucas\"",
+    "replace": "\"description1\": \"ด้วยการผสมผสาน Clarity II + PicoLO\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"name\": \"ลูคัส\"",
+    "replace": "\"name\": \"PicoLO\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "th.json",
+    "find": "\"title\": \"Clarity II + เอฟเฟกต์การทำงานร่วมกันของ Lucas\"",
+    "replace": "\"title\": \"เอฟเฟกต์การทำงานร่วมกันของ Clarity II + PicoLO\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"nameKo\": \"ลูคัส\"",
+    "replace": "\"nameKo\": \"PicoLO\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"dualToning\": \"เลเซอร์ Dual Toning (Clarity + Lucas)\"",
+    "replace": "\"dualToning\": \"เลเซอร์ Dual Toning (Clarity + PicoLO)\"",
+    "all": true,
+    "expect": 4
+  },
+  {
+    "file": "th.json",
+    "find": "\"semiPermanent\": \"ลบเมคอัพกึ่งถาวร (Lucas Pico)\"",
+    "replace": "\"semiPermanent\": \"ลบเมคอัพกึ่งถาวร (PicoLO)\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"description\": \"รักษาปัญหาเม็ดสีที่ ศัลยกรรมความงาม LIV กังนัม โซล — เลเซอร์พิโควินาทีสองความยาวคลื่น (755/1064nm) เจาะจงฝ้า จุดด่างดำ และกระ โดยมีดาวน์ไทม์น้อย\"",
+    "replace": "\"description\": \"รักษาปัญหาเม็ดสีที่ ศัลยกรรมความงาม LIV กังนัม โซล — เลเซอร์พิโควินาทีสองความยาวคลื่น (532/1064nm) เจาะจงฝ้า จุดด่างดำ และกระ โดยมีดาวน์ไทม์น้อย\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"ลูคัส\"",
+    "replace": "\"PicoLO\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"Q-สวิตช์กำลังสูง\"",
+    "replace": "\"พิโควินาทีพัลส์ (450ps)\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"aptosNamica\": { \"name\": \"APTOS NAMICA\", \"basis\": \"10 нитей\", \"price\": \"KRW 3,000,000~\" }",
+    "replace": "\"aptosNamica\": { \"name\": \"APTOS NAMICA\", \"basis\": \"10 нитей\", \"price\": \"KRW 3,500,000~\" }"
+  },
+  {
+    "file": "ru.json",
+    "find": "\"subTitle\": \"Лукас\"",
+    "replace": "\"subTitle\": \"PicoLO\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"desc\": \"Мощный Q-переключатель для стойкой пигментации\"",
+    "replace": "\"desc\": \"Пикосекундный импульс (450 пс) для стойкой пигментации\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"name\": \"Лазер Lucas\"",
+    "replace": "\"name\": \"PicoLO\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"nameEn\": \"Lucas Laser\"",
+    "replace": "\"nameEn\": \"PicoLO\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"equipment\": \"Лукас Пико\"",
+    "replace": "\"equipment\": \"PicoLO\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"treatment\": \"Лукас Пико + Тонировка\"",
+    "replace": "\"treatment\": \"PicoLO + Тонировка\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"treatment\": \"Лукас Пико\"",
+    "replace": "\"treatment\": \"PicoLO\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"a\": \"Да. Мы удаляем перманентный макияж бровей и подводки глаз пикосекундным лазером Lucas. Он залегает неглубоко, поэтому обычно требуется 3-6 сеансов с интервалом 4-6 недель; при работе у глаз используется специальная защита. Удаление татуировок на теле мы не выполняем.\"",
+    "replace": "\"a\": \"Да. Мы удаляем перманентный макияж бровей и подводки глаз пикосекундным лазером PicoLO. Он залегает неглубоко, поэтому обычно требуется 3-6 сеансов с интервалом 4-6 недель; при работе у глаз используется специальная защита. Удаление татуировок на теле мы не выполняем.\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"description1\": \"С комбинацией Clarity II + Lucas,\"",
+    "replace": "\"description1\": \"С комбинацией Clarity II + PicoLO,\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"name\": \"Лукас\"",
+    "replace": "\"name\": \"PicoLO\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "ru.json",
+    "find": "\"title\": \"Ясность II + Эффект синергии Лукаса\"",
+    "replace": "\"title\": \"Синергия Clarity II + PicoLO\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"nameKo\": \"Лукас\"",
+    "replace": "\"nameKo\": \"PicoLO\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"dualToning\": \"Лазер Dual Toning (Clarity + Lucas)\"",
+    "replace": "\"dualToning\": \"Лазер Dual Toning (Clarity + PicoLO)\"",
+    "all": true,
+    "expect": 4
+  },
+  {
+    "file": "ru.json",
+    "find": "\"semiPermanent\": \"Удаление перманентного макияжа (Lucas Pico)\"",
+    "replace": "\"semiPermanent\": \"Удаление перманентного макияжа (PicoLO)\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"description\": \"Лечение пигментации в клинике LIV в Каннаме, Сеул: пикосекундный лазер (755/1064 нм) против мелазмы, пятен и веснушек с минимальной реабилитацией.\"",
+    "replace": "\"description\": \"Лечение пигментации в клинике LIV в Каннаме, Сеул: пикосекундный лазер (532/1064 нм) против мелазмы, пятен и веснушек с минимальной реабилитацией.\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Лукас\"",
+    "replace": "\"PicoLO\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Мощный Q-переключатель\"",
+    "replace": "\"Пикосекундный импульс (450 пс)\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"aptosNamica\": { \"name\": \"APTOS NAMICA\", \"basis\": \"10 fils\", \"price\": \"KRW 3,000,000~\" }",
+    "replace": "\"aptosNamica\": { \"name\": \"APTOS NAMICA\", \"basis\": \"10 fils\", \"price\": \"KRW 3,500,000~\" }"
+  },
+  {
+    "file": "fr.json",
+    "find": "\"subTitle\": \"Lucas\"",
+    "replace": "\"subTitle\": \"PicoLO\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"desc\": \"Q-switch haute puissance pour pigmentations tenaces\"",
+    "replace": "\"desc\": \"Impulsions picosecondes (450 ps) pour pigmentations tenaces\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"name\": \"Laser Lucas\"",
+    "replace": "\"name\": \"PicoLO\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"nameEn\": \"Lucas Laser\"",
+    "replace": "\"nameEn\": \"PicoLO\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"equipment\": \"Lucas Pico\"",
+    "replace": "\"equipment\": \"PicoLO\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"treatment\": \"Lucas Pico + Toning\"",
+    "replace": "\"treatment\": \"PicoLO + Toning\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"treatment\": \"Lucas Pico\"",
+    "replace": "\"treatment\": \"PicoLO\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"a\": \"Yes. We remove semi-permanent eyebrow and eyeliner makeup with the Lucas pico laser. Because it sits shallower than a regular tattoo, it usually takes 3-6 sessions at 4-6 week intervals, and special protective equipment is used around the eyes. We do not offer body tattoo removal.\"",
+    "replace": "\"a\": \"Yes. We remove semi-permanent eyebrow and eyeliner makeup with the PicoLO laser. Because it sits shallower than a regular tattoo, it usually takes 3-6 sessions at 4-6 week intervals, and special protective equipment is used around the eyes. We do not offer body tattoo removal.\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"description1\": \"Grâce à la combinaison Clarity II + Lucas,\"",
+    "replace": "\"description1\": \"Grâce à la combinaison Clarity II + PicoLO,\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"name\": \"Lucas\"",
+    "replace": "\"name\": \"PicoLO\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "fr.json",
+    "find": "\"title\": \"Effet synergique Clarity II + Lucas\"",
+    "replace": "\"title\": \"Effet synergique Clarity II + PicoLO\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"nameKo\": \"Lucas\"",
+    "replace": "\"nameKo\": \"PicoLO\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"dualToning\": \"Laser Dual Toning (Clarity + Lucas)\"",
+    "replace": "\"dualToning\": \"Laser Dual Toning (Clarity + PicoLO)\"",
+    "all": true,
+    "expect": 4
+  },
+  {
+    "file": "fr.json",
+    "find": "\"semiPermanent\": \"Retrait de maquillage semi-permanent (Lucas Pico)\"",
+    "replace": "\"semiPermanent\": \"Retrait de maquillage semi-permanent (PicoLO)\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"description\": \"Traitement des taches chez LIV, à Gangnam, Séoul : laser picoseconde double longueur d'onde (755/1064 nm) ciblant mélasma, taches et taches de rousseur.\"",
+    "replace": "\"description\": \"Traitement des taches chez LIV, à Gangnam, Séoul : laser picoseconde double longueur d'onde (532/1064 nm) ciblant mélasma, taches et taches de rousseur.\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"Lucas\"",
+    "replace": "\"PicoLO\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"Q-switch haute puissance\"",
+    "replace": "\"Picosecond Pulse (450ps)\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"aptosNamica\": { \"name\": \"APTOS NAMICA\", \"basis\": \"10 утас\", \"price\": \"KRW 3,000,000~\" }",
+    "replace": "\"aptosNamica\": { \"name\": \"APTOS NAMICA\", \"basis\": \"10 утас\", \"price\": \"KRW 3,500,000~\" }"
+  },
+  {
+    "file": "mn.json",
+    "find": "\"subTitle\": \"Lucas\"",
+    "replace": "\"subTitle\": \"PicoLO\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"desc\": \"Тууштай пигменттэй өндөр чадлын Q-switch\"",
+    "replace": "\"desc\": \"Тууштай пигментэд зориулсан пикосекундын импульс (450ps)\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"name\": \"Lucas Laser\"",
+    "replace": "\"name\": \"PicoLO\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"nameEn\": \"Lucas Laser\"",
+    "replace": "\"nameEn\": \"PicoLO\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"equipment\": \"Lucas Pico\"",
+    "replace": "\"equipment\": \"PicoLO\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"treatment\": \"Lucas Pico + Toning\"",
+    "replace": "\"treatment\": \"PicoLO + Toning\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"treatment\": \"Lucas Pico\"",
+    "replace": "\"treatment\": \"PicoLO\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"a\": \"Yes. We remove semi-permanent eyebrow and eyeliner makeup with the Lucas pico laser. Because it sits shallower than a regular tattoo, it usually takes 3-6 sessions at 4-6 week intervals, and special protective equipment is used around the eyes. We do not offer body tattoo removal.\"",
+    "replace": "\"a\": \"Yes. We remove semi-permanent eyebrow and eyeliner makeup with the PicoLO laser. Because it sits shallower than a regular tattoo, it usually takes 3-6 sessions at 4-6 week intervals, and special protective equipment is used around the eyes. We do not offer body tattoo removal.\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"description1\": \"Clarity II + Lucas хослолтой,\"",
+    "replace": "\"description1\": \"Clarity II + PicoLO хослолтой,\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"name\": \"Lucas\"",
+    "replace": "\"name\": \"PicoLO\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "mn.json",
+    "find": "\"title\": \"Clarity II + Lucas-ийн синерги нөлөө\"",
+    "replace": "\"title\": \"Clarity II + PicoLO синергийн нөлөө\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"nameKo\": \"Lucas\"",
+    "replace": "\"nameKo\": \"PicoLO\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"dualToning\": \"Dual Toning лазер (Clarity + Lucas)\"",
+    "replace": "\"dualToning\": \"Dual Toning лазер (Clarity + PicoLO)\"",
+    "all": true,
+    "expect": 4
+  },
+  {
+    "file": "mn.json",
+    "find": "\"semiPermanent\": \"Хагас байнгын будалт арилгах (Lucas Pico)\"",
+    "replace": "\"semiPermanent\": \"Хагас байнгын будалт арилгах (PicoLO)\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"description\": \"Сөүлийн Каннам дахь LIV эмнэлгийн пигмент эмчилгээ — пикосекунд хос долгион (755/1064nm) мелазм, толбо, сэгсийг оновчтой эмчилнэ. Сэргэх хугацаа бага.\"",
+    "replace": "\"description\": \"Сөүлийн Каннам дахь LIV эмнэлгийн пигмент эмчилгээ — пикосекунд хос долгион (532/1064nm) мелазм, толбо, сэгсийг оновчтой эмчилнэ. Сэргэх хугацаа бага.\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"Lucas\"",
+    "replace": "\"PicoLO\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"Өндөр чадлын Q-switch\"",
+    "replace": "\"Picosecond Pulse (450ps)\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"aptosNamica\": { \"name\": \"APTOS NAMICA\", \"basis\": \"10 خيوط\", \"price\": \"KRW 3,000,000~\" }",
+    "replace": "\"aptosNamica\": { \"name\": \"APTOS NAMICA\", \"basis\": \"10 خيوط\", \"price\": \"KRW 3,500,000~\" }"
+  },
+  {
+    "file": "ar.json",
+    "find": "\"subTitle\": \"Lucas\"",
+    "replace": "\"subTitle\": \"PicoLO\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"desc\": \"Q-switch عالي القدرة للتصبغات العنيدة\"",
+    "replace": "\"desc\": \"نبضات بيكوثانية (450ps) للتصبغات العنيدة\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"name\": \"ليزر لوكاس\"",
+    "replace": "\"name\": \"PicoLO\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"nameEn\": \"Lucas Laser\"",
+    "replace": "\"nameEn\": \"PicoLO\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"equipment\": \"Lucas Pico\"",
+    "replace": "\"equipment\": \"PicoLO\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"treatment\": \"Lucas Pico + Toning\"",
+    "replace": "\"treatment\": \"PicoLO + Toning\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"treatment\": \"Lucas Pico\"",
+    "replace": "\"treatment\": \"PicoLO\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"a\": \"Yes. We remove semi-permanent eyebrow and eyeliner makeup with the Lucas pico laser. Because it sits shallower than a regular tattoo, it usually takes 3-6 sessions at 4-6 week intervals, and special protective equipment is used around the eyes. We do not offer body tattoo removal.\"",
+    "replace": "\"a\": \"Yes. We remove semi-permanent eyebrow and eyeliner makeup with the PicoLO laser. Because it sits shallower than a regular tattoo, it usually takes 3-6 sessions at 4-6 week intervals, and special protective equipment is used around the eyes. We do not offer body tattoo removal.\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"description1\": \"مع دمج Clarity II + Lucas،\"",
+    "replace": "\"description1\": \"مع دمج Clarity II + PicoLO،\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"name\": \"Lucas\"",
+    "replace": "\"name\": \"PicoLO\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "ar.json",
+    "find": "\"title\": \"أثر تآزر Clarity II + Lucas\"",
+    "replace": "\"title\": \"أثر تآزر Clarity II + PicoLO\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"nameKo\": \"Lucas\"",
+    "replace": "\"nameKo\": \"PicoLO\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"dualToning\": \"ليزر Dual Toning (Clarity + Lucas)\"",
+    "replace": "\"dualToning\": \"ليزر Dual Toning (Clarity + PicoLO)\"",
+    "all": true,
+    "expect": 4
+  },
+  {
+    "file": "ar.json",
+    "find": "\"semiPermanent\": \"إزالة المكياج شبه الدائم (Lucas Pico)\"",
+    "replace": "\"semiPermanent\": \"إزالة المكياج شبه الدائم (PicoLO)\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"description\": \"علاج التصبغات في مستشفى ليف للتجميل بغانغنام، سيول — ليزر بيكوثانية مزدوج الطول الموجي (755/1064nm) يستهدف الكلف والبقع والنمش بأقل فترة نقاهة.\"",
+    "replace": "\"description\": \"علاج التصبغات في مستشفى ليف للتجميل بغانغنام، سيول — ليزر بيكوثانية مزدوج الطول الموجي (532/1064nm) يستهدف الكلف والبقع والنمش بأقل فترة نقاهة.\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"Lucas\"",
+    "replace": "\"PicoLO\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"Q-switch عالي الطاقة\"",
+    "replace": "\"Picosecond Pulse (450ps)\""
+  }
+]

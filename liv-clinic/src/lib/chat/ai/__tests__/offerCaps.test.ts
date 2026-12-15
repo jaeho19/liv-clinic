@@ -126,8 +126,8 @@ describe('applyOfferCaps', () => {
     expect(r.reply).toBe(`Понимаем, что стоимость важна.\n{{${ULTHERA_LIGHT}}}\nНаша команда пришлёт предложение.`);
     expect(r.dropped).toEqual(['lead_in_replaced']);
     // 금액 줄 꼬리표 줄이나 혜택 문장 앞은 건드리지 않는다
-    const priced = applyOfferCaps(args({ reply: `Prices:\n{{${priceId('ulthera.name.fullFace')}}}\n{{B01}}` }));
-    expect(priced.reply).toBe(`Prices:\n{{${priceId('ulthera.name.fullFace')}}}\n{{B01}}`);
+    const priced = applyOfferCaps(args({ reply: `Prices:\n{{${priceId('ulthera.name.shot400')}}}\n{{B01}}` }));
+    expect(priced.reply).toBe(`Prices:\n{{${priceId('ulthera.name.shot400')}}}\n{{B01}}`);
   });
 
   it('제안형 응대가 꺼져 있으면 제안 줄은 모두 지우고 혜택 문장은 남긴다', () => {
