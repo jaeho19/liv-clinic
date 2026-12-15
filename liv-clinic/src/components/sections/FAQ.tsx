@@ -1,9 +1,10 @@
 'use client';
 
-import { useState, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useId, useState, useCallback } from 'react';
+import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { AnimateOnScroll } from '@/components/ui';
+import CollapsibleContent from '@/components/ui/CollapsibleContent';
 import { SOCIAL_LINKS } from '@/lib/constants';
 
 // 음성검색 최적화 FAQ 아이템 인터페이스
@@ -34,6 +35,8 @@ export default function FAQ({
   const t = useTranslations('faq');
   const tCommon = useTranslations('common');
   const [openIndices, setOpenIndices] = useState<Set<number>>(new Set([0]));
+  // 한 화면에 FAQ가 둘 이상이어도 답의 id가 겹치지 않게 한다
+  const baseId = useId();
 
   // 외부 데이터가 있으면 사용, 없으면 번역 파일 데이터 사용
   const faqItems: FAQItem[] = customItems || [
@@ -102,6 +105,7 @@ export default function FAQ({
                   onClick={() => toggleItem(index)}
                   className="w-full py-6 flex items-center justify-between text-left group"
                   aria-expanded={isOpen(index)}
+                  aria-controls={`${baseId}-answer-${index}`}
                 >
                   <span className={`text-h4 transition-colors pr-8 ${isOpen(index) ? 'text-primary' : 'text-secondary group-hover:text-primary'}`}>
                     {item.question}
@@ -127,30 +131,21 @@ export default function FAQ({
                   </motion.span>
                 </button>
 
-                <AnimatePresence>
-                  {isOpen(index) && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: 'easeInOut' }}
-                      className="overflow-hidden"
-                    >
-                      <div className="pb-6 pr-16 faq-answer">
-                        {/* 음성검색용 한 문장 정답 (있는 경우 먼저 표시) */}
-                        {item.shortAnswer && (
-                          <p className="short-answer text-body text-primary font-medium mb-3 pb-3 border-b border-primary/20">
-                            {item.shortAnswer}
-                          </p>
-                        )}
-                        {/* 상세 답변 */}
-                        <p className="text-body text-mono leading-relaxed whitespace-pre-line">
-                          {item.answer}
-                        </p>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                {/* 닫혀 있어도 답을 서버 HTML 에 남긴다(검색·AI 로봇이 읽는다). 닫힌 동안은 보조 기술과 키보드에서 숨긴다. */}
+                <CollapsibleContent open={isOpen(index)} id={`${baseId}-answer-${index}`}>
+                  <div className="pb-6 pr-16 faq-answer">
+                    {/* 음성검색용 한 문장 정답 (있는 경우 먼저 표시) */}
+                    {item.shortAnswer && (
+                      <p className="short-answer text-body text-primary font-medium mb-3 pb-3 border-b border-primary/20">
+                        {item.shortAnswer}
+                      </p>
+                    )}
+                    {/* 상세 답변 */}
+                    <p className="text-body text-mono leading-relaxed whitespace-pre-line">
+                      {item.answer}
+                    </p>
+                  </div>
+                </CollapsibleContent>
               </div>
             </AnimateOnScroll>
           ))}

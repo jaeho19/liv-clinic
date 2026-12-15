@@ -1,0 +1,123 @@
+{
+  "ko": {
+    "sections.location.freeParking": "지하 시설물 주차 가능",
+    "sections.location.parkingDetail": "1층 주차장도 있어 전기차와 SUV 등 큰 차량은 지상에 주차하실 수 있습니다.",
+    "contact.parkingInfo": "지하 시설물 주차 가능",
+    "contact.freeParking": "1층 주차장도 있어 전기차와 SUV 등 큰 차량은 지상에 주차하실 수 있습니다.",
+    "faq.items.a5": "네, 지하 시설물에 주차하실 수 있습니다. 1층 주차장도 있어 전기차와 SUV 등 큰 차량은 지상에 주차하실 수 있습니다.",
+    "aboutPage.locationPage.transport.car.detail": "지하 시설물과 1층 주차장",
+    "aboutPage.locationPage.parking.description": "지하 시설물에 주차하실 수 있습니다.\n1층 주차장도 있어 <b>전기차와 SUV 등 큰 차량</b>은 지상에 주차하실 수 있습니다.",
+    "aboutPage.locationPage.parking.badgeValue": "1층",
+    "aboutPage.locationPage.parking.badgeLabel": "전기차·SUV 등 큰 차량 지상 주차"
+  },
+  "en": {
+    "sections.location.freeParking": "Underground parking available",
+    "sections.location.parkingDetail": "There is also a ground-level lot on the 1st floor, where electric vehicles and larger vehicles such as SUVs can park.",
+    "contact.parkingInfo": "Underground parking available",
+    "contact.freeParking": "There is also a ground-level lot on the 1st floor, where electric vehicles and larger vehicles such as SUVs can park.",
+    "faq.items.a5": "Yes, you can park in the underground parking facility. There is also a ground-level lot on the 1st floor, where electric vehicles and larger vehicles such as SUVs can park.",
+    "aboutPage.locationPage.transport.car.detail": "Underground facility and 1st-floor lot",
+    "aboutPage.locationPage.parking.description": "You can park in the underground parking facility.\nThere is also a ground-level lot on the 1st floor, where <b>electric vehicles and larger vehicles such as SUVs</b> can park.",
+    "aboutPage.locationPage.parking.badgeValue": "1F",
+    "aboutPage.locationPage.parking.badgeLabel": "Ground-level parking for EVs and SUVs"
+  },
+  "ja": {
+    "sections.location.freeParking": "地下駐車施設に駐車可能",
+    "sections.location.parkingDetail": "1階にも駐車場があり、電気自動車やSUVなどの大型車は地上に駐車いただけます。",
+    "contact.parkingInfo": "地下駐車施設に駐車可能",
+    "contact.freeParking": "1階にも駐車場があり、電気自動車やSUVなどの大型車は地上に駐車いただけます。",
+    "faq.items.a5": "はい、地下の駐車施設に駐車いただけます。1階にも駐車場があり、電気自動車やSUVなどの大型車は地上に駐車いただけます。",
+    "aboutPage.locationPage.transport.car.detail": "地下駐車施設・1階駐車場",
+    "aboutPage.locationPage.parking.description": "地下の駐車施設に駐車いただけます。\n1階にも駐車場があり、<b>電気自動車やSUVなどの大型車</b>は地上に駐車いただけます。",
+    "aboutPage.locationPage.parking.badgeValue": "1階",
+    "aboutPage.locationPage.parking.badgeLabel": "電気自動車・SUVなど大型車は地上駐車"
+  },
+  "zh": {
+    "sections.location.freeParking": "可使用地下停车设施",
+    "sections.location.parkingDetail": "1楼也设有停车场，电动汽车和SUV等大型车辆可停在地面。",
+    "contact.parkingInfo": "可使用地下停车设施",
+    "contact.freeParking": "1楼也设有停车场，电动汽车和SUV等大型车辆可停在地面。",
+    "faq.items.a5": "可以，您可使用地下停车设施。1楼也设有停车场，电动汽车和SUV等大型车辆可停在地面。",
+    "aboutPage.locationPage.transport.car.detail": "地下停车设施·1楼停车场",
+    "aboutPage.locationPage.parking.description": "可使用地下停车设施。\n1楼也设有停车场，<b>电动汽车和SUV等大型车辆</b>可停在地面。",
+    "aboutPage.locationPage.parking.badgeValue": "1楼",
+    "aboutPage.locationPage.parking.badgeLabel": "电动汽车、SUV等大型车辆可停地面"
+  },
+  "zh-TW": {
+    "sections.location.freeParking": "可使用地下停車設施",
+    "sections.location.parkingDetail": "1樓也設有停車場，電動車和SUV等大型車輛可停在地面。",
+    "contact.parkingInfo": "可使用地下停車設施",
+    "contact.freeParking": "1樓也設有停車場，電動車和SUV等大型車輛可停在地面。",
+    "faq.items.a5": "可以，您可使用地下停車設施。1樓也設有停車場，電動車和SUV等大型車輛可停在地面。",
+    "aboutPage.locationPage.transport.car.detail": "地下停車設施・1樓停車場",
+    "aboutPage.locationPage.parking.description": "可使用地下停車設施。\n1樓也設有停車場，<b>電動車和SUV等大型車輛</b>可停在地面。",
+    "aboutPage.locationPage.parking.badgeValue": "1樓",
+    "aboutPage.locationPage.parking.badgeLabel": "電動車、SUV等大型車輛可停地面"
+  },
+  "vi": {
+    "sections.location.freeParking": "Có bãi đậu xe ngầm",
+    "sections.location.parkingDetail": "Ngoài ra còn có bãi đậu xe ở tầng 1, xe điện và xe cỡ lớn như SUV có thể đậu trên mặt đất.",
+    "contact.parkingInfo": "Có bãi đậu xe ngầm",
+    "contact.freeParking": "Ngoài ra còn có bãi đậu xe ở tầng 1, xe điện và xe cỡ lớn như SUV có thể đậu trên mặt đất.",
+    "faq.items.a5": "Có, quý khách có thể đậu xe tại bãi đậu xe ngầm. Ngoài ra còn có bãi đậu xe ở tầng 1, xe điện và xe cỡ lớn như SUV có thể đậu trên mặt đất.",
+    "aboutPage.locationPage.transport.car.detail": "Bãi đậu xe ngầm và bãi tầng 1",
+    "aboutPage.locationPage.parking.description": "Quý khách có thể đậu xe tại bãi đậu xe ngầm.\nNgoài ra còn có bãi đậu xe ở tầng 1, <b>xe điện và xe cỡ lớn như SUV</b> có thể đậu trên mặt đất.",
+    "aboutPage.locationPage.parking.badgeValue": "Tầng 1",
+    "aboutPage.locationPage.parking.badgeLabel": "Xe điện và SUV đậu trên mặt đất"
+  },
+  "th": {
+    "sections.location.freeParking": "มีที่จอดรถใต้ดิน",
+    "sections.location.parkingDetail": "มีลานจอดรถชั้น 1 ด้วย รถยนต์ไฟฟ้าและรถขนาดใหญ่ เช่น SUV สามารถจอดบนพื้นดินได้",
+    "contact.parkingInfo": "มีที่จอดรถใต้ดิน",
+    "contact.freeParking": "มีลานจอดรถชั้น 1 ด้วย รถยนต์ไฟฟ้าและรถขนาดใหญ่ เช่น SUV สามารถจอดบนพื้นดินได้",
+    "faq.items.a5": "ใช่ ท่านสามารถจอดรถที่ที่จอดรถใต้ดินได้ และมีลานจอดรถชั้น 1 ด้วย รถยนต์ไฟฟ้าและรถขนาดใหญ่ เช่น SUV สามารถจอดบนพื้นดินได้",
+    "aboutPage.locationPage.transport.car.detail": "ที่จอดรถใต้ดินและลานจอดชั้น 1",
+    "aboutPage.locationPage.parking.description": "ท่านสามารถจอดรถที่ที่จอดรถใต้ดินได้\nและมีลานจอดรถชั้น 1 ด้วย <b>รถยนต์ไฟฟ้าและรถขนาดใหญ่ เช่น SUV</b> สามารถจอดบนพื้นดินได้",
+    "aboutPage.locationPage.parking.badgeValue": "ชั้น 1",
+    "aboutPage.locationPage.parking.badgeLabel": "รถยนต์ไฟฟ้าและ SUV จอดบนพื้นดินได้"
+  },
+  "ru": {
+    "sections.location.freeParking": "Есть подземная парковка",
+    "sections.location.parkingDetail": "Также есть парковка на 1 этаже: электромобили и крупные автомобили, например внедорожники (SUV), можно оставить на наземной площадке.",
+    "contact.parkingInfo": "Есть подземная парковка",
+    "contact.freeParking": "Также есть парковка на 1 этаже: электромобили и крупные автомобили, например внедорожники (SUV), можно оставить на наземной площадке.",
+    "faq.items.a5": "Да, можно воспользоваться подземной парковкой. Также есть парковка на 1 этаже: электромобили и крупные автомобили, например внедорожники (SUV), можно оставить на наземной площадке.",
+    "aboutPage.locationPage.transport.car.detail": "Подземная парковка и парковка на 1 этаже",
+    "aboutPage.locationPage.parking.description": "Можно воспользоваться подземной парковкой.\nТакже есть парковка на 1 этаже: <b>электромобили и крупные автомобили, например внедорожники (SUV)</b>, можно оставить на наземной площадке.",
+    "aboutPage.locationPage.parking.badgeValue": "1 этаж",
+    "aboutPage.locationPage.parking.badgeLabel": "Наземная парковка для электромобилей и SUV"
+  },
+  "fr": {
+    "sections.location.freeParking": "Parking souterrain disponible",
+    "sections.location.parkingDetail": "Un parking est également disponible au rez-de-chaussée : les véhicules électriques et les grands véhicules comme les SUV peuvent y stationner en surface.",
+    "contact.parkingInfo": "Parking souterrain disponible",
+    "contact.freeParking": "Un parking est également disponible au rez-de-chaussée : les véhicules électriques et les grands véhicules comme les SUV peuvent y stationner en surface.",
+    "faq.items.a5": "Oui, vous pouvez stationner dans le parking souterrain. Un parking est également disponible au rez-de-chaussée : les véhicules électriques et les grands véhicules comme les SUV peuvent y stationner en surface.",
+    "aboutPage.locationPage.transport.car.detail": "Parking souterrain et parking au rez-de-chaussée",
+    "aboutPage.locationPage.parking.description": "Vous pouvez stationner dans le parking souterrain.\nUn parking est également disponible au rez-de-chaussée : <b>les véhicules électriques et les grands véhicules comme les SUV</b> peuvent y stationner en surface.",
+    "aboutPage.locationPage.parking.badgeValue": "Rez-de-chaussée",
+    "aboutPage.locationPage.parking.badgeLabel": "Stationnement en surface pour véhicules électriques et SUV"
+  },
+  "mn": {
+    "sections.location.freeParking": "Газар доорх зогсоол ашиглах боломжтой",
+    "sections.location.parkingDetail": "1-р давхарт мөн зогсоол байгаа бөгөөд цахилгаан автомашин болон SUV зэрэг том оврын машиныг газар дээр зогсоож болно.",
+    "contact.parkingInfo": "Газар доорх зогсоол ашиглах боломжтой",
+    "contact.freeParking": "1-р давхарт мөн зогсоол байгаа бөгөөд цахилгаан автомашин болон SUV зэрэг том оврын машиныг газар дээр зогсоож болно.",
+    "faq.items.a5": "Тийм, газар доорх зогсоолд машинаа тавих боломжтой. 1-р давхарт мөн зогсоол байгаа бөгөөд цахилгаан автомашин болон SUV зэрэг том оврын машиныг газар дээр зогсоож болно.",
+    "aboutPage.locationPage.transport.car.detail": "Газар доорх зогсоол, 1-р давхрын зогсоол",
+    "aboutPage.locationPage.parking.description": "Газар доорх зогсоолд машинаа тавих боломжтой.\n1-р давхарт мөн зогсоол байгаа бөгөөд <b>цахилгаан автомашин болон SUV зэрэг том оврын машиныг</b> газар дээр зогсоож болно.",
+    "aboutPage.locationPage.parking.badgeValue": "1-р давхар",
+    "aboutPage.locationPage.parking.badgeLabel": "Цахилгаан машин, SUV газар дээр зогсоно"
+  },
+  "ar": {
+    "sections.location.freeParking": "موقف سيارات تحت الأرض متاح",
+    "sections.location.parkingDetail": "يتوفر أيضًا موقف في الطابق الأرضي، حيث يمكن للسيارات الكهربائية والمركبات الكبيرة مثل سيارات الدفع الرباعي (SUV) الوقوف على مستوى الأرض.",
+    "contact.parkingInfo": "موقف سيارات تحت الأرض متاح",
+    "contact.freeParking": "يتوفر أيضًا موقف في الطابق الأرضي، حيث يمكن للسيارات الكهربائية والمركبات الكبيرة مثل سيارات الدفع الرباعي (SUV) الوقوف على مستوى الأرض.",
+    "faq.items.a5": "نعم، يمكنكم الوقوف في موقف السيارات تحت الأرض. ويتوفر أيضًا موقف في الطابق الأرضي، حيث يمكن للسيارات الكهربائية والمركبات الكبيرة مثل سيارات الدفع الرباعي (SUV) الوقوف على مستوى الأرض.",
+    "aboutPage.locationPage.transport.car.detail": "موقف تحت الأرض وموقف في الطابق الأرضي",
+    "aboutPage.locationPage.parking.description": "يمكنكم الوقوف في موقف السيارات تحت الأرض.\nويتوفر أيضًا موقف في الطابق الأرضي، حيث يمكن <b>للسيارات الكهربائية والمركبات الكبيرة مثل سيارات الدفع الرباعي (SUV)</b> الوقوف على مستوى الأرض.",
+    "aboutPage.locationPage.parking.badgeValue": "الطابق الأرضي",
+    "aboutPage.locationPage.parking.badgeLabel": "وقوف على مستوى الأرض للسيارات الكهربائية وسيارات SUV"
+  }
+}

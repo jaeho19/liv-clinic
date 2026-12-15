@@ -706,8 +706,8 @@
       "contactLabel": "Liên hệ",
       "consultTime": "Giờ tư vấn: Các ngày trong tuần 10:00 - 19:00",
       "parkingLabel": "bãi đậu xe",
-      "freeParking": "Có bãi đậu xe miễn phí",
-      "parkingDetail": "Xe điện và xe lớn có thể đỗ ở tầng 1 khi còn chỗ. Nếu không có chỗ đậu xe, vui lòng sử dụng các bãi đậu xe tính phí gần đó.",
+      "freeParking": "Có bãi đậu xe ngầm",
+      "parkingDetail": "Ngoài ra còn có bãi đậu xe ở tầng 1, xe điện và xe cỡ lớn như SUV có thể đậu trên mặt đất.",
       "naverMap": "Bản đồ Naver",
       "kakaoMap": "Bản đồ Kakao",
       "markerTitle": "Phẫu thuật thẩm mỹ LIV",
@@ -754,8 +754,8 @@
     "naverMap": "Bản đồ Naver",
     "kakaoMap": "Bản đồ Kakao",
     "parking": "Thông tin đỗ xe",
-    "parkingInfo": "Có bãi đậu xe miễn phí",
-    "freeParking": "Xe điện và xe cỡ lớn chỉ được đậu ở bãi đậu xe tầng 1 nếu còn chỗ. Nếu không còn chỗ trống, vui lòng sử dụng bãi đậu xe tính phí gần phòng khám.",
+    "parkingInfo": "Có bãi đậu xe ngầm",
+    "freeParking": "Ngoài ra còn có bãi đậu xe ở tầng 1, xe điện và xe cỡ lớn như SUV có thể đậu trên mặt đất.",
     "reservationNotice": "Thông báo đặt lịch tư vấn",
     "notice1": "Chúng tôi sẽ liên hệ với bạn trong vòng 1 ngày làm việc.",
     "notice2": "Đối với các yêu cầu khẩn cấp, vui lòng gọi +82-2-797-2773.",
@@ -830,7 +830,7 @@
       "q4": "Giá điều trị là bao nhiêu?",
       "a4": "Giá cả khác nhau tùy theo khu vực điều trị, phạm vi và sản phẩm được sử dụng. Giá cả chính xác có thể được cung cấp thông qua tư vấn cá nhân phù hợp với nhu cầu của bạn.",
       "q5": "Có chỗ đậu xe không?",
-      "a5": "Có, bãi đậu xe ngầm có sẵn trong tòa nhà. Khách hàng điều trị nhận được 2 giờ đỗ xe miễn phí.",
+      "a5": "Có, quý khách có thể đậu xe tại bãi đậu xe ngầm. Ngoài ra còn có bãi đậu xe ở tầng 1, xe điện và xe cỡ lớn như SUV có thể đậu trên mặt đất.",
       "q6": "Tôi nên chuẩn bị điều trị như thế nào?",
       "a6": "Không cần chuẩn bị đặc biệt. Tuy nhiên, vui lòng trang điểm nhẹ hoặc không trang điểm vào ngày điều trị. Hướng dẫn tiền xử lý cụ thể có thể được cung cấp cho một số thủ tục nhất định.",
       "q7": "Người nước ngoài có thể nhận được tư vấn?",
@@ -5451,14 +5451,14 @@
         "car": {
           "title": "Ô tô",
           "description": "Bãi đậu xe trong tòa nhà",
-          "detail": "Miễn phí 2 giờ cho khách điều trị"
+          "detail": "Bãi đậu xe ngầm và bãi tầng 1"
         }
       },
       "parking": {
-        "description": "Quý khách có thể sử dụng bãi đậu xe ngầm trong tòa nhà.\nKhách hàng điều trị được <b>miễn phí đậu xe 2 giờ</b>.",
+        "description": "Quý khách có thể đậu xe tại bãi đậu xe ngầm.\nNgoài ra còn có bãi đậu xe ở tầng 1, <b>xe điện và xe cỡ lớn như SUV</b> có thể đậu trên mặt đất.",
         "note": "Chỗ đậu xe có thể hạn chế,\nvì vậy chúng tôi khuyến khích quý khách sử dụng phương tiện công cộng.",
-        "badgeValue": "2 giờ",
-        "badgeLabel": "Miễn phí đậu xe cho khách điều trị"
+        "badgeValue": "Tầng 1",
+        "badgeLabel": "Xe điện và SUV đậu trên mặt đất"
       },
       "cta": {
         "title": "Đặt lịch tư vấn tại phòng khám",

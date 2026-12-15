@@ -706,8 +706,8 @@
       "contactLabel": "Contact",
       "consultTime": "Heures de consultation : Jours ouvrables 10h00 - 19h00",
       "parkingLabel": "Stationnement",
-      "freeParking": "Stationnement gratuit disponible",
-      "parkingDetail": "Les véhicules électriques et grands véhicules peuvent stationner au 1er étage lorsque l'espace le permet. Si aucun espace n'est disponible, veuillez utiliser les parkings payants à proximité.",
+      "freeParking": "Parking souterrain disponible",
+      "parkingDetail": "Un parking est également disponible au rez-de-chaussée : les véhicules électriques et les grands véhicules comme les SUV peuvent y stationner en surface.",
       "naverMap": "Naver Map",
       "kakaoMap": "Kakao Map",
       "markerTitle": "LIV Chirurgie Esthétique",
@@ -754,8 +754,8 @@
     "naverMap": "Naver Map",
     "kakaoMap": "Kakao Map",
     "parking": "Stationnement",
-    "parkingInfo": "Parking gratuit disponible",
-    "freeParking": "Les véhicules électriques et grands véhicules ne peuvent stationner au 1er étage que si l'espace le permet. Sinon, veuillez utiliser les parkings payants à proximité de la clinique.",
+    "parkingInfo": "Parking souterrain disponible",
+    "freeParking": "Un parking est également disponible au rez-de-chaussée : les véhicules électriques et les grands véhicules comme les SUV peuvent y stationner en surface.",
     "reservationNotice": "Informations de réservation",
     "notice1": "Nous vous contacterons dans un délai d'un jour ouvré après votre demande.",
     "notice2": "Pour les consultations urgentes, contactez-nous au 02-797-2773.",
@@ -830,7 +830,7 @@
       "q4": "Quels sont les tarifs des traitements ?",
       "a4": "Les prix varient selon la zone, l'étendue et les produits utilisés. Des tarifs précis peuvent être communiqués lors d'une consultation personnalisée adaptée à vos besoins.",
       "q5": "Y a-t-il un parking disponible ?",
-      "a5": "Oui, un parking souterrain est disponible dans le bâtiment. Les clients bénéficient de 2 heures de stationnement gratuit.",
+      "a5": "Oui, vous pouvez stationner dans le parking souterrain. Un parking est également disponible au rez-de-chaussée : les véhicules électriques et les grands véhicules comme les SUV peuvent y stationner en surface.",
       "q6": "Comment dois-je me préparer pour le traitement ?",
       "a6": "Aucune préparation particulière n'est requise. Toutefois, venez avec peu ou pas de maquillage le jour du traitement. Des instructions spécifiques peuvent être fournies pour certaines procédures.",
       "q7": "Les étrangers peuvent-ils être reçus en consultation ?",
@@ -5451,14 +5451,14 @@
         "car": {
           "title": "Voiture",
           "description": "Parking dans l'immeuble",
-          "detail": "2 heures offertes aux patients"
+          "detail": "Parking souterrain et parking au rez-de-chaussée"
         }
       },
       "parking": {
-        "description": "Un parking souterrain est disponible dans l'immeuble.\nLes patients bénéficient de <b>2 heures de stationnement gratuit</b>.",
+        "description": "Vous pouvez stationner dans le parking souterrain.\nUn parking est également disponible au rez-de-chaussée : <b>les véhicules électriques et les grands véhicules comme les SUV</b> peuvent y stationner en surface.",
         "note": "Les places de stationnement peuvent être limitées,\nnous vous recommandons donc de privilégier les transports en commun.",
-        "badgeValue": "2 heures",
-        "badgeLabel": "Stationnement gratuit pour les patients"
+        "badgeValue": "Rez-de-chaussée",
+        "badgeLabel": "Stationnement en surface pour véhicules électriques et SUV"
       },
       "cta": {
         "title": "Réserver une consultation sur place",
