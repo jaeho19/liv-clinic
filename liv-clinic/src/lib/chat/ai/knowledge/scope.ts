@@ -13,8 +13,8 @@ export const STAFF_ONLY_KEYS: ReadonlySet<string> = new Set([
   // 압토스 NAMICA 300만 원부터 — 10월 포스터에는 정가 350만 원 → 300만 원
   'thread.name.aptosNamica',
   // 표기를 수가표대로 '샤넬주사'로 고쳤다(2026-12-15). AI가 금액을 말해도 되는지는 원장님 엑셀 기준 그대로 둔다
-  'filler.chanelInjection.volume3cc',
-  // 힐로웨이브 2cc 50만 원부터 — 소개 페이지에는 53만 9천 원
+  'skinbooster.chanelInjection.volume3cc',
+  // 힐로웨이브 2cc 50만 원부터 — 소개 페이지도 정상가 50만 원으로 맞췄다(2026-12-15). AI가 금액을 말해도 되는지는 원장님 엑셀 기준 그대로 둔다
   'skinbooster.hilowave.volume2cc',
   // 제모 페이지에 듀얼토닝 금액이 그대로 들어가 있다
   'hairRemoval.dualToning.single',

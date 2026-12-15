@@ -81,7 +81,6 @@
 | botox | botoxContour (Jaw / Temple) | allergan | Allergan | 190,000 | starting |
 | botox | botoxBody (Trapezius / Arms / Calves / Thighs (per 100IU)) | domesticPremium | Korean-made Premium | 220,000 | starting |
 | botox | botoxBody (Trapezius / Arms / Calves / Thighs (per 100IU)) | xeomin | Xeomin | 320,000 | starting |
-| filler | chanelInjection | volume3cc | 3 cc | 300,000 | starting |
 | filler | otherFillers | consultOnly | Detailed pricing provided during consultation | 상담 후 결정 |  |
 | skinbooster | hilowave | volume2cc | 2 cc | 500,000 | starting |
 | skinbooster | juvelook | volume10cc | 10 cc | 270,000 | starting |
@@ -95,6 +94,7 @@
 | skinbooster | eyeRejuran | volume1cc | 1 cc | 190,000 | starting |
 | skinbooster | rejuran | volume2cc | 2 cc | 300,000 | starting |
 | skinbooster | rejuran | volume4cc | 4 cc | 460,000 | starting |
+| skinbooster | chanelInjection | volume3cc | 3 cc | 300,000 | starting |
 | pigmentation | dualToning (Melasma / Blemishes / Pores / Acne Scars) | single | Single Session | 150,000 | starting |
 | pigmentation | potenza | pumpingTip | Pumping Tip | 200,000 | starting |
 | pigmentation | semiPermanent (Eyebrows / Eyeliner) | semiPermanentOnePart | Per Area | 50,000 | starting |
@@ -1570,11 +1570,11 @@
 
 ### LASER_CATEGORIES treatmentProtocol / TREATMENTS.laser 회수 (ko 원문)
 
-- pigmentation.treatmentProtocol: {"mild":{"treatment":"레이저 토닝","sessions":"5-10회","interval":"2주"},"moderate":{"treatment":"클래리티 II 755nm","sessions":"3-5회","interval":"3-4주"},"severe":{"treatment":"루카스 피코 + 토닝","sessions":"5-10회","interval":"2-4주"}}
-- vascular.treatmentProtocol: {"mild":{"treatment":"클래리티 II 1064nm","sessions":"3-5회","interval":"3-4주"},"moderate":{"treatment":"클래리티 II 1064nm","sessions":"5-8회","interval":"3-4주"},"severe":{"treatment":"클래리티 II 집중 치료","sessions":"8-10회","interval":"2-3주"}}
-- skintone.treatmentProtocol: {"mild":{"treatment":"울블랑 + 토닝","sessions":"5회","interval":"2주"},"moderate":{"treatment":"울블랑 + 토닝 + 클래리티","sessions":"10회","interval":"2주"},"severe":{"treatment":"집중 복합 관리","sessions":"15회+","interval":"1-2주"}}
-- hair-removal.treatmentProtocol: {"face":{"treatment":"클래리티 II 755nm","sessions":"6-8회","interval":"4-6주"},"body":{"treatment":"클래리티 II 755nm","sessions":"6-10회","interval":"6-8주"},"bikini":{"treatment":"클래리티 II 755nm/1064nm","sessions":"8-10회","interval":"6-8주"}}
-- laser.clarity: {"name":"클래리티 II","nameEn":"Clarity II","duration":"15-30분","anesthesia":"무마취 (크라이오겐 쿨링으로 통증 최소화)","recovery":"3-5일 (색소 부위 미세 딱지 가능)","results":"2-4주 간격 3-5회 시술 권장"}
+- pigmentation.treatmentProtocol: {"mild":{"treatment":"레이저 토닝","sessions":"5-10회","interval":"2주"},"moderate":{"treatment":"클라리티 II 755nm","sessions":"3-5회","interval":"3-4주"},"severe":{"treatment":"루카스 피코 + 토닝","sessions":"5-10회","interval":"2-4주"}}
+- vascular.treatmentProtocol: {"mild":{"treatment":"클라리티 II 1064nm","sessions":"3-5회","interval":"3-4주"},"moderate":{"treatment":"클라리티 II 1064nm","sessions":"5-8회","interval":"3-4주"},"severe":{"treatment":"클라리티 II 집중 치료","sessions":"8-10회","interval":"2-3주"}}
+- skintone.treatmentProtocol: {"mild":{"treatment":"울블랑 + 토닝","sessions":"5회","interval":"2주"},"moderate":{"treatment":"울블랑 + 토닝 + 클라리티","sessions":"10회","interval":"2주"},"severe":{"treatment":"집중 복합 관리","sessions":"15회+","interval":"1-2주"}}
+- hair-removal.treatmentProtocol: {"face":{"treatment":"클라리티 II 755nm","sessions":"6-8회","interval":"4-6주"},"body":{"treatment":"클라리티 II 755nm","sessions":"6-10회","interval":"6-8주"},"bikini":{"treatment":"클라리티 II 755nm/1064nm","sessions":"8-10회","interval":"6-8주"}}
+- laser.clarity: {"name":"클라리티 II","nameEn":"Clarity II","duration":"15-30분","anesthesia":"무마취 (크라이오겐 쿨링으로 통증 최소화)","recovery":"3-5일 (색소 부위 미세 딱지 가능)","results":"2-4주 간격 3-5회 시술 권장"}
 - laser.lucas: {"name":"루카스 레이저","nameEn":"Lucas Laser","duration":"20-40분","anesthesia":"마취 크림 (선택)","recovery":"3-7일 (미세 딱지 가능)","results":"2-4주 간격 3-5회 시술 권장"}
 - laser.toning: {"name":"레이저 토닝","nameEn":"Laser Toning","duration":"5-15분","anesthesia":"무마취","recovery":"없음 (즉시 일상 복귀)","results":"10회 이상 누적 시술 권장, 3-4회부터 효과 체감"}
 - laser.ulblanc: {"name":"울블랑","nameEn":"Ulblanc","duration":"15-20분","anesthesia":"무마취","recovery":"없음 (즉시 일상 복귀)","results":"5-10회 누적 시술 권장"}
@@ -1661,7 +1661,7 @@
   - (zh) Q 激光治疗后需要避免阳光吗？ → 是的，激光治疗后防晒非常重要。治疗后皮肤变得敏感，紫外线导致色素沉着的风险增加。至少2-4周内应仔细涂抹防晒霜（SPF 50+），并使用帽子或遮阳伞。户外活动较多的季节最好避免激光治疗。
   - (zh-TW) Q 激光治療後需要避免陽光嗎？ → 是的，激光治療後防曬非常重要。治療後皮膚變得敏感，紫外線導致色素沉著的風險增加。至少2-4周內應仔細塗抹防曬霜（SPF 50+），並使用帽子或遮陽傘。戶外活動較多的季節最好避免激光治療。
 
-- **laser-downtime** (ko) Q 레이저 시술 후 다운타임은 어느 정도인가요? → 레이저 종류에 따라 다릅니다. 레이저 토닝의 경우 거의 다운타임이 없어 바로 일상생활이 가능합니다. 클래리티 II 레이저로 표피 색소를 치료한 경우 3-5일 정도 색소가 진해지거나 얇은 딱지가 생겼다가 자연스럽게 떨어집니다.
+- **laser-downtime** (ko) Q 레이저 시술 후 다운타임은 어느 정도인가요? → 레이저 종류에 따라 다릅니다. 레이저 토닝의 경우 거의 다운타임이 없어 바로 일상생활이 가능합니다. 클라리티 II 레이저로 표피 색소를 치료한 경우 3-5일 정도 색소가 진해지거나 얇은 딱지가 생겼다가 자연스럽게 떨어집니다.
   - (en) Q What is the downtime after laser treatment? → It depends on the type of laser. Laser toning has almost no downtime, allowing immediate return to daily activities. When treating surface pigmentation with Clarity II laser, the pigment may darken or thin scabs may form for 3-5 days before naturally falling off.
   - (ja) Q レーザー施術後のダウンタイムはどのくらいですか？ → レーザーの種類によって異なります。レーザートーニングの場合、ダウンタイムがほとんどなく、すぐに日常生活が可能です。クラリティIIレーザーで表皮色素を治療した場合、3-5日程度色素が濃くなったり、薄いかさぶたができたりしてから自然に剥がれます。
   - (zh) Q 激光治疗后需要多长恢复期？ → 取决于激光类型。激光调Q几乎没有恢复期，可以立即恢复日常生活。用Clarity II激光治疗表皮色素的情况下，色素会加深或形成薄痂，3-5天后自然脱落。

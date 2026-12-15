@@ -55,16 +55,16 @@ export function PriceTableGrid({ treatmentIds }: { treatmentIds: readonly string
                       rowSpan={group.rows.length}
                       className="px-4 py-3 align-middle text-mono text-small md:text-body font-medium border-r border-border bg-background/30"
                     >
-                      <div>{t(`labels.${treatmentId}.${group.groupKey}`)}</div>
+                      <div>{t(`labels.${group.labelFrom ?? treatmentId}.${group.groupKey}`)}</div>
                       {group.subKey && (
                         <small className="block text-xs text-mono-light mt-1">
-                          {t(`labels.${treatmentId}.${group.subKey}`)}
+                          {t(`labels.${group.labelFrom ?? treatmentId}.${group.subKey}`)}
                         </small>
                       )}
                     </td>
                   )}
                   <td className="px-4 py-3 text-mono text-small md:text-body">
-                    {t(`labels.${treatmentId}.${row.rowKey}`)}
+                    {t(`labels.${group.labelFrom ?? treatmentId}.${row.rowKey}`)}
                   </td>
                   <td className="px-4 py-3 text-right text-secondary text-small md:text-body font-medium whitespace-nowrap">
                     {formatPrice(`${treatmentId}.${group.groupKey}.${row.rowKey}`, row.price, row.suffix)}

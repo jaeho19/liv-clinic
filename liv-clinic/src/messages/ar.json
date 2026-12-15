@@ -2573,12 +2573,12 @@
             {
               "name": "HILO WAVE 2cc",
               "desc": "برنامج فاخر مضاد للشيخوخة لكثافة البشرة ومرونتها الطبيعية",
-              "price": "539,000 ₩"
+              "price": "500,000 ₩"
             },
             {
               "name": "HILO WAVE 4cc",
               "desc": "برنامج مكثّف لحجم ومرونة أعمق",
-              "price": "880,000 ₩"
+              "price": "800,000 ₩"
             }
           ],
           "note": "قد يختلف تكوين البرنامج حسب حالة بشرة كل شخص."
@@ -3673,7 +3673,7 @@
             "items": [
               {
                 "q": "Which laser is right for me?",
-                "a": "The optimal laser varies depending on your skin condition and concerns. Through a free consultation, our specialists will analyze your skin and recommend a customized treatment plan."
+                "a": "The optimal laser varies depending on your skin condition and concerns. Through a consultation, our specialists will analyze your skin and recommend a customized treatment plan."
               },
               {
                 "q": "Does laser treatment hurt?",

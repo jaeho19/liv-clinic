@@ -55,7 +55,7 @@ describe('기본 가격 줄 (생성 파일)', () => {
         for (const row of group.rows) {
           if (row.price === null) continue;
           const name = (t: Labels) =>
-            `${group.subKey ? `${t[id][group.groupKey]} (${t[id][group.subKey]})` : t[id][group.groupKey]} · ${t[id][row.rowKey]}`;
+            `${group.subKey ? `${t[group.labelFrom ?? id][group.groupKey]} (${t[group.labelFrom ?? id][group.subKey]})` : t[group.labelFrom ?? id][group.groupKey]} · ${t[group.labelFrom ?? id][row.rowKey]}`;
           expected.push({
             key: `${id}.${group.groupKey}.${row.rowKey}`,
             amount: Number(row.price.replace(/,/g, '')),

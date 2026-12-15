@@ -22,6 +22,11 @@ export type PriceGroup = {
   groupKey: string;
   /** 보조 설명 (i18n 키). 예: 부위 설명 */
   subKey?: string;
+  /**
+   * 이 묶음의 이름·줄 이름을 다른 시술의 pricing.labels 에서 가져온다(예: 'filler').
+   * 줄을 다른 표로 옮길 때 번역 키를 늘리지 않으려고 둔다.
+   */
+  labelFrom?: string;
   rows: PriceRow[];
 };
 
@@ -145,12 +150,7 @@ export const PRICING: Record<string, TreatmentPricing> = {
   filler: {
     id: 'filler',
     groups: [
-      {
-        groupKey: 'chanelInjection',
-        rows: [
-          { rowKey: 'volume3cc', price: '300,000', suffix: 'starting' },
-        ],
-      },
+      // 샤넬주사는 스킨부스터라 스킨부스터 표로 옮겼다(2026-12-15 병원 확인). 필러 금액은 가격 안내(pricingGuide)의 필러 줄을 쓴다.
       {
         groupKey: 'otherFillers',
         rows: [
@@ -218,6 +218,14 @@ export const PRICING: Record<string, TreatmentPricing> = {
         rows: [
           { rowKey: 'volume2cc', price: '300,000', suffix: 'starting' },
           { rowKey: 'volume4cc', price: '460,000', suffix: 'starting' },
+        ],
+      },
+      // 샤넬주사 — 이름은 pricing.labels.filler 의 것을 그대로 쓴다(필러 표에서 옮겨 옴)
+      {
+        groupKey: 'chanelInjection',
+        labelFrom: 'filler',
+        rows: [
+          { rowKey: 'volume3cc', price: '300,000', suffix: 'starting' },
         ],
       },
     ],

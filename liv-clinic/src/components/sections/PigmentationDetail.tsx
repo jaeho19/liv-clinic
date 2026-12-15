@@ -559,7 +559,7 @@ export default function PigmentationDetail() {
               color="#8B5CF6"
             />
 
-            {/* 클래리티 II */}
+            {/* 클라리티 II */}
             <EquipmentCard
               equipment={detail.equipmentCards.clarity}
               color="#10B981"

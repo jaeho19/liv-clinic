@@ -142,7 +142,7 @@ export const EQUIPMENT_LIST = [
   { id: 'density', name: 'Density', nameKo: '덴서티' },
   { id: 'shurink', name: 'Shurink', nameKo: '슈링크' },
   { id: 'potenza', name: 'Potenza', nameKo: '포텐자' },
-  { id: 'clarity', name: 'Clarity II', nameKo: '클래리티 II' },
+  { id: 'clarity', name: 'Clarity II', nameKo: '클라리티 II' },
   { id: 'lucas', name: 'Lucas', nameKo: '루카스' },
   { id: 'co2', name: 'CO2 Laser', nameKo: 'CO2 레이저' },
   { id: 'ulblanc', name: 'Ulblanc', nameKo: '울블랑' },
@@ -663,12 +663,12 @@ export const TREATMENTS = {
     clarity: {
       id: 'clarity',
       category: 'laser',
-      name: '클래리티 II',
+      name: '클라리티 II',
       nameEn: 'Clarity II',
       tagline: '듀얼 파장 레이저의 정점 – 색소, 혈관, 제모까지 올인원',
       shortDesc: '755nm + 1064nm 듀얼 파장으로 색소, 혈관, 제모까지 멀티 솔루션',
       heroImage: '/images/treatments/clarity-hero.jpg',
-      description: '클래리티 II는 루트로닉의 프리미엄 듀얼 파장 레이저로, 755nm 알렉산드라이트와 1064nm Nd:YAG 두 가지 파장을 탑재했습니다. IntelliTrak 기술로 피부 상태를 실시간 분석하여 최적의 에너지를 정밀하게 전달합니다. 한 대의 장비로 색소 치료, 혈관 치료, 제모까지 모든 피부 고민을 해결할 수 있는 올인원 장비입니다.',
+      description: '클라리티 II는 루트로닉의 프리미엄 듀얼 파장 레이저로, 755nm 알렉산드라이트와 1064nm Nd:YAG 두 가지 파장을 탑재했습니다. IntelliTrak 기술로 피부 상태를 실시간 분석하여 최적의 에너지를 정밀하게 전달합니다. 한 대의 장비로 색소 치료, 혈관 치료, 제모까지 모든 피부 고민을 해결할 수 있는 올인원 장비입니다.',
       benefits: [
         { title: '듀얼 파장', desc: '755nm(색소/제모) + 1064nm(혈관/깊은색소) 멀티 솔루션' },
         { title: 'IntelliTrak 기술', desc: '자동 18% 오버랩으로 균일한 에너지 전달, 놓치는 부분 최소화' },
@@ -714,7 +714,7 @@ export const TREATMENTS = {
         '임산부, 수유부는 시술 불가',
       ],
       faqs: [
-        { q: '클래리티 II의 IntelliTrak 기술이란?', a: 'IntelliTrak은 롤러 방식으로 피부 위를 미끄러지듯 움직이며 자동으로 18% 오버랩을 유지합니다. 이로 인해 놓치는 부분 없이 균일한 에너지를 전달하고, 과치료를 방지합니다.' },
+        { q: '클라리티 II의 IntelliTrak 기술이란?', a: 'IntelliTrak은 롤러 방식으로 피부 위를 미끄러지듯 움직이며 자동으로 18% 오버랩을 유지합니다. 이로 인해 놓치는 부분 없이 균일한 에너지를 전달하고, 과치료를 방지합니다.' },
         { q: '755nm와 1064nm 중 어떤 파장이 좋은가요?', a: '피부 타입과 치료 목적에 따라 다릅니다. 밝은 피부(I-III)의 색소나 제모는 755nm, 어두운 피부(IV-VI)나 혈관 치료는 1064nm가 적합합니다. 상담을 통해 최적의 파장을 선택합니다.' },
         { q: '몇 회 시술이 필요한가요?', a: '색소 깊이와 종류에 따라 다르지만, 보통 2-4주 간격으로 3-5회 시술을 권장합니다. 제모의 경우 6-8회 시술이 필요합니다.' },
       ],
@@ -1036,7 +1036,7 @@ export const MEDICAL_QA = [
       '레이저 후 바로 일상생활 가능해요?',
     ],
     shortAnswer: '토닝은 다운타임 없고, 색소 레이저는 3-5일 정도입니다.',
-    answer: '레이저 종류에 따라 다릅니다. 레이저 토닝의 경우 거의 다운타임이 없어 바로 일상생활이 가능합니다. 클래리티 II 레이저로 표피 색소를 치료한 경우 3-5일 정도 색소가 진해지거나 얇은 딱지가 생겼다가 자연스럽게 떨어집니다.',
+    answer: '레이저 종류에 따라 다릅니다. 레이저 토닝의 경우 거의 다운타임이 없어 바로 일상생활이 가능합니다. 클라리티 II 레이저로 표피 색소를 치료한 경우 3-5일 정도 색소가 진해지거나 얇은 딱지가 생겼다가 자연스럽게 떨어집니다.',
     relatedTreatments: ['clarity'],
     tags: ['레이저', '다운타임', '회복기간'],
   },
@@ -1243,7 +1243,7 @@ export const MEDICAL_QA = [
 export const LASER_EQUIPMENT = {
   clarity: {
     name: 'Clarity II',
-    nameKo: '클래리티 II',
+    nameKo: '클라리티 II',
     manufacturer: 'Lutronic',
     wavelength: '755nm + 1064nm',
     feature: '듀얼 파장 + IntelliTrak 실시간 추적 기술',
@@ -1302,7 +1302,7 @@ export const LASER_CATEGORIES = [
     featuredEquipment: 'lucas',
     treatmentProtocol: {
       mild: { treatment: '레이저 토닝', sessions: '5-10회', interval: '2주' },
-      moderate: { treatment: '클래리티 II 755nm', sessions: '3-5회', interval: '3-4주' },
+      moderate: { treatment: '클라리티 II 755nm', sessions: '3-5회', interval: '3-4주' },
       severe: { treatment: '루카스 피코 + 토닝', sessions: '5-10회', interval: '2-4주' },
     },
   },
@@ -1318,9 +1318,9 @@ export const LASER_CATEGORIES = [
     recommendedEquipment: ['clarity'],
     featuredEquipment: 'clarity',
     treatmentProtocol: {
-      mild: { treatment: '클래리티 II 1064nm', sessions: '3-5회', interval: '3-4주' },
-      moderate: { treatment: '클래리티 II 1064nm', sessions: '5-8회', interval: '3-4주' },
-      severe: { treatment: '클래리티 II 집중 치료', sessions: '8-10회', interval: '2-3주' },
+      mild: { treatment: '클라리티 II 1064nm', sessions: '3-5회', interval: '3-4주' },
+      moderate: { treatment: '클라리티 II 1064nm', sessions: '5-8회', interval: '3-4주' },
+      severe: { treatment: '클라리티 II 집중 치료', sessions: '8-10회', interval: '2-3주' },
     },
   },
   {
@@ -1336,7 +1336,7 @@ export const LASER_CATEGORIES = [
     featuredEquipment: 'ulblanc',
     treatmentProtocol: {
       mild: { treatment: '울블랑 + 토닝', sessions: '5회', interval: '2주' },
-      moderate: { treatment: '울블랑 + 토닝 + 클래리티', sessions: '10회', interval: '2주' },
+      moderate: { treatment: '울블랑 + 토닝 + 클라리티', sessions: '10회', interval: '2주' },
       severe: { treatment: '집중 복합 관리', sessions: '15회+', interval: '1-2주' },
     },
   },
@@ -1352,9 +1352,9 @@ export const LASER_CATEGORIES = [
     recommendedEquipment: ['clarity'],
     featuredEquipment: 'clarity',
     treatmentProtocol: {
-      face: { treatment: '클래리티 II 755nm', sessions: '6-8회', interval: '4-6주' },
-      body: { treatment: '클래리티 II 755nm', sessions: '6-10회', interval: '6-8주' },
-      bikini: { treatment: '클래리티 II 755nm/1064nm', sessions: '8-10회', interval: '6-8주' },
+      face: { treatment: '클라리티 II 755nm', sessions: '6-8회', interval: '4-6주' },
+      body: { treatment: '클라리티 II 755nm', sessions: '6-10회', interval: '6-8주' },
+      bikini: { treatment: '클라리티 II 755nm/1064nm', sessions: '8-10회', interval: '6-8주' },
     },
   },
 ] as const;

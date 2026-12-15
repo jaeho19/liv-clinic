@@ -6,11 +6,12 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { TREATMENTS } from '@/lib/constants';
-import { AnimateOnScroll, Card, PriceTable, Breadcrumb } from '@/components/ui';
+import { AnimateOnScroll, Card, Breadcrumb } from '@/components/ui';
 import { getLocalizedTreatment, getRelatedTreatmentLabel } from '@/lib/treatmentsI18n';
 import { useLocalizedMedicalQA } from '@/hooks/useLocalizedMedicalQA';
 import InternationalNotice from './InternationalNotice';
 import TreatmentSummary from './TreatmentSummary';
+import { GuidePriceSection } from './GuidePriceTable';
 import RelatedColumns from './RelatedColumns';
 
 // TypeScript interfaces for translations
@@ -1046,7 +1047,8 @@ export default function FillerDetail() {
         ]}
       />
 
-      <PriceTable treatmentId="filler" />
+      {/* 필러 금액은 가격 안내의 필러 줄을 그대로 보여 준다(금액 원본 한 곳). 샤넬주사는 스킨부스터 표로 옮겼다. */}
+      <GuidePriceSection categoryId="filler" />
 
       {/* Benefits Section - Premium Cards */}
       <section className="py-32 bg-white relative">

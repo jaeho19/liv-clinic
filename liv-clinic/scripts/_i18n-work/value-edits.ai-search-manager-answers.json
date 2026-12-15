@@ -1,0 +1,184 @@
+[
+  {
+    "file": "ko.json",
+    "find": "무료 상담을 통해 전문의가",
+    "replace": "상담을 통해 전문의가",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "ko.json",
+    "find": "\"price\": \"53만 9천원\"",
+    "replace": "\"price\": \"50만원\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"price\": \"88만원\"",
+    "replace": "\"price\": \"80만원\""
+  },
+  {
+    "file": "ko.json",
+    "find": "클래리티",
+    "replace": "클라리티",
+    "all": true,
+    "expect": 16
+  },
+  {
+    "file": "en.json",
+    "find": "Through a free consultation, our specialists",
+    "replace": "Through a consultation, our specialists"
+  },
+  {
+    "file": "en.json",
+    "find": "\"price\": \"KRW 539,000\"",
+    "replace": "\"price\": \"KRW 500,000\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"price\": \"KRW 880,000\"",
+    "replace": "\"price\": \"KRW 800,000\""
+  },
+  {
+    "file": "ja.json",
+    "find": "無料相談を通じて専門医が",
+    "replace": "相談を通じて専門医が"
+  },
+  {
+    "file": "ja.json",
+    "find": "\"price\": \"539,000ウォン\"",
+    "replace": "\"price\": \"500,000ウォン\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"price\": \"880,000ウォン\"",
+    "replace": "\"price\": \"800,000ウォン\""
+  },
+  {
+    "file": "zh.json",
+    "find": "通过免费咨询，专家",
+    "replace": "通过咨询，专家",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "zh.json",
+    "find": "\"price\": \"539,000韩元\"",
+    "replace": "\"price\": \"500,000韩元\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"price\": \"880,000韩元\"",
+    "replace": "\"price\": \"800,000韩元\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "通過免費諮詢，專家",
+    "replace": "通過諮詢，專家",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"price\": \"539,000韓元\"",
+    "replace": "\"price\": \"500,000韓元\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"price\": \"880,000韓元\"",
+    "replace": "\"price\": \"800,000韓元\""
+  },
+  {
+    "file": "vi.json",
+    "find": "Thông qua tư vấn miễn phí, các chuyên gia",
+    "replace": "Thông qua buổi tư vấn, các chuyên gia",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "vi.json",
+    "find": "\"price\": \"539.000 KRW\"",
+    "replace": "\"price\": \"500.000 KRW\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"price\": \"880.000 KRW\"",
+    "replace": "\"price\": \"800.000 KRW\""
+  },
+  {
+    "file": "th.json",
+    "find": "ผ่านการให้คำปรึกษาฟรี",
+    "replace": "ผ่านการให้คำปรึกษา",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "th.json",
+    "find": "\"price\": \"539,000 วอน\"",
+    "replace": "\"price\": \"500,000 วอน\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"price\": \"880,000 วอน\"",
+    "replace": "\"price\": \"800,000 วอน\""
+  },
+  {
+    "file": "ru.json",
+    "find": "На бесплатной консультации наши специалисты",
+    "replace": "На консультации наши специалисты"
+  },
+  {
+    "file": "ru.json",
+    "find": "\"price\": \"539 000 ₩\"",
+    "replace": "\"price\": \"500 000 ₩\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"price\": \"880 000 ₩\"",
+    "replace": "\"price\": \"800 000 ₩\""
+  },
+  {
+    "file": "fr.json",
+    "find": "Through a free consultation, our specialists",
+    "replace": "Through a consultation, our specialists"
+  },
+  {
+    "file": "fr.json",
+    "find": "\"price\": \"539 000 KRW\"",
+    "replace": "\"price\": \"500 000 KRW\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"price\": \"880 000 KRW\"",
+    "replace": "\"price\": \"800 000 KRW\""
+  },
+  {
+    "file": "mn.json",
+    "find": "Through a free consultation, our specialists",
+    "replace": "Through a consultation, our specialists"
+  },
+  {
+    "file": "mn.json",
+    "find": "\"price\": \"539,000₩\"",
+    "replace": "\"price\": \"500,000₩\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"price\": \"880,000₩\"",
+    "replace": "\"price\": \"800,000₩\""
+  },
+  {
+    "file": "ar.json",
+    "find": "Through a free consultation, our specialists",
+    "replace": "Through a consultation, our specialists"
+  },
+  {
+    "file": "ar.json",
+    "find": "\"price\": \"539,000 ₩\"",
+    "replace": "\"price\": \"500,000 ₩\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"price\": \"880,000 ₩\"",
+    "replace": "\"price\": \"800,000 ₩\""
+  }
+]

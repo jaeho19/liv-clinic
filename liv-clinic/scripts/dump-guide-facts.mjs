@@ -56,8 +56,9 @@ async function main() {
   row(['---', '---', '---', '---', '---', '---']);
   for (const [id, p] of Object.entries(PRICING)) {
     const labelKey = id === 'hair-removal' ? 'hairRemoval' : id;
-    const labels = get(msg.en, `pricing.labels.${labelKey}`) ?? {};
     for (const g of p.groups) {
+      // 다른 표에서 옮겨 온 묶음(labelFrom)은 원래 시술의 이름표를 쓴다
+      const labels = get(msg.en, `pricing.labels.${g.labelFrom ?? labelKey}`) ?? {};
       for (const r of g.rows) row([id, `${g.groupKey}${g.subKey ? ` (${labels[g.subKey] ?? g.subKey})` : ''}`, r.rowKey, labels[r.rowKey] ?? '', r.price ?? '상담 후 결정', r.suffix ?? '']);
     }
   }

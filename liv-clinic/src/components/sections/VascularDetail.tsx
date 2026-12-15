@@ -427,7 +427,7 @@ export default function VascularDetail() {
         </div>
       </section>
 
-      {/* 클래리티 II 장비 소개 */}
+      {/* 클라리티 II 장비 소개 */}
       <section className="py-20 bg-red-50/30">
         <div className="container mx-auto px-4">
           <motion.div

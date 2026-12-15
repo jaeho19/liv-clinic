@@ -46,7 +46,7 @@ function priceRowOf(priceId: string, crmAmounts: Record<string, number>, pick?: 
     group.rows.flatMap((row) => {
       if (row.price === null) return [];
       const crm = crmAmounts[`${priceId}.${group.groupKey}.${row.rowKey}`];
-      return [{ amount: crm ?? Number(row.price.replace(/,/g, '')), groupKey: group.groupKey, rowKey: row.rowKey }];
+      return [{ amount: crm ?? Number(row.price.replace(/,/g, '')), groupKey: group.groupKey, rowKey: row.rowKey, labels: group.labelFrom ?? priceId }];
     }),
   );
   if (pick) return rows.find((row) => `${row.groupKey}.${row.rowKey}` === pick);
@@ -69,7 +69,7 @@ export default function TreatmentSummary({ name, intro, facts, priceFrom, priceI
   const lowest = !priceFrom && priceId ? priceRowOf(priceId, crmAmounts, priceRow) : undefined;
   const price = priceFrom ?? (lowest ? formatTablePrice(lowest.amount) : undefined);
   const priceBasis = lowest
-    ? `${tPricing(`labels.${priceId}.${lowest.groupKey}`)} ${tPricing(`labels.${priceId}.${lowest.rowKey}`)}, `
+    ? `${tPricing(`labels.${lowest.labels}.${lowest.groupKey}`)} ${tPricing(`labels.${lowest.labels}.${lowest.rowKey}`)}, `
     : '';
   const shown = facts.filter((f) => f.label && f.value);
   const factLine = shown.map((f) => `${f.label}${topicParticle(f.label)} ${f.value}`).join(', ');

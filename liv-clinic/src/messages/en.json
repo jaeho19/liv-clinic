@@ -2573,12 +2573,12 @@
             {
               "name": "HILO WAVE 2cc",
               "desc": "A premium anti-aging program for skin density and natural elasticity",
-              "price": "KRW 539,000"
+              "price": "KRW 500,000"
             },
             {
               "name": "HILO WAVE 4cc",
               "desc": "An intensive program for deeper volume and elasticity improvement",
-              "price": "KRW 880,000"
+              "price": "KRW 800,000"
             }
           ],
           "note": "Program composition may vary depending on individual skin condition."
@@ -3673,7 +3673,7 @@
             "items": [
               {
                 "q": "Which laser is right for me?",
-                "a": "The optimal laser varies depending on your skin condition and concerns. Through a free consultation, our specialists will analyze your skin and recommend a customized treatment plan."
+                "a": "The optimal laser varies depending on your skin condition and concerns. Through a consultation, our specialists will analyze your skin and recommend a customized treatment plan."
               },
               {
                 "q": "Does laser treatment hurt?",

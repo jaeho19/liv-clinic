@@ -2573,12 +2573,12 @@
             {
               "name": "HILO WAVE 2cc",
               "desc": "Арьсны нягтрал, байгалийн уян хатны төлөөх дээд зэрэглэлийн насжилтын эсрэг хөтөлбөр",
-              "price": "539,000₩"
+              "price": "500,000₩"
             },
             {
               "name": "HILO WAVE 4cc",
               "desc": "Илүү гүн эзэлхүүн, уян хатны сайжруулалтын төлөөх эрчимжүүлсэн хөтөлбөр",
-              "price": "880,000₩"
+              "price": "800,000₩"
             }
           ],
           "note": "Хөтөлбөрийн бүрэлдэхүүн хувь хүний арьсны байдлаас хамаарч өөр байж болно."
@@ -3673,7 +3673,7 @@
             "items": [
               {
                 "q": "Which laser is right for me?",
-                "a": "The optimal laser varies depending on your skin condition and concerns. Through a free consultation, our specialists will analyze your skin and recommend a customized treatment plan."
+                "a": "The optimal laser varies depending on your skin condition and concerns. Through a consultation, our specialists will analyze your skin and recommend a customized treatment plan."
               },
               {
                 "q": "Does laser treatment hurt?",

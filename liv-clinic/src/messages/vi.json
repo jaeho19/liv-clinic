@@ -2573,12 +2573,12 @@
             {
               "name": "HILO WAVE 2cc",
               "desc": "Chương trình chống lão hóa cao cấp cho mật độ da và đàn hồi tự nhiên",
-              "price": "539.000 KRW"
+              "price": "500.000 KRW"
             },
             {
               "name": "HILO WAVE 4cc",
               "desc": "Chương trình chuyên sâu cho thể tích và đàn hồi sâu hơn",
-              "price": "880.000 KRW"
+              "price": "800.000 KRW"
             }
           ],
           "note": "Cấu trúc chương trình có thể khác nhau tùy tình trạng da mỗi người."
@@ -3673,7 +3673,7 @@
             "items": [
               {
                 "q": "Tia laser nào phù hợp với tôi?",
-                "a": "Loại laser tối ưu khác nhau tùy thuộc vào tình trạng da và mối quan tâm của bạn. Thông qua tư vấn miễn phí, các chuyên gia của chúng tôi sẽ phân tích làn da của bạn và đề xuất kế hoạch điều trị tùy chỉnh."
+                "a": "Loại laser tối ưu khác nhau tùy thuộc vào tình trạng da và mối quan tâm của bạn. Thông qua buổi tư vấn, các chuyên gia của chúng tôi sẽ phân tích làn da của bạn và đề xuất kế hoạch điều trị tùy chỉnh."
               },
               {
                 "q": "Điều trị bằng laser có đau không?",
@@ -5330,7 +5330,7 @@
       "title": "Câu hỏi thường gặp",
       "q1": {
         "question": "Tia laser nào phù hợp với tôi?",
-        "answer": "Loại laser tối ưu khác nhau tùy thuộc vào tình trạng và mối quan tâm của da. Thông qua tư vấn miễn phí, các chuyên gia của chúng tôi sẽ trực tiếp phân tích làn da của bạn và đề xuất kế hoạch điều trị phù hợp."
+        "answer": "Loại laser tối ưu khác nhau tùy thuộc vào tình trạng và mối quan tâm của da. Thông qua buổi tư vấn, các chuyên gia của chúng tôi sẽ trực tiếp phân tích làn da của bạn và đề xuất kế hoạch điều trị phù hợp."
       },
       "q2": {
         "question": "Điều trị bằng laser có đau không?",

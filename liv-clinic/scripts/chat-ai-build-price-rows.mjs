@@ -18,7 +18,7 @@ const BY_LOCALE = Object.fromEntries(LOCALES.map((l) => [l, labelsOf(l)]));
 
 /** 이름 = "묶음 이름 (부위) · 옵션". 번역이 없으면 멈춘다 — 빈 이름이 손님에게 나가면 안 된다. */
 function labelOf(table, id, group, row, where) {
-  const L = table[id];
+  const L = table[group.labelFrom ?? id]; // 다른 표에서 옮겨 온 줄은 원래 시술의 이름표를 쓴다
   const pick = (key) => {
     const value = L?.[key];
     if (typeof value !== 'string' || !value.trim()) throw new Error(`label missing: ${where} pricing.labels.${id}.${key}`);

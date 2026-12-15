@@ -10,6 +10,7 @@ import { PriceAmountsProvider } from '../PriceAmountsProvider';
 import PriceTable from '@/components/ui/PriceTable';
 import PricingGuide from '@/components/sections/PricingGuide';
 import FirstVisitTrialSection from '@/components/sections/FirstVisitTrialSection';
+import { GuidePriceSection } from '@/components/sections/GuidePriceTable';
 import type { PriceAmounts } from '@/lib/prices/amounts';
 import { PRICING, PRICING_ORDER } from '@/lib/pricing';
 
@@ -108,5 +109,21 @@ describe('/pricing 전체 가격표 (시술 페이지의 가격을 한곳에)', 
     expect(plain).not.toContain('>350,000원 ~<');
     expect(crm).toContain('>350,000원 ~<');
     expect(crm.replace('>350,000원 ~<', '>300,000원 ~<')).toBe(plain);
+  });
+});
+
+describe('필러 · 샤넬주사 가격표 (2026-12-15 병원 확인)', () => {
+  it('샤넬주사는 스킨부스터 표에 있고 필러 표에는 금액 줄이 없다', () => {
+    const skinbooster = render(<PriceTable treatmentId="skinbooster" />);
+    expect(skinbooster).toContain('샤넬주사');
+    expect(skinbooster).toContain('>3cc<');
+    expect(PRICING.filler.groups.flatMap((g) => g.rows).filter((r) => r.price)).toHaveLength(0);
+  });
+  it('필러 페이지는 가격 안내의 필러 줄(국산 · 국산 프리미엄 · 수입)을 그대로 보여 준다', () => {
+    const html = render(<GuidePriceSection categoryId="filler" />);
+    for (const s of ['국산', '국산 프리미엄', '수입', '>20만원~<', '>30만원~<', '>55만원~<']) expect(html).toContain(s);
+    expect(html).not.toContain('샤넬주사');
+    const crm = render(<GuidePriceSection categoryId="filler" />, { 'guide.filler.imported': 600000 });
+    expect(crm).toContain('>60만원~<');
   });
 });
