@@ -151,6 +151,8 @@ export default function HiloWavePage() {
   // 글자 본문 — 글자판(hilowave-v2)과 같은 번역 키. 이미지에만 있던 내용을 서버 HTML 에도 글자로 낸다.
   const t = useTranslations('treatments');
   const tPricing = useTranslations('pricing');
+  // 금액은 부가세 별도 정상가다 — 가격 안내에 이미 있는 부가세 문구를 금액 옆에 같이 낸다
+  const tGuide = useTranslations('pricingGuide');
   const k = 'antiaging.hilowave';
   const points = t.raw(`${k}.about.points`) as EnKo[];
   const ideal = t.raw(`${k}.idealFor.items`) as string[];
@@ -213,7 +215,7 @@ export default function HiloWavePage() {
       <TreatmentSummary
         name={t(`${k}.name`)}
         intro={[t(`${k}.about.body`), t(`${k}.heroDesc`)]}
-        facts={programs.map((program) => ({ label: `${program.name} ${tPricing('header.price')}`, value: program.price }))}
+        facts={programs.map((program) => ({ label: `${program.name} ${tPricing('header.price')}`, value: `${program.price}(부가세 별도)` }))}
       />
       <section className="bg-background py-12 md:py-16">
         <div className="container-custom">
@@ -250,6 +252,7 @@ export default function HiloWavePage() {
               ))}
             </ul>
             <p className="text-small text-mono-light">{t(`${k}.program.note`)}</p>
+            <p className="mt-1 text-small text-mono-light">{tGuide('notes.vat')}</p>
           </div>
         </div>
       </section>

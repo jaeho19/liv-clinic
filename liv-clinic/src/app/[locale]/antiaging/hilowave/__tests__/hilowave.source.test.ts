@@ -3,6 +3,7 @@ import { describe, it, expect } from 'vitest';
 
 const page = readFileSync(new URL('../page.tsx', import.meta.url), 'utf8');
 const v2Layout = readFileSync(new URL('../../hilowave-v2/layout.tsx', import.meta.url), 'utf8');
+const v2Page = readFileSync(new URL('../../hilowave-v2/page.tsx', import.meta.url), 'utf8');
 
 describe('힐로웨이브 — 이미지 아래에 글자 본문이 있다', () => {
   it('큰 제목(h1)이 하나', () => {
@@ -14,6 +15,18 @@ describe('힐로웨이브 — 이미지 아래에 글자 본문이 있다', () =
   });
   it('한눈에 보기가 있다', () => {
     expect(page).toContain('<TreatmentSummary');
+  });
+});
+
+describe('힐로웨이브 금액은 부가세 별도 정상가 — 금액 옆에 부가세 안내가 있다 (2026-12-15 병원 확인)', () => {
+  it('본 페이지와 글자판 모두 가격 안내의 부가세 문구를 낸다', () => {
+    for (const src of [page, v2Page]) {
+      expect(src).toContain("useTranslations('pricingGuide')");
+      expect(src).toContain("tGuide('notes.vat')");
+    }
+  });
+  it('한눈에 보기의 금액에도 부가세 별도를 붙인다', () => {
+    expect(page).toContain('(부가세 별도)');
   });
 });
 

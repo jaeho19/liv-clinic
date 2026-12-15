@@ -69,6 +69,7 @@ function SectionHead({
 
 export default function HiloWaveV2Page() {
   const t = useTranslations('treatments');
+  const tGuide = useTranslations('pricingGuide'); // 금액 옆 부가세 안내(이미 있는 문구)
   const k = 'antiaging.hilowave';
 
   const symptoms = t.raw(`${k}.symptoms.items`) as TitleDesc[];
@@ -332,6 +333,7 @@ export default function HiloWaveV2Page() {
             ))}
           </div>
           <p className="text-center text-gray-400 text-xs mt-8">{t(`${k}.program.note`)}</p>
+          <p className="text-center text-gray-400 text-xs mt-1">{tGuide('notes.vat')}</p>
         </div>
       </section>
 
