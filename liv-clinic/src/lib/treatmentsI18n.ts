@@ -56,7 +56,7 @@ const ZH: LocaleMap = {
     duration: '60-90分钟',
     anesthesia: '麻醉霜（30分钟）',
     recovery: '即刻可恢复日常生活',
-    results: '3-6个月逐渐改善，持续1-2年',
+    results: '3-6个月逐渐改善，持续约6个月至1年以上',
     process: [
       { step: 1, title: '咨询', desc: '分析皮肤状态，制定治疗方案' },
       { step: 2, title: '洁面', desc: '卸妆并整理皮肤' },
@@ -447,7 +447,7 @@ const EN: LocaleMap = {
     duration: '60-90 minutes',
     anesthesia: 'Topical anesthetic cream (30 min)',
     recovery: 'Immediate return to daily life',
-    results: 'Gradual improvement over 3-6 months, lasts 1-2 years',
+    results: 'Gradual improvement over 3-6 months, lasts about 6 months to more than a year',
     process: [
       { step: 1, title: 'Consultation', desc: 'Skin analysis and treatment planning' },
       { step: 2, title: 'Cleansing', desc: 'Remove makeup and prepare skin' },
@@ -843,7 +843,7 @@ const JA: LocaleMap = {
     duration: '60-90分',
     anesthesia: '麻酔クリーム（30分）',
     recovery: 'すぐに日常復帰可能',
-    results: '3-6ヶ月かけて徐々に改善、1-2年持続',
+    results: '3-6ヶ月かけて徐々に改善、約6ヶ月〜1年以上持続',
     process: [
       { step: 1, title: 'カウンセリング', desc: '肌状態の分析と施術計画' },
       { step: 2, title: '洗顔', desc: 'メイク除去と肌の整え' },
@@ -1240,7 +1240,7 @@ const FR: LocaleMap = {
     duration: '60-90 minutes',
     anesthesia: 'Crème anesthésiante topique (30 min)',
     recovery: 'Reprise immédiate des activités quotidiennes',
-    results: 'Amélioration progressive sur 3-6 mois, durée 1-2 ans',
+    results: 'Amélioration progressive sur 3-6 mois, durée environ 6 mois à plus de 1 an',
     process: [
       { step: 1, title: 'Consultation', desc: 'Analyse de la peau et planification du traitement' },
       { step: 2, title: 'Nettoyage', desc: 'Démaquillage et préparation de la peau' },
@@ -1631,7 +1631,7 @@ const MN: LocaleMap = {
     duration: '60-90 минут',
     anesthesia: 'Мэдээ алдуулах тос (30 минут)',
     recovery: 'Шууд өдөр тутмын амьдралд эргэн орох боломжтой',
-    results: '3-6 сарын турш аажмаар сайжирч, 1-2 жил үргэлжилнэ',
+    results: '3-6 сарын турш аажмаар сайжирч, ойролцоогоор 6 сараас 1 жилээс дээш үргэлжилнэ',
     process: [
       { step: 1, title: 'Зөвлөгөө', desc: 'Арьсны төлөв байдлыг шинжилж эмчилгээний төлөвлөгөө гаргах' },
       { step: 2, title: 'Цэвэрлэгээ', desc: 'Гоо сайхны бүтээгдэхүүн арилгаж арьсыг бэлдэх' },
@@ -2022,7 +2022,7 @@ const AR: LocaleMap = {
     duration: '60-90 دقيقة',
     anesthesia: 'كريم مخدر موضعي (30 دقيقة)',
     recovery: 'العودة الفورية إلى الحياة اليومية',
-    results: 'تحسن تدريجي على مدى 3-6 أشهر، يستمر 1-2 سنة',
+    results: 'تحسن تدريجي على مدى 3-6 أشهر، يستمر من حوالي 6 أشهر إلى أكثر من سنة',
     process: [
       { step: 1, title: 'الاستشارة', desc: 'تحليل البشرة وتخطيط العلاج' },
       { step: 2, title: 'التنظيف', desc: 'إزالة المكياج وتحضير البشرة' },
@@ -2413,7 +2413,7 @@ const ZH_TW: LocaleMap = {
     duration: '60-90分鐘',
     anesthesia: '麻醉藥膏（30分鐘）',
     recovery: '可立即恢復日常生活',
-    results: '3-6個月逐漸改善，維持1-2年',
+    results: '3-6個月逐漸改善，維持約6個月至1年以上',
     process: [
       { step: 1, title: '諮詢', desc: '分析皮膚狀態並制定治療計畫' },
       { step: 2, title: '潔膚', desc: '卸妝並整理皮膚' },
@@ -2811,7 +2811,7 @@ const VI: LocaleMap = {
     duration: '60-90 phút',
     anesthesia: 'Kem gây tê (30 phút)',
     recovery: 'Có thể trở lại sinh hoạt thường ngày ngay',
-    results: 'Cải thiện dần trong 3-6 tháng, duy trì 1-2 năm',
+    results: 'Cải thiện dần trong 3-6 tháng, duy trì khoảng 6 tháng đến hơn 1 năm',
     process: [
       { step: 1, title: 'Tư vấn', desc: 'Phân tích tình trạng da và lập kế hoạch điều trị' },
       { step: 2, title: 'Làm sạch', desc: 'Tẩy trang và làm sạch da' },
@@ -3209,7 +3209,7 @@ const TH: LocaleMap = {
     duration: '60-90 นาที',
     anesthesia: 'ครีมชา (30 นาที)',
     recovery: 'กลับไปใช้ชีวิตประจำวันได้ทันที',
-    results: 'ค่อย ๆ ดีขึ้นภายใน 3-6 เดือน และคงอยู่ 1-2 ปี',
+    results: 'ค่อย ๆ ดีขึ้นภายใน 3-6 เดือน และคงอยู่ประมาณ 6 เดือนถึงมากกว่า 1 ปี',
     process: [
       { step: 1, title: 'ปรึกษา', desc: 'วิเคราะห์สภาพผิวและวางแผนการรักษา' },
       { step: 2, title: 'ทำความสะอาดผิว', desc: 'ล้างเครื่องสำอางและเตรียมผิว' },
@@ -3607,7 +3607,7 @@ const RU: LocaleMap = {
     duration: '60-90 минут',
     anesthesia: 'Крем-анестетик (30 минут)',
     recovery: 'Возвращение к обычной жизни сразу',
-    results: 'Постепенное улучшение в течение 3-6 месяцев, сохраняется 1-2 года',
+    results: 'Постепенное улучшение в течение 3-6 месяцев, сохраняется примерно от 6 месяцев до года и более',
     process: [
       { step: 1, title: 'Консультация', desc: 'Анализ состояния кожи и составление плана процедуры' },
       { step: 2, title: 'Очищение', desc: 'Снятие макияжа и подготовка кожи' },

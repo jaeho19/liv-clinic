@@ -1674,7 +1674,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "comparison",
     "status": "published",
-    "updated": "2026-12-03",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/lifting",
     "locale": "en",
@@ -1811,7 +1811,7 @@ export const GUIDES: readonly GuideDoc[] = [
         "type": "ul",
         "items": [
           "**APTOS** is described for people who want long-lasting lifting, a biostimulation effect, and natural-looking volume and firmness. The clinic gives a duration of up to 24 months and describes APTOS NAMICA as encapsulating 40 mg of hyaluronic acid.",
-          "**Ultherapy Prime** results are described as lasting 1–2 years, varying from person to person.",
+          "**Ultherapy Prime** results are described as lasting about 6 months to more than a year, varying from person to person.",
           "Where lost volume is the main concern, the doctor may also discuss [filler](/antiaging/filler) rather than a lifting device."
         ]
       },
@@ -1853,7 +1853,7 @@ export const GUIDES: readonly GuideDoc[] = [
         "rows": [
           [
             "Ultherapy Prime",
-            "Gradual improvement over 3–6 months, lasts 1–2 years",
+            "Gradual improvement over 3–6 months, lasts about 6 months to more than a year",
             "Once every 1–2 years"
           ],
           [
@@ -5337,7 +5337,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "price",
     "status": "published",
-    "updated": "2026-09-06",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/lifting/ulthera",
     "locale": "en",
@@ -5419,7 +5419,7 @@ export const GUIDES: readonly GuideDoc[] = [
           "**Return visit.** Ultherapy Prime is completed in one session: same day, no revisit required. That is what makes it easy to fit into a short trip.",
           "**Downtime.** You can return to daily life immediately. Mild swelling or redness is possible after the treatment; it typically settles within a few hours to 1–2 days, although this varies from person to person. Depending on the area, a temporary change in sensation can also occur.",
           "**Pain.** With the topical anesthetic, most people tolerate the treatment well.",
-          "**When you see results.** There is an immediate effect, then gradual improvement over 3–6 months. Results last 1–2 years."
+          "**When you see results.** There is an immediate effect, then gradual improvement over 3–6 months. Results last about 6 months to more than a year."
         ]
       },
       {
@@ -5530,7 +5530,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "q": "When will I see results, and how long do they last?",
-        "a": "There is an immediate effect, followed by gradual improvement over 3–6 months. Results last 1–2 years."
+        "a": "There is an immediate effect, followed by gradual improvement over 3–6 months. Results last about 6 months to more than a year."
       },
       {
         "q": "How do I know the clinic uses a genuine Ultherapy device?",
@@ -5553,7 +5553,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "comparison",
     "status": "published",
-    "updated": "2026-12-03",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/lifting",
     "locale": "en",
@@ -5616,7 +5616,7 @@ export const GUIDES: readonly GuideDoc[] = [
           ],
           [
             "Results",
-            "Gradual improvement over 3–6 months, lasts 1–2 years",
+            "Gradual improvement over 3–6 months, lasts about 6 months to more than a year",
             "Immediate elasticity improvement, collagen regeneration over 3–6 months",
             "Results begin after 2–4 weeks, peaking at 3 months"
           ],
@@ -5643,7 +5643,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "p",
-        "text": "The HIFU treatment the clinic describes for people who want lifting without surgery, are concerned about sagging skin or loss of elasticity, prefer a natural-looking change and want no downtime. Areas treated: forehead, eye area, cheeks, jawline and neck. Anesthetic cream goes on for about 30 minutes, then the treatment takes 60–90 minutes. Results typically last 1–2 years, though this varies from person to person, and the clinic recommends it once every 1–2 years. LIV is an officially certified Ultherapy Prime provider; see the [Ultherapy page](/lifting/ulthera) and our [Ultherapy price guide](/guides/ultherapy-cost-seoul)."
+        "text": "The HIFU treatment the clinic describes for people who want lifting without surgery, are concerned about sagging skin or loss of elasticity, prefer a natural-looking change and want no downtime. Areas treated: forehead, eye area, cheeks, jawline and neck. Anesthetic cream goes on for about 30 minutes, then the treatment takes 60–90 minutes. Results typically last about 6 months to more than a year, though this varies from person to person, and the clinic recommends it once every 1–2 years. LIV is an officially certified Ultherapy Prime provider; see the [Ultherapy page](/lifting/ulthera) and our [Ultherapy price guide](/guides/ultherapy-cost-seoul)."
       },
       {
         "type": "h3",
@@ -6364,7 +6364,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "comparison",
     "status": "published",
-    "updated": "2026-12-03",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/lifting",
     "locale": "ja",
@@ -6501,7 +6501,7 @@ export const GUIDES: readonly GuideDoc[] = [
         "type": "ul",
         "items": [
           "**アプトス**は、長期間続くリフティング、バイオスティミュレーション効果、自然なボリューム感と弾力を求める方向け。持続は最大24ヶ月とされ、APTOS NAMICAはヒアルロン酸40mgをカプセル化した糸と説明されています。",
-          "**ウルセラプライム**の効果は1〜2年持続（個人差あり）と案内されています。",
+          "**ウルセラプライム**の効果は約6ヶ月〜1年以上持続（個人差あり）と案内されています。",
           "ボリュームの減少そのものが主なお悩みの場合は、リフティング機器ではなく[フィラー](/antiaging/filler)の話になることもあります。"
         ]
       },
@@ -6543,7 +6543,7 @@ export const GUIDES: readonly GuideDoc[] = [
         "rows": [
           [
             "ウルセラプライム",
-            "3〜6ヶ月かけて徐々に改善、1〜2年持続",
+            "3〜6ヶ月かけて徐々に改善、約6ヶ月〜1年以上持続",
             "1〜2年に1回"
           ],
           [
@@ -10011,7 +10011,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "price",
     "status": "published",
-    "updated": "2026-09-06",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/lifting/ulthera",
     "locale": "ja",
@@ -10109,7 +10109,7 @@ export const GUIDES: readonly GuideDoc[] = [
           "**再来院：** ウルセラプライムは1回で完了し、再来院は不要です（当日で完了）。",
           "**ダウンタイム：** 施術後すぐに日常生活に戻れます。軽い腫れや赤みが出ることがありますが、一般的に数時間から1〜2日ほどで落ち着きます（個人差があります）。部位によっては一時的な感覚の変化が起こることがあります。",
           "**痛み：** 麻酔クリームを使用するため、多くの方が我慢できる程度です。",
-          "**効果：** 施術直後の変化に加えて、3〜6ヶ月かけて徐々に改善し、1〜2年持続します。"
+          "**効果：** 施術直後の変化に加えて、3〜6ヶ月かけて徐々に改善し、約6ヶ月〜1年以上持続します。"
         ]
       },
       {
@@ -10225,7 +10225,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "q": "効果はいつから、どのくらい持ちますか？",
-        "a": "施術直後にも変化があり、その後3〜6ヶ月かけて徐々に改善します。効果は1〜2年持続します。"
+        "a": "施術直後にも変化があり、その後3〜6ヶ月かけて徐々に改善します。効果は約6ヶ月〜1年以上持続します。"
       }
     ],
     "readingMinutes": 8,
@@ -10244,7 +10244,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "comparison",
     "status": "published",
-    "updated": "2026-12-03",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/lifting",
     "locale": "ja",
@@ -10303,7 +10303,7 @@ export const GUIDES: readonly GuideDoc[] = [
           ],
           [
             "効果",
-            "3〜6ヶ月かけて徐々に改善、1〜2年持続",
+            "3〜6ヶ月かけて徐々に改善、約6ヶ月〜1年以上持続",
             "即時の弾力改善、3〜6ヶ月のコラーゲン再生",
             "2〜4週後から効果が現れ、3ヶ月で最大効果"
           ],
@@ -10330,7 +10330,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "p",
-        "text": "「手術なしでリフティングしたい」「たるみや弾力低下が気になる」「自然な変化がいい」「ダウンタイムなしで受けたい」方向け。対象は額・目元・頬・顎ライン・首。効果は一般的に1〜2年持続し（個人差があります）、施術は1〜2年に1回が目安。麻酔クリーム使用で多くの方が我慢できる程度の痛みです。LIVはウルセラプライムの正規認証院です（[ウルセラのページ](/lifting/ulthera)・[料金ガイド](/guides/ultherapy-cost-seoul)）。"
+        "text": "「手術なしでリフティングしたい」「たるみや弾力低下が気になる」「自然な変化がいい」「ダウンタイムなしで受けたい」方向け。対象は額・目元・頬・顎ライン・首。効果は一般的に約6ヶ月〜1年以上持続し（個人差があります）、施術は1〜2年に1回が目安。麻酔クリーム使用で多くの方が我慢できる程度の痛みです。LIVはウルセラプライムの正規認証院です（[ウルセラのページ](/lifting/ulthera)・[料金ガイド](/guides/ultherapy-cost-seoul)）。"
       },
       {
         "type": "h3",
@@ -11738,7 +11738,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "price",
     "status": "published",
-    "updated": "2026-09-06",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/lifting/ulthera",
     "locale": "zh",
@@ -11820,7 +11820,7 @@ export const GUIDES: readonly GuideDoc[] = [
           "**是否需要复诊：** 超声刀Prime一次完成，当天做完、无需复诊，这也是它容易排进短途行程的原因。",
           "**恢复期：** 治疗后即刻可恢复日常生活。治疗后可能有轻微肿胀、泛红，一般在几小时到1–2天内消退（因人而异）；部分部位可能出现暂时性的感觉异常。",
           "**疼痛：** 涂麻醉霜后进行，多数人可以承受。",
-          "**效果：** 治疗后即刻有初步效果，之后3–6个月逐渐改善，可维持1–2年。"
+          "**效果：** 治疗后即刻有初步效果，之后3–6个月逐渐改善，可维持约6个月至1年以上。"
         ]
       },
       {
@@ -11931,7 +11931,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "q": "效果什么时候出现，能维持多久？",
-        "a": "治疗后即刻有初步效果，之后3–6个月逐渐改善，效果维持1–2年。"
+        "a": "治疗后即刻有初步效果，之后3–6个月逐渐改善，效果维持约6个月至1年以上。"
       },
       {
         "q": "怎么确认诊所用的是正品超声刀？",
@@ -11954,7 +11954,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "comparison",
     "status": "published",
-    "updated": "2026-12-03",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/lifting",
     "locale": "zh",
@@ -12017,7 +12017,7 @@ export const GUIDES: readonly GuideDoc[] = [
           ],
           [
             "效果",
-            "3–6个月逐渐改善，持续1–2年",
+            "3–6个月逐渐改善，持续约6个月至1年以上",
             "即刻改善弹力，3–6个月胶原蛋白再生",
             "2–4周后开始见效，3个月达到最大效果"
           ],
@@ -12044,7 +12044,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "p",
-        "text": "超声刀是HIFU项目。LIV把它描述为适合“想不做手术就提升的人”“在意皮肤下垂、弹性下降的人”“希望变化自然的人”“不想有恢复期的人”。治疗部位是额头、眼周、面颊、下颌线和颈部。先涂约30分钟麻醉霜，治疗本身60–90分钟。治疗后立即可感受到效果，之后3–6个月逐渐改善，效果一般可维持1–2年（因人而异），诊所建议1–2年做一次。LIV是超声刀(Ultherapy Prime)正品认证诊所。详见[超声刀页面](/lifting/ulthera)；各部位价格的详细说明见[超声刀价格指南](/guides/ultherapy-cost-seoul)。"
+        "text": "超声刀是HIFU项目。LIV把它描述为适合“想不做手术就提升的人”“在意皮肤下垂、弹性下降的人”“希望变化自然的人”“不想有恢复期的人”。治疗部位是额头、眼周、面颊、下颌线和颈部。先涂约30分钟麻醉霜，治疗本身60–90分钟。治疗后立即可感受到效果，之后3–6个月逐渐改善，效果一般可维持约6个月至1年以上（因人而异），诊所建议1–2年做一次。LIV是超声刀(Ultherapy Prime)正品认证诊所。详见[超声刀页面](/lifting/ulthera)；各部位价格的详细说明见[超声刀价格指南](/guides/ultherapy-cost-seoul)。"
       },
       {
         "type": "h3",
@@ -12787,7 +12787,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "comparison",
     "status": "published",
-    "updated": "2026-12-03",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/lifting",
     "locale": "zh-TW",
@@ -12924,7 +12924,7 @@ export const GUIDES: readonly GuideDoc[] = [
         "type": "ul",
         "items": [
           "**APTOS**：適合想要長期維持的拉提、生物刺激效果，以及自然澎潤感與彈性的人。診所說明效果最長可維持24個月，APTOS NAMICA 是包覆40mg玻尿酸的線材。",
-          "**音波拉提**：效果一般可維持1–2年，因人而異。",
+          "**音波拉提**：效果一般可維持約6個月至1年以上，因人而異。",
           "如果主要困擾是容積流失本身，醫師談的可能是[玻尿酸](/antiaging/filler)，而不是拉提儀器。"
         ]
       },
@@ -12966,7 +12966,7 @@ export const GUIDES: readonly GuideDoc[] = [
         "rows": [
           [
             "音波拉提 Prime",
-            "3–6個月逐漸改善，維持1–2年",
+            "3–6個月逐漸改善，維持約6個月至1年以上",
             "1–2年一次"
           ],
           [
@@ -13070,7 +13070,7 @@ export const GUIDES: readonly GuideDoc[] = [
         "a": "可以先告訴診所你有興趣的療程，診所看過照片後會提供建議與價格預估，最終方案在到院面診時確定。1對1專業諮詢費用為1萬韓元，當天進行治療時可從治療費用中全額抵扣。"
       }
     ],
-    "readingMinutes": 6,
+    "readingMinutes": 7,
     "reviewMarkers": 0
   },
   {
@@ -16548,7 +16548,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "price",
     "status": "published",
-    "updated": "2026-09-06",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/lifting/ulthera",
     "locale": "zh-TW",
@@ -16705,7 +16705,7 @@ export const GUIDES: readonly GuideDoc[] = [
           "**在院時間：** 麻醉藥膏約30分鐘，療程本身60–90分鐘，不需住院；許多人在面診當天就完成療程。",
           "**恢復期：** 療程後可立即恢復日常生活。可能有輕微腫脹、泛紅，一般在幾小時到1–2天內消退（因人而異）；依部位不同也可能出現暫時性的感覺異常。",
           "**疼痛：** 塗抹麻醉藥膏後進行，大多數人都可以忍受。",
-          "**效果：** 療程後立即可感受到變化，並在3–6個月內逐漸改善，可維持1–2年。"
+          "**效果：** 療程後立即可感受到變化，並在3–6個月內逐漸改善，可維持約6個月至1年以上。"
         ]
       },
       {
@@ -16779,7 +16779,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "q": "效果什麼時候出現、能維持多久？",
-        "a": "療程後立即可感受到變化，之後3–6個月內逐漸改善，效果維持1–2年。"
+        "a": "療程後立即可感受到變化，之後3–6個月內逐漸改善，效果維持約6個月至1年以上。"
       },
       {
         "q": "怎麼確認診所用的是正品 Ultherapy？",
@@ -16802,7 +16802,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "comparison",
     "status": "published",
-    "updated": "2026-12-03",
+    "updated": "2026-12-15",
     "reviewer": "clinic",
     "treatment": "/lifting",
     "locale": "zh-TW",
@@ -16865,7 +16865,7 @@ export const GUIDES: readonly GuideDoc[] = [
           ],
           [
             "效果",
-            "3–6個月逐漸改善，維持1–2年",
+            "3–6個月逐漸改善，維持約6個月至1年以上",
             "立即改善彈性，3–6個月膠原蛋白再生",
             "2–4週後開始出現效果，3個月達到最大效果"
           ],
@@ -16892,7 +16892,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "p",
-        "text": "音波拉提是HIFU療程。LIV把它描述為適合「想不動手術就拉提的人」「在意皮膚下垂、彈性下降的人」「希望變化自然的人」「不想有恢復期的人」。治療部位是額頭、眼周、臉頰、下顎線與頸部。先塗約30分鐘麻醉藥膏，治療本身60–90分鐘。治療後立即可感受到效果，並在3–6個月內逐漸改善，效果一般可維持1–2年（因人而異），診所建議1–2年做一次。LIV是音波拉提(Ultherapy Prime)正品認證診所。詳見[音波拉提頁面](/lifting/ulthera)；各部位價格的詳細說明見[音波拉提價格指南](/guides/ultherapy-cost-seoul)。"
+        "text": "音波拉提是HIFU療程。LIV把它描述為適合「想不動手術就拉提的人」「在意皮膚下垂、彈性下降的人」「希望變化自然的人」「不想有恢復期的人」。治療部位是額頭、眼周、臉頰、下顎線與頸部。先塗約30分鐘麻醉藥膏，治療本身60–90分鐘。治療後立即可感受到效果，並在3–6個月內逐漸改善，效果一般可維持約6個月至1年以上（因人而異），診所建議1–2年做一次。LIV是音波拉提(Ultherapy Prime)正品認證診所。詳見[音波拉提頁面](/lifting/ulthera)；各部位價格的詳細說明見[音波拉提價格指南](/guides/ultherapy-cost-seoul)。"
       },
       {
         "type": "h3",

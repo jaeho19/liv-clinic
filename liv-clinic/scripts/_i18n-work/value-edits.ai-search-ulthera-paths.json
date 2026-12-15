@@ -1,0 +1,35 @@
+{
+  "ko": {
+    "liftingPage.compare.data.ulthera.results": "6개월~1년 이상"
+  },
+  "en": {
+    "liftingPage.compare.data.ulthera.results": "6 months to over a year"
+  },
+  "ja": {
+    "liftingPage.compare.data.ulthera.results": "6ヶ月〜1年以上"
+  },
+  "zh": {
+    "liftingPage.compare.data.ulthera.results": "6个月至1年以上"
+  },
+  "zh-TW": {
+    "liftingPage.compare.data.ulthera.results": "6個月至1年以上"
+  },
+  "vi": {
+    "liftingPage.compare.data.ulthera.results": "6 tháng đến hơn 1 năm"
+  },
+  "th": {
+    "liftingPage.compare.data.ulthera.results": "6 เดือนถึงมากกว่า 1 ปี"
+  },
+  "ru": {
+    "liftingPage.compare.data.ulthera.results": "от 6 месяцев до года и более"
+  },
+  "fr": {
+    "liftingPage.compare.data.ulthera.results": "6 mois à plus d'un an"
+  },
+  "mn": {
+    "liftingPage.compare.data.ulthera.results": "6 сараас 1 жилээс дээш"
+  },
+  "ar": {
+    "liftingPage.compare.data.ulthera.results": "6 أشهر إلى أكثر من سنة"
+  }
+}

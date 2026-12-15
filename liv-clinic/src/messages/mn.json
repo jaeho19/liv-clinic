@@ -929,7 +929,7 @@
                 "desc": "Type I Collagen Matured"
               },
               {
-                "time": "12-24 Months",
+                "time": "6 Months to Over a Year",
                 "effect": "Sustained Effect",
                 "desc": "Gradual Maintenance"
               }
@@ -966,7 +966,7 @@
               },
               {
                 "feature": "Duration",
-                "ulthera": "1-2 Years",
+                "ulthera": "6 Months to Over a Year",
                 "shurink": "6-12 Months",
                 "thermage": "6-12 Months"
               },
@@ -2110,7 +2110,7 @@
               },
               {
                 "item": "Results Duration",
-                "ulthera": "1-2 years",
+                "ulthera": "6 months to over a year",
                 "shurink": "3-6 months"
               },
               {
@@ -4563,8 +4563,8 @@
         "id": "lifting-duration",
         "category": "lifting",
         "question": "How long do lifting results last?",
-        "shortAnswer": "Ultherapy lasts about 1-2 years, Thermage about 6 months to 1 year.",
-        "answer": "Ultherapy Prime results last about 1 year, while Thermage lasts 6 months to 1 year. However, the duration may vary depending on individual skin condition, age, and lifestyle. Regular maintenance treatments can help extend the results.",
+        "shortAnswer": "Ultherapy lasts about 6 months to more than a year, Thermage about 6 months to 1 year.",
+        "answer": "Ultherapy Prime results last about 6 months to more than a year, while Thermage lasts 6 months to 1 year. However, the duration may vary depending on individual skin condition, age, and lifestyle. Regular maintenance treatments can help extend the results.",
         "relatedTreatments": [
           "ulthera",
           "thermage"
@@ -5128,7 +5128,7 @@
           "duration": "60-90 мин",
           "anesthesia": "Мэдээ алдуулах крем",
           "recovery": "Байхгүй",
-          "results": "1-2 жил",
+          "results": "6 сараас 1 жилээс дээш",
           "price": "Премиум"
         },
         "thermage": {

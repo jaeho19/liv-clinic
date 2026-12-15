@@ -10,7 +10,7 @@ keywords:
   - ultherapy thermage shurink difference
 category: comparison
 status: published
-updated: 2026-12-03
+updated: 2026-12-15
 reviewer: clinic
 treatment: /lifting
 ---
@@ -31,7 +31,7 @@ In the way LIV describes them on its [lifting pages](/lifting): Ultherapy Prime 
 | Treatment time | 60–90 minutes | 45–60 minutes | 30–45 minutes |
 | Anesthesia | Topical anesthetic cream (30 min) | No anesthesia, numbing cream, local anesthesia or sedation (chosen at consultation) | Topical anesthetic cream (optional) |
 | Recovery | Immediate return to daily life | Immediate return to daily life | Immediate return to daily life |
-| Results | Gradual improvement over 3–6 months, lasts 1–2 years | Immediate elasticity improvement, collagen regeneration over 3–6 months | Results begin after 2–4 weeks, peaking at 3 months |
+| Results | Gradual improvement over 3–6 months, lasts about 6 months to more than a year | Immediate elasticity improvement, collagen regeneration over 3–6 months | Results begin after 2–4 weeks, peaking at 3 months |
 | Return visit | Same day · no revisit required | Same day · no revisit required | Confirm at consultation |
 
 Time, anesthesia, recovery and results are from LIV's treatment pages; the return-visit line is from the international patients page, which does not cover Shurink, so ask when you book. On pain: with the topical anesthetic, most people tolerate Ultherapy Prime well. Thermage FLX has a vibrating tip that reduces discomfort, and it can be done with no anesthesia, numbing cream, local anesthesia or sedation; the method is chosen at the consultation. If you are sensitive to pain, additional pain control is available on request.
@@ -40,7 +40,7 @@ Time, anesthesia, recovery and results are from LIV's treatment pages; the retur
 
 ### Ultherapy Prime
 
-The HIFU treatment the clinic describes for people who want lifting without surgery, are concerned about sagging skin or loss of elasticity, prefer a natural-looking change and want no downtime. Areas treated: forehead, eye area, cheeks, jawline and neck. Anesthetic cream goes on for about 30 minutes, then the treatment takes 60–90 minutes. Results typically last 1–2 years, though this varies from person to person, and the clinic recommends it once every 1–2 years. LIV is an officially certified Ultherapy Prime provider; see the [Ultherapy page](/lifting/ulthera) and our [Ultherapy price guide](/guides/ultherapy-cost-seoul).
+The HIFU treatment the clinic describes for people who want lifting without surgery, are concerned about sagging skin or loss of elasticity, prefer a natural-looking change and want no downtime. Areas treated: forehead, eye area, cheeks, jawline and neck. Anesthetic cream goes on for about 30 minutes, then the treatment takes 60–90 minutes. Results typically last about 6 months to more than a year, though this varies from person to person, and the clinic recommends it once every 1–2 years. LIV is an officially certified Ultherapy Prime provider; see the [Ultherapy page](/lifting/ulthera) and our [Ultherapy price guide](/guides/ultherapy-cost-seoul).
 
 ### Thermage FLX
 

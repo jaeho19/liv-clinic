@@ -929,7 +929,7 @@
                 "desc": "Collagen loại I trưởng thành"
               },
               {
-                "time": "12-24 tháng",
+                "time": "6 tháng đến hơn 1 năm",
                 "effect": "Hiệu ứng duy trì",
                 "desc": "Bảo trì dần dần"
               }
@@ -966,7 +966,7 @@
               },
               {
                 "feature": "Khoảng thời gian",
-                "ulthera": "1-2 năm",
+                "ulthera": "6 tháng đến hơn 1 năm",
                 "shurink": "6-12 tháng",
                 "thermage": "6-12 tháng"
               },
@@ -2110,7 +2110,7 @@
               },
               {
                 "item": "Thời lượng kết quả",
-                "ulthera": "1-2 năm",
+                "ulthera": "6 tháng đến hơn 1 năm",
                 "shurink": "3-6 tháng"
               },
               {
@@ -4563,8 +4563,8 @@
         "id": "thời gian nâng",
         "category": "nâng",
         "question": "Kết quả nâng cơ kéo dài bao lâu?",
-        "shortAnswer": "Ultherapy kéo dài khoảng 1-2 năm, Thermage khoảng 6 tháng đến 1 năm.",
-        "answer": "Kết quả Ultherapy Prime kéo dài khoảng 1 năm, trong khi Thermage kéo dài từ 6 tháng đến 1 năm. Tuy nhiên, thời gian có thể khác nhau tùy thuộc vào tình trạng da, độ tuổi và lối sống của từng cá nhân. Phương pháp điều trị bảo trì thường xuyên có thể giúp mở rộng kết quả.",
+        "shortAnswer": "Ultherapy kéo dài khoảng 6 tháng đến hơn 1 năm, Thermage khoảng 6 tháng đến 1 năm.",
+        "answer": "Kết quả Ultherapy Prime kéo dài khoảng 6 tháng đến hơn 1 năm, trong khi Thermage kéo dài từ 6 tháng đến 1 năm. Tuy nhiên, thời gian có thể khác nhau tùy thuộc vào tình trạng da, độ tuổi và lối sống của từng cá nhân. Phương pháp điều trị bảo trì thường xuyên có thể giúp mở rộng kết quả.",
         "relatedTreatments": [
           "máy siêu âm",
           "nhiệt độ"
@@ -5128,7 +5128,7 @@
           "duration": "60-90 phút",
           "anesthesia": "Kem gây tê",
           "recovery": "Không có",
-          "results": "1-2 năm",
+          "results": "6 tháng đến hơn 1 năm",
           "price": "Phần thưởng"
         },
         "thermage": {

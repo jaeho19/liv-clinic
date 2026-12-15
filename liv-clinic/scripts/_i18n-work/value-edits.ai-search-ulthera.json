@@ -1,0 +1,256 @@
+[
+  {
+    "file": "ko.json",
+    "find": "\"ulthera\": \"1-2년\"",
+    "replace": "\"ulthera\": \"6개월~1년 이상\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "ko.json",
+    "find": "\"time\": \"12-24개월\"",
+    "replace": "\"time\": \"6개월~1년 이상\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"shortAnswer\": \"울쎄라는 약 1-2년, 써마지는 6개월-1년 지속됩니다.\"",
+    "replace": "\"shortAnswer\": \"울쎄라는 약 6개월에서 1년 이상, 써마지는 6개월-1년 지속됩니다.\""
+  },
+  {
+    "file": "ko.json",
+    "find": "울쎄라피 프라임의 효과는 약 1년, 써마지는",
+    "replace": "울쎄라피 프라임의 효과는 약 6개월에서 1년 이상, 써마지는"
+  },
+  {
+    "file": "en.json",
+    "find": "\"ulthera\": \"1-2 Years\"",
+    "replace": "\"ulthera\": \"6 Months to Over a Year\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"ulthera\": \"1-2 years\"",
+    "replace": "\"ulthera\": \"6 months to over a year\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"time\": \"12-24 Months\"",
+    "replace": "\"time\": \"6 Months to Over a Year\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"shortAnswer\": \"Ultherapy lasts about 1-2 years, Thermage about 6 months to 1 year.\"",
+    "replace": "\"shortAnswer\": \"Ultherapy lasts about 6 months to more than a year, Thermage about 6 months to 1 year.\""
+  },
+  {
+    "file": "en.json",
+    "find": "Ultherapy Prime results last about 1 year, while",
+    "replace": "Ultherapy Prime results last about 6 months to more than a year, while"
+  },
+  {
+    "file": "ja.json",
+    "find": "\"ulthera\": \"1-2年\"",
+    "replace": "\"ulthera\": \"6ヶ月〜1年以上\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "ja.json",
+    "find": "\"time\": \"12-24ヶ月\"",
+    "replace": "\"time\": \"6ヶ月〜1年以上\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"shortAnswer\": \"ウルセラは約1-2年、サーマジは6ヶ月-1年持続します。\"",
+    "replace": "\"shortAnswer\": \"ウルセラは約6ヶ月〜1年以上、サーマジは6ヶ月-1年持続します。\""
+  },
+  {
+    "file": "ja.json",
+    "find": "ウルセラの効果は約1年、",
+    "replace": "ウルセラの効果は約6ヶ月〜1年以上、"
+  },
+  {
+    "file": "zh.json",
+    "find": "\"ulthera\": \"1-2年\"",
+    "replace": "\"ulthera\": \"6个月至1年以上\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "zh.json",
+    "find": "\"time\": \"12-24个月\"",
+    "replace": "\"time\": \"6个月至1年以上\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"shortAnswer\": \"超声刀约1-2年，热玛吉约6个月-1年。\"",
+    "replace": "\"shortAnswer\": \"超声刀约6个月至1年以上，热玛吉约6个月-1年。\""
+  },
+  {
+    "file": "zh.json",
+    "find": "超声刀的效果约持续1年，",
+    "replace": "超声刀的效果约持续6个月至1年以上，"
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"ulthera\": \"1-2年\"",
+    "replace": "\"ulthera\": \"6個月至1年以上\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"time\": \"12-24個月\"",
+    "replace": "\"time\": \"6個月至1年以上\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"shortAnswer\": \"音波拉提約1-2年，鳳凰電波約6個月-1年。\"",
+    "replace": "\"shortAnswer\": \"音波拉提約6個月至1年以上，鳳凰電波約6個月-1年。\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "音波拉提的效果約持續1年，",
+    "replace": "音波拉提的效果約持續6個月至1年以上，"
+  },
+  {
+    "file": "vi.json",
+    "find": "\"ulthera\": \"1-2 năm\"",
+    "replace": "\"ulthera\": \"6 tháng đến hơn 1 năm\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "vi.json",
+    "find": "\"time\": \"12-24 tháng\"",
+    "replace": "\"time\": \"6 tháng đến hơn 1 năm\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"shortAnswer\": \"Ultherapy kéo dài khoảng 1-2 năm, Thermage khoảng 6 tháng đến 1 năm.\"",
+    "replace": "\"shortAnswer\": \"Ultherapy kéo dài khoảng 6 tháng đến hơn 1 năm, Thermage khoảng 6 tháng đến 1 năm.\""
+  },
+  {
+    "file": "vi.json",
+    "find": "Kết quả Ultherapy Prime kéo dài khoảng 1 năm,",
+    "replace": "Kết quả Ultherapy Prime kéo dài khoảng 6 tháng đến hơn 1 năm,"
+  },
+  {
+    "file": "th.json",
+    "find": "\"ulthera\": \"1-2 ปี\"",
+    "replace": "\"ulthera\": \"6 เดือนถึงมากกว่า 1 ปี\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "th.json",
+    "find": "\"time\": \"12-24 เดือน\"",
+    "replace": "\"time\": \"6 เดือนถึงมากกว่า 1 ปี\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"shortAnswer\": \"Ultherapy อยู่ได้ประมาณ 1-2 ปี Thermage ประมาณ 6 เดือนถึง 1 ปี\"",
+    "replace": "\"shortAnswer\": \"Ultherapy อยู่ได้ประมาณ 6 เดือนถึงมากกว่า 1 ปี Thermage ประมาณ 6 เดือนถึง 1 ปี\""
+  },
+  {
+    "file": "th.json",
+    "find": "ผลลัพธ์ของ Ultherapy Prime จะอยู่ได้ประมาณ 1 ปี",
+    "replace": "ผลลัพธ์ของ Ultherapy Prime จะอยู่ได้ประมาณ 6 เดือนถึงมากกว่า 1 ปี"
+  },
+  {
+    "file": "ru.json",
+    "find": "\"ulthera\": \"1-2 года\"",
+    "replace": "\"ulthera\": \"от 6 месяцев до года и более\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "ru.json",
+    "find": "\"time\": \"12-24 месяца\"",
+    "replace": "\"time\": \"от 6 месяцев до года и более\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"shortAnswer\": \"Ультерапия длится около 1-2 лет, Термаж - от 6 месяцев до 1 года.\"",
+    "replace": "\"shortAnswer\": \"Ультерапия длится примерно от 6 месяцев до года и более, Термаж - от 6 месяцев до 1 года.\""
+  },
+  {
+    "file": "ru.json",
+    "find": "Результаты Ultherapy Prime сохраняются около 1 года,",
+    "replace": "Результаты Ultherapy Prime сохраняются примерно от 6 месяцев до года и более,"
+  },
+  {
+    "file": "fr.json",
+    "find": "\"ulthera\": \"1-2 Years\"",
+    "replace": "\"ulthera\": \"6 Months to Over a Year\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"ulthera\": \"1-2 years\"",
+    "replace": "\"ulthera\": \"6 months to over a year\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"time\": \"12-24 Months\"",
+    "replace": "\"time\": \"6 Months to Over a Year\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"shortAnswer\": \"Ultherapy lasts about 1-2 years, Thermage about 6 months to 1 year.\"",
+    "replace": "\"shortAnswer\": \"Ultherapy lasts about 6 months to more than a year, Thermage about 6 months to 1 year.\""
+  },
+  {
+    "file": "fr.json",
+    "find": "Ultherapy Prime results last about 1 year, while",
+    "replace": "Ultherapy Prime results last about 6 months to more than a year, while"
+  },
+  {
+    "file": "mn.json",
+    "find": "\"ulthera\": \"1-2 Years\"",
+    "replace": "\"ulthera\": \"6 Months to Over a Year\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"ulthera\": \"1-2 years\"",
+    "replace": "\"ulthera\": \"6 months to over a year\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"time\": \"12-24 Months\"",
+    "replace": "\"time\": \"6 Months to Over a Year\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"shortAnswer\": \"Ultherapy lasts about 1-2 years, Thermage about 6 months to 1 year.\"",
+    "replace": "\"shortAnswer\": \"Ultherapy lasts about 6 months to more than a year, Thermage about 6 months to 1 year.\""
+  },
+  {
+    "file": "mn.json",
+    "find": "Ultherapy Prime results last about 1 year, while",
+    "replace": "Ultherapy Prime results last about 6 months to more than a year, while"
+  },
+  {
+    "file": "ar.json",
+    "find": "\"ulthera\": \"1-2 Years\"",
+    "replace": "\"ulthera\": \"6 Months to Over a Year\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"ulthera\": \"1-2 years\"",
+    "replace": "\"ulthera\": \"6 months to over a year\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"time\": \"12-24 Months\"",
+    "replace": "\"time\": \"6 Months to Over a Year\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"shortAnswer\": \"Ultherapy lasts about 1-2 years, Thermage about 6 months to 1 year.\"",
+    "replace": "\"shortAnswer\": \"Ultherapy lasts about 6 months to more than a year, Thermage about 6 months to 1 year.\""
+  },
+  {
+    "file": "ar.json",
+    "find": "Ultherapy Prime results last about 1 year, while",
+    "replace": "Ultherapy Prime results last about 6 months to more than a year, while"
+  }
+]

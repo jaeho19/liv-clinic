@@ -10,7 +10,7 @@ keywords:
   - korea lifting treatment price
 category: comparison
 status: published
-updated: 2026-12-03
+updated: 2026-12-15
 reviewer: clinic
 treatment: /lifting
 ---
@@ -52,7 +52,7 @@ Each line below repeats what the clinic's treatment pages say the treatment is f
 ### Longer-lasting change, and volume
 
 - **APTOS** is described for people who want long-lasting lifting, a biostimulation effect, and natural-looking volume and firmness. The clinic gives a duration of up to 24 months and describes APTOS NAMICA as encapsulating 40 mg of hyaluronic acid.
-- **Ultherapy Prime** results are described as lasting 1–2 years, varying from person to person.
+- **Ultherapy Prime** results are described as lasting about 6 months to more than a year, varying from person to person.
 - Where lost volume is the main concern, the doctor may also discuss [filler](/antiaging/filler) rather than a lifting device.
 
 ### Downtime and anesthesia
@@ -70,7 +70,7 @@ Each line below repeats what the clinic's treatment pages say the treatment is f
 
 | Treatment | Results, as the site describes them | Repeat |
 |---|---|---|
-| Ultherapy Prime | Gradual improvement over 3–6 months, lasts 1–2 years | Once every 1–2 years |
+| Ultherapy Prime | Gradual improvement over 3–6 months, lasts about 6 months to more than a year | Once every 1–2 years |
 | Thermage FLX | Immediate elasticity improvement, collagen regeneration over 3–6 months | Once every 6 months to 1 year |
 | Density | Immediate lifting + collagen regeneration over 3–6 months | Every 3–6 months |
 | ONDA | Appears gradually over 4–12 weeks | Set at consultation |

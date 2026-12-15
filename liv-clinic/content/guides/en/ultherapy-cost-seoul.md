@@ -10,7 +10,7 @@ keywords:
   - ultherapy sinsa garosu-gil
 category: price
 status: published
-updated: 2026-09-06
+updated: 2026-12-15
 reviewer: clinic
 treatment: /lifting/ulthera
 ---
@@ -45,7 +45,7 @@ Two things to know about the numbers. The tilde means "from": the final price is
 - **Return visit.** Ultherapy Prime is completed in one session: same day, no revisit required. That is what makes it easy to fit into a short trip.
 - **Downtime.** You can return to daily life immediately. Mild swelling or redness is possible after the treatment; it typically settles within a few hours to 1–2 days, although this varies from person to person. Depending on the area, a temporary change in sensation can also occur.
 - **Pain.** With the topical anesthetic, most people tolerate the treatment well.
-- **When you see results.** There is an immediate effect, then gradual improvement over 3–6 months. Results last 1–2 years.
+- **When you see results.** There is an immediate effect, then gradual improvement over 3–6 months. Results last about 6 months to more than a year.
 
 ## Fitting Ultherapy into your trip (no agency needed)
 
@@ -108,7 +108,7 @@ In most cases, yes. The treatment takes 60–90 minutes, requires no hospitaliza
 
 ### When will I see results, and how long do they last?
 
-There is an immediate effect, followed by gradual improvement over 3–6 months. Results last 1–2 years.
+There is an immediate effect, followed by gradual improvement over 3–6 months. Results last about 6 months to more than a year.
 
 ### How do I know the clinic uses a genuine Ultherapy device?
 
