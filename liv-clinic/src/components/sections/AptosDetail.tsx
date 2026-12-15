@@ -7,6 +7,7 @@ import { Link } from '@/i18n/routing';
 import { useTranslations } from 'next-intl';
 import { Breadcrumb } from '@/components/ui';
 import InternationalNotice from './InternationalNotice';
+import TreatmentSummary from './TreatmentSummary';
 
 // NAMICA 일러스트 Props 타입
 interface NamicaIllustrationProps {
@@ -241,6 +242,15 @@ export default function AptosDetail() {
           </motion.div>
         </div>
       </section>
+
+      {/* 한눈에 보기 — 이 페이지가 보여 주는 값을 한 문단으로(한국어만) */}
+      <TreatmentSummary
+        name={t('lifting.aptos.name')}
+        intro={namicaSection.description}
+        facts={[
+          { label: t('lifting.aptos.detail.hero.durationLabel'), value: t('lifting.aptos.detail.hero.durationValue') },
+        ]}
+      />
 
       {/* NAMICA Technology Section */}
       <section className="py-20 md:py-28 bg-background">

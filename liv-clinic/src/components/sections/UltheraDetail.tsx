@@ -26,6 +26,7 @@ import { useLocalizedMedicalQA } from '@/hooks/useLocalizedMedicalQA';
 import InternationalNotice from './InternationalNotice';
 import TreatmentGuideLinks from './TreatmentGuideLinks';
 import TreatmentReferences from './TreatmentReferences';
+import TreatmentSummary from './TreatmentSummary';
 
 // SVG Icons
 const CheckIcon = () => (
@@ -683,6 +684,19 @@ export default function UltheraDetail() {
       </section>
 
       {/* Price Table Section */}
+      {/* 한눈에 보기 — 이 페이지가 보여 주는 값을 한 문단으로(한국어만) */}
+      <TreatmentSummary
+        name={treatment.name}
+        intro={t('lifting.ulthera.detail.about.description')}
+        facts={[
+          { label: t('lifting.ulthera.detail.treatmentInfo.labels.duration'), value: treatment.duration },
+          { label: t('lifting.ulthera.detail.treatmentInfo.labels.anesthesia'), value: treatment.anesthesia },
+          { label: t('lifting.ulthera.detail.treatmentInfo.labels.recovery'), value: treatment.recovery },
+          { label: t('lifting.ulthera.detail.treatmentInfo.labels.results'), value: treatment.results },
+        ]}
+        priceId="ulthera"
+      />
+
       <PriceTable treatmentId="ulthera" />
       <TreatmentGuideLinks treatmentId="ulthera" />
 

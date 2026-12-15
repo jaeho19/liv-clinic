@@ -10,6 +10,7 @@ import { AnimateOnScroll, Card, PriceTable, Breadcrumb } from '@/components/ui';
 import { getLocalizedTreatment, getRelatedTreatmentLabel } from '@/lib/treatmentsI18n';
 import { useLocalizedMedicalQA } from '@/hooks/useLocalizedMedicalQA';
 import InternationalNotice from './InternationalNotice';
+import TreatmentSummary from './TreatmentSummary';
 
 // TypeScript interfaces for translations
 interface BenefitItem {
@@ -1032,6 +1033,18 @@ export default function FillerDetail() {
       </section>
 
       {/* Price Table Section */}
+      {/* 한눈에 보기 — 이 페이지가 보여 주는 값을 한 문단으로(한국어만) */}
+      <TreatmentSummary
+        name={treatment.name}
+        intro={detail.hero.description}
+        facts={[
+          { label: detail.treatmentInfo.duration, value: treatmentValues.duration },
+          { label: detail.treatmentInfo.anesthesia, value: treatmentValues.anesthesia },
+          { label: detail.treatmentInfo.recovery, value: treatmentValues.recovery },
+          { label: detail.treatmentInfo.results, value: treatmentValues.results },
+        ]}
+      />
+
       <PriceTable treatmentId="filler" />
 
       {/* Benefits Section - Premium Cards */}

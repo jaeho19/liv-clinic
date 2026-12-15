@@ -13,6 +13,7 @@ import TreatmentReferences from './TreatmentReferences';
 import { TREATMENTS } from '@/lib/constants';
 import { useLocalizedMedicalQA } from '@/hooks/useLocalizedMedicalQA';
 import InternationalNotice from './InternationalNotice';
+import TreatmentSummary from './TreatmentSummary';
 
 // SVG Icons
 const CheckIcon = () => (
@@ -695,6 +696,19 @@ export default function ThermageDetail() {
       </section>
 
       {/* Price Table Section */}
+      {/* 한눈에 보기 — 이 페이지가 보여 주는 값을 한 문단으로(한국어만) */}
+      <TreatmentSummary
+        name={treatment.name}
+        intro={t('lifting.thermage.detail.about.description')}
+        facts={[
+          { label: t('lifting.thermage.detail.treatmentInfo.labels.duration'), value: treatment.duration },
+          { label: t('lifting.thermage.detail.treatmentInfo.labels.anesthesia'), value: treatment.anesthesia },
+          { label: t('lifting.thermage.detail.treatmentInfo.labels.recovery'), value: treatment.recovery },
+          { label: t('lifting.thermage.detail.treatmentInfo.labels.results'), value: treatment.results },
+        ]}
+        priceId="thermage"
+      />
+
       <PriceTable treatmentId="thermage" />
       <TreatmentGuideLinks treatmentId="thermage" />
 

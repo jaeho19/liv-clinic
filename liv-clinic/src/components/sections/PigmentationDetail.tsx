@@ -7,6 +7,7 @@ import { Link } from '@/i18n/routing';
 import { LASER_CATEGORIES } from '@/lib/constants';
 import { PriceTable, Breadcrumb } from '@/components/ui';
 import InternationalNotice from './InternationalNotice';
+import TreatmentSummary from './TreatmentSummary';
 
 // Non-text data only (color / href / id). All display copy comes from messages.
 const category = LASER_CATEGORIES[0]; // pigmentation
@@ -446,6 +447,17 @@ export default function PigmentationDetail() {
       </section>
 
       {/* Price Table Section */}
+      {/* 한눈에 보기 — 이 페이지가 보여 주는 값을 한 문단으로(한국어만) */}
+      <TreatmentSummary
+        name={t('laser.pigmentation.name')}
+        intro={detail.hero.description}
+        facts={[
+          ...Object.values(detail.equipmentCards).map((card) => ({ label: `${card.name} ${tCommon('duration')}`, value: card.duration })),
+        ]}
+        priceId="pigmentation"
+        priceRow="dualToning.single"
+      />
+
       <PriceTable treatmentId="pigmentation" />
 
       {/* 3단계 치료 시스템 */}

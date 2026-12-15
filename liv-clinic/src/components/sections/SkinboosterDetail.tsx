@@ -10,6 +10,7 @@ import { AnimateOnScroll, Card, PriceTable, Breadcrumb } from '@/components/ui';
 import { getLocalizedTreatment, getRelatedTreatmentLabel } from '@/lib/treatmentsI18n';
 import { useLocalizedMedicalQA } from '@/hooks/useLocalizedMedicalQA';
 import InternationalNotice from './InternationalNotice';
+import TreatmentSummary from './TreatmentSummary';
 
 // Premium color palette - Aqua Serenity
 const colors = {
@@ -432,6 +433,19 @@ export default function SkinboosterDetail() {
       </section>
 
       {/* Price Table Section */}
+      {/* 한눈에 보기 — 이 페이지가 보여 주는 값을 한 문단으로(한국어만) */}
+      <TreatmentSummary
+        name={treatment.name}
+        intro={detail.description}
+        facts={[
+          { label: detail.treatmentInfoLabels.duration, value: treatmentValues.duration },
+          { label: detail.treatmentInfoLabels.anesthesia, value: treatmentValues.anesthesia },
+          { label: detail.treatmentInfoLabels.recovery, value: treatmentValues.recovery },
+          { label: detail.treatmentInfoLabels.results, value: treatmentValues.results },
+        ]}
+        priceId="skinbooster"
+      />
+
       <PriceTable treatmentId="skinbooster" />
 
       {/* Benefits Section */}

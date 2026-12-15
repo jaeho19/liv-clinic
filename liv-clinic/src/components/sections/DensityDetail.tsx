@@ -9,6 +9,7 @@ import { TREATMENTS } from '@/lib/constants';
 import { getLocalizedTreatment, getRelatedTreatmentLabel } from '@/lib/treatmentsI18n';
 import { useLocalizedMedicalQA } from '@/hooks/useLocalizedMedicalQA';
 import InternationalNotice from './InternationalNotice';
+import TreatmentSummary from './TreatmentSummary';
 
 // TypeScript interfaces for translated data
 interface TimelineItem {
@@ -619,6 +620,19 @@ export default function DensityDetail() {
       </section>
 
       {/* Price Table Section */}
+      {/* 한눈에 보기 — 이 페이지가 보여 주는 값을 한 문단으로(한국어만) */}
+      <TreatmentSummary
+        name={treatment.name}
+        intro={t('lifting.density.detail.about.description')}
+        facts={[
+          { label: t('lifting.density.detail.treatmentInfo.labels.duration'), value: treatment.duration },
+          { label: t('lifting.density.detail.treatmentInfo.labels.anesthesia'), value: treatment.anesthesia },
+          { label: t('lifting.density.detail.treatmentInfo.labels.recovery'), value: treatment.recovery },
+          { label: t('lifting.density.detail.treatmentInfo.labels.results'), value: treatment.results },
+        ]}
+        priceId="density"
+      />
+
       <PriceTable treatmentId="density" />
 
       {/* About Section */}

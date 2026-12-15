@@ -7,6 +7,7 @@ import { AnimateOnScroll, PriceTable, Breadcrumb } from '@/components/ui';
 import { Link } from '@/i18n/routing';
 import { LASER_EQUIPMENT } from '@/lib/constants';
 import InternationalNotice from './InternationalNotice';
+import TreatmentSummary from './TreatmentSummary';
 
 // TypeScript interfaces for translations
 interface SkinConcern {
@@ -590,6 +591,17 @@ export default function SkinToneDetail() {
       </section>
 
       {/* Price Table Section */}
+      {/* 한눈에 보기 — 이 페이지가 보여 주는 값을 한 문단으로(한국어만) */}
+      <TreatmentSummary
+        name={t('laser.skintone.name')}
+        intro={[detail.hero.description, detail.toningSection.description1]}
+        facts={[
+          { label: `${detail.equipmentSection.toning.name} ${detail.equipmentSection.labels.wavelength}`, value: detail.equipmentSection.toning.wavelength },
+          { label: `${detail.equipmentSection.ulblanc.name} ${detail.equipmentSection.labels.feature}`, value: detail.equipmentSection.ulblanc.feature },
+        ]}
+        priceId="skintone"
+      />
+
       <PriceTable treatmentId="skintone" />
 
       {/* 피부톤 고민 해결 섹션 */}

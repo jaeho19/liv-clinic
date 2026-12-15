@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import InternationalNotice from '@/components/sections/InternationalNotice';
+import TreatmentSummary from '@/components/sections/TreatmentSummary';
 
 // Premium color palette - Soft Pink/Lavender
 const colors = {
@@ -284,6 +285,18 @@ export default function SkincarePage() {
           </div>
         </div>
       </section>
+
+      {/* 한눈에 보기 — 이 페이지가 보여 주는 값을 한 문단으로(한국어만) */}
+      <TreatmentSummary
+        name={detail.name}
+        intro={detail.description}
+        facts={[
+          { label: detail.treatmentInfo.labels.duration, value: detail.treatmentValues.duration },
+          { label: detail.treatmentInfo.labels.anesthesia, value: detail.treatmentValues.anesthesia },
+          { label: detail.treatmentInfo.labels.recovery, value: detail.treatmentValues.recovery },
+          { label: detail.treatmentInfo.labels.results, value: detail.treatmentValues.results },
+        ]}
+      />
 
       {/* Programs Section */}
       <section className="py-32 bg-white">

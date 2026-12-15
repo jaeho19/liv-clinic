@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { AnimateOnScroll, PriceTable, Breadcrumb } from '@/components/ui';
 import { Link } from '@/i18n/routing';
 import InternationalNotice from './InternationalNotice';
+import TreatmentSummary from './TreatmentSummary';
 
 // TypeScript interfaces for translations
 interface BodyAreaItem {
@@ -485,6 +486,17 @@ export default function HairRemovalDetail() {
       </section>
 
       {/* Price Table Section */}
+      {/* 한눈에 보기 — 이 페이지가 보여 주는 값을 한 문단으로(한국어만) */}
+      <TreatmentSummary
+        name={t('laser.hairRemoval.name')}
+        intro={[detail.hero.description, detail.claritySection.description1]}
+        facts={[
+          { label: detail.claritySection.specs.wavelength, value: detail.claritySection.specs.wavelengthValue },
+          { label: detail.claritySection.specs.cooling, value: detail.claritySection.specs.coolingValue },
+        ]}
+        priceId="hairRemoval"
+      />
+
       <PriceTable treatmentId="hairRemoval" />
 
       {/* Clarity II 소개 섹션 */}

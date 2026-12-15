@@ -12,6 +12,7 @@ import TreatmentReferences from './TreatmentReferences';
 import { getLocalizedTreatment, getRelatedTreatmentLabel } from '@/lib/treatmentsI18n';
 import { useLocalizedMedicalQA } from '@/hooks/useLocalizedMedicalQA';
 import InternationalNotice from './InternationalNotice';
+import TreatmentSummary from './TreatmentSummary';
 
 // SVG 일러스트레이션에서 사용할 타입
 interface SkinLayersLabels {
@@ -835,6 +836,19 @@ export default function ThreadDetail() {
       </section>
 
       {/* Price Table Section */}
+      {/* 한눈에 보기 — 이 페이지가 보여 주는 값을 한 문단으로(한국어만) */}
+      <TreatmentSummary
+        name={treatment.name}
+        intro={treatment.description}
+        facts={[
+          { label: t('lifting.thread.detail.treatmentInfo.labels.duration'), value: treatment.duration },
+          { label: t('lifting.thread.detail.treatmentInfo.labels.anesthesia'), value: treatment.anesthesia },
+          { label: t('lifting.thread.detail.treatmentInfo.labels.recovery'), value: treatment.recovery },
+          { label: t('lifting.thread.detail.treatmentInfo.labels.results'), value: treatment.results },
+        ]}
+        priceId="thread"
+      />
+
       <PriceTable treatmentId="thread" />
       <TreatmentGuideLinks treatmentId="thread" />
 

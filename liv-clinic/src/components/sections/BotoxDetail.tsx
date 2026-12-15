@@ -10,6 +10,7 @@ import { AnimateOnScroll, Card, PriceTable, Breadcrumb } from '@/components/ui';
 import { getLocalizedTreatment, getRelatedTreatmentLabel } from '@/lib/treatmentsI18n';
 import { useLocalizedMedicalQA } from '@/hooks/useLocalizedMedicalQA';
 import InternationalNotice from './InternationalNotice';
+import TreatmentSummary from './TreatmentSummary';
 
 // Premium color palette - Rose Gold theme
 const colors = {
@@ -907,6 +908,19 @@ export default function BotoxDetail() {
       </section>
 
       {/* Price Table Section */}
+      {/* 한눈에 보기 — 이 페이지가 보여 주는 값을 한 문단으로(한국어만) */}
+      <TreatmentSummary
+        name={treatment.name}
+        intro={detail.hero.description}
+        facts={[
+          { label: treatmentInfoLabels.duration, value: treatmentValues.duration },
+          { label: treatmentInfoLabels.anesthesia, value: treatmentValues.anesthesia },
+          { label: treatmentInfoLabels.recovery, value: treatmentValues.recovery },
+          { label: treatmentInfoLabels.results, value: treatmentValues.results },
+        ]}
+        priceId="botox"
+      />
+
       <PriceTable treatmentId="botox" />
 
       {/* Benefits - Premium Card Grid */}

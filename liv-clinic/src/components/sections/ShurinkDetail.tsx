@@ -10,6 +10,7 @@ import { TREATMENTS } from '@/lib/constants';
 import { getLocalizedTreatment, getRelatedTreatmentLabel } from '@/lib/treatmentsI18n';
 import { useLocalizedMedicalQA } from '@/hooks/useLocalizedMedicalQA';
 import InternationalNotice from './InternationalNotice';
+import TreatmentSummary from './TreatmentSummary';
 
 // 슈링크 HIFU 에너지 전달 일러스트
 const HIFURapidFireIllustration = () => {
@@ -647,6 +648,19 @@ export default function ShurinkDetail() {
       </section>
 
       {/* Price Table Section */}
+      {/* 한눈에 보기 — 이 페이지가 보여 주는 값을 한 문단으로(한국어만) */}
+      <TreatmentSummary
+        name={treatment.name}
+        intro={t('lifting.shurink.detail.about.description')}
+        facts={[
+          { label: t('lifting.shurink.detail.treatmentInfo.labels.duration'), value: treatment.duration },
+          { label: t('lifting.shurink.detail.treatmentInfo.labels.anesthesia'), value: treatment.anesthesia },
+          { label: t('lifting.shurink.detail.treatmentInfo.labels.recovery'), value: treatment.recovery },
+          { label: t('lifting.shurink.detail.treatmentInfo.labels.results'), value: treatment.results },
+        ]}
+        priceId="shurink"
+      />
+
       <PriceTable treatmentId="shurink" />
 
       {/* About Section - 슈링크란? (써마지/덴서티와 동일한 구조) */}

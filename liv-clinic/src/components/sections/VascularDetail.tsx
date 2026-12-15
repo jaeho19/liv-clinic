@@ -7,6 +7,7 @@ import { Link } from '@/i18n/routing';
 import { LASER_CATEGORIES } from '@/lib/constants';
 import { PriceTable, Breadcrumb } from '@/components/ui';
 import InternationalNotice from './InternationalNotice';
+import TreatmentSummary from './TreatmentSummary';
 
 // Get category info (static data that doesn't need translation)
 const categoryStatic = LASER_CATEGORIES[1]; // vascular
@@ -333,6 +334,18 @@ export default function VascularDetail() {
       </section>
 
       {/* Price Table Section */}
+      {/* 한눈에 보기 — 이 페이지가 보여 주는 값을 한 문단으로(한국어만) */}
+      <TreatmentSummary
+        name={t('laser.vascular.name')}
+        intro={detail.hero.description}
+        facts={[
+          { label: t('common.duration'), value: detail.clarity.duration },
+          { label: t('common.anesthesia'), value: detail.clarity.anesthesia },
+          { label: t('common.downtime'), value: detail.clarity.recovery },
+        ]}
+        priceId="vascular"
+      />
+
       <PriceTable treatmentId="vascular" />
 
       {/* 홍조 유형별 치료 */}
