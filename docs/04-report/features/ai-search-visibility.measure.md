@@ -158,6 +158,18 @@ ChatGPT.
 - ChatGPT·제미나이 회차별 답 정리: `output/ai-search-plan-2026-12/baseline-2026-12-15/`(`chatgpt-r1~r3.txt`, `gemini-r1~r3.txt`). git에는 넣지 않는다.
 - 구글 AI 모드는 화면에서 읽은 값을 이 문서에 바로 옮겼다. 답 전문은 저장하지 않았다.
 
+## 배포 기록 — 2026-12-15
+
+| 무엇 | 결과 |
+|---|---|
+| Part A 운영 배포 | master `f94bb91`, 15:17(한국 시간) 게시, 배포 89초 |
+| 통과 조건(운영) | 82/82 — 배포 전 17/82 |
+| 053 운영 DB 적용 | 15:15쯤 적용. 표 `ai_bot_hits`(RLS 켬, 정책 없음)와 함수 `log_ai_bot_hit` |
+| IndexNow | 사이트맵 654개 주소 제출, HTTP 200 접수 |
+| 네이버 서치어드바이저 「웹 페이지 수집 요청」 | 10건 접수(15:19~15:20): `/ko`, `/ko/about/facts`, `/ko/pricing`, `/ko/guides`, 칼럼 6편 |
+| 구글 서치 콘솔 | `/ko/about/facts` 색인 생성 요청 접수(요청 전 상태: Google에 알려지지 않은 URL) |
+| AI·검색 로봇 방문 기록(M7) | 배포 뒤 몇 분 만에 Bingbot 76회(74개 경로), Amazonbot 2, Googlebot 1(`/ko/about/facts`), meta-externalagent 1 |
+
 ## 다음 측정
 
 2027-01-12, 2027-03-09. 같은 질문, 같은 방법으로 세 번씩 묻고 이 아래에 「측정 2」「측정 3」으로 덧붙인다.
