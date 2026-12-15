@@ -1,6 +1,6 @@
 # 가이드 근거 시트 (자동 생성 — 수정하지 말고 `npx tsx scripts/dump-guide-facts.mjs`로 재생성)
 
-생성: 2026-12-03. 출처는 각 표의 머리말에 있다. **여기에 없는 가격·시간·자격·비행 시점은 가이드에 쓰지 않는다.**
+생성: 2026-12-15. 출처는 각 표의 머리말에 있다. **여기에 없는 가격·시간·자격·비행 시점은 가이드에 쓰지 않는다.**
 
 ## 1. 병원 기본 정보 (src/lib/constants.ts SITE_INFO·BUSINESS_HOURS)
 
@@ -66,8 +66,6 @@
 | shurink | shurinkLaser (V-line / Cheeks / Forehead / Double Chin / Neck Wrinkles / Under Eye) | shot300 | 300 shots | 200,000 | starting |
 | shurink | shurinkLaser (V-line / Cheeks / Forehead / Double Chin / Neck Wrinkles / Under Eye) | shot600 | 600 shots | 300,000 | starting |
 | shurink | shurinkLaser (V-line / Cheeks / Forehead / Double Chin / Neck Wrinkles / Under Eye) | shot900 | 900 shots | 400,000 | starting |
-| shurink | ultheraLaser (V-line / Cheeks / Double Chin / Neck Wrinkles) | shot300 | 300 shots | 1,200,000 | starting |
-| shurink | ultheraLaser (V-line / Cheeks / Double Chin / Neck Wrinkles) | shot600 | 600 shots | 2,200,000 | starting |
 | density | hiTip | shot300 | 300 shots | 890,000 | starting |
 | density | hiTip | shot600 | 600 shots | 1,500,000 | starting |
 | density | alphaTip | shot300 | 300 shots | 990,000 | starting |
@@ -118,11 +116,11 @@
 
 | locale | name | duration | anesthesia | recovery | results |
 | --- | --- | --- | --- | --- | --- |
-| ko | 울쎄라피 프라임 | 60-90분 | 마취 크림 (30분) | 즉시 일상 복귀 가능 | 3-6개월에 걸쳐 점진적 개선, 1-2년 유지 |
-| en | Ultherapy Prime | 60-90 minutes | Topical anesthetic cream (30 min) | Immediate return to daily life | Gradual improvement over 3-6 months, lasts 1-2 years |
-| ja | ウルセラ | 60-90分 | 麻酔クリーム（30分） | すぐに日常復帰可能 | 3-6ヶ月かけて徐々に改善、1-2年持続 |
-| zh | 超声刀 | 60-90分钟 | 麻醉霜（30分钟） | 即刻可恢复日常生活 | 3-6个月逐渐改善，持续1-2年 |
-| zh-TW | 音波拉提 | 60-90分鐘 | 麻醉藥膏（30分鐘） | 可立即恢復日常生活 | 3-6個月逐漸改善，維持1-2年 |
+| ko | 울쎄라피 프라임 | 60-90분 | 마취 크림 (30분) | 즉시 일상 복귀 가능 | 3-6개월에 걸쳐 점진적 개선, 약 6개월에서 1년 이상 유지 |
+| en | Ultherapy Prime | 60-90 minutes | Topical anesthetic cream (30 min) | Immediate return to daily life | Gradual improvement over 3-6 months, lasts about 6 months to more than a year |
+| ja | ウルセラ | 60-90分 | 麻酔クリーム（30分） | すぐに日常復帰可能 | 3-6ヶ月かけて徐々に改善、約6ヶ月〜1年以上持続 |
+| zh | 超声刀 | 60-90分钟 | 麻醉霜（30分钟） | 即刻可恢复日常生活 | 3-6个月逐渐改善，持续约6个月至1年以上 |
+| zh-TW | 音波拉提 | 60-90分鐘 | 麻醉藥膏（30分鐘） | 可立即恢復日常生活 | 3-6個月逐漸改善，維持約6個月至1年以上 |
 
 - 대상 부위(ko): 이마, 눈가, 볼, 턱선, 목
 - 적합(ko idealFor): 비수술로 리프팅을 원하는 분 / 처진 피부, 탄력 저하가 고민인 분 / 자연스러운 변화를 원하는 분 / 다운타임 없이 시술받고 싶은 분
@@ -666,7 +664,7 @@
 - picoVsNano.comparison.many: Many
 - picoVsNano.comparison.few: Few
 - equipment.title: Recommended Pigmentation Treatment Devices
-- equipment.subtitle: Optimal pigmentation treatment with 4 premium lasers at LIV Clinic
+- equipment.subtitle: Optimal pigmentation treatment with 4 premium lasers at LIV Plastic Surgery
 - equipment.featured: FEATURED
 - protocol.title: Treatment Protocol by Severity
 - protocol.mild.level: Mild
@@ -1583,7 +1581,7 @@
 
 ## 5. 외국인 안내 페이지 사실 (international 네임스페이스, en 기준; 다른 언어는 같은 키)
 
-- hero.subtitle: LIV Clinic is a non-surgical anti-aging clinic in Gangnam, Seoul, one minute from Sinsa Station, next to Garosu-gil. Consultations are available in English, Japanese, and Chinese, with free interpretation arranged on request.
+- hero.subtitle: LIV Plastic Surgery is a non-surgical anti-aging clinic in Gangnam, Seoul, one minute from Sinsa Station, next to Garosu-gil. Consultations are available in English, Japanese, and Chinese, with free interpretation arranged on request.
 - why.items: Board-certified plastic surgeon — Every treatment is planned and performed under a board-certified plastic surgeon with SCI-indexed research publications. / Official Ultherapy Prime & Thermage FLX partner — LIV is an officially certified provider using genuine Ultherapy Prime and Thermage FLX systems with authentic cartridges. / Same price as Korean patients — International patients pay from the same price list as local patients. There is no foreigner surcharge. / Focused on non-surgical anti-aging — Lifting, skin tightening, botox, filler, and skin boosters — treatments designed for natural, refreshed results without surgery.
 - communication.desc: Consultations are available in English, Japanese, and Chinese. If you prefer, we arrange interpretation free of charge so nothing is lost in translation.
 - channels: English: WhatsApp · Live chat on this site / 日本語: LINE · Live chat / 中文: WeChat 微信 · Online chat
@@ -1621,11 +1619,11 @@
   - (zh) Q 提升治疗多久做一次？ → 超声刀建议1-2年做一次，热玛吉建议6个月-1年做一次。Shurink等维护性治疗可以每3-6个月进行一次。根据您的皮肤状况和期望效果，治疗周期可能会有所不同，建议通过咨询确定准确的周期。
   - (zh-TW) Q 拉提治療多久做一次？ → 音波拉提建議1-2年做一次，鳳凰電波建議6個月-1年做一次。Shurink等維護性治療可以每3-6個月進行一次。根據您的皮膚狀況和期望效果，治療週期可能會有所不同，建議通過諮詢確定準確的週期。
 
-- **lifting-duration** (ko) Q 리프팅 효과는 얼마나 지속되나요? → 울쎄라피 프라임의 효과는 약 1년, 써마지는 6개월-1년 정도 지속됩니다. 다만 효과 지속 기간은 개인의 피부 상태, 나이, 생활 습관에 따라 달라질 수 있습니다. 정기적인 유지 관리 시술을 받으시면 효과를 더 오래 유지할 수 있습니다.
-  - (en) Q How long do lifting results last? → Ultherapy Prime results last about 1 year, while Thermage lasts 6 months to 1 year. However, the duration may vary depending on individual skin condition, age, and lifestyle. Regular maintenance treatments can help extend the results.
-  - (ja) Q リフティング効果はどのくらい持続しますか？ → ウルセラの効果は約1年、サーマジは6ヶ月-1年程度持続します。ただし、効果の持続期間は個人の肌状態、年齢、生活習慣によって異なる場合があります。定期的なメンテナンス施術を受けると、効果をより長く維持できます。
-  - (zh) Q 提升效果能维持多久？ → 超声刀的效果约持续1年，热玛吉约6个月-1年。但效果持续时间可能因个人皮肤状况、年龄和生活习惯而异。定期进行维护治疗可以延长效果持续时间。
-  - (zh-TW) Q 拉提效果能維持多久？ → 音波拉提的效果約持續1年，鳳凰電波約6個月-1年。但效果持續時間可能因個人皮膚狀況、年齡和生活習慣而異。定期進行維護治療可以延長效果持續時間。
+- **lifting-duration** (ko) Q 리프팅 효과는 얼마나 지속되나요? → 울쎄라피 프라임의 효과는 약 6개월에서 1년 이상, 써마지는 6개월-1년 정도 지속됩니다. 다만 효과 지속 기간은 개인의 피부 상태, 나이, 생활 습관에 따라 달라질 수 있습니다. 정기적인 유지 관리 시술을 받으시면 효과를 더 오래 유지할 수 있습니다.
+  - (en) Q How long do lifting results last? → Ultherapy Prime results last about 6 months to more than a year, while Thermage lasts 6 months to 1 year. However, the duration may vary depending on individual skin condition, age, and lifestyle. Regular maintenance treatments can help extend the results.
+  - (ja) Q リフティング効果はどのくらい持続しますか？ → ウルセラの効果は約6ヶ月〜1年以上、サーマジは6ヶ月-1年程度持続します。ただし、効果の持続期間は個人の肌状態、年齢、生活習慣によって異なる場合があります。定期的なメンテナンス施術を受けると、効果をより長く維持できます。
+  - (zh) Q 提升效果能维持多久？ → 超声刀的效果约持续6个月至1年以上，热玛吉约6个月-1年。但效果持续时间可能因个人皮肤状况、年龄和生活习惯而异。定期进行维护治疗可以延长效果持续时间。
+  - (zh-TW) Q 拉提效果能維持多久？ → 音波拉提的效果約持續6個月至1年以上，鳳凰電波約6個月-1年。但效果持續時間可能因個人皮膚狀況、年齡和生活習慣而異。定期進行維護治療可以延長效果持續時間。
 
 - **botox-natural** (ko) Q 보톡스 맞으면 표정이 부자연스러워지나요? → 적정 용량을 정확한 위치에 주입하면 자연스러운 표정을 유지하면서 주름만 개선됩니다. 부자연스러운 표정은 주로 과용량 사용이나 잘못된 주입 위치로 인해 발생합니다. 리브성형외과에서는 숙련된 전문의가 개인의 근육 특성에 맞춰 적정량을 시술하므로 자연스러운 결과를 기대하실 수 있습니다.
   - (en) Q Will Botox make my facial expressions look unnatural? → When the proper amount is injected at the correct locations, natural expressions are maintained while only improving wrinkles. Unnatural expressions typically occur from overdosing or incorrect injection sites. At LIV Plastic Surgery, our experienced specialists inject appropriate amounts tailored to each individual's muscle characteristics, so you can expect natural results.

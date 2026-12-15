@@ -74,14 +74,8 @@ export const PRICING: Record<string, TreatmentPricing> = {
           { rowKey: 'shot900', price: '400,000', suffix: 'starting' },
         ],
       },
-      {
-        groupKey: 'ultheraLaser',
-        subKey: 'ultheraAreas',
-        rows: [
-          { rowKey: 'shot300', price: '1,200,000', suffix: 'starting' },
-          { rowKey: 'shot600', price: '2,200,000', suffix: 'starting' },
-        ],
-      },
+      // '울쎄라 레이저' 300·600샷 줄은 2026-12-15 뺐다 — 울쎄라 가격은 울쎄라 페이지 표 한 곳에만 둔다
+      // (수가표에는 300샷 줄이 없고 600샷은 금액이 달랐다).
     ],
   },
 

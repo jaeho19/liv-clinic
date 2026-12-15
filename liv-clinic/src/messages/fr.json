@@ -1576,7 +1576,7 @@
             "cards": {
               "specialist": {
                 "title": "Traitement par spécialiste",
-                "desc": "Des dermatologues et chirurgiens plasticiens réalisent eux-mêmes la consultation et le traitement."
+                "desc": "Une chirurgienne plasticienne réalise elle-même la consultation et le traitement."
               },
               "custom": {
                 "title": "Planification zone par zone",
@@ -1627,7 +1627,7 @@
             "description": "Grâce à une consultation personnalisée en tête-à-tête avec notre équipe médicale,<br />identifiez les zones à traiter et le nombre de séances qui vous conviennent.",
             "bookConsultation": "Réserver une consultation gratuite",
             "businessHours": "Lun-Ven 10:00-19:00",
-            "location": "3 min à pied de la sortie 4 de la station Sinsa"
+            "location": "1 min à pied de la sortie 4 de la station Sinsa"
           },
           "related": {
             "sectionLabel": "Traitements associés",
@@ -1879,7 +1879,7 @@
               },
               "specialist": {
                 "title": "Traitement par spécialiste",
-                "desc": "Des dermatologues/chirurgiens plasticiens certifiés réalisent directement les consultations et traitements. Notre vaste expérience garantit des résultats optimaux."
+                "desc": "Une chirurgienne plasticienne certifiée réalise directement les consultations et traitements. Notre vaste expérience garantit des résultats optimaux."
               }
             }
           },
@@ -1912,7 +1912,7 @@
             "description": "Grâce à une consultation personnalisée en tête-à-tête avec notre équipe médicale,<br />établissez le plan de traitement optimal pour vous.",
             "bookConsultation": "Réserver une consultation gratuite",
             "businessHours": "Lun-Ven 10:00-19:00",
-            "location": "3 min à pied de la sortie 4 de la station Sinsa"
+            "location": "1 min à pied de la sortie 4 de la station Sinsa"
           },
           "related": {
             "sectionLabel": "Traitements associés",
@@ -5136,7 +5136,7 @@
           "duration": "45-60 min",
           "anesthesia": "Crème anesthésiante",
           "recovery": "Aucun",
-          "results": "1-2 ans",
+          "results": "6 mois - 1 an",
           "price": "Premium"
         },
         "onda": {
@@ -5168,7 +5168,7 @@
           "duration": "30-60 min",
           "anesthesia": "Crème anesthésiante / Anesthésie locale",
           "recovery": "3-7 jours",
-          "results": "1-2 ans",
+          "results": "6-12 mois",
           "price": "Modéré"
         }
       },

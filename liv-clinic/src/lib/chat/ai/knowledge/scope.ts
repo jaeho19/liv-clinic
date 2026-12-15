@@ -10,12 +10,9 @@
 export const STAFF_ONLY_KEYS: ReadonlySet<string> = new Set([
   // 울쎄라피 프라임 하안면(300~400샷) 117만 원부터 — 첫방문 체험가 표에는 300샷 정가가 147만 원이다
   'ulthera.name.lowerFace',
-  // 슈링크 페이지 가격표 안의 '울쎄라 레이저' 300·600샷 — 울쎄라피 프라임 표와 금액이 다르다
-  'shurink.ultheraLaser.shot300',
-  'shurink.ultheraLaser.shot600',
   // 압토스 NAMICA 300만 원부터 — 10월 포스터에는 정가 350만 원 → 300만 원
   'thread.name.aptosNamica',
-  // 표기가 '사넬주사'다(샤넬주사인지 확인 필요)
+  // 표기를 수가표대로 '샤넬주사'로 고쳤다(2026-12-15). AI가 금액을 말해도 되는지는 원장님 엑셀 기준 그대로 둔다
   'filler.chanelInjection.volume3cc',
   // 힐로웨이브 2cc 50만 원부터 — 소개 페이지에는 53만 9천 원
   'skinbooster.hilowave.volume2cc',

@@ -1576,7 +1576,7 @@
             "cards": {
               "specialist": {
                 "title": "専門医直接施術",
-                "desc": "皮膚科・形成外科専門医が相談から施術まで直接行います。"
+                "desc": "形成外科専門医が相談から施術まで直接行います。"
               },
               "custom": {
                 "title": "部位別カスタム設計",
@@ -1627,7 +1627,7 @@
             "description": "専門医療陣との1:1カスタム相談を通じて<br />自分に合った施術部位と回数を確認してみてください。",
             "bookConsultation": "無料相談予約",
             "businessHours": "平日10:00-19:00",
-            "location": "新沙駅4番出口徒歩3分"
+            "location": "新沙駅4番出口徒歩1分"
           },
           "related": {
             "sectionLabel": "Related Treatments",
@@ -1879,7 +1879,7 @@
               },
               "specialist": {
                 "title": "専門医直接施術",
-                "desc": "皮膚科/形成外科専門医が直接相談から施術まで進行します。豊富な経験で最適な結果を導き出します。"
+                "desc": "形成外科専門医が直接相談から施術まで進行します。豊富な経験で最適な結果を導き出します。"
               }
             }
           },
@@ -1912,7 +1912,7 @@
             "description": "専門医療陣との1:1カスタム相談を通じて<br />自分に合った最適な施術計画を樹立してみてください。",
             "bookConsultation": "無料相談予約",
             "businessHours": "平日10:00-19:00",
-            "location": "新沙駅4番出口徒歩3分"
+            "location": "新沙駅4番出口徒歩1分"
           },
           "related": {
             "sectionLabel": "Related Treatments",
@@ -5137,7 +5137,7 @@
           "duration": "45-60分",
           "anesthesia": "麻酔クリーム",
           "recovery": "なし",
-          "results": "1-2年",
+          "results": "6ヶ月-1年",
           "price": "プレミアム"
         },
         "onda": {
@@ -5169,7 +5169,7 @@
           "duration": "30-60分",
           "anesthesia": "麻酔クリーム / 局所麻酔",
           "recovery": "3-7日",
-          "results": "1-2年",
+          "results": "6-12ヶ月",
           "price": "中間"
         }
       },

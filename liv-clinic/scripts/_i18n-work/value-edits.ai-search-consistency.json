@@ -1,0 +1,91 @@
+{
+  "ko": {
+    "liftingPage.compare.data.thermage.results": "6개월-1년",
+    "liftingPage.compare.data.thread.results": "6-12개월",
+    "treatments.lifting.onda.detail.cta.location": "신사역 4번 출구 도보 1분",
+    "treatments.lifting.density.detail.cta.location": "신사역 4번 출구 도보 1분",
+    "treatments.lifting.onda.detail.livDifference.cards.specialist.desc": "성형외과 전문의가 상담부터 시술까지 직접 진행합니다.",
+    "treatments.lifting.density.detail.livDifference.cards.specialist.desc": "성형외과 전문의가 직접 상담부터 시술까지 진행합니다. 풍부한 경험으로 최적의 결과를 도출합니다.",
+    "pricing.labels.filler.chanelInjection": "샤넬주사"
+  },
+  "en": {
+    "liftingPage.compare.data.thermage.results": "6 months - 1 year",
+    "liftingPage.compare.data.thread.results": "6-12 months",
+    "treatments.lifting.onda.detail.cta.location": "1 min walk from Sinsa Station Exit 4",
+    "treatments.lifting.density.detail.cta.location": "1 min walk from Sinsa Station Exit 4",
+    "treatments.lifting.onda.detail.livDifference.cards.specialist.desc": "A board-certified plastic surgeon handles everything from consultation to treatment.",
+    "treatments.lifting.density.detail.livDifference.cards.specialist.desc": "A board-certified plastic surgeon directly performs consultations and treatments. Our extensive experience ensures optimal results."
+  },
+  "ja": {
+    "liftingPage.compare.data.thermage.results": "6ヶ月-1年",
+    "liftingPage.compare.data.thread.results": "6-12ヶ月",
+    "treatments.lifting.onda.detail.cta.location": "新沙駅4番出口徒歩1分",
+    "treatments.lifting.density.detail.cta.location": "新沙駅4番出口徒歩1分",
+    "treatments.lifting.onda.detail.livDifference.cards.specialist.desc": "形成外科専門医が相談から施術まで直接行います。",
+    "treatments.lifting.density.detail.livDifference.cards.specialist.desc": "形成外科専門医が直接相談から施術まで進行します。豊富な経験で最適な結果を導き出します。"
+  },
+  "zh": {
+    "liftingPage.compare.data.thermage.results": "6个月-1年",
+    "liftingPage.compare.data.thread.results": "6-12个月",
+    "treatments.lifting.onda.detail.cta.location": "新沙站4号出口步行1分钟",
+    "treatments.lifting.density.detail.cta.location": "新沙站4号出口步行1分钟",
+    "treatments.lifting.onda.detail.livDifference.cards.specialist.desc": "整形外科专家从咨询到治疗全程亲自进行。",
+    "treatments.lifting.density.detail.livDifference.cards.specialist.desc": "整形外科专家从咨询到治疗全程亲自进行。丰富经验确保最佳效果。"
+  },
+  "zh-TW": {
+    "liftingPage.compare.data.thermage.results": "6個月-1年",
+    "liftingPage.compare.data.thread.results": "6-12個月",
+    "treatments.lifting.onda.detail.cta.location": "新沙站4號出口步行1分鐘",
+    "treatments.lifting.density.detail.cta.location": "新沙站4號出口步行1分鐘",
+    "treatments.lifting.onda.detail.livDifference.cards.specialist.desc": "整形外科專家從諮詢到治療全程親自進行。",
+    "treatments.lifting.density.detail.livDifference.cards.specialist.desc": "整形外科專家從諮詢到治療全程親自進行。豐富經驗確保最佳效果。"
+  },
+  "vi": {
+    "liftingPage.compare.data.thermage.results": "6 tháng - 1 năm",
+    "liftingPage.compare.data.thread.results": "6-12 tháng",
+    "treatments.lifting.onda.detail.cta.location": "1 phút đi bộ từ Ga Sinsa Lối ra 4",
+    "treatments.lifting.density.detail.cta.location": "1 phút đi bộ từ Ga Sinsa Lối ra 4",
+    "treatments.lifting.onda.detail.livDifference.cards.specialist.desc": "Bác sĩ phẫu thuật thẩm mỹ trực tiếp thực hiện từ tư vấn đến điều trị.",
+    "treatments.lifting.density.detail.livDifference.cards.specialist.desc": "Bác sĩ phẫu thuật thẩm mỹ được hội đồng chứng nhận trực tiếp thực hiện tư vấn và điều trị. Kinh nghiệm sâu rộng của chúng tôi đảm bảo kết quả tối ưu."
+  },
+  "th": {
+    "liftingPage.compare.data.thermage.results": "6 เดือน - 1 ปี",
+    "liftingPage.compare.data.thread.results": "6-12 เดือน",
+    "treatments.lifting.onda.detail.cta.location": "เดิน 1 นาทีจากสถานีชินซา ทางออก 4",
+    "treatments.lifting.density.detail.cta.location": "เดิน 1 นาทีจากสถานีชินซา ทางออก 4",
+    "treatments.lifting.onda.detail.livDifference.cards.specialist.desc": "ศัลยแพทย์ตกแต่งดูแลตั้งแต่การให้คำปรึกษาจนถึงการรักษาด้วยตนเอง",
+    "treatments.lifting.density.detail.livDifference.cards.specialist.desc": "ศัลยแพทย์ตกแต่งที่ผ่านการรับรองจากคณะกรรมการจะให้คำปรึกษาและการรักษาโดยตรง ประสบการณ์ที่กว้างขวางของเราช่วยให้มั่นใจได้ถึงผลลัพธ์ที่ดีที่สุด"
+  },
+  "ru": {
+    "liftingPage.compare.data.thermage.results": "6 месяцев - 1 год",
+    "liftingPage.compare.data.thread.results": "6-12 месяцев",
+    "treatments.lifting.onda.detail.cta.location": "1 минута ходьбы от станции Синса, выход 4.",
+    "treatments.lifting.density.detail.cta.location": "1 минута ходьбы от станции Синса, выход 4.",
+    "treatments.lifting.onda.detail.livDifference.cards.specialist.desc": "Пластический хирург лично проводит и консультацию, и процедуру.",
+    "treatments.lifting.density.detail.livDifference.cards.specialist.desc": "Сертифицированный пластический хирург непосредственно проводит консультации и процедуры. Наш богатый опыт гарантирует оптимальные результаты."
+  },
+  "fr": {
+    "liftingPage.compare.data.thermage.results": "6 mois - 1 an",
+    "liftingPage.compare.data.thread.results": "6-12 mois",
+    "treatments.lifting.onda.detail.cta.location": "1 min à pied de la sortie 4 de la station Sinsa",
+    "treatments.lifting.density.detail.cta.location": "1 min à pied de la sortie 4 de la station Sinsa",
+    "treatments.lifting.onda.detail.livDifference.cards.specialist.desc": "Une chirurgienne plasticienne réalise elle-même la consultation et le traitement.",
+    "treatments.lifting.density.detail.livDifference.cards.specialist.desc": "Une chirurgienne plasticienne certifiée réalise directement les consultations et traitements. Notre vaste expérience garantit des résultats optimaux."
+  },
+  "mn": {
+    "liftingPage.compare.data.thermage.results": "6 сар - 1 жил",
+    "liftingPage.compare.data.thread.results": "6-12 сар",
+    "treatments.lifting.onda.detail.cta.location": "Шинса метроны 4-р гарцнаас 1 минутын алхаа",
+    "treatments.lifting.density.detail.cta.location": "Шинса метроны 4-р гарцнаас 1 минутын алхаа",
+    "treatments.lifting.onda.detail.livDifference.cards.specialist.desc": "Гоо заслын мэс засалч зөвлөгөөнөөс эмчилгээ хүртэл өөрөө хийнэ.",
+    "treatments.lifting.density.detail.livDifference.cards.specialist.desc": "Гэрчилгээт гоо заслын мэс засалч өөрөө зөвлөгөө, эмчилгээ хийдэг. Манай баялаг туршлага нь оновчтой үр дүнг баталгаажуулна."
+  },
+  "ar": {
+    "liftingPage.compare.data.thermage.results": "6 أشهر - 1 سنة",
+    "liftingPage.compare.data.thread.results": "6-12 شهرًا",
+    "treatments.lifting.onda.detail.cta.location": "دقيقة واحدة سيراً من مخرج 4 محطة Sinsa",
+    "treatments.lifting.density.detail.cta.location": "دقيقة واحدة سيراً من مخرج 4 محطة Sinsa",
+    "treatments.lifting.onda.detail.livDifference.cards.specialist.desc": "تتولى جرّاحة التجميل الاستشارة والعلاج بنفسها.",
+    "treatments.lifting.density.detail.livDifference.cards.specialist.desc": "جرّاحة تجميل معتمدة تجري الاستشارات والعلاجات مباشرة. تضمن خبرتنا الواسعة نتائج مثلى."
+  }
+}

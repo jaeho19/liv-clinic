@@ -84,10 +84,11 @@ describe('/pricing 전체 가격표 (시술 페이지의 가격을 한곳에)', 
   const priced = Object.values(PRICING).flatMap((t) => t.groups.flatMap((g) => g.rows)).filter((r) => r.price);
 
   it('가격 안내에 12개 시술의 가격이 모두 나온다', () => {
+    // 금액이 있는 줄 수 — 슈링크 표의 '울쎄라 레이저' 두 줄을 뺀 뒤 48줄(2026-12-15)
     const html = render(<PricingGuide fx={null} />);
-    expect(priced).toHaveLength(50);
+    expect(priced).toHaveLength(48);
     for (const r of priced) expect(html).toContain(`${r.price}원 ~`);
-    expect(html.match(/\d{1,3}(?:,\d{3})+원 ~/g)?.length).toBe(50);
+    expect(html.match(/\d{1,3}(?:,\d{3})+원 ~/g)?.length).toBe(48);
     expect(html).toMatch(/2026년 12월 기준/);
     expect(html).toContain('부가세 별도');
   });

@@ -1576,7 +1576,7 @@
             "cards": {
               "specialist": {
                 "title": "Điều trị chuyên khoa",
-                "desc": "Bác sĩ da liễu · bác sĩ phẫu thuật thẩm mỹ trực tiếp thực hiện từ tư vấn đến điều trị."
+                "desc": "Bác sĩ phẫu thuật thẩm mỹ trực tiếp thực hiện từ tư vấn đến điều trị."
               },
               "custom": {
                 "title": "Thiết kế riêng theo từng vùng",
@@ -1627,7 +1627,7 @@
             "description": "Thông qua tư vấn cá nhân 1:1 với đội ngũ y tế của chúng tôi,<br />hãy tìm ra vùng điều trị và số lần phù hợp với bạn.",
             "bookConsultation": "Đặt chỗ tư vấn miễn phí",
             "businessHours": "Các ngày trong tuần 10:00-19:00",
-            "location": "3 phút đi bộ từ Ga Sinsa Lối ra 4"
+            "location": "1 phút đi bộ từ Ga Sinsa Lối ra 4"
           },
           "related": {
             "sectionLabel": "Phương pháp điều trị liên quan",
@@ -1879,7 +1879,7 @@
               },
               "specialist": {
                 "title": "Điều trị chuyên khoa",
-                "desc": "Các bác sĩ da liễu/bác sĩ phẫu thuật thẩm mỹ được hội đồng chứng nhận trực tiếp thực hiện tư vấn và điều trị. Kinh nghiệm sâu rộng của chúng tôi đảm bảo kết quả tối ưu."
+                "desc": "Bác sĩ phẫu thuật thẩm mỹ được hội đồng chứng nhận trực tiếp thực hiện tư vấn và điều trị. Kinh nghiệm sâu rộng của chúng tôi đảm bảo kết quả tối ưu."
               }
             }
           },
@@ -1912,7 +1912,7 @@
             "description": "Thông qua tư vấn cá nhân 1:1 với đội ngũ y tế của chúng tôi,<br />thiết lập kế hoạch điều trị tối ưu cho bạn.",
             "bookConsultation": "Đặt chỗ tư vấn miễn phí",
             "businessHours": "Các ngày trong tuần 10:00-19:00",
-            "location": "3 phút đi bộ từ Ga Sinsa Lối ra 4"
+            "location": "1 phút đi bộ từ Ga Sinsa Lối ra 4"
           },
           "related": {
             "sectionLabel": "Phương pháp điều trị liên quan",
@@ -5136,7 +5136,7 @@
           "duration": "45-60 phút",
           "anesthesia": "Kem gây mê",
           "recovery": "Không có",
-          "results": "1-2 năm",
+          "results": "6 tháng - 1 năm",
           "price": "Phần thưởng"
         },
         "onda": {
@@ -5168,7 +5168,7 @@
           "duration": "30-60 phút",
           "anesthesia": "Kem gây tê / Gây tê cục bộ",
           "recovery": "3-7 ngày",
-          "results": "1-2 năm",
+          "results": "6-12 tháng",
           "price": "Vừa phải"
         }
       },

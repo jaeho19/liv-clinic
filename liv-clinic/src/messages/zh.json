@@ -1576,7 +1576,7 @@
             "cards": {
               "specialist": {
                 "title": "专家亲自治疗",
-                "desc": "皮肤科·整形外科专家从咨询到治疗全程亲自进行。"
+                "desc": "整形外科专家从咨询到治疗全程亲自进行。"
               },
               "custom": {
                 "title": "分部位定制设计",
@@ -1627,7 +1627,7 @@
             "description": "通过与专业医疗团队的1对1定制咨询，<br />确认适合您的治疗部位与次数。",
             "bookConsultation": "预约免费咨询",
             "businessHours": "工作日10:00-19:00",
-            "location": "新沙站4号出口步行3分钟"
+            "location": "新沙站4号出口步行1分钟"
           },
           "related": {
             "sectionLabel": "相关推荐治疗",
@@ -1879,7 +1879,7 @@
               },
               "specialist": {
                 "title": "专家亲自治疗",
-                "desc": "皮肤科/整形外科专家从咨询到治疗全程亲自进行。丰富经验确保最佳效果。"
+                "desc": "整形外科专家从咨询到治疗全程亲自进行。丰富经验确保最佳效果。"
               }
             }
           },
@@ -1912,7 +1912,7 @@
             "description": "通过与专业医疗团队的1对1定制咨询，<br />制定最适合您的治疗方案。",
             "bookConsultation": "预约免费咨询",
             "businessHours": "工作日10:00-19:00",
-            "location": "新沙站4号出口步行3分钟"
+            "location": "新沙站4号出口步行1分钟"
           },
           "related": {
             "sectionLabel": "相关推荐治疗",
@@ -5136,7 +5136,7 @@
           "duration": "45-60分钟",
           "anesthesia": "麻醉膏",
           "recovery": "无",
-          "results": "1-2年",
+          "results": "6个月-1年",
           "price": "高端"
         },
         "onda": {
@@ -5168,7 +5168,7 @@
           "duration": "30-60分钟",
           "anesthesia": "麻醉膏 / 局部麻醉",
           "recovery": "3-7天",
-          "results": "1-2年",
+          "results": "6-12个月",
           "price": "中等"
         }
       },

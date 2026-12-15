@@ -65,7 +65,7 @@ describe('기본 가격 줄 (생성 파일)', () => {
         }
       }
     }
-    expect(expected).toHaveLength(50); // 2026-11-25 써마지 300·900·아이 450샷, 인모드 3줄 삭제 (56 → 50)
+    expect(expected).toHaveLength(48); // 2026-11-25 써마지 300·900·아이 450샷, 인모드 3줄 삭제 (56 → 50) · 2026-12-15 슈링크 표의 '울쎄라 레이저' 2줄을 뺌
     expect(BASE_PRICE_ROWS.map((r) => ({ key: r.key, amount: r.amount, labelKo: r.labelKo, labels: r.labels }))).toEqual(
       expected
     );
@@ -124,7 +124,7 @@ describe('손으로 관리하는 가격 줄', () => {
   it('직원에게 넘기는 줄(STAFF_ONLY_KEYS)은 모두 실제로 있는 줄이다', () => {
     const keys = new Set(BASE_PRICE_ROWS.map((r) => r.key));
     for (const key of STAFF_ONLY_KEYS) expect(keys.has(key), key).toBe(true);
-    expect(STAFF_ONLY_KEYS.size).toBe(7);
+    expect(STAFF_ONLY_KEYS.size).toBe(5);
   });
 
   it('공통 규칙의 값', () => {

@@ -5,44 +5,22 @@ import { buildLocalizedMetadata } from '@/lib/pageMeta';
 import { KIM_JOURNAL_PUBLICATIONS, KIM_THESIS } from '@/lib/doctors/kimAcademic';
 
 // 의료진 데이터 (서버 컴포넌트에서 스키마 생성용)
+// 번역이 필요 없는 값만 둔다. 이름·직함·약력·자격은 화면과 같은 메시지(sections.doctors.*)에서 읽는다.
 const doctorsSchemaData = {
   kim: {
     id: 'dr-kim',
-    name: '김수영',
     nameEn: 'Sooyoung Kim, M.D.',
-    title: '대표원장',
-    specialty: '비수술 리프팅 전문',
-    philosophy: '자연스러움을 추구하는 섬세한 시술로, 환자분의 본연의 아름다움을 끌어올립니다.',
     image: '/images/doctor/doctor-main.jpg',
-    education: [
-      '한양대학교 의과대학 졸업',
-      '고려대학교 대학원 의학석사',
-    ],
-    experience: [
-      '리브성형외과 대표원장 (現)',
-      '고려대학교 안암병원 성형외과 외래교수 역임',
-      '고려대학교 안암병원 성형외과 전공의',
-      '고려대학교 안암병원 성형외과 임상강사',
-    ],
-    certifications: [
-      '성형외과 전문의',
-      '대한성형외과의사회 정회원',
-      '대한성형외과학회 정회원',
-      '대한미용성형외과학회 정회원',
-      '최소침습성형외과학회 정회원',
-      'APTOS International 인증의',
-    ],
-    specialties: ['울쎄라피 프라임 리프팅', '써마지 리프팅', '복합 리프팅 시술', '안티에이징 프로그램'],
   },
 };
 
 type DoctorKey = keyof typeof doctorsSchemaData;
 
 /**
- * 로케일별 의료진 스키마 데이터.
+ * 로케일별 의료진 스키마 데이터 — 화면에 보이는 약력을 그대로 쓴다.
  *
- * All languages reuse the visible biography. Kim's conflicting education sources
- * require owner verification; omit that claim from JSON-LD without choosing a school.
+ * 학력은 화면에 「고려대학교 의과대학 졸업」 등 문장 꼴로 나간다(2026-12-15 병원 확인: 고려대학교).
+ * 구조화 데이터의 alumniOf 는 기관 이름을 받는 칸이라 문장 꼴 학력은 넣지 않는다.
  */
 async function localizedDoctorData(locale: string, key: DoctorKey) {
   const base = doctorsSchemaData[key];

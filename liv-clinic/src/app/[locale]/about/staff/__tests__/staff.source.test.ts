@@ -15,6 +15,11 @@ describe('의료진 페이지 — 접힌 목록이 서버 HTML 에 남는다', (
     expect(layout).toContain("from '@/lib/doctors/kimAcademic'");
     expect(layout).not.toMatch(/type: 'sci'/);
   });
+  it('구조화 데이터용 코드에 화면과 다른 약력을 따로 적어 두지 않는다', () => {
+    // 2026-12-15 병원 확인: 학력은 고려대학교. 출처 없이 들어가 있던 다른 학교 이름과 경력은 지웠다.
+    expect(layout).not.toMatch(/한양대학교|임상강사|APTOS International 인증의/);
+    expect(layout).not.toMatch(/education: \[\s*'/);
+  });
   it('미디어·언론 보도는 항목이 있을 때만 그린다', () => {
     expect(src).toMatch(/mediaAppearances\.length > 0 && \(\s*<CollapsibleSection/);
   });

@@ -1576,7 +1576,7 @@
             "cards": {
               "specialist": {
                 "title": "Specialist Treatment",
-                "desc": "Board-certified dermatologists and plastic surgeons handle everything from consultation to treatment."
+                "desc": "A board-certified plastic surgeon handles everything from consultation to treatment."
               },
               "custom": {
                 "title": "Area-by-Area Planning",
@@ -1627,7 +1627,7 @@
             "description": "Through a 1:1 personalized consultation with our medical team,<br />find the treatment areas and number of sessions that suit you.",
             "bookConsultation": "Book Free Consultation",
             "businessHours": "Weekdays 10:00-19:00",
-            "location": "3 min walk from Sinsa Station Exit 4"
+            "location": "1 min walk from Sinsa Station Exit 4"
           },
           "related": {
             "sectionLabel": "Related Treatments",
@@ -1879,7 +1879,7 @@
               },
               "specialist": {
                 "title": "Specialist Treatment",
-                "desc": "Board-certified dermatologists/plastic surgeons directly perform consultations and treatments. Our extensive experience ensures optimal results."
+                "desc": "A board-certified plastic surgeon directly performs consultations and treatments. Our extensive experience ensures optimal results."
               }
             }
           },
@@ -1912,7 +1912,7 @@
             "description": "Through 1:1 personalized consultation with our medical team,<br />establish the optimal treatment plan for you.",
             "bookConsultation": "Book Free Consultation",
             "businessHours": "Weekdays 10:00-19:00",
-            "location": "3 min walk from Sinsa Station Exit 4"
+            "location": "1 min walk from Sinsa Station Exit 4"
           },
           "related": {
             "sectionLabel": "Related Treatments",
@@ -5136,7 +5136,7 @@
           "duration": "45-60 min",
           "anesthesia": "Anesthetic Cream",
           "recovery": "None",
-          "results": "1-2 years",
+          "results": "6 months - 1 year",
           "price": "Premium"
         },
         "onda": {
@@ -5168,7 +5168,7 @@
           "duration": "30-60 min",
           "anesthesia": "Anesthetic Cream / Local Anesthesia",
           "recovery": "3-7 days",
-          "results": "1-2 years",
+          "results": "6-12 months",
           "price": "Moderate"
         }
       },
