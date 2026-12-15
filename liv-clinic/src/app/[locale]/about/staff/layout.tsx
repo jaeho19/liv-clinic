@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { generatePhysicianSchema, BASE_URL } from '@/lib/seo';
 import { localizedWebPageSchema } from '@/lib/schemaI18n';
 import { buildLocalizedMetadata } from '@/lib/pageMeta';
+import { KIM_JOURNAL_PUBLICATIONS, KIM_THESIS } from '@/lib/doctors/kimAcademic';
 
 // 의료진 데이터 (서버 컴포넌트에서 스키마 생성용)
 const doctorsSchemaData = {
@@ -32,54 +33,6 @@ const doctorsSchemaData = {
       'APTOS International 인증의',
     ],
     specialties: ['울쎄라피 프라임 리프팅', '써마지 리프팅', '복합 리프팅 시술', '안티에이징 프로그램'],
-    publications: [
-      {
-        type: 'sci',
-        authors: 'Rho NK, Kim HS, Kim SY, Lee W.',
-        title: "Injectable 'Skin Boosters' in Aging Skin Rejuvenation: A Current Overview",
-        journal: 'Arch Plast Surg.',
-        year: 2024,
-        details: '2024 Nov 13;51(6):528-541.',
-      },
-      {
-        type: 'sci',
-        authors: 'Jang JU, Kim SY, Yoon ES, Kim WK, Park SH, Lee BI, Kim DW.',
-        title: 'Comparison of the Effectiveness of Ablative and Non-Ablative Fractional Laser Treatments for Early Stage Thyroidectomy Scars',
-        journal: 'Arch Plast Surg.',
-        year: 2016,
-        details: '2016 Nov;43(6):575-581.',
-      },
-      {
-        type: 'sci',
-        authors: 'Han SK, Kim SY, Choi RJ, Jeong SH, Kim WK.',
-        title: 'Comparison of tissue-engineered and artificial dermis grafts after removal of basal cell carcinoma on face – a pilot study',
-        journal: 'Dermatol Surg.',
-        year: 2014,
-        details: '2014 Apr;40(4):460-7.',
-      },
-      {
-        type: 'sci',
-        authors: 'Han SK, Kim SY, Gu JH, Jeong SH, Kim WK.',
-        title: 'Influence of the pedicle orientation and length on viability of unipedicled venous island flaps',
-        journal: 'Microsurgery.',
-        year: 2014,
-        details: '2014 Mar;34(3):197-202.',
-      },
-    ],
-    presentations: [
-      {
-        title: "Winning Patients' Hearts with Skin Boosters: Practical Tips for Effective Use and Maximizing Satisfaction",
-        conference: '제37회 최소침습성형외과학회(MIPS)',
-        year: 2024,
-        type: 'oral',
-      },
-      {
-        title: 'Types and Efficacy of Skin Boosters',
-        conference: '제36회 최소침습성형외과학회(MIPS)',
-        year: 2024,
-        type: 'oral',
-      },
-    ],
   },
 };
 
@@ -105,6 +58,15 @@ async function localizedDoctorData(locale: string, key: DoctorKey) {
     experience: t.raw(`sections.doctors.${key}.experience`) as string[],
     certifications: t.raw(`sections.doctors.${key}.certifications`) as string[],
     specialties: t.raw(`sections.doctors.${key}.specialties`) as string[],
+    // 논문 목록은 화면과 같은 원본에서(학술지 4편 + 학위논문 1편). 기관·학위 이름은 로케일별.
+    publications: [
+      ...KIM_JOURNAL_PUBLICATIONS,
+      {
+        ...KIM_THESIS,
+        institution: t(`sections.doctors.${key}.academic.thesisInstitution`),
+        degree: t(`sections.doctors.${key}.academic.thesisDegree`),
+      },
+    ],
   };
 }
 

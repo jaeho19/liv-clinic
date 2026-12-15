@@ -193,3 +193,19 @@ describe('병원 구조화 데이터 — 개원 연도와 이름', () => {
     expect(alt.some((a) => /리브\s?의원|리브\s?클리닉|LIV Clinic/.test(a))).toBe(false);
   });
 });
+
+describe('의사 구조화 데이터 — 논문 수가 화면과 같다', () => {
+  it('학술지 4편과 학위논문 1편이 모두 나온다', async () => {
+    const { KIM_JOURNAL_PUBLICATIONS, KIM_THESIS } = await import('@/lib/doctors/kimAcademic');
+    const schema = generatePhysicianSchema({
+      id: 'dr-kim', name: '김수영', nameEn: 'Sooyoung Kim', title: '대표원장', specialty: '성형외과 전문의',
+      education: [], experience: [], certifications: [], specialties: [], presentations: [],
+      publications: [...KIM_JOURNAL_PUBLICATIONS, KIM_THESIS],
+    }) as { '@reverse'?: { author: { '@type': string; headline: string }[] } };
+    const works = schema['@reverse']?.author ?? [];
+    const types = works.map((a) => a['@type']);
+    expect(types.filter((t) => t === 'ScholarlyArticle')).toHaveLength(4);
+    expect(types.filter((t) => t === 'Thesis')).toHaveLength(1);
+    expect(works.every((w) => w.headline.length > 10)).toBe(true);
+  });
+});

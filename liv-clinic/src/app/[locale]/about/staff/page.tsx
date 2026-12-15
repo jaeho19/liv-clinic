@@ -3,9 +3,11 @@
 import { useId, useState } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Link } from '@/i18n/routing';
 import { AnimateOnScroll, Button, Card, ScrollLink } from '@/components/ui';
+import CollapsibleContent from '@/components/ui/CollapsibleContent';
+import { KIM_JOURNAL_PUBLICATIONS, KIM_PRESENTATIONS, KIM_THESIS } from '@/lib/doctors/kimAcademic';
 
 // Collapsible Section Component
 function CollapsibleSection({
@@ -49,44 +51,13 @@ function CollapsibleSection({
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
         </motion.svg>
       </button>
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            id={contentId}
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="overflow-hidden"
-          >
-            <div className="px-5 py-4 bg-white border-t border-border">
-              {children}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* 닫혀 있어도 서버 HTML 에 남긴다(검색·AI 로봇이 읽는다). 닫힌 동안은 보조 기술과 키보드에서 숨긴다. */}
+      <CollapsibleContent open={isOpen} id={contentId}>
+        <div className="px-5 py-4 bg-white border-t border-border">{children}</div>
+      </CollapsibleContent>
     </div>
   );
 }
-
-type JournalPublication = {
-  type: 'journal';
-  authors: string;
-  title: string;
-  journal: string;
-  year: number;
-  details: string;
-  doi: string;
-};
-
-type ThesisPublication = {
-  type: 'thesis';
-  title: string;
-  year: number;
-  institution: string;
-  degree: string;
-};
-
 
 // 의료진 기본 정보 (이미지 등 번역이 필요없는 데이터)
 const doctorsMeta = {
@@ -97,81 +68,6 @@ const doctorsMeta = {
     mediaAppearances: [] as Array<{ title: string; outlet: string; date: string }>,
   },
 };
-
-// 저널 논문 4편. 색인 등재 여부와 전체 학술 자료 수는 별도로 구분한다.
-const KIM_JOURNAL_PUBLICATIONS: JournalPublication[] = [
-  {
-    type: 'journal',
-    authors: 'Rho NK, Kim HS, Kim SY, Lee W.',
-    title: 'Injectable \'Skin Boosters\' in Aging Skin Rejuvenation: A Current Overview',
-    journal: 'Arch Plast Surg.',
-    year: 2024,
-    details: '2024 Nov 13;51(6):528-541.',
-    doi: '10.1055/a-2366-3436',
-  },
-  {
-    type: 'journal',
-    authors: 'Jang JU, Kim SY, Yoon ES, Kim WK, Park SH, Lee BI, Kim DW.',
-    title: 'Comparison of the Effectiveness of Ablative and Non-Ablative Fractional Laser Treatments for Early Stage Thyroidectomy Scars',
-    journal: 'Arch Plast Surg.',
-    year: 2016,
-    details: '2016 Nov;43(6):575-581.',
-    doi: '10.5999/aps.2016.43.6.575',
-  },
-  {
-    type: 'journal',
-    authors: 'Han SK, Kim SY, Choi RJ, Jeong SH, Kim WK.',
-    title: 'Comparison of tissue-engineered and artificial dermis grafts after removal of basal cell carcinoma on face – a pilot study',
-    journal: 'Dermatol Surg.',
-    year: 2014,
-    details: '2014 Apr;40(4):460-7.',
-    doi: '10.1111/dsu.12446',
-  },
-  {
-    type: 'journal',
-    authors: 'Han SK, Kim SY, Gu JH, Jeong SH, Kim WK.',
-    title: 'Influence of the pedicle orientation and length on viability of unipedicled venous island flaps',
-    journal: 'Microsurgery.',
-    year: 2014,
-    details: '2014 Mar;34(3):197-202.',
-    doi: '10.1002/micr.22161',
-  },
-];
-
-// 석사학위 논문 1편 (기관명·학위명은 번역)
-const KIM_THESIS: Omit<ThesisPublication, 'institution' | 'degree'> = {
-  type: 'thesis',
-  title: 'Comparison of the Effectiveness of Ablative and Nonablative Fractional Laser Treatment for Thyroidectomy Scar',
-  year: 2015,
-};
-
-// 구두 발표 4건 (학회명은 번역)
-const KIM_PRESENTATIONS = [
-  {
-    title: 'Winning Patients\' Hearts with Skin Boosters: Practical Tips for Effective Use and Maximizing Satisfaction',
-    conferenceKey: 'mips37',
-    year: 2024,
-    type: 'oral',
-  },
-  {
-    title: 'Types and Efficacy of Skin Boosters',
-    conferenceKey: 'mips36',
-    year: 2024,
-    type: 'oral',
-  },
-  {
-    title: 'Comparison of the effectiveness of nonablative versus ablative fractional laser in thyroidectomy scar',
-    conferenceKey: 'aesthetic',
-    year: 2014,
-    type: 'oral',
-  },
-  {
-    title: 'Tissue engineered dermis graft for fingertip reconstruction',
-    conferenceKey: 'plastic',
-    year: 2012,
-    type: 'oral',
-  },
-] as const;
 
 // 국제 활동 갤러리 이미지 (캡션은 번역)
 const KIM_GALLERY_IMAGES = [
@@ -537,7 +433,7 @@ export default function StaffPage() {
                     )}
 
                     {/* Media Appearances - Collapsible (Only for Dr. Kim) */}
-                    {index === 0 && (
+                    {index === 0 && doctorsMeta.kim.mediaAppearances.length > 0 && (
                       <CollapsibleSection
                         title={labels.media}
                         icon={

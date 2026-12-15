@@ -1236,24 +1236,24 @@ export function generatePhysicianSchema(doctor: PhysicianData, opts?: { locale?:
     },
   };
 
-  // SCI 논문이 있는 경우 학술 활동 추가
-  if (doctor.publications && doctor.publications.length > 0) {
-    const sciPublications = doctor.publications.filter(p => p.type === 'sci');
-    if (sciPublications.length > 0) {
-      schema['@reverse'] = { author: sciPublications.map(pub => ({
-        '@type': 'ScholarlyArticle',
-        headline: pub.title,
-        author: pub.authors?.split(',').map(author => ({
-          '@type': 'Person',
-          name: author.trim(),
-        })),
-        datePublished: pub.year.toString(),
-        publisher: {
-          '@type': 'Organization',
-          name: pub.journal,
-        },
-      })) };
-    }
+  // 학술 활동: 학술지 논문과 학위논문. 화면(의료진 소개)에 나가는 목록과 수가 같아야 한다.
+  const works = (doctor.publications ?? []).filter((p) => p.type === 'sci' || p.type === 'journal' || p.type === 'thesis');
+  if (works.length > 0) {
+    schema['@reverse'] = {
+      author: works.map((pub) => {
+        const publisher = pub.type === 'thesis' ? pub.institution : pub.journal;
+        return {
+          '@type': pub.type === 'thesis' ? 'Thesis' : 'ScholarlyArticle',
+          headline: pub.title,
+          author: pub.authors?.split(',').map((author) => ({
+            '@type': 'Person',
+            name: author.trim(),
+          })),
+          datePublished: pub.year.toString(),
+          ...(publisher ? { publisher: { '@type': 'Organization', name: publisher } } : {}),
+        };
+      }),
+    };
   }
 
   return schema;
