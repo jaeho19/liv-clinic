@@ -4,6 +4,8 @@ import { useLocale, useTranslations } from 'next-intl';
 import { AnimateOnScroll, Breadcrumb } from '@/components/ui';
 import { Link } from '@/i18n/routing';
 import { PRICING_GUIDE, PRICING_GUIDE_NOTE_KEYS } from '@/lib/pricingGuide';
+import { PRICE_LIST_AS_OF, PRICING_ORDER } from '@/lib/pricing';
+import { PriceTableGrid } from '@/components/ui/PriceTable';
 import InternationalPricingNote from './InternationalPricingNote';
 import type { FxReference } from '@/lib/fxReference';
 import { usePriceAmounts } from '@/components/prices/PriceAmountsProvider';
@@ -17,7 +19,10 @@ import { formatGuidePrice } from '@/lib/prices/format';
 export default function PricingGuide({ fx = null }: { fx?: FxReference | null }) {
   const t = useTranslations('pricingGuide');
   const tNav = useTranslations('nav');
+  const tPricing = useTranslations('pricing');
   const locale = useLocale();
+  // 가격표 기준 연·월 — 한국어에서만 문장으로 낸다(다른 언어는 새 번역 키를 늘리지 않는다)
+  const [asOfYear, asOfMonth] = PRICE_LIST_AS_OF.split('-').map(Number);
   // 리브 CRM 이 승인해 올린 금액(코드 금액과 다른 줄만) — 있으면 번역 문자열 대신 그 금액을 언어별 꼴로 보여 준다
   const crmAmounts = usePriceAmounts();
   const priceText = (categoryId: string, rowId: string, priceKey: string | undefined) => {
@@ -98,6 +103,20 @@ export default function PricingGuide({ fx = null }: { fx?: FxReference | null })
                 </div>
               </AnimateOnScroll>
             ))}
+
+            {/* 시술별 전체 가격 — 시술 페이지의 가격표(PRICING)를 한곳에 모은다 */}
+            <AnimateOnScroll>
+              <div id="all-prices" className="scroll-mt-28">
+                <h2 className="text-h3 text-secondary mb-2">{tPricing('sectionTitle')}</h2>
+                {locale === 'ko' && (
+                  <p className="text-small text-mono-light mb-4 md:mb-5">
+                    {`${asOfYear}년 ${asOfMonth}월 기준 · 1회 기준 · 부가세 별도`}
+                  </p>
+                )}
+                <PriceTableGrid treatmentIds={PRICING_ORDER} />
+                <p className="text-small text-mono-light mt-4">{tPricing('note')}</p>
+              </div>
+            </AnimateOnScroll>
 
             {/* 외국인 환자 안내 (P1-3) — en·ja·zh·zh-TW에서만 렌더 */}
             <InternationalPricingNote fx={fx} />

@@ -307,3 +307,12 @@ export const PRICING: Record<string, TreatmentPricing> = {
     ],
   },
 };
+
+/** 가격표 기준 연·월. 가격을 고칠 때 같이 고친다(가격 안내에 「○○○○년 ○월 기준」으로 나간다). */
+export const PRICE_LIST_AS_OF = '2026-12';
+
+/** 가격 안내(/pricing)의 전체 가격표에 올리는 순서. PRICING 의 키와 같아야 한다(테스트가 확인). */
+export const PRICING_ORDER = [
+  'ulthera', 'thermage', 'density', 'shurink', 'thread', 'botox', 'filler', 'skinbooster',
+  'pigmentation', 'vascular', 'skintone', 'hairRemoval',
+] as const;

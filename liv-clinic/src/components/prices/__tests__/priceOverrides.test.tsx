@@ -4,13 +4,14 @@
  * 금액이 없으면(052 적용 전 · CRM 이 올리지 않음) 지금 화면과 글자 하나까지 같아야 한다.
  */
 import { describe, it, expect, vi } from 'vitest';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { renderToStaticMarkup, renderToString } from 'react-dom/server';
 import type { ReactNode } from 'react';
 import { PriceAmountsProvider } from '../PriceAmountsProvider';
 import PriceTable from '@/components/ui/PriceTable';
 import PricingGuide from '@/components/sections/PricingGuide';
 import FirstVisitTrialSection from '@/components/sections/FirstVisitTrialSection';
 import type { PriceAmounts } from '@/lib/prices/amounts';
+import { PRICING, PRICING_ORDER } from '@/lib/pricing';
 
 vi.mock('next-intl', async () => {
   const { default: ko } = await import('@/messages/ko.json');
@@ -59,7 +60,9 @@ describe('/pricing 가격 안내', () => {
     expect(crm).toContain('>160만원~<');
     expect(crm).not.toContain('>55만원~<');
     expect(crm).not.toContain('>156만원~<');
-    expect(crm.replace('>60만원~<', '>55만원~<').replace('>160만원~<', '>156만원~<')).toBe(plain);
+    // 같은 금액 키가 아래 전체 가격표(시술 페이지와 같은 표)에도 걸린다
+    expect(crm).toContain('>1,600,000원 ~<');
+    expect(crm.replace('>60만원~<', '>55만원~<').replace('>160만원~<', '>156만원~<').replace('>1,600,000원 ~<', '>1,560,000원 ~<')).toBe(plain);
   });
 });
 
@@ -74,5 +77,35 @@ describe('첫방문 체험가', () => {
     expect(crm).not.toContain('-33%');
     expect(crm).toContain('-47%'); // 다른 줄의 배지는 그대로
     expect(crm).toContain('1,470,000'); // 정가는 그대로
+  });
+});
+
+describe('/pricing 전체 가격표 (시술 페이지의 가격을 한곳에)', () => {
+  const priced = Object.values(PRICING).flatMap((t) => t.groups.flatMap((g) => g.rows)).filter((r) => r.price);
+
+  it('가격 안내에 12개 시술의 가격이 모두 나온다', () => {
+    const html = render(<PricingGuide fx={null} />);
+    expect(priced).toHaveLength(50);
+    for (const r of priced) expect(html).toContain(`${r.price}원 ~`);
+    expect(html.match(/\d{1,3}(?:,\d{3})+원 ~/g)?.length).toBe(50);
+    expect(html).toMatch(/2026년 12월 기준/);
+    expect(html).toContain('부가세 별도');
+  });
+
+  it('기준일은 한 덩어리 글자로 나간다(서버 HTML 에서 끊기지 않음)', () => {
+    const html = renderToString(<PriceAmountsProvider amounts={{}}><PricingGuide fx={null} /></PriceAmountsProvider>);
+    expect(html).toContain('2026년 12월 기준 · 1회 기준 · 부가세 별도');
+  });
+
+  it('표에 올리는 시술 순서가 가격 데이터와 어긋나지 않는다', () => {
+    expect([...PRICING_ORDER].sort()).toEqual(Object.keys(PRICING).sort());
+  });
+
+  it('CRM 금액은 전체 가격표의 그 줄에도 반영된다', () => {
+    const plain = render(<PricingGuide fx={null} />);
+    const crm = render(<PricingGuide fx={null} />, { 'shurink.shurinkLaser.shot600': 350000 });
+    expect(plain).not.toContain('>350,000원 ~<');
+    expect(crm).toContain('>350,000원 ~<');
+    expect(crm.replace('>350,000원 ~<', '>300,000원 ~<')).toBe(plain);
   });
 });
