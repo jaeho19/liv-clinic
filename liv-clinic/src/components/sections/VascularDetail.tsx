@@ -8,6 +8,7 @@ import { LASER_CATEGORIES } from '@/lib/constants';
 import { PriceTable, Breadcrumb } from '@/components/ui';
 import InternationalNotice from './InternationalNotice';
 import TreatmentSummary from './TreatmentSummary';
+import RelatedColumns from './RelatedColumns';
 
 // Get category info (static data that doesn't need translation)
 const categoryStatic = LASER_CATEGORIES[1]; // vascular
@@ -592,6 +593,9 @@ export default function VascularDetail() {
       </section>
 
       {/* 외국인 환자 안내 (P1-2) — en·ja·zh·zh-TW에서만 렌더 */}
+      {/* 관련 칼럼 — 이 시술을 다룬 원장 칼럼(한국어, 있을 때만) */}
+      <RelatedColumns path="/laser/vascular" />
+
       <InternationalNotice treatmentId="vascular" />
 
       {/* FAQ */}

@@ -81,7 +81,12 @@ async function main() {
     `${header}import type { GuideDoc } from './types';\n\nexport const GUIDES: readonly GuideDoc[] = ${JSON.stringify(docs, null, 2)};\n`,
     'utf8',
   );
-  const index = docs.map(({ locale, slug, status, title, category }) => ({ locale, slug, status, title, category }));
+  // 색인에는 시술 페이지의 「관련 칼럼」이 찾는 경로(treatment · also)도 싣는다
+  const index = docs.map(({ locale, slug, status, title, category, treatment, also }) => ({
+    locale, slug, status, title, category,
+    ...(treatment ? { treatment } : {}),
+    ...(also ? { also } : {}),
+  }));
   fs.writeFileSync(
     OUT_INDEX,
     `${header}import type { GuideIndexEntry } from './types';\n\nexport const GUIDE_INDEX: readonly GuideIndexEntry[] = ${JSON.stringify(index, null, 2)};\n`,

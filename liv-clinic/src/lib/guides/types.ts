@@ -67,6 +67,8 @@ export interface GuideFrontmatter {
   reviewer: GuideReviewer;
   /** 관련 시술 경로(로케일 접두 없음). 예: '/lifting/ulthera' */
   treatment?: string;
+  /** 같이 잇는 다른 시술 경로(로케일 접두 없음). 그 시술 페이지의 「관련 칼럼」에도 이 글이 나온다. */
+  also?: string[];
   /** 대표 사진 경로(/images/guides/…, 1600×900). 글 머리·목록 카드·공유 이미지에 쓴다. */
   cover?: string;
   /** 대표 사진 설명(대체 글). cover가 있으면 필수. */
@@ -94,4 +96,7 @@ export interface GuideIndexEntry {
   status: GuideStatus;
   title: string;
   category: GuideCategory;
+  /** 관련 시술 경로 — 시술 페이지의 「관련 칼럼」이 이 값으로 글을 찾는다. */
+  treatment?: string;
+  also?: string[];
 }

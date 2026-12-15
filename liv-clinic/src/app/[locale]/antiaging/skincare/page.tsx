@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import InternationalNotice from '@/components/sections/InternationalNotice';
 import TreatmentSummary from '@/components/sections/TreatmentSummary';
+import RelatedColumns from '@/components/sections/RelatedColumns';
 
 // Premium color palette - Soft Pink/Lavender
 const colors = {
@@ -562,6 +563,9 @@ export default function SkincarePage() {
       </section>
 
       {/* 외국인 환자 안내 (P1-2) — en·ja·zh·zh-TW에서만 렌더 */}
+      {/* 관련 칼럼 — 이 시술을 다룬 원장 칼럼(한국어, 있을 때만) */}
+      <RelatedColumns path="/antiaging/skincare" />
+
       <InternationalNotice treatmentId="skincare" />
 
       {/* FAQ */}

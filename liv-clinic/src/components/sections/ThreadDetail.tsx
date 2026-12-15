@@ -13,6 +13,7 @@ import { getLocalizedTreatment, getRelatedTreatmentLabel } from '@/lib/treatment
 import { useLocalizedMedicalQA } from '@/hooks/useLocalizedMedicalQA';
 import InternationalNotice from './InternationalNotice';
 import TreatmentSummary from './TreatmentSummary';
+import RelatedColumns from './RelatedColumns';
 
 // SVG 일러스트레이션에서 사용할 타입
 interface SkinLayersLabels {
@@ -1216,6 +1217,9 @@ export default function ThreadDetail() {
       </section>
 
       {/* 외국인 환자 안내 (P1-2) — en·ja·zh·zh-TW에서만 렌더 */}
+      {/* 관련 칼럼 — 이 시술을 다룬 원장 칼럼(한국어, 있을 때만) */}
+      <RelatedColumns path="/lifting/thread" />
+
       <InternationalNotice treatmentId="thread" />
 
       {/* FAQ 섹션 */}

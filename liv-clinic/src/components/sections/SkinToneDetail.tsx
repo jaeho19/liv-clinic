@@ -8,6 +8,7 @@ import { Link } from '@/i18n/routing';
 import { LASER_EQUIPMENT } from '@/lib/constants';
 import InternationalNotice from './InternationalNotice';
 import TreatmentSummary from './TreatmentSummary';
+import RelatedColumns from './RelatedColumns';
 
 // TypeScript interfaces for translations
 interface SkinConcern {
@@ -821,6 +822,9 @@ export default function SkinToneDetail() {
       </section>
 
       {/* 외국인 환자 안내 (P1-2) — en·ja·zh·zh-TW에서만 렌더 */}
+      {/* 관련 칼럼 — 이 시술을 다룬 원장 칼럼(한국어, 있을 때만) */}
+      <RelatedColumns path="/laser/skintone" />
+
       <InternationalNotice treatmentId="skintone" />
 
       {/* FAQ 섹션 */}

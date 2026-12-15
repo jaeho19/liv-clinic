@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl';
 import { Breadcrumb } from '@/components/ui';
 import InternationalNotice from './InternationalNotice';
 import TreatmentSummary from './TreatmentSummary';
+import RelatedColumns from './RelatedColumns';
 
 // NAMICA 일러스트 Props 타입
 interface NamicaIllustrationProps {
@@ -543,6 +544,9 @@ export default function AptosDetail() {
       </section>
 
       {/* 외국인 환자 안내 (P1-2) — en·ja·zh·zh-TW에서만 렌더 */}
+      {/* 관련 칼럼 — 이 시술을 다룬 원장 칼럼(한국어, 있을 때만) */}
+      <RelatedColumns path="/lifting/aptos" />
+
       <InternationalNotice treatmentId="aptos" />
 
       {/* CTA Section */}

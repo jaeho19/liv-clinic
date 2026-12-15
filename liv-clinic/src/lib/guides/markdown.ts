@@ -242,6 +242,10 @@ export function parseGuide(src: string, ctx: { locale: ArticleLocale; slug: stri
   if (published && !/^\d{4}-\d{2}-\d{2}$/.test(published)) {
     throw new Error(`frontmatter "published" must be YYYY-MM-DD, got "${published}"`);
   }
+  const also = Array.isArray(data.also) ? data.also.filter(Boolean) : [];
+  for (const p of also) {
+    if (!/^\/[a-z0-9/-]+$/.test(p)) throw new Error(`frontmatter "also" items must be site paths like /lifting/thermage, got "${p}"`);
+  }
   const fm: GuideFrontmatter = {
     title: requireString(data, 'title'),
     description: requireString(data, 'description'),
@@ -252,6 +256,7 @@ export function parseGuide(src: string, ctx: { locale: ArticleLocale; slug: stri
     ...(published ? { published } : {}),
     reviewer: requireEnum(data, 'reviewer', REVIEWERS),
     ...(typeof data.treatment === 'string' && data.treatment ? { treatment: data.treatment } : {}),
+    ...(also.length > 0 ? { also } : {}),
     ...(typeof data.cover === 'string' && data.cover ? { cover: data.cover } : {}),
     ...(typeof data.coverAlt === 'string' && data.coverAlt ? { coverAlt: data.coverAlt } : {}),
     ...(typeof data.coverVideo === 'string' && data.coverVideo ? { coverVideo: data.coverVideo } : {}),

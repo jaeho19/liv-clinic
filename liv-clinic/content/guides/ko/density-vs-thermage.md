@@ -12,6 +12,8 @@ updated: 2026-11-25
 published: 2026-11-25
 reviewer: dr-kim
 treatment: /lifting/density
+also:
+  - /lifting/thermage
 cover: /images/guides/density-thermage-cover.webp
 coverAlt: 덴서티 장비(왼쪽)와 써마지 FLX 장비(오른쪽)를 나란히 놓은 사진
 coverVideo: /images/guides/density-thermage-cover.mp4

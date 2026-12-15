@@ -10,6 +10,7 @@ import { getLocalizedTreatment, getRelatedTreatmentLabel } from '@/lib/treatment
 import { useLocalizedMedicalQA } from '@/hooks/useLocalizedMedicalQA';
 import InternationalNotice from './InternationalNotice';
 import TreatmentSummary from './TreatmentSummary';
+import RelatedColumns from './RelatedColumns';
 
 // TypeScript interfaces for translated data
 interface TimelineItem {
@@ -1061,6 +1062,9 @@ export default function DensityDetail() {
       </section>
 
       {/* 외국인 환자 안내 (P1-2) — en·ja·zh·zh-TW에서만 렌더 */}
+      {/* 관련 칼럼 — 이 시술을 다룬 원장 칼럼(한국어, 있을 때만) */}
+      <RelatedColumns path="/lifting/density" />
+
       <InternationalNotice treatmentId="density" />
 
       {/* FAQ Section */}

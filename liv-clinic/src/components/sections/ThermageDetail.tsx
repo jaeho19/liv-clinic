@@ -14,6 +14,7 @@ import { TREATMENTS } from '@/lib/constants';
 import { useLocalizedMedicalQA } from '@/hooks/useLocalizedMedicalQA';
 import InternationalNotice from './InternationalNotice';
 import TreatmentSummary from './TreatmentSummary';
+import RelatedColumns from './RelatedColumns';
 
 // SVG Icons
 const CheckIcon = () => (
@@ -1159,6 +1160,9 @@ export default function ThermageDetail() {
       </section>
 
       {/* 외국인 환자 안내 (P1-2) — en·ja·zh·zh-TW에서만 렌더 */}
+      {/* 관련 칼럼 — 이 시술을 다룬 원장 칼럼(한국어, 있을 때만) */}
+      <RelatedColumns path="/lifting/thermage" />
+
       <InternationalNotice treatmentId="thermage" />
 
       {/* FAQ Section */}
