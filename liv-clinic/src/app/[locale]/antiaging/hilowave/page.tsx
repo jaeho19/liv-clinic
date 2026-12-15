@@ -4,7 +4,9 @@
 // 이 파일 안에 이미지 manifest 상수 + 히어로 좌표 상수 + 작은 FadeUpImage 블록으로 구성.
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
+import TreatmentSummary from '@/components/sections/TreatmentSummary';
 
 // 좌표 미세조정용 토글 — true 면 히어로 버튼 오버레이에 외곽선/반투명 표시
 // Design Ref: §5.1 — DEBUG 토글
@@ -142,7 +144,18 @@ function FadeUpImage({ img }: { img: StackImage }) {
   );
 }
 
+type EnKo = { en: string; ko: string };
+type ProgramItem = { name: string; desc: string; price: string };
+
 export default function HiloWavePage() {
+  // 글자 본문 — 글자판(hilowave-v2)과 같은 번역 키. 이미지에만 있던 내용을 서버 HTML 에도 글자로 낸다.
+  const t = useTranslations('treatments');
+  const tPricing = useTranslations('pricing');
+  const k = 'antiaging.hilowave';
+  const points = t.raw(`${k}.about.points`) as EnKo[];
+  const ideal = t.raw(`${k}.idealFor.items`) as string[];
+  const programs = t.raw(`${k}.program.items`) as ProgramItem[];
+
   return (
     // 가로 스크롤 원천 차단 — Plan SC5
     <div className="overflow-x-hidden bg-white">
@@ -195,6 +208,51 @@ export default function HiloWavePage() {
       {IMAGES.map((img) => (
         <FadeUpImage key={img.src} img={img} />
       ))}
+
+      {/* 글자 본문 — 위 이미지의 내용을 글자로(검색·AI 로봇·화면 낭독기가 읽는다) */}
+      <TreatmentSummary
+        name={t(`${k}.name`)}
+        intro={[t(`${k}.about.body`), t(`${k}.heroDesc`)]}
+        facts={programs.map((program) => ({ label: `${program.name} ${tPricing('header.price')}`, value: program.price }))}
+      />
+      <section className="bg-background py-12 md:py-16">
+        <div className="container-custom">
+          <div className="mx-auto max-w-4xl">
+            <p className="mb-2 font-serif text-h4 text-primary">
+              {`${t(`${k}.name`)} · ${t(`${k}.fullName`)}`}
+            </p>
+            <h1 className="mb-4 text-h2 text-secondary">{t(`${k}.heroTitle`)}</h1>
+            <p className="mb-10 text-body leading-relaxed text-mono">{t(`${k}.heroDesc`)}</p>
+
+            <h2 className="mb-3 text-h3 text-secondary">{t(`${k}.about.title`)}</h2>
+            <p className="mb-4 text-body leading-relaxed text-mono">{t(`${k}.about.body`)}</p>
+            <ul className="mb-10 list-disc space-y-1 pl-6 text-body text-mono">
+              {points.map((point) => (
+                <li key={point.en}>{point.ko}</li>
+              ))}
+            </ul>
+
+            <h2 className="mb-3 text-h3 text-secondary">{t(`${k}.idealFor.title`)}</h2>
+            <p className="mb-4 text-body leading-relaxed text-mono">{t(`${k}.idealFor.subtitle`)}</p>
+            <ul className="mb-10 list-disc space-y-1 pl-6 text-body text-mono">
+              {ideal.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+
+            <h2 className="mb-3 text-h3 text-secondary">{t(`${k}.program.title`)}</h2>
+            <ul className="mb-4 space-y-3 text-body text-mono">
+              {programs.map((program) => (
+                <li key={program.name}>
+                  <span className="font-medium text-secondary">{`${program.name} · ${program.price}`}</span>
+                  <span className="block text-small text-mono-light">{program.desc}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-small text-mono-light">{t(`${k}.program.note`)}</p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

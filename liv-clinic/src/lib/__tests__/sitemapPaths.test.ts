@@ -33,7 +33,7 @@ describe('buildSitemapPaths', () => {
   const byPath = Object.fromEntries(paths.map((p) => [p.path, p]));
 
   it('includes pages that were missing from the sitemap', () => {
-    for (const p of ['/antiaging/hilowave', '/antiaging/hilowave-v2', '/events/first-visit', '/consult-prep', '/terms']) {
+    for (const p of ['/antiaging/hilowave', '/events/first-visit', '/consult-prep', '/terms']) {
       expect(byPath[p], p).toBeDefined();
     }
   });
@@ -54,6 +54,10 @@ describe('buildSitemapPaths', () => {
     for (const p of ['/lifting/ulthera', '/lifting/thermage', '/antiaging/botox', '/laser/hair-removal']) {
       expect(byPath[p], p).toBeDefined();
     }
+  });
+
+  it('힐로웨이브 글자판(v2)은 본 페이지가 대표 주소라 사이트맵에 넣지 않는다', () => {
+    expect(byPath['/antiaging/hilowave-v2']).toBeUndefined();
   });
 
   it('병원 기본 정보는 한국어에만 있다', () => {

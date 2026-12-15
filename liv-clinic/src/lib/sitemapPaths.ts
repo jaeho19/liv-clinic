@@ -31,7 +31,7 @@ const STATIC_PATHS: SitemapPath[] = [
   { path: '/events', priority: 0.7, changeFrequency: 'weekly' },
   { path: '/events/first-visit', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/antiaging/hilowave', priority: 0.7, changeFrequency: 'monthly' },
-  { path: '/antiaging/hilowave-v2', priority: 0.7, changeFrequency: 'monthly' },
+  // /antiaging/hilowave-v2(글자판)는 본 페이지가 대표 주소라 넣지 않는다
   { path: '/consult-prep', priority: 0.5, changeFrequency: 'monthly' },
   // /wechat은 zh 전용 — 다른 로케일은 미들웨어가 /zh/wechat으로 보낸다
   { path: '/wechat', priority: 0.5, changeFrequency: 'yearly', locales: ['zh'] },
