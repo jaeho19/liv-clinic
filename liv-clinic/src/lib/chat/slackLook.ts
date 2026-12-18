@@ -190,7 +190,7 @@ export function styledRoomFirstVisitor(
  * contactEmail(시작 화면에서 이메일을 넣은 손님)이 있으면 같은 글에 초록 막대 한 줄을 더 단다 — 연락처는 언제나 초록 한 줄로 보인다.
  */
 export function styledRoomFirstNotice(args: RoomFirstNoticeArgs & { contactEmail?: string | null }): StyledMessage {
-  const msg = notice('info', roomFirstNoticeHeadline(args), buildRoomFirstNoticeText(args));
+  const msg = notice('info', roomFirstNoticeHeadline(args), buildRoomFirstNoticeText(args), { notes: args.infoLine ? [args.infoLine] : [] });
   if (!args.contactEmail) return msg;
   const contact = bar('contact', {
     headline: contactNoticeHeadline(staffChannelLabel('email'), args.contactEmail),
@@ -261,7 +261,10 @@ export function styledTranslationCopy(translated: string): StyledMessage {
 // ── 알림 ────────────────────────────────────────────────────────────────
 
 export function styledContactNotice(args: ContactNoticeArgs): StyledMessage {
-  return notice('contact', contactNoticeHeadline(args.channelLabel, args.handle), buildContactText(args));
+  // 큰 줄만 올린다(slack-room-notice-trim). 같은 손님의 이전 상담이 있을 때만 그 한 줄을 작은 글씨로 단다
+  return notice('contact', contactNoticeHeadline(args.channelLabel, args.handle), buildContactText(args), {
+    notes: args.priorNote ? [args.priorNote] : [],
+  });
 }
 
 export function styledMessengerClick(args: MessengerClickArgs): StyledMessage {

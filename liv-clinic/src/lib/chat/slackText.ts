@@ -1,7 +1,8 @@
 import 'server-only';
 import { escapeSlackText } from '@/lib/chat/slack';
 import { formatKst, formatKstTime } from '@/lib/chat/kst';
-import { buildChatRefCode, CONTACT_CHANNEL_LABELS, type ContactChannel } from '@/lib/chat/contactChannels';
+import { buildChatRefCode, CONTACT_CHANNEL_LABELS, validateContactHandle, type ContactChannel } from '@/lib/chat/contactChannels';
+import { publicVisitorName } from '@/lib/chat/roomName';
 import { CHAT_CONTACT_EMAIL } from '@/lib/constants';
 
 // Slack에 보내는 모든 문구는 여기서만 만든다 — I/O 없음, 전부 Vitest로 고정.
@@ -52,6 +53,17 @@ export function staffChannelLabel(channel: string | null | undefined): string {
   if (!channel) return '';
   if (channel === 'email') return '이메일';
   return CONTACT_CHANNEL_LABELS[channel as ContactChannel] ?? channel;
+}
+
+/**
+ * 연락처의 이름표 — 위챗은 아이디 꼴(영문 · 숫자 · 밑줄)이면 `WeChat ID`, 표시 이름(한자 등)이면 `WeChat 이름` (스펙 2026-12-18 §4.3).
+ * 직원이 아이디로 검색할 값인지, 친구 요청에서 눈으로 찾을 이름인지 알 수 있게 한다.
+ */
+export function messengerLabelKo(channel: string, handle: string): string {
+  const name = staffChannelLabel(channel);
+  if (channel === 'wechat') return validateContactHandle('wechat', handle) ? `${name} ID` : `${name} 이름`;
+  if (channel === 'line') return `${name} ID`;
+  return name;
 }
 
 export type RelaySender = 'visitor' | 'operator';
@@ -161,6 +173,16 @@ export interface ContactNoticeArgs {
   followup: boolean;
   /** 단독 게시(mode='standalone')일 때 붙이는 관리자 화면 주소 */
   adminUrl: string | null;
+  /** 같은 손님의 이전 상담이 있으면 그 한 줄(priorSessionsNote) — 막대 아래 작은 글씨 (스펙 2026-12-18 §4.2) */
+  priorNote?: string | null;
+}
+
+/** 이전 상담 한 줄: `같은 손님의 이전 상담 2건 · 최근 10/01 <#C…>`. 없으면 null */
+export function priorSessionsNote(previous: ReadonlyArray<{ createdAt: string; slackChannelId: string | null }>): string | null {
+  if (previous.length === 0) return null;
+  const latest = previous[0];
+  const day = formatKst(latest.createdAt).slice(0, 5);
+  return `같은 손님의 이전 상담 ${previous.length}건 · 최근 ${day}${latest.slackChannelId ? ` <#${latest.slackChannelId}>` : ''}`;
 }
 
 /** 연락처 알림의 큰 줄 — 📱 알림과, 시작 화면에서 이메일을 넣은 손님의 첫 알림(초록 막대)이 같이 쓴다. */
@@ -196,7 +218,7 @@ export function contactNoticeParts(args: ContactNoticeArgs): NoticeParts & { lin
 /** 연락처 알림을 글자만으로 — 큰 줄, 기울임 설명 줄, (단독 게시면) 관리자 링크. */
 export function buildContactText(args: ContactNoticeArgs): string {
   const p = contactNoticeParts(args);
-  return [p.headline, ...p.notes.map(italic), ...(p.link ? [p.link] : [])].join('\n');
+  return [p.headline, ...(args.priorNote ? [args.priorNote] : []), ...p.notes.map(italic), ...(p.link ? [p.link] : [])].join('\n');
 }
 
 export interface MessengerClickArgs {
@@ -248,16 +270,22 @@ export interface RoomSessionInfo {
   visitorName: string | null;
   visitorLocale: string;
   visitorEmail: string | null;
+  /** 손님이 남긴 연락처 한 조각(visitorInfo.contactSummaryKo — `WeChat ID emma_0328`). 있으면 이메일 대신 이것을 적는다 */
+  visitorContact?: string | null;
 }
 
-/** 채널 주제: 🇻🇳 Thu Nguyen · 베트남어 · #A1B2C3D4 · thu@example.com · <관리자 링크> (250자 절단) */
+/**
+ * 채널 주제: 🇻🇳 Thu Nguyen · 베트남어 · #A1B2C3D4 · thu@example.com · <관리자 링크> (250자 절단).
+ * 손님이 연락처를 남기면 주제를 다시 쓴다 — 방 위쪽에서 늘 보인다(방은 비공개 채널이라 방 멤버만 본다).
+ */
 export function buildRoomTopic(s: RoomSessionInfo): string {
   const parts = [
     `${localeFlag(s.visitorLocale)} ${escapeSlackText(s.visitorName || '익명')}`,
     localeKoName(s.visitorLocale),
     `#${buildChatRefCode(s.sessionId)}`,
   ];
-  if (s.visitorEmail) parts.push(escapeSlackText(s.visitorEmail));
+  if (s.visitorContact) parts.push(escapeSlackText(s.visitorContact));
+  else if (s.visitorEmail) parts.push(escapeSlackText(s.visitorEmail));
   const url = adminSessionUrl(s.sessionId);
   if (url) parts.push(`<${url}|관리자 화면에서 열기>`);
   return parts.join(' · ').slice(0, 250);
@@ -307,6 +335,8 @@ export interface RoomFirstNoticeArgs {
   sessionId: string;
   /** 연락처가 이미 있는 손님이면 ROOM_EMAIL_CONTACT_NOTE */
   contactNote?: string | null;
+  /** 손님 정보 한 줄(visitorInfo.buildVisitorInfoLine) — 새 문의 줄 아래 작은 글씨로 (스펙 2026-12-18 §4.1) */
+  infoLine?: string | null;
 }
 
 /**
@@ -321,7 +351,9 @@ export function roomFirstNoticeHeadline(args: { receivedAt: string; sessionId: s
 /** 첫 알림을 글자만으로 — 꾸민 알림이 거부됐을 때만 쓴다(손님 글은 이미 이름표로 올라가 있다). */
 export function buildRoomFirstNoticeText(args: RoomFirstNoticeArgs): string {
   const code = buildChatRefCode(args.sessionId);
-  const lines = [`🔴 *새 문의* · 📥 ${formatKst(args.receivedAt)} · 참조코드 #${code}`, ROOM_FOOTER, ROOM_AUTO_ACK_NOTE];
+  const lines = [`🔴 *새 문의* · 📥 ${formatKst(args.receivedAt)} · 참조코드 #${code}`];
+  if (args.infoLine) lines.push(args.infoLine);
+  lines.push(ROOM_FOOTER, ROOM_AUTO_ACK_NOTE);
   if (args.contactNote) lines.push(args.contactNote);
   return lines.join('\n');
 }
@@ -367,7 +399,8 @@ export function buildFeedLine(args: {
   /** kind='booking'일 때 가예약 날짜·시각 — `10/14(수) 14:00` */
   bookingWhen?: string | null;
 }): string {
-  const name = escapeSlackText(args.visitorName || '익명');
+  // #해외문의 는 방 멤버가 아닌 사람도 볼 수 있다 — 별명 칸에 연락처를 적은 손님은 익명으로 적는다 (스펙 2026-12-18 §4.1)
+  const name = escapeSlackText(publicVisitorName(args.visitorName) || '익명');
   const link = args.channelId ? `<#${args.channelId}>` : null;
   const when = formatKst(args.at);
   const who = args.assignedLabel ? `담당 ${escapeSlackText(args.assignedLabel)}` : null;

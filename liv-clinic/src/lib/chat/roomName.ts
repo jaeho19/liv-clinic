@@ -79,6 +79,20 @@ export function anonymousRoomLabel(locale: string): string {
   return `${LOCALE_ROOM_LABEL[locale] ?? slugifyRoomName(locale)}손님`;
 }
 
+/**
+ * 별명 칸에 연락처를 적었는가 — 숫자 7자리 이상(전화번호) 또는 `@`(메일 주소).
+ * 방 이름과 `#해외문의` 줄은 방 멤버가 아닌 사람에게도 보일 수 있어 이런 별명을 쓰지 않는다 (스펙 2026-12-18 §4.1).
+ */
+export function looksLikeContact(name: string | null | undefined): boolean {
+  if (!name) return false;
+  return name.includes('@') || name.replace(/\D/g, '').length >= 7;
+}
+
+/** 방 이름 · 피드 줄에 써도 되는 별명 — 연락처처럼 보이면 null(호출자가 언어 이름으로 대신한다) */
+export function publicVisitorName(name: string | null | undefined): string | null {
+  return name && !looksLikeContact(name) ? name : null;
+}
+
 /** 참조코드(세션 ID 앞 8자) 가운데 앞 6자, 소문자 — 예전 방 이름 끝에 붙던 그 부호. */
 export function roomCode6(sessionId: string): string {
   return sessionId.replace(/-/g, '').slice(0, 6).toLowerCase();
@@ -94,7 +108,7 @@ export interface RoomNameInput {
 
 /** 방을 만들 때 차례로 시도할 이름: `10월01일-이름` → `-2` → `-3` → `-참조코드6자`. Slack이 name_taken을 주면 다음 것. */
 export function roomNameCandidates(a: RoomNameInput): string[] {
-  const base = `${roomDateLabel(a.at)}-${slugifyRoomName(a.visitorName) || anonymousRoomLabel(a.visitorLocale)}`;
+  const base = `${roomDateLabel(a.at)}-${slugifyRoomName(publicVisitorName(a.visitorName)) || anonymousRoomLabel(a.visitorLocale)}`;
   return [base, `${base}-2`, `${base}-3`, `${base}-${roomCode6(a.sessionId)}`];
 }
 
@@ -119,6 +133,6 @@ export function legacyAsciiSlug(name: string | null | undefined): string {
 
 /** `chat-{이름 ‖ 로케일}-{참조코드 6자}` — 지금까지 운영에서 항상 통한 꼴. */
 export function legacyRoomName(a: { visitorName: string | null; visitorLocale: string; sessionId: string }): string {
-  const slug = legacyAsciiSlug(a.visitorName) || a.visitorLocale.toLowerCase();
+  const slug = legacyAsciiSlug(publicVisitorName(a.visitorName)) || a.visitorLocale.toLowerCase();
   return `chat-${slug}-${roomCode6(a.sessionId)}`;
 }

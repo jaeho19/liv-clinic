@@ -178,6 +178,16 @@ describe('알림 (2·4·8·9·10·11·12·13) — LIV 알림 + 색 막대', () =
     ]);
     expect(m.plainText).toBe(buildRoomFirstNoticeText({ sessionId: SESSION_ID, receivedAt: AT }));
   });
+  it('첫 알림: 손님 정보 줄은 새 문의 줄 아래 작은 글씨로 (스펙 2026-12-18 §4.1)', () => {
+    const info = '손님 정보 · 영어 사이트 · iPhone · Safari · 연락처 없음 · 이전 상담 없음';
+    const m = styledRoomFirstNotice({ sessionId: SESSION_ID, receivedAt: AT, infoLine: info });
+    expect(m.attachments).toHaveLength(1);
+    expect(m.attachments![0].blocks).toEqual([
+      { type: 'section', text: { type: 'mrkdwn', text: '*새 문의* · 📥 10/01(목) 16:40 KST · 참조코드 `#40E56969`' } },
+      { type: 'context', elements: [{ type: 'mrkdwn', text: info }] },
+    ]);
+    expect(m.plainText).toBe(buildRoomFirstNoticeText({ sessionId: SESSION_ID, receivedAt: AT, infoLine: info }));
+  });
   it('첫 알림: 시작 화면에서 이메일을 넣은 손님이면 초록 막대 한 줄이 따라붙는다', () => {
     const args = { sessionId: SESSION_ID, receivedAt: AT, contactNote: ROOM_EMAIL_CONTACT_NOTE };
     const m = styledRoomFirstNotice({ ...args, contactEmail: 'yuki.t@example.com' });

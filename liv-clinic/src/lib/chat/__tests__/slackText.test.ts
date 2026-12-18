@@ -24,6 +24,7 @@ import {
   buildFeedReplyMirrorText,
   FOLLOWUP_DIGEST_MAX_LINES,
   messengerClickParts,
+  messengerLabelKo,
   ROOM_AUTO_ACK_NOTE,
   ROOM_EMAIL_CONTACT_NOTE,
   ROOM_FOOTER,
@@ -739,5 +740,42 @@ describe('buildFeedReplyMirrorText', () => {
   });
   it('작성자를 모르면 이름을 생략한다', () => {
     expect(buildFeedReplyMirrorText({ senderLabel: null, text: '안녕' })).toBe('↩️ _피드에서 답함_\n안녕');
+  });
+});
+
+describe('손님 식별 (스펙 2026-12-18 §4.1)', () => {
+  const SID = '47f8a01a-2222-3333-4444-555555555555';
+
+  it('방 주제: 메신저 연락처가 있으면 이메일 자리에 연락처를 적는다 — 방 위쪽에서 늘 보인다', () => {
+    delete process.env.NEXT_PUBLIC_SITE_URL;
+    expect(buildRoomTopic({ sessionId: SID, visitorName: 'Emma', visitorLocale: 'en', visitorEmail: null, visitorContact: 'WeChat ID emma_0328' })).toBe(
+      '🇬🇧 Emma · 영어 · #47F8A01A · WeChat ID emma_0328'
+    );
+    expect(
+      buildRoomTopic({ sessionId: SID, visitorName: 'Emma', visitorLocale: 'en', visitorEmail: 'emma@example.com', visitorContact: 'WeChat 이름 小美 · 이메일 emma@example.com' })
+    ).toBe('🇬🇧 Emma · 영어 · #47F8A01A · WeChat 이름 小美 · 이메일 emma@example.com');
+  });
+
+  it('#해외문의 줄: 별명 칸에 전화번호 · 메일을 적은 손님은 익명으로 적는다', () => {
+    const at = '2026-12-18T07:21:00Z';
+    expect(buildFeedLine({ kind: 'new', visitorName: '+65 9123 4567', visitorLocale: 'en', channelId: 'C9', at })).toBe(
+      '🔴 새 문의 · 🇬🇧 익명 · <#C9> · 12/18(금) 16:21 KST'
+    );
+    expect(buildFeedLine({ kind: 'contact', visitorName: 'emma@example.com', visitorLocale: 'en', channelId: 'C9', at, contactLabel: 'WeChat' })).toContain('🇬🇧 익명');
+    expect(buildFeedLine({ kind: 'new', visitorName: 'Emma', visitorLocale: 'en', channelId: 'C9', at })).toContain('🇬🇧 Emma');
+  });
+
+  it('메신저 연락처의 이름표: 위챗은 아이디 꼴이면 ID, 표시 이름이면 이름', () => {
+    expect(messengerLabelKo('wechat', 'emma_0328')).toBe('WeChat ID');
+    expect(messengerLabelKo('wechat', '小美 Emma')).toBe('WeChat 이름');
+    expect(messengerLabelKo('line', 'sakura_0328')).toBe('LINE ID');
+    expect(messengerLabelKo('whatsapp', '+65 9123 4567')).toBe('WhatsApp');
+    expect(messengerLabelKo('email', 'a@b.com')).toBe('이메일');
+  });
+
+  it('첫 알림의 글자만 문구: 손님 정보 줄이 있으면 새 문의 줄 바로 아래에 붙는다', () => {
+    const info = '손님 정보 · 영어 사이트 · iPhone · Safari · 연락처 없음 · 이전 상담 없음';
+    const text = buildRoomFirstNoticeText({ sessionId: SID, receivedAt: '2026-12-18T07:21:00Z', infoLine: info });
+    expect(text.split('\n').slice(0, 2)).toEqual(['🔴 *새 문의* · 📥 12/18(금) 16:21 KST · 참조코드 #47F8A01A', info]);
   });
 });

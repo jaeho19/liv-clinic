@@ -20,6 +20,7 @@ vi.mock('../slack', async (importOriginal) => ({
   getBotUserId: vi.fn(),
   archiveChannel: vi.fn(),
   unarchiveChannel: vi.fn(),
+  setChannelTopic: vi.fn(async () => ({ ok: true, data: {} })),
 }));
 
 vi.mock('../slackRooms', async (importOriginal) => ({
@@ -28,7 +29,7 @@ vi.mock('../slackRooms', async (importOriginal) => ({
 }));
 
 import { createChatAdminClient } from '../db';
-import { archiveChannel, fetchThreadParent, getBotUserId, postSlackMessage, unarchiveChannel } from '../slack';
+import { archiveChannel, fetchThreadParent, getBotUserId, postSlackMessage, setChannelTopic, unarchiveChannel } from '../slack';
 import { ensureRoom } from '../slackRooms';
 import { translate } from '../translation';
 import {
@@ -492,10 +493,45 @@ describe('relayContactToSlack — 연락처 알림', () => {
     expect(feed.username).toBeUndefined();
   });
 
-  it('메신저 채널은 브랜드명으로 적는다', async () => {
+  it('메신저 채널은 브랜드명으로 적는다 — 위챗은 아이디인지 표시 이름인지까지 (스펙 2026-12-18 §4.3)', async () => {
     adminFor(ROOM_ROW);
     await relayContactToSlack({ sessionId: SESSION_ID, channel: 'wechat', handle: 'liwei88' });
-    expect(barOf(postMock.mock.calls[0][0]).headline).toBe('📱 *손님이 연락처를 남겼습니다* — WeChat: liwei88');
+    expect(barOf(postMock.mock.calls[0][0]).headline).toBe('📱 *손님이 연락처를 남겼습니다* — WeChat ID: liwei88');
+    // 피드 줄에는 채널 이름만(연락처 값은 적지 않는다)
+    expect(postMock.mock.calls[1][0].text).toContain(' · WeChat · <#C0ROOM>');
+
+    postMock.mockClear();
+    await relayContactToSlack({ sessionId: SESSION_ID, channel: 'wechat', handle: '小美 Emma' });
+    expect(barOf(postMock.mock.calls[0][0]).headline).toBe('📱 *손님이 연락처를 남겼습니다* — WeChat 이름: 小美 Emma');
+    await relayContactToSlack({ sessionId: SESSION_ID, channel: 'whatsapp', handle: '+65 9123 4567' });
+    expect(barOf(postMock.mock.calls[2][0]).headline).toBe('📱 *손님이 연락처를 남겼습니다* — WhatsApp: +65 9123 4567');
+  });
+
+  it('방: 연락처를 방 주제에 적어 방 위쪽에서 늘 보이게 한다. 스레드 방식이면 주제를 건드리지 않는다', async () => {
+    const topicMock = vi.mocked(setChannelTopic);
+    topicMock.mockClear();
+    adminFor({ ...ROOM_ROW, visitor_name: 'Li Wei', visitor_messenger_channel: 'wechat', visitor_messenger_handle: 'liwei88' });
+    await relayContactToSlack({ sessionId: SESSION_ID, channel: 'wechat', handle: 'liwei88' });
+    expect(topicMock).toHaveBeenCalledTimes(1);
+    expect(topicMock.mock.calls[0][0]).toBe('C0ROOM');
+    expect(topicMock.mock.calls[0][1]).toContain('🇨🇳 Li Wei · 중국어(간체) · #5B0C7C1A · WeChat ID liwei88');
+
+    topicMock.mockClear();
+    adminFor({ ...ROOM_ROW, slack_mode: 'thread', slack_channel_id: 'C0FEED', slack_thread_ts: '1.0' });
+    await relayContactToSlack({ sessionId: SESSION_ID, channel: 'wechat', handle: 'liwei88' });
+    expect(topicMock).not.toHaveBeenCalled();
+  });
+
+  it('같은 연락처의 이전 상담이 있으면 막대 아래 작은 글씨로 알린다', async () => {
+    const admin = fakeAdmin((op: FakeOp) => {
+      if (op.table !== 'chat_sessions' || op.op !== 'select') return { data: null };
+      if (hasFilter(op, 'id', SESSION_ID)) return { data: { ...ROOM_ROW, visitor_messenger_channel: 'wechat', visitor_messenger_handle: 'liwei88' } };
+      if (hasFilter(op, 'visitor_messenger_channel', 'wechat')) return { data: [{ id: 'old-1', created_at: '2026-09-14T02:00:00Z', slack_channel_id: 'C0OLD1' }] };
+      return { data: [] };
+    });
+    adminMock.mockReturnValue(admin as never);
+    await relayContactToSlack({ sessionId: SESSION_ID, channel: 'wechat', handle: 'liwei88' });
+    expect(barOf(postMock.mock.calls[0][0]).notes).toEqual(['같은 손님의 이전 상담 1건 · 최근 09/14 <#C0OLD1>']);
   });
 
   it('SLACK_ROOM_LOOK=off 면 방에도 예전 글자 문구로 올린다', async () => {
@@ -504,7 +540,7 @@ describe('relayContactToSlack — 연락처 알림', () => {
     await relayContactToSlack({ sessionId: SESSION_ID, channel: 'wechat', handle: 'liwei88' });
     const room = postMock.mock.calls[0][0];
     expect(room.username).toBeUndefined();
-    expect(room.text.split('\n')[0]).toBe('📱 *손님이 연락처를 남겼습니다* — WeChat: liwei88');
+    expect(room.text.split('\n')[0]).toBe('📱 *손님이 연락처를 남겼습니다* — WeChat ID: liwei88');
     expect(room.text).toContain("_'오늘 연락할 손님'으로 분류했습니다");
   });
 
@@ -681,8 +717,10 @@ describe('relayChatMessageToSlack — 방의 첫 글: 손님 글과 새 문의 �
   const adminMock = vi.mocked(createChatAdminClient);
   const ensureRoomMock = vi.mocked(ensureRoom);
 
-  function adminFor(row: Record<string, unknown>) {
+  function adminFor(row: Record<string, unknown>, override?: (op: FakeOp) => { data?: unknown; error?: { code: string } } | undefined) {
     const admin = fakeAdmin((op: FakeOp) => {
+      const custom = override?.(op);
+      if (custom) return custom;
       if (op.table === 'chat_sessions' && op.op === 'select' && hasFilter(op, 'id', SESSION_ID)) return { data: row };
       if (op.op === 'update') return { data: [{ id: SESSION_ID }] };
       return { data: null };
@@ -708,11 +746,14 @@ describe('relayChatMessageToSlack — 방의 첫 글: 손님 글과 새 문의 �
       headline: (a.blocks[0].text as { text: string }).text,
       blocks: a.blocks.length,
     }));
+  // 큰 줄 아래에 손님 정보 한 줄(작은 글씨)이 붙는다 (스펙 2026-12-18 §4.1)
   const NEW_INQUIRY_BAR = {
     color: BAR_COLOR.info,
     headline: '*새 문의* · 📥 10/05(월) 12:00 KST · 참조코드 `#5B0C7C1A`',
-    blocks: 1,
+    blocks: 2,
   };
+  const infoLineOf = (call: number): string =>
+    (postMock.mock.calls[call][0].attachments![0].blocks[1] as unknown as { elements: Array<{ text: string }> }).elements[0].text;
 
   beforeEach(() => {
     setSlackEnv();
@@ -747,8 +788,9 @@ describe('relayChatMessageToSlack — 방의 첫 글: 손님 글과 새 문의 �
       type: 'section',
       text: { type: 'mrkdwn', text: '*새 문의* · 📥 10/05(월) 12:00 KST · 참조코드 `#5B0C7C1A`' },
     });
-    // 설명 줄 없이 큰 줄 하나 (slack-room-notice-trim)
+    // 큰 줄 하나(slack-room-notice-trim) + 손님 정보 한 줄
     expect(noticeBars(1)).toEqual([NEW_INQUIRY_BAR]);
+    expect(infoLineOf(1)).toBe('손님 정보 · 중국어(간체) 사이트 · 연락처 없음 · 이전 상담 없음');
 
     // 피드 줄에는 이름표를 붙이지 않는다 — 피드 스레드 답장 전달이 부모 글의 user로 우리 봇을 판별한다.
     const feed = postMock.mock.calls[2][0];
@@ -756,6 +798,32 @@ describe('relayChatMessageToSlack — 방의 첫 글: 손님 글과 새 문의 �
     expect(feed.text.startsWith('🔴 새 문의 · 🇨🇳 익명 · <#C0NEW> · ')).toBe(true);
     expect(feed.username).toBeUndefined();
     expect(feed.attachments).toBeUndefined();
+  });
+
+  it('손님 정보 줄: 별명 · 접속 앱 · 남긴 연락처 · 이전 상담(같은 브라우저)과 그 방 링크. AI가 맡은 대화면 "AI가 요청"', async () => {
+    const KEY = '0f8fad5b-d9cb-469f-a165-70867728950e';
+    adminFor({
+      ...UNASSIGNED_ROW,
+      visitor_name: 'Emma',
+      user_agent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 MicroMessenger/8.0.56',
+      visitor_key: KEY,
+    }, (op) =>
+      op.table === 'chat_sessions' && op.op === 'select' && hasFilter(op, 'visitor_key', KEY)
+        ? { data: [{ id: 'old-1', created_at: '2026-09-14T02:00:00Z', slack_channel_id: 'C0OLD1' }] }
+        : undefined
+    );
+    await relayChatMessageToSlack({ ...FIRST, quiet: true });
+    expect(infoLineOf(1)).toBe(
+      '손님 정보 · 별명 Emma · 중국어(간체) 사이트 · iPhone · WeChat 안에서 열람 · 연락처 없음(AI가 요청) · 이전 상담 1건(최근 09/14 <#C0OLD1>)'
+    );
+  });
+
+  it('이전 상담 조회가 실패해도(054 적용 전) 새 문의 알림은 올라간다', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    adminFor(UNASSIGNED_ROW, (op) => (op.table === 'chat_sessions' && op.op === 'select' && op.columns === 'visitor_key, visitor_messenger_clicked' ? { error: { code: '42703' } } : undefined));
+    await relayChatMessageToSlack(FIRST);
+    expect(infoLineOf(1)).toBe('손님 정보 · 중국어(간체) 사이트 · 연락처 없음 · 이전 상담 없음');
+    warn.mockRestore();
   });
 
   it('손님 이름이 있으면 이름표에 쓴다', async () => {

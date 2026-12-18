@@ -46,6 +46,7 @@ export function fakeAdmin(handler: (op: FakeOp) => FakeResult) {
         lt: (c: string, v: unknown) => (op.filters.push([c, 'lt', v]), b),
         gte: (c: string, v: unknown) => (op.filters.push([c, 'gte', v]), b),
         in: (c: string, v: unknown[]) => (op.filters.push([c, 'in', v]), b),
+        ilike: (c: string, v: string) => (op.filters.push([c, 'ilike', v]), b),
         // or('a.is.null,b.is.null') — 식 전체를 값으로 남긴다 (컬럼 자리는 빈 글자)
         or: (expr: string) => (op.filters.push(['', 'or', expr]), b),
         limit: () => b,

@@ -35,6 +35,7 @@ import { _resetRateLimitForTesting } from '@/lib/chat/rateLimit';
 import { translate } from '@/lib/chat/translation';
 import { bookingSummaryKo } from '@/lib/chat/ai/booking';
 import { priceQuoteKo } from '@/lib/chat/ai/knowledge';
+import { resetEventPriceCache } from '@/lib/chat/ai/knowledge/eventRows.server';
 import { readAiCallConfig } from '@/lib/chat/ai/openai';
 import { decideAiTurn, runAiTurn } from '@/lib/chat/ai/turn';
 import { memoryChatDb } from './memoryChatDb';
@@ -50,10 +51,14 @@ interface ReplayCase {
   turns: string[];
   /** 실제 직원 답(참고용, 한국어) */
   actual?: string[];
+  /** 대화(chat_sessions)의 값을 덮어쓴다 — 이미 받은 연락처 · 직원이 맡은 대화 · 병원 WeChat 을 열어 본 손님 */
+  session?: Record<string, unknown>;
 }
 interface CaseFile {
   closedDates?: string;
   defaultNow?: string;
+  /** 관리자 이벤트 화면에서 넣은 가격 줄(event_price_rows)의 씨앗 자료 — liv-clinic 폴더 기준 경로 (스펙 2026-12-18 §5) */
+  eventPrices?: { file: string; startDate: string; endDate: string };
   cases: ReplayCase[];
 }
 interface TurnReport {
@@ -70,6 +75,8 @@ interface TurnReport {
   bookingKo: string | null;
   needsStaff: boolean;
   staffReasonKo: string | null;
+  /** 직원 확인 목록 — 질문 하나에 항목 하나 (스펙 2026-12-18 §3) */
+  staffChecksKo: string[];
   attempts: number | null;
   latencyMs: number | null;
   /** 검사에 걸린 이유 — 답이 나갔으면 다시 쓰기 전의 글이 걸린 이유다 */
@@ -141,9 +148,15 @@ it('AI 응대 재생 시험', async () => {
         visitor_email: null,
         visitor_messenger_channel: null,
         visitor_messenger_handle: null,
+        ...(c.session ?? {}),
       },
       start
     );
+    if (file.eventPrices) {
+      const seed = JSON.parse(readFileSync(path.join(process.cwd(), file.eventPrices.file), 'utf8')) as { slug: string; rows: Array<Record<string, unknown>> };
+      db.seedEventPrices({ slug: seed.slug, startDate: file.eventPrices.startDate, endDate: file.eventPrices.endDate }, seed.rows);
+    }
+    resetEventPriceCache();
     const turns: TurnReport[] = [];
     for (let i = 0; i < c.turns.length; i++) {
       const text = c.turns[i];
@@ -162,6 +175,7 @@ it('AI 응대 재생 시험', async () => {
         bookingKo: null,
         needsStaff: false,
         staffReasonKo: null,
+        staffChecksKo: [],
         attempts: null,
         latencyMs: null,
         issues: [],
@@ -200,6 +214,7 @@ it('AI 응대 재생 시험', async () => {
           report.bookingKo = bookingSummaryKo(out.booking, out.contact) || null;
           report.needsStaff = out.needsStaff;
           report.staffReasonKo = out.staffReasonKo;
+          report.staffChecksKo = out.staffChecksKo;
           report.offers = out.usedOffers.map((o) => o.key);
         } else if (out.kind === 'fallback') {
           report.issues = report.issues.length > 0 ? report.issues : [out.reason];
@@ -259,7 +274,11 @@ it('AI 응대 재생 시험', async () => {
         t.staffNoteKo ? `직원용 요지: ${t.staffNoteKo}` : '',
         t.quotedRows.length ? `안내한 금액: ${t.quotedRows.join(' / ')}` : '',
         t.bookingEvent ? `🗓 가예약${t.bookingEvent === 'changed' ? ' 변경' : ''} · ${t.bookingKo}` : t.bookingKo ? `(가예약 받는 중: ${t.bookingKo})` : '',
-        t.needsStaff ? `🙋 직원 확인 필요 · ${t.staffReasonKo ?? ''}` : '',
+        t.needsStaff
+          ? t.staffChecksKo.length > 0
+            ? `🙋 [직원 확인 필요] ${t.staffChecksKo.length}건: ${t.staffChecksKo.join(' / ')}`
+            : `🙋 직원 확인 필요 · ${t.staffReasonKo ?? ''}`
+          : '',
         t.reaction || t.offers.length || t.benefit.length || t.offersDropped.length
           ? `반응 ${t.reaction ?? '없음'}${t.offers.length ? ` · 제안 ${t.offers.join(', ')}` : ''}${t.benefit.length ? ` · 혜택 문장(${t.benefit.join(', ')})` : ''}${t.offersDropped.length ? ` · 상한으로 지움 ${t.offersDropped.join(', ')}` : ''}${t.offerDeclined ? ' · 거절 기록' : ''}`
           : '',

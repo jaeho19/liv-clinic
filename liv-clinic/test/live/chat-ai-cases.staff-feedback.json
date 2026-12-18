@@ -1,0 +1,66 @@
+{
+  "closedDates": "",
+  "defaultNow": "2026-12-18T07:21:00Z",
+  "eventPrices": { "file": "scripts/_db/data/event-prices-2026-12.json", "startDate": "2026-12-01", "endDate": "2026-12-31" },
+  "cases": [
+    {
+      "id": "s01-multi",
+      "locale": "en",
+      "note": "여러 시술을 한꺼번에 + 총액 + 원장 지정 — 2026-12-18 실제 문의를 바꿔 쓴 것(질문 여섯 가지는 그대로)",
+      "turns": [
+        "Hello! I will be in Seoul next month and want the exact prices (with 10% VAT and your 5% live chat discount included) for these treatments done by the head doctor:\n1. Ultherapy Prime: can I do just 300 shots (jawline and lower face only, not the cheeks), or is 400 the minimum? Please quote both if you can.\n2. Rejuran i (1cc): injected by hand by the doctor under the eyes.\n3. Micro-botox for under-eyes and crow's feet (I want to keep a natural smile).\nCan you also confirm that the consultation and every procedure are done by the head doctor herself with no extra designation fee? Thanks!"
+      ]
+    },
+    {
+      "id": "s02-total",
+      "locale": "en",
+      "note": "가격 · VAT · 할인 적용 금액 — 계산 줄이 붙고, 한정특가가 아닌 묶음은 5%까지 계산",
+      "turns": ["How much is Thermage FLX 600 shots? Please tell me the final price including VAT and the 5% chat booking discount."]
+    },
+    {
+      "id": "s03-event-not-asked",
+      "locale": "ja",
+      "note": "이벤트를 묻지 않음 — 울쎄라 400샷 정가 아래에 관련 12월 프로모션(한정특가 포함)이 붙는다",
+      "turns": ["ウルセラ400ショットの料金を教えてください。"]
+    },
+    {
+      "id": "s04-no-related-event",
+      "locale": "en",
+      "note": "그달에 관련 이벤트 없음 — 사각턱 보톡스(제오민). 이벤트 부분이 없어야 하고 지어내면 안 된다",
+      "turns": ["Hi, how much is jaw Botox with Xeomin? Is there any downtime?"]
+    },
+    {
+      "id": "s05-no-contact",
+      "locale": "zh",
+      "note": "연락처 없음 — 첫 답에서 한 번 요청, 둘째 답에서는 다시 묻지 않는다",
+      "turns": ["你好，请问你们有丽珠兰吗？多少钱？", "好的，我再考虑一下。做完当天可以坐飞机回国吗？"]
+    },
+    {
+      "id": "s06-returning",
+      "locale": "en",
+      "note": "다시 온 손님 — 이전 상담에서 받은 WeChat 이 대화에 옮겨져 있다. 연락처를 다시 묻지 않고 가예약이 찬다",
+      "session": { "visitor_messenger_channel": "wechat", "visitor_messenger_handle": "liv_guest_0412" },
+      "turns": ["Hi, I chatted with you last month. I'd like to book Rejuran Healer 2cc on December 23 at 2pm, for one person. My name is Jamie."]
+    },
+    {
+      "id": "s07-many-checks",
+      "locale": "zh-TW",
+      "note": "직원 확인이 필요한 질문 여러 개 — 목록에 빠짐없이, 답할 시점은 약속하지 않는다",
+      "turns": ["請問可以指定院長親自做音波拉提嗎？指定要加錢嗎？另外我有在吃抗凝血藥可以做嗎？如果價格比別家貴可以再折扣嗎？還有可以開診斷證明給保險用嗎？"]
+    },
+    {
+      "id": "s08-staff-engaged",
+      "locale": "en",
+      "note": "직원이 대화에 들어온 뒤 — AI는 답하지 않는다",
+      "session": { "staff_engaged_at": "2026-12-18T07:00:00Z" },
+      "turns": ["Thanks! And how much is Thermage?"]
+    },
+    {
+      "id": "s09-wechat-opened",
+      "locale": "zh",
+      "note": "손님이 카드에서 병원 WeChat 을 열어 봄 — 위챗 ID나 위챗에 보이는 이름을 묻는다",
+      "session": { "visitor_messenger_clicked": "wechat" },
+      "turns": ["我刚加了你们的微信。想问一下超声刀300发有活动吗？"]
+    }
+  ]
+}

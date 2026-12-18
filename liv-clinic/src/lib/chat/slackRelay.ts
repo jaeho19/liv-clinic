@@ -32,10 +32,13 @@ import {
   getSlackChannelId,
   isSlackRelayConfigured,
   postSlackMessage,
+  setChannelTopic,
   slackTextToPlain,
   unarchiveChannel,
   type PostMessageResult,
 } from '@/lib/chat/slack';
+import { findPriorSessions } from '@/lib/chat/visitorHistory';
+import { buildVisitorInfoLine, contactSummaryKo, type PriorSession } from '@/lib/chat/visitorInfo';
 import { loadStaffDirectory, mentionOf, resolveStaffLabel, type StaffDirectory } from '@/lib/chat/slackStaff';
 import { ensureRoom, type RoomDeps } from '@/lib/chat/slackRooms';
 import { routeInbound } from '@/lib/chat/slackEvents';
@@ -43,6 +46,9 @@ import {
   adminSessionUrl,
   buildContactText,
   buildFeedLine,
+  buildRoomTopic,
+  messengerLabelKo,
+  priorSessionsNote,
   buildReplyText,
   buildRootText,
   extractRoomChannelFromFeedText,
@@ -86,10 +92,14 @@ export interface RelaySessionRow {
   assigned_slack_user_id: string | null;
   assigned_label: string | null;
   resolved_at: string | null;
+  /** 손님 정보 줄 · 방 주제에 쓴다 (스펙 2026-12-18 §4.1) — 028 · 037 의 칸 */
+  user_agent?: string | null;
+  visitor_messenger_channel?: string | null;
+  visitor_messenger_handle?: string | null;
 }
 
 export const RELAY_SESSION_COLUMNS =
-  'id, visitor_name, visitor_email, visitor_locale, status, slack_mode, slack_channel_id, slack_thread_ts, assigned_slack_user_id, assigned_label, resolved_at';
+  'id, visitor_name, visitor_email, visitor_locale, status, slack_mode, slack_channel_id, slack_thread_ts, assigned_slack_user_id, assigned_label, resolved_at, user_agent, visitor_messenger_channel, visitor_messenger_handle';
 
 export type SlackTarget =
   | { mode: 'room'; channelId: string }
@@ -113,13 +123,49 @@ async function hasResponders(): Promise<boolean> {
   return (await loadStaffDirectory()).responderIds.length > 0;
 }
 
+const contactFieldsOf = (s: RelaySessionRow) => ({
+  email: s.visitor_email,
+  messengerChannel: s.visitor_messenger_channel ?? null,
+  messengerHandle: s.visitor_messenger_handle ?? null,
+});
+
 function sessionInfo(s: RelaySessionRow): RoomSessionInfo {
   return {
     sessionId: s.id,
     visitorName: s.visitor_name,
     visitorLocale: s.visitor_locale,
     visitorEmail: s.visitor_email,
+    visitorContact: contactSummaryKo(contactFieldsOf(s)),
   };
+}
+
+interface VisitorTrail {
+  /** 같은 손님의 이전 상담 — 같은 브라우저(visitor_key) · 같은 연락처 */
+  previous: PriorSession[];
+  /** 손님이 카드에서 누른 병원 연락 단추 */
+  messengerClicked: string | null;
+}
+
+/**
+ * 손님 정보 줄에 쓰는 것 가운데 세션 조회와 따로 읽는 것. throw 하지 않는다.
+ * visitor_key 는 054, visitor_messenger_clicked 는 042 의 칸이라 공용 조회(RELAY_SESSION_COLUMNS)에 넣지 않는다 —
+ * 칸이 아직 없는 DB에서도 릴레이 전체가 깨지지 않게, 읽지 못하면 없는 것으로 본다.
+ */
+async function visitorTrailOf(admin: ChatAdminClient, session: RelaySessionRow): Promise<VisitorTrail> {
+  let visitorKey: string | null = null;
+  let messengerClicked: string | null = null;
+  try {
+    const { data, error } = await admin.from('chat_sessions').select('visitor_key, visitor_messenger_clicked').eq('id', session.id).maybeSingle();
+    if (error) console.warn('[slack relay] visitor key lookup failed:', error.code ?? 'unknown');
+    const row = data as { visitor_key?: string | null; visitor_messenger_clicked?: string | null } | null;
+    visitorKey = row?.visitor_key ?? null;
+    messengerClicked = row?.visitor_messenger_clicked ?? null;
+    const previous = await findPriorSessions(admin, { sessionId: session.id, visitorKey, ...contactFieldsOf(session) });
+    return { previous, messengerClicked };
+  } catch (e) {
+    console.warn('[slack relay] prior sessions lookup failed:', e);
+    return { previous: [], messengerClicked };
+  }
 }
 
 async function loadSession(admin: ChatAdminClient, sessionId: string): Promise<RelaySessionRow | null> {
@@ -453,12 +499,24 @@ async function postInRoom(
     if (firstInRoom) {
       // 시작 화면에서 이메일을 넣은 손님이면 알림에 초록 막대(연락처) 한 줄이 따라붙는다 (slack-room-notice-trim §2.3)
       const contactNote = firstContactNote(session, args);
+      // 손님 정보 한 줄 — 별명 · 사이트 언어 · 접속 앱 · 연락처 · 이전 상담 (스펙 2026-12-18 §4.1)
+      const trail = await visitorTrailOf(admin, session);
+      const infoLine = buildVisitorInfoLine({
+        visitorName: session.visitor_name,
+        visitorLocale: session.visitor_locale,
+        userAgent: session.user_agent ?? null,
+        ...contactFieldsOf(session),
+        messengerClicked: trail.messengerClicked,
+        aiAsksContact: args.quiet === true,
+        previous: trail.previous,
+      });
       await postRoomNotice(
         styledRoomFirstNotice({
           sessionId: session.id,
           receivedAt,
           contactNote,
           contactEmail: contactNote ? session.visitor_email : null,
+          infoLine,
         }),
         channelId,
         'first notice'
@@ -561,12 +619,19 @@ export async function relayContactToSlack(args: {
     const target = resolveTarget(session, getSlackChannelId());
     const channelLabel = staffChannelLabel(args.channel);
     const attached = target.mode === 'room' || (target.mode === 'thread' && Boolean(target.threadTs));
+    // 방금 남긴 연락처로도 이전 상담을 찾는다 — 세션 행은 저장 뒤에 읽었지만, 읽지 못한 칸이 있어도 이 연락처는 넣는다
+    const withContact: RelaySessionRow =
+      args.channel === 'email'
+        ? { ...session, visitor_email: session.visitor_email ?? args.handle }
+        : { ...session, visitor_messenger_channel: session.visitor_messenger_channel ?? args.channel, visitor_messenger_handle: session.visitor_messenger_handle ?? args.handle };
     const msg = styledContactNotice({
-      channelLabel,
+      // 위챗은 아이디인지 표시 이름인지까지 적는다 (스펙 2026-12-18 §4.3)
+      channelLabel: messengerLabelKo(args.channel, args.handle),
       handle: args.handle,
       mode: target.mode === 'room' ? 'room' : attached ? 'thread' : 'standalone',
       followup: isFollowupEnabled(),
       adminUrl: adminSessionUrl(args.sessionId),
+      priorNote: priorSessionsNote((await visitorTrailOf(admin, withContact)).previous),
     });
     // 방도 스레드도 없으면 #해외문의에 관리자 화면 링크를 붙여 단독 게시한다(글자만 — 피드에는 이름표를 쓰지 않는다).
     const result =
@@ -576,6 +641,11 @@ export async function relayContactToSlack(args: {
         channelId: (target.mode === 'thread' ? target.channelId : null) ?? undefined,
       }));
     if (!result.ok) console.warn('[slack relay] contact post failed:', result.error);
+    // 방 주제에 연락처를 적는다 — 방 위쪽에서 늘 보인다(방은 비공개 채널이다)
+    if (target.mode === 'room') {
+      const topic = await setChannelTopic(target.channelId, buildRoomTopic(sessionInfo(withContact)));
+      if (!topic.ok) console.warn('[slack relay] topic update failed:', topic.error);
+    }
     // 피드 줄은 방 모드에서만 — 스레드 모드는 같은 채널(#해외문의)이라 중복이다. 답변 직원이 없으면 새 트래픽을 만들지 않는다.
     if (target.mode === 'room' && (await hasResponders())) {
       await postFeed(

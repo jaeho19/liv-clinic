@@ -9,6 +9,7 @@ import {
   roomNameCandidates,
   ROOM_NAME_MAX,
   slugifyRoomName,
+  looksLikeContact,
 } from '../roomName';
 
 const SESSION_ID = '11111111-2222-3333-4444-555555555555';
@@ -169,5 +170,27 @@ describe('isDatedRoomName — 이미 새 꼴인 방인가', () => {
     expect(isDatedRoomName('chat-emma-167954')).toBe(false);
     expect(isDatedRoomName('')).toBe(false);
     expect(isDatedRoomName(null)).toBe(false);
+  });
+});
+
+describe('별명 칸에 연락처를 적은 손님 — 방 이름에 개인정보를 넣지 않는다 (스펙 2026-12-18 §4.1)', () => {
+  it('전화번호(숫자 7자리 이상) · 메일 주소 꼴이면 연락처로 본다', () => {
+    for (const name of ['+65 9123 4567', '010-1234-5678', 'emma@example.com', 'Emma 01012345678', 'wx: 13800138000']) {
+      expect(looksLikeContact(name), name).toBe(true);
+    }
+    for (const name of ['Emma', 'Emma 2', 'Thu Nguyen', '小美', 'room 1001', '', null, undefined]) {
+      expect(looksLikeContact(name), String(name)).toBe(false);
+    }
+  });
+
+  it('그런 별명은 방 이름에 쓰지 않고 언어 이름으로 대신한다', () => {
+    const at = '2026-12-18T07:21:00Z';
+    expect(roomNameCandidates({ visitorName: '+65 9123 4567', visitorLocale: 'en', sessionId: '47f8a01a-0000-0000-0000-000000000000', at })[0]).toBe(
+      '12월18일-영어손님'
+    );
+    expect(roomNameCandidates({ visitorName: 'emma@example.com', visitorLocale: 'zh', sessionId: '47f8a01a-0000-0000-0000-000000000000', at })[0]).toBe(
+      '12월18일-중국어손님'
+    );
+    expect(legacyRoomName({ visitorName: '010-1234-5678', visitorLocale: 'en', sessionId: '47f8a01a-0000-0000-0000-000000000000' })).toBe('chat-en-47f8a0');
   });
 });
