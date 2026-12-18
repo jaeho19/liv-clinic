@@ -139,8 +139,9 @@ export const INCLUDE_OPTIONS: IncludeOption[] = [
   { prefix: 'ulthera.name', labelKo: '울쎄라피 프라임', keywords: ['울쎄라'] },
   { prefix: 'thermage.name.eyeTip', labelKo: '아이 써마지', keywords: ['아이써마지', '아이팁'] },
   { prefix: 'thermage.name.shot', labelKo: '써마지 FLX', keywords: ['써마지'] },
-  { prefix: 'density.alphaTip', labelKo: '덴서티 알파팁', keywords: ['덴서티알파', '알파팁'] },
-  { prefix: 'density.hiTip', labelKo: '덴서티 하이팁', keywords: ['덴서티하이', '하이팁', '덴서티'] },
+  // '텐서티'는 포스터에 실제로 찍힌 오타다(2026-12) — 덴서티로 잇는다
+  { prefix: 'density.alphaTip', labelKo: '덴서티 알파팁', keywords: ['덴서티알파', '텐서티알파', '알파팁'] },
+  { prefix: 'density.hiTip', labelKo: '덴서티 하이팁', keywords: ['덴서티하이', '텐서티하이', '하이팁', '덴서티', '텐서티'] },
   { prefix: 'shurink.shurinkLaser', labelKo: '슈링크', keywords: ['슈링크'] },
   { prefix: 'thread.name.aptosNamica', labelKo: '압토스 NAMICA', keywords: ['namica', '나미카'] },
   { prefix: 'thread.name.aptosLight25', labelKo: '압토스 LL25', keywords: ['ll25', 'lightlift25'] },
@@ -184,9 +185,12 @@ export function deriveIncludes(labelKo: string): string[] {
   return out;
 }
 
-/** 채팅 예약 5%가 겹치는지의 기본값 — '한정특가'는 직원 확인(2026-12-18 사용자 결정), 그 밖은 적용 */
+/**
+ * 채팅 예약 5%가 겹치는지의 기본값 — '한정특가'는 직원 확인(2026-12-18 사용자 결정), 그 밖은 적용.
+ * 맨 앞의 `[상자 제목]`은 빼고 본다 — 제목이 「LIV 한정특가 리프팅」이어도 그 줄에 (한정특가)가 붙지 않았으면 적용이다.
+ */
 export function defaultBenefitStack(labelKo: string): BenefitStackInput {
-  return /한정\s*특가/.test(labelKo) ? 'ask' : 'yes';
+  return /한정\s*특가/.test(labelKo.replace(/^\s*\[[^\]]*\]\s*/, '')) ? 'ask' : 'yes';
 }
 
 // ── 저장할 값 ───────────────────────────────────────────────────────────

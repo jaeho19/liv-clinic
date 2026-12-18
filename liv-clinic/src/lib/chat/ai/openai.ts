@@ -43,10 +43,22 @@ export interface AiMessage {
   content: string;
 }
 
+/** 그림을 함께 주는 글 — 이벤트 포스터에서 가격 줄을 읽을 때 쓴다(lib/events/posterPrices.server.ts). 손님 응대에는 쓰지 않는다 */
+export type AiContentPart =
+  | { type: 'text'; text: string }
+  | { type: 'image_url'; image_url: { url: string; detail?: 'low' | 'high' | 'auto' } };
+
+export interface AiVisionMessage {
+  role: 'user';
+  content: AiContentPart[];
+}
+
+type AnyAiMessage = AiMessage | AiVisionMessage;
+
 /** chat.completions 요청 본문. reasoningEffort 가 null 이면 그 항목을 넣지 않는다(모델 기본값). */
 export function buildAiRequestBody(
   config: Pick<AiCallConfig, 'model'>,
-  messages: AiMessage[],
+  messages: ReadonlyArray<AnyAiMessage>,
   reasoningEffort: string | null,
   maxOutputTokens: number = MAX_OUTPUT_TOKENS
 ): Record<string, unknown> {
@@ -96,7 +108,14 @@ export interface AiCallOptions {
  * 모델을 한 번 부른다. 시간 한도를 넘기면 끊는다.
  * 400 이고 오류 글에 reasoning 이 있으면(그 모델이 지정한 추론 강도를 받지 않음) 그 항목을 빼고 한 번 더 부른다.
  */
-export async function callChatAi(messages: AiMessage[], config: AiCallConfig, options: AiCallOptions = {}): Promise<AiCallResult> {
+// 그림을 함께 주는 호출(포스터 읽기)과 글만 주는 호출(손님 응대 · 요약 · 번역) — 두 번째 꼴이 기본이다
+export async function callChatAi(messages: ReadonlyArray<AnyAiMessage>, config: AiCallConfig, options?: AiCallOptions): Promise<AiCallResult>;
+export async function callChatAi(messages: AiMessage[], config: AiCallConfig, options?: AiCallOptions): Promise<AiCallResult>;
+export async function callChatAi(
+  messages: ReadonlyArray<AnyAiMessage>,
+  config: AiCallConfig,
+  options: AiCallOptions = {}
+): Promise<AiCallResult> {
   const start = Date.now();
   const elapsed = () => Date.now() - start;
   const apiKey = process.env.OPENAI_API_KEY;

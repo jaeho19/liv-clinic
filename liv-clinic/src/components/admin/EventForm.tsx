@@ -3,7 +3,15 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase-browser';
-import EventPriceRows, { draftProblems, draftsToPayload, newPriceRowDraft, type PriceRowDraft } from './EventPriceRows';
+import EventPriceRows, {
+  draftProblems,
+  draftsFromInputs,
+  draftsToPayload,
+  newPriceRowDraft,
+  type PosterNotice,
+  type PriceRowDraft,
+} from './EventPriceRows';
+import { posterImageUrls, readPostersForEvent, shouldAutoReadPosters } from '@/lib/events/posterClient';
 import ImageUploader from './ImageUploader';
 import { finalizeTempImages } from '@/lib/finalizeTempImages';
 import { EVENT_CATEGORY_LABELS, RELATED_TREATMENT_OPTIONS } from '@/types/admin';
@@ -24,6 +32,9 @@ const GALLERY_FIELDS = [
 ] as const;
 
 type GalleryFieldKey = (typeof GALLERY_FIELDS)[number]['key'];
+
+/** 새 이벤트를 등록하며 포스터에서 읽은 결과를 수정 화면으로 넘기는 자리 */
+const posterNoticeKey = (eventId: string): string => `liv-event-poster-notice:${eventId}`;
 
 export default function EventForm({ event, defaults }: EventFormProps) {
   const router = useRouter();
@@ -67,7 +78,27 @@ export default function EventForm({ event, defaults }: EventFormProps) {
   const [priceRowsLoading, setPriceRowsLoading] = useState(isEdit);
   /** 저장해 둔 줄을 읽지 못했다 — 그 상태로 저장하면 있던 줄이 지워지므로 가격 줄은 건드리지 않는다 */
   const [priceRowsUnavailable, setPriceRowsUnavailable] = useState(false);
+  // 포스터에서 가격 읽기 (스펙 2026-12-18 §11) — 그림을 올리고 저장하면 가격 줄이 비어 있을 때 자동으로 읽어 채운다
+  const [initialPosterUrls, setInitialPosterUrls] = useState(() => posterImageUrls(event ?? {}));
+  const [posterNotice, setPosterNotice] = useState<PosterNotice | null>(null);
+  const [readingPosters, setReadingPosters] = useState(false);
+  const [savingNote, setSavingNote] = useState('');
   const eventId = event?.id;
+  // 새 이벤트를 등록하며 읽은 결과는 수정 화면으로 넘어온 뒤에 보여 준다
+  useEffect(() => {
+    if (!eventId) return;
+    try {
+      const raw = window.sessionStorage.getItem(posterNoticeKey(eventId));
+      if (!raw) return;
+      window.sessionStorage.removeItem(posterNoticeKey(eventId));
+      const notice = JSON.parse(raw) as PosterNotice;
+      setPosterNotice(notice);
+      // 저장하지 못한 줄(부가세 포함 표기 · 저장 실패)은 표에 다시 올려 둔다 — 직원이 고쳐서 저장한다
+      if (!notice.saved && notice.summary.rows.length > 0) setPriceRows(draftsFromInputs(notice.summary.rows));
+    } catch {
+      // 저장소를 쓸 수 없으면 알림 없이 표만 보인다
+    }
+  }, [eventId]);
   useEffect(() => {
     if (!eventId) return;
     let alive = true;
@@ -75,8 +106,7 @@ export default function EventForm({ event, defaults }: EventFormProps) {
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
       .then((json: { rows?: Array<{ labelKo: string; amount: number; unit: string; benefitStack: string; includes: string[]; noteKo: string | null }> }) => {
         if (!alive) return;
-        setPriceRows(
-          (json.rows ?? []).map((r) =>
+        const fetched = (json.rows ?? []).map((r) =>
             newPriceRowDraft({
               labelKo: r.labelKo,
               amountText: String(r.amount),
@@ -85,8 +115,9 @@ export default function EventForm({ event, defaults }: EventFormProps) {
               includes: r.includes ?? [],
               noteKo: r.noteKo ?? '',
             })
-          )
         );
+        // 저장된 줄이 없을 때는 표에 올려 둔 줄(포스터에서 읽었지만 아직 저장하지 않은 줄)을 그대로 둔다
+        setPriceRows((prev) => (fetched.length > 0 || prev.length === 0 ? fetched : prev));
       })
       .catch(() => {
         if (alive) setPriceRowsUnavailable(true);
@@ -100,13 +131,14 @@ export default function EventForm({ event, defaults }: EventFormProps) {
   }, [eventId]);
 
   /** 가격 줄 저장. 문제가 있으면 직원에게 보일 글자를, 없으면 null 을 돌려준다 */
-  const savePriceRows = async (id: string): Promise<string | null> => {
-    if (priceRowsUnavailable) return null;
+  const savePriceRows = async (id: string, drafts: PriceRowDraft[] = priceRows): Promise<string | null> => {
+    // 저장해 둔 줄을 아직 읽는 중이거나 읽지 못했으면 가격 줄은 건드리지 않는다 — 빈 표로 덮어쓰면 있던 줄이 지워진다
+    if (priceRowsUnavailable || priceRowsLoading) return null;
     try {
       const res = await fetch(`/api/admin/events/${id}/price-rows`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ rows: draftsToPayload(priceRows) }),
+        body: JSON.stringify({ rows: draftsToPayload(drafts) }),
       });
       const json = (await res.json().catch(() => null)) as { errors?: string[]; untranslated?: number } | null;
       if (!res.ok) return json?.errors?.length ? `AI 안내용 가격을 저장하지 못했습니다: ${json.errors.join(' / ')}` : 'AI 안내용 가격을 저장하지 못했습니다. 잠시 뒤 다시 저장해 주세요.';
@@ -123,6 +155,40 @@ export default function EventForm({ event, defaults }: EventFormProps) {
 
   const updateField = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) => {
     setForm((prev) => ({ ...prev, [key]: value }));
+  };
+
+  /**
+   * 포스터를 읽어 가격 줄을 채우고 저장한다 — 이벤트를 저장한 직후에 부른다. 읽은 결과의 알림을 돌려준다.
+   * 부가세 포함이라고 적힌 포스터는 저장하지 않는다(가격 줄은 부가세 별도다) — 직원이 고쳐서 저장한다.
+   */
+  const autoReadPosters = async (id: string, urls: string[]): Promise<{ notice: PosterNotice; drafts: PriceRowDraft[]; error: string | null }> => {
+    setSavingNote('포스터에서 가격을 읽는 중입니다… (그림 한 장에 10초쯤)');
+    const summary = await readPostersForEvent(id, urls);
+    const drafts = draftsFromInputs(summary.rows);
+    if (drafts.length === 0 || summary.vatIncluded) return { notice: { summary, saved: false }, drafts, error: null };
+    setSavingNote('읽은 가격을 저장하는 중입니다… (외국어 이름을 만드는 데 30초쯤)');
+    const error = await savePriceRows(id, drafts);
+    return { notice: { summary, saved: error === null }, drafts, error };
+  };
+
+  /** 「포스터에서 가격 읽어 오기」 — 표에 불러오기만 한다. 저장은 직원이 [수정하기]로 한다 */
+  const handleReadPosters = async () => {
+    if (!eventId || readingPosters) return;
+    const urls = posterImageUrls(form);
+    if (urls.length === 0) {
+      setError('읽을 포스터 그림이 없습니다. 포스터 이미지나 갤러리 이미지(한국어)를 먼저 올려 주세요.');
+      return;
+    }
+    if (priceRows.length > 0 && !window.confirm('지금 표에 있는 줄을 포스터에서 읽은 줄로 바꿉니다. 계속할까요?')) return;
+    setReadingPosters(true);
+    setError('');
+    try {
+      const summary = await readPostersForEvent(eventId, urls);
+      if (summary.rows.length > 0) setPriceRows(draftsFromInputs(summary.rows));
+      setPosterNotice({ summary, saved: false });
+    } finally {
+      setReadingPosters(false);
+    }
   };
 
   const generateSlug = (title: string) => {
@@ -149,9 +215,14 @@ export default function EventForm({ event, defaults }: EventFormProps) {
     }
 
     setSaving(true);
+    setSavingNote('');
 
     // 슬러그 입력 전에 올린 이미지는 temp/ 에 있다. 저장이 확정된 지금 정식 폴더로 옮긴다.
     const payload = await finalizeTempImages(form, { bucket: 'events', folder: form.slug });
+    // 그림이 새로 올라왔고 가격 줄이 비어 있으면, 이벤트를 저장한 뒤 포스터에서 가격을 읽어 채운다
+    const posterUrls = posterImageUrls(payload);
+    const autoRead =
+      !priceRowsUnavailable && !priceRowsLoading && shouldAutoReadPosters({ isNew: !isEdit, rowCount: priceRows.length, urls: posterUrls, initialUrls: initialPosterUrls });
 
     if (isEdit) {
       const { error: updateError } = await supabase
@@ -162,6 +233,19 @@ export default function EventForm({ event, defaults }: EventFormProps) {
       if (updateError) {
         setError(updateError.message);
         setSaving(false);
+        return;
+      }
+      if (autoRead) {
+        // 수정 화면에 그대로 머문다 — 읽은 표를 바로 확인할 수 있게
+        const read = await autoReadPosters(event.id, posterUrls);
+        setPriceRows(read.drafts);
+        setPosterNotice(read.notice);
+        setForm((prev) => ({ ...prev, ...payload }));
+        setInitialPosterUrls(posterUrls);
+        if (read.error) setError(`이벤트는 저장했습니다. ${read.error}`);
+        setSaving(false);
+        setSavingNote('');
+        router.refresh();
         return;
       }
       const rowsError = await savePriceRows(event.id);
@@ -176,6 +260,19 @@ export default function EventForm({ event, defaults }: EventFormProps) {
       if (insertError || !created) {
         setError(insertError?.message ?? '이벤트를 저장하지 못했습니다.');
         setSaving(false);
+        return;
+      }
+      if (autoRead) {
+        // 읽은 결과는 수정 화면에서 보여 준다(같은 화면에서 다시 저장하면 이벤트가 하나 더 생긴다)
+        const read = await autoReadPosters(created.id, posterUrls);
+        try {
+          window.sessionStorage.setItem(posterNoticeKey(created.id), JSON.stringify(read.notice));
+        } catch {
+          // 저장소를 쓸 수 없으면 알림 없이 수정 화면으로 간다
+        }
+        if (read.error) window.alert(`이벤트는 등록했습니다. ${read.error}`);
+        router.push(`/admin/events/${created.id}/edit`);
+        router.refresh();
         return;
       }
       if (priceRows.length > 0) {
@@ -491,7 +588,14 @@ export default function EventForm({ event, defaults }: EventFormProps) {
           AI 상담 안내용 가격을 불러오지 못했습니다. 이 화면에서는 가격을 바꾸지 않고 이벤트만 저장합니다. 새로 고친 뒤 다시 열어 주세요.
         </p>
       ) : (
-        <EventPriceRows rows={priceRows} onChange={setPriceRows} loading={priceRowsLoading} />
+        <EventPriceRows
+          rows={priceRows}
+          onChange={setPriceRows}
+          loading={priceRowsLoading}
+          onReadPosters={isEdit ? () => void handleReadPosters() : undefined}
+          reading={readingPosters}
+          notice={posterNotice}
+        />
       )}
 
       {/* Toggles */}
@@ -537,7 +641,7 @@ export default function EventForm({ event, defaults }: EventFormProps) {
           disabled={saving}
           className="px-6 py-2.5 bg-[#b4988d] text-white rounded-lg hover:bg-[#a08474] disabled:bg-[#d4c4bb] text-sm font-medium transition-colors cursor-pointer"
         >
-          {saving ? '저장 중...' : isEdit ? '수정하기' : '등록하기'}
+          {saving ? savingNote || '저장 중...' : isEdit ? '수정하기' : '등록하기'}
         </button>
         <button
           type="button"

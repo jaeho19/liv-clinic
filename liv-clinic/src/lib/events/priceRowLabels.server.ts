@@ -36,7 +36,7 @@ Glossary (Korean | English | Japanese | Simplified Chinese | Traditional Chinese
 써마지 FLX, 써마지flx | Thermage FLX | Thermage FLX | Thermage FLX | Thermage FLX
 아이써마지 | Eye Thermage | Eye Thermage | Eye Thermage | Eye Thermage
 얼굴팁 / 아이팁 | face tip / eye tip | フェイスチップ / アイチップ | 面部探头 / 眼部探头 | 臉部探頭 / 眼部探頭
-덴서티 알파팁 | Density Alpha tip | Density Alphaチップ | Density Alpha探头 | Density Alpha探頭
+덴서티 알파팁, 텐서티 알파팁 (a misprint of 덴서티) | Density Alpha tip | Density Alphaチップ | Density Alpha探头 | Density Alpha探頭
 온다리프팅 | ONDA Lifting | ONDA Lifting | ONDA Lifting | ONDA Lifting
 바디온다 | Body ONDA | Body ONDA | Body ONDA | Body ONDA
 슈링크 | Shurink | Shurink | Shurink | Shurink
@@ -44,7 +44,7 @@ Glossary (Korean | English | Japanese | Simplified Chinese | Traditional Chinese
 NAMICA, LL25, LL50 | (keep) | (keep) | (keep) | (keep)
 줄 (threads) | threads | 本 | 根线 | 條線
 리쥬란힐러 | Rejuran Healer | Rejuran Healer | Rejuran Healer | Rejuran Healer
-리쥬란hb | Rejuran HB | Rejuran HB | Rejuran HB | Rejuran HB
+리쥬란hb, hb (as in "hb2cc") | Rejuran HB | Rejuran HB | Rejuran HB | Rejuran HB
 쥬베룩스킨 | Juvelook Skin | Juvelook Skin | Juvelook Skin | Juvelook Skin
 쥬베룩볼륨 | Juvelook Volume | Juvelook Volume | Juvelook Volume | Juvelook Volume
 스컬트라 | Sculptra | Sculptra | Sculptra | Sculptra
@@ -82,6 +82,7 @@ LED | LED care | LEDケア | LED护理 | LED 護理
 독일산 | German-made | ドイツ製 | 德国产 | 德國製
 한정특가 | Limited offer | 限定特価 | 限定特价 | 限定特價
 추가 선택: … 추가 | Optional add-on: additional … | 追加オプション: … 追加 | 可选加项：额外增加… | 加購選項：加做…
+(… 구성에 추가할 때) | (when added to …) | （…のセットに追加する場合） | （加购于…组合时） | （加購於…組合時）
 기본실 / 심부볼 전용 실 / 이중턱 전용 실 | standard thread / thread for jowls / thread for the double chin | 標準糸 / ジョール用の糸 / 二重あご用の糸 | 标准线 / 嘴角下垂专用线 / 双下巴专用线 | 標準線 / 嘴邊肉專用線 / 雙下巴專用線`;
 
 export interface LabelSource {

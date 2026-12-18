@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import type { PosterPriceInput } from '@/lib/events/posterPrices';
+import type { PosterReadSummary } from '@/lib/events/posterClient';
 import {
   defaultBenefitStack,
   deriveIncludes,
@@ -32,6 +34,35 @@ const nextKey = (): string => `row-${Date.now().toString(36)}-${draftSeq++}`;
 
 export function newPriceRowDraft(patch: Partial<Omit<PriceRowDraft, 'key'>> = {}): PriceRowDraft {
   return { key: nextKey(), labelKo: '', amountText: '', unit: 'fixed', benefitStack: 'yes', includes: [], noteKo: '', ...patch };
+}
+
+/** 포스터에서 읽은 줄 → 화면의 줄 */
+export function draftsFromInputs(rows: PosterPriceInput[]): PriceRowDraft[] {
+  return rows.map((r) =>
+    newPriceRowDraft({ labelKo: r.labelKo, amountText: String(r.amount), unit: r.unit, benefitStack: r.benefitStack, includes: r.includes, noteKo: r.noteKo ?? '' })
+  );
+}
+
+/** 포스터를 읽은 결과의 알림 — saved 는 이미 저장까지 끝났는가 */
+export interface PosterNotice {
+  summary: PosterReadSummary;
+  saved: boolean;
+}
+
+/** 알림의 첫 줄 */
+export function posterNoticeHeadline(n: PosterNotice): string {
+  const { rows, vatIncluded, readImages, failedImages } = n.summary;
+  if (rows.length === 0) {
+    return failedImages >= readImages && readImages > 0
+      ? '포스터를 읽지 못했습니다. 잠시 뒤 「포스터에서 가격 읽어 오기」를 다시 눌러 주세요.'
+      : '포스터에서 가격을 찾지 못했습니다. 가격이 적힌 그림이 없으면 그대로 두셔도 됩니다.';
+  }
+  if (vatIncluded) {
+    return `포스터에서 가격 ${rows.length}줄을 읽었지만, 부가세 포함 금액으로 적혀 있어 저장하지 않았습니다. 아래 금액을 부가세 별도 금액으로 고친 뒤 저장해 주세요.`;
+  }
+  return n.saved
+    ? `포스터에서 가격 ${rows.length}줄을 읽어 AI 상담 안내에 넣었습니다. 아래 표가 포스터와 같은지 한 번 봐 주세요. 틀린 곳은 고쳐서 다시 저장하면 됩니다.`
+    : `포스터에서 가격 ${rows.length}줄을 불러왔습니다. 확인한 뒤 아래 [수정하기]를 눌러야 저장됩니다.`;
 }
 
 /** 입력 칸의 글자 → 원. 읽지 못하면 null */
@@ -76,9 +107,15 @@ interface Props {
   onChange: (rows: PriceRowDraft[]) => void;
   /** 저장해 둔 줄을 읽는 중 */
   loading?: boolean;
+  /** 「포스터에서 가격 읽어 오기」 — 저장된 이벤트에 그림이 있을 때만 넘긴다 */
+  onReadPosters?: () => void;
+  /** 포스터를 읽는 중 */
+  reading?: boolean;
+  /** 포스터를 읽은 결과 */
+  notice?: PosterNotice | null;
 }
 
-export default function EventPriceRows({ rows, onChange, loading = false }: Props) {
+export default function EventPriceRows({ rows, onChange, loading = false, onReadPosters, reading = false, notice = null }: Props) {
   const [pasted, setPasted] = useState('');
   const [skipped, setSkipped] = useState<string[]>([]);
   const [openIncludes, setOpenIncludes] = useState<string | null>(null);
@@ -116,10 +153,40 @@ export default function EventPriceRows({ rows, onChange, loading = false }: Prop
       <div>
         <h3 className="text-sm font-medium text-[#575756]">AI 상담 안내용 가격 (선택)</h3>
         <p className="text-xs text-[#8a8a8a] mt-1 leading-relaxed">
-          채팅 상담에서 AI가 이 이벤트를 안내할 때 쓰는 구성과 금액입니다. 포스터에 적은 것과 같게, 부가세 별도 금액으로 넣어 주세요.
-          이벤트가 발행되어 있고 기간 안일 때만 안내합니다. 저장하고 5분쯤 뒤부터 반영됩니다.
+          채팅 상담에서 AI가 이 이벤트를 안내할 때 쓰는 구성과 금액입니다. 포스터 그림을 올리고 저장하면 그림에서 자동으로 읽어 채웁니다(이 칸이 비어 있을 때).
+          금액은 부가세 별도입니다. 이벤트가 발행되어 있고 기간 안일 때만 안내하며, 저장하고 5분쯤 뒤부터 반영됩니다.
         </p>
+        {onReadPosters && (
+          <button
+            type="button"
+            onClick={onReadPosters}
+            disabled={reading}
+            className="mt-2 px-3 py-1.5 text-xs border border-[#b4988d] text-[#6d4e42] rounded-md hover:bg-[#f6f6f6] disabled:opacity-50 cursor-pointer"
+          >
+            {reading ? '포스터를 읽는 중입니다…' : '포스터에서 가격 읽어 오기'}
+          </button>
+        )}
       </div>
+
+      {notice && (
+        <div className={`rounded-md px-3 py-2 text-xs leading-relaxed ${notice.summary.rows.length > 0 && !notice.summary.vatIncluded ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-800'}`}>
+          <p>{posterNoticeHeadline(notice)}</p>
+          {notice.summary.skipped.length > 0 && (
+            <div className="mt-1.5 text-amber-800">
+              <p>아래 {notice.summary.skipped.length}줄은 두 번 읽은 결과가 달라 넣지 않았습니다. 포스터를 보고 직접 넣어 주세요.</p>
+              <ul className="list-disc pl-4 mt-0.5">
+                {notice.summary.skipped.map((s, i) => (
+                  <li key={`${s.label}-${i}`}>
+                    {s.label} — {s.detail}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {notice.summary.rows.length > 0 && notice.summary.failedImages > 0 && <p className="mt-1 text-amber-800">그림 {notice.summary.failedImages}장은 읽지 못했습니다.</p>}
+          {notice.summary.ignoredImages > 0 && <p className="mt-1 text-amber-800">그림이 많아 앞의 {notice.summary.readImages}장만 읽었습니다.</p>}
+        </div>
+      )}
 
       <div>
         <label className="block text-xs text-[#8a8a8a] mb-1">한 줄에 하나씩 붙여 넣기 (구성 이름 뒤에 금액)</label>
