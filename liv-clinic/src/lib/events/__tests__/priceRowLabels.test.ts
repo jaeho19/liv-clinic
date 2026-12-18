@@ -51,10 +51,22 @@ describe('translatePriceRowLabels', () => {
     const [messages, , options] = callAi.mock.calls[0] as [AiMessage[], unknown, { maxOutputTokens?: number; timeoutMs?: number }];
     expect(messages[0].role).toBe('system');
     expect(messages[0].content).toContain('Keep every number');
-    expect(messages[0].content).toContain('울쎄라피 프라임 = Ultherapy Prime');
+    expect(messages[0].content).toContain('울쎄라피 프라임 | Ultherapy Prime');
     expect(JSON.parse(messages[1].content)).toEqual({ items: [{ i: 0, label: '주름보톡스 3부위', note: null }] });
     expect(options.maxOutputTokens).toBeGreaterThanOrEqual(4000);
     expect(options.timeoutMs).toBeGreaterThanOrEqual(30_000);
+  });
+
+  it('이름 앞의 [분류]는 직원용이다 — 떼고 옮긴다(손님에게는 구성만 보인다). (한정특가)는 구성의 일부라 그대로 옮긴다', async () => {
+    callAi.mockResolvedValue(reply([{ i: 0, label: all('Rejuran Healer 2cc + LDM care 6 min'), note: null }, { i: 1, label: all('(Limited offer) Body ONDA 100kJ'), note: null }]));
+    const out = await translatePriceRowLabels([
+      { labelKo: '[속건조 탈출 프로젝트] 리쥬란힐러 2cc + LDM 6분', noteKo: null },
+      { labelKo: '(한정특가) 바디온다 100kj', noteKo: null },
+    ]);
+    const sent = JSON.parse((callAi.mock.calls[0][0] as AiMessage[])[1].content) as { items: Array<{ label: string }> };
+    expect(sent.items.map((it) => it.label)).toEqual(['리쥬란힐러 2cc + LDM 6분', '(한정특가) 바디온다 100kj']);
+    expect(out[0].labels.en).toBe('Rejuran Healer 2cc + LDM care 6 min [en]');
+    expect(out[1].labels.en).toBe('(Limited offer) Body ONDA 100kJ [en]');
   });
 
   it('숫자가 달라졌거나 금액 · 과장 표현이 든 언어는 버린다 — 그 언어만 빠진다', async () => {

@@ -143,6 +143,11 @@ describe('acceptTranslatedLabel — 번역한 이름을 받아도 되는가', ()
     expect(acceptTranslatedLabel('주름보톡스 3부위', 'Wrinkle Botox three areas')).toBe(false);
   });
 
+  it('이름에 숫자가 든 상표(리투오 = Re2O)는 숫자로 세지 않는다', () => {
+    expect(acceptTranslatedLabel('리투오 1시린지 + LDM 6분 + LED', 'Re2O 1 syringe + LDM care 6 min + LED care')).toBe(true);
+    expect(acceptTranslatedLabel('리투오 1시린지', 'Re2O 2 syringes')).toBe(false);
+  });
+
   it('비었거나 너무 길거나, 금액 · 퍼센트 · 금지 표현이 들어 있으면 받지 않는다', () => {
     expect(acceptTranslatedLabel('주름보톡스 3부위', '')).toBe(false);
     expect(acceptTranslatedLabel('주름보톡스 3부위', `Botox 3 ${'x'.repeat(300)}`)).toBe(false);

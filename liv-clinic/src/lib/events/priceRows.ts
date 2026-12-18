@@ -242,7 +242,11 @@ const MONEY_RE = /KRW|₩|\$|€|¥|￥|％|%|\bwon\b|원\b|円|韩元|韓元|�
 /** 광고에서 쓰지 않는 말 — 번역이 덧붙였을 때를 막는다(채팅 AI 검사 C-5 의 대표 낱말) */
 const CLAIM_RE = /\b(best|number one|no\.?\s?1|guarantee[ds]?|perfect|permanent|cheapest|lowest)\b|最高|第一|保证|保證|永久|完璧|最安|최고|유일|보장/i;
 
-const numbersOf = (s: string): string => (s.match(NUMBER_RE) ?? []).map(Number).sort((a, b) => a - b).join(',');
+/** 이름에 숫자가 든 상표 — 번역문에만 나타나므로 숫자를 견주기 전에 뺀다 (리투오 = Re2O) */
+const BRANDS_WITH_DIGITS_RE = /\bRe2O\b/gi;
+
+const numbersOf = (s: string): string =>
+  (s.replace(BRANDS_WITH_DIGITS_RE, ' ').match(NUMBER_RE) ?? []).map(Number).sort((a, b) => a - b).join(',');
 
 /**
  * 번역한 이름(또는 조건)을 손님에게 보여도 되는가 — 숫자(샷 수 · 용량 · 횟수)가 원문과 같고, 금액 · 퍼센트 · 과장 표현이 없어야 한다.

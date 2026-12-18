@@ -1,0 +1,895 @@
+{
+ "_comment": "2026년 12월 프로모션 포스터 4장(홈페이지 이벤트 2026-12-promotion, 2026.12.01~12.31 · 부가세 별도)을 옮긴 줄. '(한정특가)' 6줄은 채팅 예약 5% 적용 여부를 직원이 확인한다(2026-12-18 사용자 결정). labels 는 관리자 화면 저장과 같은 번역(test/live/eventPriceLabels.live.ts)으로 채운다.",
+ "slug": "2026-12-promotion",
+ "rows": [
+  {
+   "labelKo": "(한정특가) 울쎄라피 프라임 300샷 + 온다리프팅 20kj",
+   "amount": 1000000,
+   "unit": "fixed",
+   "includes": [
+    "ulthera.name"
+   ],
+   "benefitStack": "ask",
+   "noteKo": null,
+   "labels": {
+    "en": "(Limited offer) Ultherapy Prime 300 shots + ONDA Lifting 20kJ",
+    "ja": "(限定特価) Ultherapy Prime 300ショット + ONDA Lifting 20kJ",
+    "zh": "(限定特价) Ultherapy Prime 300发 + ONDA Lifting 20kJ",
+    "zh-TW": "(限定特價) Ultherapy Prime 300發 + ONDA Lifting 20kJ",
+    "vi": "(Ưu đãi có hạn) Ultherapy Prime 300 lần bắn + ONDA Lifting 20kJ",
+    "th": "(ข้อเสนอจำกัด) Ultherapy Prime 300 ช็อต + ONDA Lifting 20kJ",
+    "ru": "(Ограниченное предложение) Ultherapy Prime 300 импульсов + ONDA Lifting 20kJ",
+    "fr": "(Offre limitée) Ultherapy Prime 300 tirs + ONDA Lifting 20kJ",
+    "mn": "(Хязгаарлагдмал санал) Ultherapy Prime 300 удаагийн цохилт + ONDA Lifting 20kJ",
+    "ar": "(عرض محدود) Ultherapy Prime 300 نبضة + ONDA Lifting 20kJ"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "(한정특가) 바디온다 100kj + 바디슬림주사",
+   "amount": 790000,
+   "unit": "fixed",
+   "includes": [],
+   "benefitStack": "ask",
+   "noteKo": null,
+   "labels": {
+    "en": "(Limited offer) Body ONDA 100kJ + body slimming injection",
+    "ja": "(限定特価) Body ONDA 100kJ + ボディスリム注射",
+    "zh": "(限定特价) Body ONDA 100kJ + 身体瘦身针",
+    "zh-TW": "(限定特價) Body ONDA 100kJ + 身體瘦身針",
+    "vi": "(Ưu đãi có hạn) Body ONDA 100kJ + tiêm giảm mỡ cơ thể",
+    "th": "(ข้อเสนอจำกัด) Body ONDA 100kJ + ฉีดลดไขมันเฉพาะจุด",
+    "ru": "(Ограниченное предложение) Body ONDA 100kJ + инъекция для коррекции фигуры",
+    "fr": "(Offre limitée) Body ONDA 100kJ + injection amincissante pour le corps",
+    "mn": "(Хязгаарлагдмал санал) Body ONDA 100kJ + биеийн галбиржуулах тарилга",
+    "ar": "(عرض محدود) Body ONDA 100kJ + حقن تنحيف الجسم"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "(한정특가) 바디온다 200kj + 바디슬림주사",
+   "amount": 1400000,
+   "unit": "fixed",
+   "includes": [],
+   "benefitStack": "ask",
+   "noteKo": null,
+   "labels": {
+    "en": "(Limited offer) Body ONDA 200kJ + body slimming injection",
+    "ja": "(限定特価) Body ONDA 200kJ + ボディスリム注射",
+    "zh": "(限定特价) Body ONDA 200kJ + 身体瘦身针",
+    "zh-TW": "(限定特價) Body ONDA 200kJ + 身體瘦身針",
+    "vi": "(Ưu đãi có hạn) Body ONDA 200kJ + tiêm giảm mỡ cơ thể",
+    "th": "(ข้อเสนอจำกัด) Body ONDA 200kJ + ฉีดลดไขมันเฉพาะจุด",
+    "ru": "(Ограниченное предложение) Body ONDA 200kJ + инъекция для коррекции фигуры",
+    "fr": "(Offre limitée) Body ONDA 200kJ + injection amincissante pour le corps",
+    "mn": "(Хязгаарлагдмал санал) Body ONDA 200kJ + биеийн галбиржуулах тарилга",
+    "ar": "(عرض محدود) Body ONDA 200kJ + حقن تنحيف الجسم"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "(한정특가) 온다리프팅 60kj + 턱보톡스 or 윤곽주사",
+   "amount": 400000,
+   "unit": "fixed",
+   "includes": [],
+   "benefitStack": "ask",
+   "noteKo": null,
+   "labels": {
+    "en": "(Limited offer) ONDA Lifting 60kJ + jaw Botox or contouring injection",
+    "ja": "(限定特価) ONDA Lifting 60kJ + エラボトックス または 輪郭注射",
+    "zh": "(限定特价) ONDA Lifting 60kJ + 咬肌肉毒素 或 轮廓针",
+    "zh-TW": "(限定特價) ONDA Lifting 60kJ + 咬肌肉毒桿菌 或 輪廓針",
+    "vi": "(Ưu đãi có hạn) ONDA Lifting 60kJ + Botox cơ cắn hoặc tiêm tạo đường nét khuôn mặt",
+    "th": "(ข้อเสนอจำกัด) ONDA Lifting 60kJ + โบท็อกซ์กราม หรือ ฉีดปรับรูปหน้า",
+    "ru": "(Ограниченное предложение) ONDA Lifting 60kJ + ботокс жевательных мышц или контурирующая инъекция",
+    "fr": "(Offre limitée) ONDA Lifting 60kJ + Botox des masséters ou injection de remodelage du visage",
+    "mn": "(Хязгаарлагдмал санал) ONDA Lifting 60kJ + зажлах булчингийн ботокс эсвэл нүүрний хэлбэр засах тарилга",
+    "ar": "(عرض محدود) ONDA Lifting 60kJ + بوتوكس عضلة الفك أو حقن تحديد ملامح الوجه"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "(한정특가) 덴서티알파팁 600샷 + 스킨보톡스 or 물광주사",
+   "amount": 1590000,
+   "unit": "fixed",
+   "includes": [
+    "density.alphaTip"
+   ],
+   "benefitStack": "ask",
+   "noteKo": null,
+   "labels": {
+    "en": "(Limited offer) Density Alpha tip 600 shots + skin Botox or glow injection",
+    "ja": "(限定特価) Density Alphaチップ 600ショット + スキンボトックス または 水光注射",
+    "zh": "(限定特价) Density Alpha探头 600发 + 皮肤肉毒素 或 水光针",
+    "zh-TW": "(限定特價) Density Alpha探頭 600發 + 皮膚肉毒桿菌 或 水光針",
+    "vi": "(Ưu đãi có hạn) Density Alpha tip 600 lần bắn + Botox da hoặc tiêm căng bóng da",
+    "th": "(ข้อเสนอจำกัด) Density Alpha tip 600 ช็อต + โบท็อกซ์ผิว หรือ ฉีดผิวโกลว์",
+    "ru": "(Ограниченное предложение) Density Alpha tip 600 импульсов + скин-ботокс или инъекция для сияния кожи",
+    "fr": "(Offre limitée) Density Alpha tip 600 tirs + Botox cutané ou injection éclat",
+    "mn": "(Хязгаарлагдмал санал) Density Alpha tip 600 удаагийн цохилт + арьсны ботокс эсвэл арьс гэрэлтүүлэх тарилга",
+    "ar": "(عرض محدود) Density Alpha tip 600 نبضة + بوتوكس البشرة أو حقن نضارة البشرة"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "(한정특가) 덴서티알파팁 300샷 + 주름보톡스 3부위",
+   "amount": 750000,
+   "unit": "fixed",
+   "includes": [
+    "density.alphaTip"
+   ],
+   "benefitStack": "ask",
+   "noteKo": null,
+   "labels": {
+    "en": "(Limited offer) Density Alpha tip 300 shots + wrinkle Botox 3 areas",
+    "ja": "(限定特価) Density Alphaチップ 300ショット + しわボトックス 3部位",
+    "zh": "(限定特价) Density Alpha探头 300发 + 皱纹肉毒素 3部位",
+    "zh-TW": "(限定特價) Density Alpha探頭 300發 + 皺紋肉毒桿菌 3部位",
+    "vi": "(Ưu đãi có hạn) Density Alpha tip 300 lần bắn + Botox xóa nếp nhăn 3 vùng",
+    "th": "(ข้อเสนอจำกัด) Density Alpha tip 300 ช็อต + โบท็อกซ์ริ้วรอย 3 บริเวณ",
+    "ru": "(Ограниченное предложение) Density Alpha tip 300 импульсов + ботокс от морщин 3 зоны",
+    "fr": "(Offre limitée) Density Alpha tip 300 tirs + Botox anti-rides 3 zones",
+    "mn": "(Хязгаарлагдмал санал) Density Alpha tip 300 удаагийн цохилт + үрчлээний ботокс 3 хэсэг",
+    "ar": "(عرض محدود) Density Alpha tip 300 نبضة + بوتوكس التجاعيد 3 مناطق"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[리프팅] 울쎄라피 프라임 400샷 + 온다리프팅 80kj + LDM",
+   "amount": 2000000,
+   "unit": "fixed",
+   "includes": [
+    "ulthera.name"
+   ],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Ultherapy Prime 400 shots + ONDA Lifting 80kJ + LDM care",
+    "ja": "Ultherapy Prime 400ショット + ONDA Lifting 80kJ + LDMケア",
+    "zh": "Ultherapy Prime 400发 + ONDA Lifting 80kJ + LDM护理",
+    "zh-TW": "Ultherapy Prime 400發 + ONDA Lifting 80kJ + LDM 護理",
+    "vi": "Ultherapy Prime 400 xung + ONDA Lifting 80kJ + chăm sóc LDM",
+    "th": "Ultherapy Prime 400 ช็อต + ONDA Lifting 80kJ + การดูแล LDM",
+    "ru": "Ultherapy Prime 400 импульсов + ONDA Lifting 80kJ + уход LDM",
+    "fr": "Ultherapy Prime 400 tirs + ONDA Lifting 80kJ + soin LDM",
+    "mn": "Ultherapy Prime 400 импульс + ONDA Lifting 80kJ + LDM арчилгаа",
+    "ar": "Ultherapy Prime 400 طلقة + ONDA Lifting 80kJ + عناية LDM"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[리프팅] 울쎄라피 프라임 200샷 + 써마지flx 600샷 + LDM",
+   "amount": 2500000,
+   "unit": "fixed",
+   "includes": [
+    "ulthera.name",
+    "thermage.name.shot"
+   ],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Ultherapy Prime 200 shots + Thermage FLX 600 shots + LDM care",
+    "ja": "Ultherapy Prime 200ショット + Thermage FLX 600ショット + LDMケア",
+    "zh": "Ultherapy Prime 200发 + Thermage FLX 600发 + LDM护理",
+    "zh-TW": "Ultherapy Prime 200發 + Thermage FLX 600發 + LDM 護理",
+    "vi": "Ultherapy Prime 200 xung + Thermage FLX 600 xung + chăm sóc LDM",
+    "th": "Ultherapy Prime 200 ช็อต + Thermage FLX 600 ช็อต + การดูแล LDM",
+    "ru": "Ultherapy Prime 200 импульсов + Thermage FLX 600 импульсов + уход LDM",
+    "fr": "Ultherapy Prime 200 tirs + Thermage FLX 600 tirs + soin LDM",
+    "mn": "Ultherapy Prime 200 импульс + Thermage FLX 600 импульс + LDM арчилгаа",
+    "ar": "Ultherapy Prime 200 طلقة + Thermage FLX 600 طلقة + عناية LDM"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[리프팅] 울쎄라피 프라임 200샷 + 써마지flx 825샷(얼굴팁+아이팁) + LDM",
+   "amount": 3400000,
+   "unit": "fixed",
+   "includes": [
+    "ulthera.name",
+    "thermage.name.shot"
+   ],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Ultherapy Prime 200 shots + Thermage FLX 825 shots (face tip + eye tip) + LDM care",
+    "ja": "Ultherapy Prime 200ショット + Thermage FLX 825ショット（フェイスチップ+アイチップ） + LDMケア",
+    "zh": "Ultherapy Prime 200发 + Thermage FLX 825发（面部探头+眼部探头） + LDM护理",
+    "zh-TW": "Ultherapy Prime 200發 + Thermage FLX 825發（臉部探頭+眼部探頭） + LDM 護理",
+    "vi": "Ultherapy Prime 200 xung + Thermage FLX 825 xung (đầu điều trị mặt+đầu điều trị mắt) + chăm sóc LDM",
+    "th": "Ultherapy Prime 200 ช็อต + Thermage FLX 825 ช็อต (หัวยิงใบหน้า+หัวยิงรอบดวงตา) + การดูแล LDM",
+    "ru": "Ultherapy Prime 200 импульсов + Thermage FLX 825 импульсов (насадка для лица+насадка для глаз) + уход LDM",
+    "fr": "Ultherapy Prime 200 tirs + Thermage FLX 825 tirs (embout visage+embout yeux) + soin LDM",
+    "mn": "Ultherapy Prime 200 импульс + Thermage FLX 825 импульс (нүүрний хошуу+нүдний хошуу) + LDM арчилгаа",
+    "ar": "Ultherapy Prime 200 طلقة + Thermage FLX 825 طلقة (رأس الوجه+رأس العين) + عناية LDM"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[리프팅] 써마지flx 600샷 + 아이써마지 225샷 + 스킨보톡스 + LDM",
+   "amount": 3000000,
+   "unit": "fixed",
+   "includes": [
+    "thermage.name.shot",
+    "thermage.name.eyeTip"
+   ],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Thermage FLX 600 shots + Eye Thermage 225 shots + skin Botox + LDM care",
+    "ja": "Thermage FLX 600ショット + Eye Thermage 225ショット + スキンボトックス + LDMケア",
+    "zh": "Thermage FLX 600发 + Eye Thermage 225发 + 皮肤肉毒素 + LDM护理",
+    "zh-TW": "Thermage FLX 600發 + Eye Thermage 225發 + 皮膚肉毒桿菌 + LDM 護理",
+    "vi": "Thermage FLX 600 xung + Eye Thermage 225 xung + Botox da + chăm sóc LDM",
+    "th": "Thermage FLX 600 ช็อต + Eye Thermage 225 ช็อต + โบท็อกซ์ผิว + การดูแล LDM",
+    "ru": "Thermage FLX 600 импульсов + Eye Thermage 225 импульсов + скин-ботокс + уход LDM",
+    "fr": "Thermage FLX 600 tirs + Eye Thermage 225 tirs + Botox cutané + soin LDM",
+    "mn": "Thermage FLX 600 импульс + Eye Thermage 225 импульс + арьсны ботокс + LDM арчилгаа",
+    "ar": "Thermage FLX 600 طلقة + Eye Thermage 225 طلقة + بوتوكس البشرة + عناية LDM"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[리프팅] 덴서티 알파팁 300샷 + 온다리프팅 30kj + 주름보톡스 3부위(국산) + LDM",
+   "amount": 1000000,
+   "unit": "fixed",
+   "includes": [
+    "density.alphaTip"
+   ],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Density Alpha tip 300 shots + ONDA Lifting 30kJ + wrinkle Botox 3 areas (Korean-made) + LDM care",
+    "ja": "Density Alphaチップ 300ショット + ONDA Lifting 30kJ + しわボトックス 3部位（韓国製） + LDMケア",
+    "zh": "Density Alpha探头 300发 + ONDA Lifting 30kJ + 皱纹肉毒素 3部位（韩国产） + LDM护理",
+    "zh-TW": "Density Alpha探頭 300發 + ONDA Lifting 30kJ + 皺紋肉毒桿菌 3部位（韓國製） + LDM 護理",
+    "vi": "Đầu điều trị Density Alpha 300 xung + ONDA Lifting 30kJ + Botox xóa nhăn 3 vùng (sản xuất tại Hàn Quốc) + chăm sóc LDM",
+    "th": "หัว Density Alpha 300 ช็อต + ONDA Lifting 30kJ + โบท็อกซ์ลดริ้วรอย 3 บริเวณ (ผลิตในเกาหลี) + การดูแล LDM",
+    "ru": "Насадка Density Alpha 300 импульсов + ONDA Lifting 30kJ + ботокс от морщин 3 зоны (корейского производства) + уход LDM",
+    "fr": "Embout Density Alpha 300 tirs + ONDA Lifting 30kJ + Botox anti-rides 3 zones (fabriqué en Corée) + soin LDM",
+    "mn": "Density Alpha хошуу 300 импульс + ONDA Lifting 30kJ + үрчлээний ботокс 3 хэсэг (Солонгост үйлдвэрлэсэн) + LDM арчилгаа",
+    "ar": "رأس Density Alpha 300 طلقة + ONDA Lifting 30kJ + بوتوكس التجاعيد 3 مناطق (كوري الصنع) + عناية LDM"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[리프팅] 울쎄라피 프라임 300샷 + 온다리프팅 60kj + 진정팩",
+   "amount": 1590000,
+   "unit": "fixed",
+   "includes": [
+    "ulthera.name"
+   ],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Ultherapy Prime 300 shots + ONDA Lifting 60kJ + calming pack",
+    "ja": "Ultherapy Prime 300ショット + ONDA Lifting 60kJ + 鎮静パック",
+    "zh": "Ultherapy Prime 300发 + ONDA Lifting 60kJ + 舒缓面膜",
+    "zh-TW": "Ultherapy Prime 300發 + ONDA Lifting 60kJ + 舒緩面膜",
+    "vi": "Ultherapy Prime 300 xung + ONDA Lifting 60kJ + mặt nạ làm dịu",
+    "th": "Ultherapy Prime 300 ช็อต + ONDA Lifting 60kJ + มาสก์ปลอบประโลมผิว",
+    "ru": "Ultherapy Prime 300 импульсов + ONDA Lifting 60kJ + успокаивающая маска",
+    "fr": "Ultherapy Prime 300 tirs + ONDA Lifting 60kJ + masque apaisant",
+    "mn": "Ultherapy Prime 300 импульс + ONDA Lifting 60kJ + тайвшруулах маск",
+    "ar": "Ultherapy Prime 300 طلقة + ONDA Lifting 60kJ + قناع مهدئ"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[리프팅] 추가 선택: 울쎄라 100샷 추가 (울쎄라피 프라임 300샷 + 온다리프팅 60kj + 진정팩 구성에 추가할 때)",
+   "amount": 350000,
+   "unit": "fixed",
+   "includes": [],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Optional add-on: additional Ultherapy 100 shots (when added to Ultherapy Prime 300 shots + ONDA Lifting 60kJ + calming pack)",
+    "ja": "追加オプション: Ultherapy 100ショット追加 (Ultherapy Prime 300ショット + ONDA Lifting 60kJ + 鎮静パックの構成に追加する場合)",
+    "zh": "可选加项：额外增加Ultherapy 100发（添加至Ultherapy Prime 300发 + ONDA Lifting 60kJ + 舒缓面膜组合时）",
+    "zh-TW": "加購選項：加做Ultherapy 100發（加至Ultherapy Prime 300發 + ONDA Lifting 60kJ + 舒緩面膜組合時）",
+    "vi": "Lựa chọn bổ sung: thêm Ultherapy 100 shots (khi thêm vào gói Ultherapy Prime 300 shots + ONDA Lifting 60kJ + mặt nạ làm dịu)",
+    "th": "ตัวเลือกเพิ่มเติม: เพิ่ม Ultherapy 100 ช็อต (เมื่อเพิ่มในชุด Ultherapy Prime 300 ช็อต + ONDA Lifting 60kJ + มาสก์ปลอบประโลมผิว)",
+    "ru": "Дополнительная опция: ещё Ultherapy 100 импульсов (при добавлении к комплексу Ultherapy Prime 300 импульсов + ONDA Lifting 60kJ + успокаивающая маска)",
+    "fr": "Option supplémentaire : ajout de Ultherapy 100 tirs (en complément de Ultherapy Prime 300 tirs + ONDA Lifting 60kJ + masque apaisant)",
+    "mn": "Нэмэлт сонголт: Ultherapy 100 импульс нэмж хийх (Ultherapy Prime 300 импульс + ONDA Lifting 60kJ + тайвшруулах маскны багцад нэмэх үед)",
+    "ar": "خيار إضافي: إضافة Ultherapy 100 نبضة (عند إضافتها إلى باقة Ultherapy Prime 300 نبضة + ONDA Lifting 60kJ + قناع مهدئ)"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[올킬 색소지우개] 피코토닝 + 클라리티 + 제네시스 + 얼굴전체 CO2(점) + 진정관리 + 모델링",
+   "amount": 300000,
+   "unit": "fixed",
+   "includes": [
+    "pigmentation.dualToning",
+    "pigmentation.co2Laser"
+   ],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Pico Toning + Clarity II + Genesis + full-face CO2 (mole removal) + calming care + modeling mask",
+    "ja": "ピコトーニング + Clarity II + Genesis + 顔全体CO2（ほくろ除去） + 鎮静ケア + モデリングマスク",
+    "zh": "皮秒调色 + Clarity II + Genesis + 全脸CO2（祛痣） + 舒缓护理 + 软膜",
+    "zh-TW": "皮秒調色 + Clarity II + Genesis + 全臉CO2（除痣） + 舒緩護理 + 軟膜",
+    "vi": "Toning pico + Clarity II + Genesis + CO2 (tẩy nốt ruồi) toàn mặt + chăm sóc làm dịu + mặt nạ tạo hình",
+    "th": "พิโกโทนนิ่ง + Clarity II + Genesis + CO2 (กำจัดไฝ) ทั่วใบหน้า + การดูแลปลอบประโลมผิว + มาสก์โมเดลลิ่ง",
+    "ru": "Пикотонинг + Clarity II + Genesis + CO2 (удаление родинок) на всём лице + успокаивающий уход + моделирующая маска",
+    "fr": "Pico Toning + Clarity II + Genesis + CO2 (élimination des grains de beauté) sur tout le visage + soin apaisant + masque modelant",
+    "mn": "Пико тонинг + Clarity II + Genesis + бүх нүүрний CO2 (мэнгэ арилгах) + тайвшруулах арчилгаа + загварчлах маск",
+    "ar": "تنغيم بيكو + Clarity II + Genesis + CO2 (إزالة الشامات) لكامل الوجه + عناية مهدئة + قناع التشكيل"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[압토스 SIGNATURE LIFT] NAMICA 19 10줄 (기본실)",
+   "amount": 3000000,
+   "unit": "fixed",
+   "includes": [
+    "thread.name.aptosNamica"
+   ],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "NAMICA 19 10 threads (standard thread)",
+    "ja": "NAMICA 19 10本 (標準糸)",
+    "zh": "NAMICA 19 10根线（标准线）",
+    "zh-TW": "NAMICA 19 10條線（標準線）",
+    "vi": "NAMICA 19 10 sợi chỉ (chỉ tiêu chuẩn)",
+    "th": "NAMICA 19 10 เส้น (ไหมมาตรฐาน)",
+    "ru": "NAMICA 19 10 нитей (стандартная нить)",
+    "fr": "NAMICA 19 10 fils (fil standard)",
+    "mn": "NAMICA 19 10 утас (стандарт утас)",
+    "ar": "NAMICA 19 10 خيوط (خيط قياسي)"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[압토스 SIGNATURE LIFT] LL25 2줄 (심부볼 전용 실)",
+   "amount": 1000000,
+   "unit": "fixed",
+   "includes": [
+    "thread.name.aptosLight25"
+   ],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "LL25 2 threads (thread for jowls)",
+    "ja": "LL25 2本 (ジョール用の糸)",
+    "zh": "LL25 2根线（嘴角下垂专用线）",
+    "zh-TW": "LL25 2條線（嘴邊肉專用線）",
+    "vi": "LL25 2 sợi chỉ (chỉ dành cho vùng má chảy xệ)",
+    "th": "LL25 2 เส้น (ไหมสำหรับแก้มห้อย)",
+    "ru": "LL25 2 нити (нить для брылей)",
+    "fr": "LL25 2 fils (fil pour les bajoues)",
+    "mn": "LL25 2 утас (унжсан хацрын зориулалттай утас)",
+    "ar": "LL25 2 خيوط (خيط للغلوغين)"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[압토스 SIGNATURE LIFT] LL50 2줄 (이중턱 전용 실)",
+   "amount": 2000000,
+   "unit": "fixed",
+   "includes": [
+    "thread.name.aptosLight50"
+   ],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "LL50 2 threads (thread for the double chin)",
+    "ja": "LL50 2本 (二重あご用の糸)",
+    "zh": "LL50 2根线（双下巴专用线）",
+    "zh-TW": "LL50 2條線（雙下巴專用線）",
+    "vi": "LL50 2 sợi chỉ (chỉ dành cho nọng cằm)",
+    "th": "LL50 2 เส้น (ไหมสำหรับคางสองชั้น)",
+    "ru": "LL50 2 нити (нить для второго подбородка)",
+    "fr": "LL50 2 fils (fil pour le double menton)",
+    "mn": "LL50 2 утас (давхар эрүүний зориулалттай утас)",
+    "ar": "LL50 2 خيوط (خيط للذقن المزدوجة)"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[압토스 SIGNATURE LIFT] NAMICA nano 10줄 (볼륨 + 부스터)",
+   "amount": 800000,
+   "unit": "fixed",
+   "includes": [],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "NAMICA nano 10 threads (volume + booster)",
+    "ja": "NAMICA nano 10本 (ボリューム + ブースター)",
+    "zh": "NAMICA nano 10根线（丰盈 + 促效）",
+    "zh-TW": "NAMICA nano 10條線（豐盈 + 增效）",
+    "vi": "NAMICA nano 10 sợi chỉ (tạo độ đầy đặn + tăng cường)",
+    "th": "NAMICA nano 10 เส้น (เพิ่มวอลลุ่ม + บูสเตอร์)",
+    "ru": "NAMICA nano 10 нитей (объём + бустер)",
+    "fr": "NAMICA nano 10 fils (volume + booster)",
+    "mn": "NAMICA nano 10 утас (эзлэхүүн + нэмэгдүүлэгч)",
+    "ar": "NAMICA nano 10 خيوط (تكثيف + تعزيز)"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[압토스 SIGNATURE LIFT] NAMICA S 10줄 (좁은 부위)",
+   "amount": 1500000,
+   "unit": "fixed",
+   "includes": [],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "NAMICA S 10 threads (small area)",
+    "ja": "NAMICA S 10本（狭い部位）",
+    "zh": "NAMICA S 10根线（小部位）",
+    "zh-TW": "NAMICA S 10條線（小部位）",
+    "vi": "NAMICA S 10 sợi chỉ (vùng nhỏ)",
+    "th": "NAMICA S 10 เส้น (บริเวณเล็ก)",
+    "ru": "NAMICA S 10 нитей (небольшая зона)",
+    "fr": "NAMICA S 10 fils (petite zone)",
+    "mn": "NAMICA S 10 утас (жижиг хэсэг)",
+    "ar": "NAMICA S 10 خيوط (منطقة صغيرة)"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[속건조 탈출 프로젝트] 리쥬란힐러 2cc + LDM 6분 + 수분팩",
+   "amount": 199000,
+   "unit": "fixed",
+   "includes": [
+    "skinbooster.rejuran."
+   ],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Rejuran Healer 2cc + LDM care 6 min + hydrating pack",
+    "ja": "Rejuran Healer 2cc + LDMケア 6分 + 保湿パック",
+    "zh": "Rejuran Healer 2cc + LDM护理 6分钟 + 补水面膜",
+    "zh-TW": "Rejuran Healer 2cc + LDM 護理 6分鐘 + 補水面膜",
+    "vi": "Rejuran Healer 2cc + chăm sóc LDM 6 phút + mặt nạ cấp ẩm",
+    "th": "Rejuran Healer 2cc + การดูแลด้วย LDM 6 นาที + มาสก์เพิ่มความชุ่มชื้น",
+    "ru": "Rejuran Healer 2cc + уход LDM 6 мин + увлажняющая маска",
+    "fr": "Rejuran Healer 2cc + soin LDM 6 min + masque hydratant",
+    "mn": "Rejuran Healer 2cc + LDM арчилгаа 6 мин + чийгшүүлэх маск",
+    "ar": "Rejuran Healer 2cc + عناية LDM لمدة 6 دقائق + قناع مرطب"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[속건조 탈출 프로젝트] 리쥬란hb 2cc + LDM 6분 + 수분팩",
+   "amount": 299000,
+   "unit": "fixed",
+   "includes": [
+    "skinbooster.rejuranHbPlus"
+   ],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Rejuran HB 2cc + LDM care 6 min + hydrating pack",
+    "ja": "Rejuran HB 2cc + LDMケア 6分 + 保湿パック",
+    "zh": "Rejuran HB 2cc + LDM护理 6分钟 + 补水面膜",
+    "zh-TW": "Rejuran HB 2cc + LDM 護理 6分鐘 + 補水面膜",
+    "vi": "Rejuran HB 2cc + chăm sóc LDM 6 phút + mặt nạ cấp ẩm",
+    "th": "Rejuran HB 2cc + การดูแลด้วย LDM 6 นาที + มาสก์เพิ่มความชุ่มชื้น",
+    "ru": "Rejuran HB 2cc + уход LDM 6 мин + увлажняющая маска",
+    "fr": "Rejuran HB 2cc + soin LDM 6 min + masque hydratant",
+    "mn": "Rejuran HB 2cc + LDM арчилгаа 6 мин + чийгшүүлэх маск",
+    "ar": "Rejuran HB 2cc + عناية LDM لمدة 6 دقائق + قناع مرطب"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[속건조 탈출 프로젝트] 물광주사 2.5cc + 스킨보톡스(국산) + 진정관리",
+   "amount": 190000,
+   "unit": "fixed",
+   "includes": [
+    "skinbooster.glow"
+   ],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "glow injection 2.5cc + skin Botox (Korean-made) + calming care",
+    "ja": "水光注射 2.5cc + スキンボトックス（韓国製） + 鎮静ケア",
+    "zh": "水光针 2.5cc + 皮肤肉毒素（韩国产） + 舒缓护理",
+    "zh-TW": "水光針 2.5cc + 皮膚肉毒桿菌（韓國製） + 舒緩護理",
+    "vi": "tiêm căng bóng da 2.5cc + Botox da (sản xuất tại Hàn Quốc) + chăm sóc làm dịu",
+    "th": "ฉีดผิวฉ่ำวาว 2.5cc + โบท็อกซ์ผิว (ผลิตในเกาหลี) + การดูแลปลอบประโลมผิว",
+    "ru": "инъекция для сияния кожи 2.5cc + кожный ботокс (корейского производства) + успокаивающий уход",
+    "fr": "injection éclat 2.5cc + Botox cutané (fabriqué en Corée) + soin apaisant",
+    "mn": "арьс гялалзуулах тарилга 2.5cc + арьсны ботокс (Солонгост үйлдвэрлэсэн) + тайвшруулах арчилгаа",
+    "ar": "حقن نضارة البشرة 2.5cc + بوتوكس البشرة (صنع في كوريا) + عناية مهدئة"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[속건조 탈출 프로젝트] 힐로웨이브 2cc + LDM 6분 + 수분팩 (1시린지)",
+   "amount": 400000,
+   "unit": "fixed",
+   "includes": [
+    "skinbooster.hilowave"
+   ],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Hilowave 2cc + LDM care 6 min + hydrating pack (1 syringe)",
+    "ja": "Hilowave 2cc + LDMケア 6分 + 保湿パック（1シリンジ）",
+    "zh": "Hilowave 2cc + LDM护理 6分钟 + 补水面膜（1支注射器）",
+    "zh-TW": "Hilowave 2cc + LDM 護理 6分鐘 + 補水面膜（1支針筒）",
+    "vi": "Hilowave 2cc + chăm sóc LDM 6 phút + mặt nạ cấp ẩm (1 ống tiêm)",
+    "th": "Hilowave 2cc + การดูแลด้วย LDM 6 นาที + มาสก์เพิ่มความชุ่มชื้น (1 กระบอกฉีดยา)",
+    "ru": "Hilowave 2cc + уход LDM 6 мин + увлажняющая маска (1 шприц)",
+    "fr": "Hilowave 2cc + soin LDM 6 min + masque hydratant (1 seringue)",
+    "mn": "Hilowave 2cc + LDM арчилгаа 6 мин + чийгшүүлэх маск (1 тариур)",
+    "ar": "Hilowave 2cc + عناية LDM لمدة 6 دقائق + قناع مرطب (1 حقنة)"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[속건조 탈출 프로젝트] 힐로웨이브 2cc + LDM 6분 + 수분팩 (2시린지)",
+   "amount": 750000,
+   "unit": "fixed",
+   "includes": [
+    "skinbooster.hilowave"
+   ],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Hilowave 2cc + LDM care 6 min + hydrating pack (2 syringes)",
+    "ja": "Hilowave 2cc + LDMケア 6分 + 保湿パック（2シリンジ）",
+    "zh": "Hilowave 2cc + LDM护理 6分钟 + 补水面膜（2支注射器）",
+    "zh-TW": "Hilowave 2cc + LDM 護理 6分鐘 + 補水面膜（2支針筒）",
+    "vi": "Hilowave 2cc + chăm sóc LDM 6 phút + mặt nạ cấp ẩm (2 ống tiêm)",
+    "th": "Hilowave 2cc + การดูแลด้วย LDM 6 นาที + มาสก์เพิ่มความชุ่มชื้น (2 กระบอกฉีดยา)",
+    "ru": "Hilowave 2cc + уход LDM 6 мин + увлажняющая маска (2 шприца)",
+    "fr": "Hilowave 2cc + soin LDM 6 min + masque hydratant (2 seringues)",
+    "mn": "Hilowave 2cc + LDM арчилгаа 6 мин + чийгшүүлэх маск (2 тариур)",
+    "ar": "Hilowave 2cc + عناية LDM لمدة 6 دقائق + قناع مرطب (2 حقنتين)"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[속건조 탈출 프로젝트] 쥬베룩스킨 5cc + 진정관리 + 수분팩",
+   "amount": 190000,
+   "unit": "fixed",
+   "includes": [
+    "skinbooster.juvelook"
+   ],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Juvelook Skin 5cc + calming care + hydrating pack",
+    "ja": "Juvelook Skin 5cc + 鎮静ケア + 保湿パック",
+    "zh": "Juvelook Skin 5cc + 舒缓护理 + 补水面膜",
+    "zh-TW": "Juvelook Skin 5cc + 舒緩護理 + 補水面膜",
+    "vi": "Juvelook Skin 5cc + chăm sóc làm dịu + mặt nạ cấp ẩm",
+    "th": "Juvelook Skin 5cc + การดูแลปลอบประโลมผิว + มาสก์เติมความชุ่มชื้น",
+    "ru": "Juvelook Skin 5cc + успокаивающий уход + увлажняющая маска",
+    "fr": "Juvelook Skin 5cc + soin apaisant + masque hydratant",
+    "mn": "Juvelook Skin 5cc + тайвшруулах арчилгаа + чийгшүүлэх маск",
+    "ar": "Juvelook Skin 5cc + عناية مهدئة + قناع مرطب"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[속건조 탈출 프로젝트] 추가 선택: 리쥬란 2cc 추가",
+   "amount": 190000,
+   "unit": "fixed",
+   "includes": [],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Optional add-on: additional Rejuran 2cc",
+    "ja": "追加オプション: Rejuran 2cc 追加",
+    "zh": "可选加项：额外增加Rejuran 2cc",
+    "zh-TW": "加購選項：加做Rejuran 2cc",
+    "vi": "Tùy chọn bổ sung: thêm Rejuran 2cc",
+    "th": "ตัวเลือกเสริม: เพิ่ม Rejuran 2cc",
+    "ru": "Дополнительная опция: дополнительные Rejuran 2cc",
+    "fr": "Option supplémentaire : ajout de Rejuran 2cc",
+    "mn": "Нэмэлт сонголт: Rejuran 2cc нэмэх",
+    "ar": "إضافة اختيارية: إضافة Rejuran 2cc"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[속건조 탈출 프로젝트] 추가 선택: 리쥬란hb 2cc 추가",
+   "amount": 250000,
+   "unit": "fixed",
+   "includes": [],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Optional add-on: additional Rejuran HB 2cc",
+    "ja": "追加オプション: Rejuran HB 2cc 追加",
+    "zh": "可选加项：额外增加Rejuran HB 2cc",
+    "zh-TW": "加購選項：加做Rejuran HB 2cc",
+    "vi": "Tùy chọn bổ sung: thêm Rejuran HB 2cc",
+    "th": "ตัวเลือกเสริม: เพิ่ม Rejuran HB 2cc",
+    "ru": "Дополнительная опция: дополнительные Rejuran HB 2cc",
+    "fr": "Option supplémentaire : ajout de Rejuran HB 2cc",
+    "mn": "Нэмэлт сонголт: Rejuran HB 2cc нэмэх",
+    "ar": "إضافة اختيارية: إضافة Rejuran HB 2cc"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[속건조 탈출 프로젝트] 추가 선택: 스킨보톡스 추가",
+   "amount": 100000,
+   "unit": "fixed",
+   "includes": [],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Optional add-on: additional skin Botox",
+    "ja": "追加オプション: スキンボトックス 追加",
+    "zh": "可选加项：额外增加皮肤肉毒素",
+    "zh-TW": "加購選項：加做皮膚肉毒桿菌",
+    "vi": "Tùy chọn bổ sung: thêm Botox da",
+    "th": "ตัวเลือกเสริม: เพิ่มโบท็อกซ์ผิว",
+    "ru": "Дополнительная опция: дополнительный ботокс для кожи",
+    "fr": "Option supplémentaire : ajout de Botox cutané",
+    "mn": "Нэмэлт сонголт: арьсны ботокс нэмэх",
+    "ar": "إضافة اختيارية: إضافة بوتوكس البشرة"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[콜라겐 Full 충전] 레디어스 1시린지 + LDM 6분 + LED",
+   "amount": 690000,
+   "unit": "fixed",
+   "includes": [],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Radiesse 1 syringe + LDM care 6 min + LED care",
+    "ja": "Radiesse 1シリンジ + LDMケア 6分 + LEDケア",
+    "zh": "Radiesse 1支注射器 + LDM护理 6分钟 + LED护理",
+    "zh-TW": "Radiesse 1支針筒 + LDM 護理 6分鐘 + LED 護理",
+    "vi": "Radiesse 1 ống tiêm + chăm sóc LDM 6 phút + chăm sóc LED",
+    "th": "Radiesse 1 กระบอกฉีดยา + ดูแลด้วย LDM 6 นาที + ดูแลด้วย LED",
+    "ru": "Radiesse 1 шприц + LDM-уход 6 мин + LED-уход",
+    "fr": "Radiesse 1 seringue + soin LDM 6 min + soin LED",
+    "mn": "Radiesse 1 тариур + LDM арчилгаа 6 мин + LED арчилгаа",
+    "ar": "Radiesse 1 حقنة + عناية LDM 6 دقائق + عناية LED"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[콜라겐 Full 충전] 쥬베룩볼륨 1병 + LDM 6분 + LED",
+   "amount": 550000,
+   "unit": "fixed",
+   "includes": [],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Juvelook Volume 1 vial + LDM care 6 min + LED care",
+    "ja": "Juvelook Volume 1バイアル + LDMケア 6分 + LEDケア",
+    "zh": "Juvelook Volume 1瓶 + LDM护理 6分钟 + LED护理",
+    "zh-TW": "Juvelook Volume 1瓶 + LDM 護理 6分鐘 + LED 護理",
+    "vi": "Juvelook Volume 1 lọ + chăm sóc LDM 6 phút + chăm sóc LED",
+    "th": "Juvelook Volume 1 ขวด + ดูแลด้วย LDM 6 นาที + ดูแลด้วย LED",
+    "ru": "Juvelook Volume 1 флакон + LDM-уход 6 мин + LED-уход",
+    "fr": "Juvelook Volume 1 flacon + soin LDM 6 min + soin LED",
+    "mn": "Juvelook Volume 1 флакон + LDM арчилгаа 6 мин + LED арчилгаа",
+    "ar": "Juvelook Volume 1 قارورة + عناية LDM 6 دقائق + عناية LED"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[콜라겐 Full 충전] 쥬베룩볼륨 2병 + LDM 6분 + LED",
+   "amount": 1000000,
+   "unit": "fixed",
+   "includes": [],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Juvelook Volume 2 vials + LDM care 6 min + LED care",
+    "ja": "Juvelook Volume 2バイアル + LDMケア 6分 + LEDケア",
+    "zh": "Juvelook Volume 2瓶 + LDM护理 6分钟 + LED护理",
+    "zh-TW": "Juvelook Volume 2瓶 + LDM 護理 6分鐘 + LED 護理",
+    "vi": "Juvelook Volume 2 lọ + chăm sóc LDM 6 phút + chăm sóc LED",
+    "th": "Juvelook Volume 2 ขวด + การดูแล LDM 6 นาที + การดูแล LED",
+    "ru": "Juvelook Volume 2 флакона + уход LDM 6 мин + уход LED",
+    "fr": "Juvelook Volume 2 flacons + soin LDM 6 min + soin LED",
+    "mn": "Juvelook Volume 2 шил + LDM арчилгаа 6 мин + LED арчилгаа",
+    "ar": "Juvelook Volume 2 قنينة + عناية LDM 6 دقائق + عناية LED"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[콜라겐 Full 충전] 스컬트라 1병 + LDM 6분 + LED",
+   "amount": 750000,
+   "unit": "fixed",
+   "includes": [],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Sculptra 1 vial + LDM care 6 min + LED care",
+    "ja": "Sculptra 1バイアル + LDMケア 6分 + LEDケア",
+    "zh": "Sculptra 1瓶 + LDM护理 6分钟 + LED护理",
+    "zh-TW": "Sculptra 1瓶 + LDM 護理 6分鐘 + LED 護理",
+    "vi": "Sculptra 1 lọ + chăm sóc LDM 6 phút + chăm sóc LED",
+    "th": "Sculptra 1 ขวด + การดูแล LDM 6 นาที + การดูแล LED",
+    "ru": "Sculptra 1 флакон + уход LDM 6 мин + уход LED",
+    "fr": "Sculptra 1 flacon + soin LDM 6 min + soin LED",
+    "mn": "Sculptra 1 шил + LDM арчилгаа 6 мин + LED арчилгаа",
+    "ar": "Sculptra 1 قنينة + عناية LDM 6 دقائق + عناية LED"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[콜라겐 Full 충전] 스컬트라 2병 + LDM 6분 + LED",
+   "amount": 1400000,
+   "unit": "fixed",
+   "includes": [],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Sculptra 2 vials + LDM care 6 min + LED care",
+    "ja": "Sculptra 2バイアル + LDMケア 6分 + LEDケア",
+    "zh": "Sculptra 2瓶 + LDM护理 6分钟 + LED护理",
+    "zh-TW": "Sculptra 2瓶 + LDM 護理 6分鐘 + LED 護理",
+    "vi": "Sculptra 2 lọ + chăm sóc LDM 6 phút + chăm sóc LED",
+    "th": "Sculptra 2 ขวด + การดูแล LDM 6 นาที + การดูแล LED",
+    "ru": "Sculptra 2 флакона + уход LDM 6 мин + уход LED",
+    "fr": "Sculptra 2 flacons + soin LDM 6 min + soin LED",
+    "mn": "Sculptra 2 шил + LDM арчилгаа 6 мин + LED арчилгаа",
+    "ar": "Sculptra 2 قنينة + عناية LDM 6 دقائق + عناية LED"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[콜라겐 Full 충전] 리투오 1시린지 + LDM 6분 + LED",
+   "amount": 650000,
+   "unit": "fixed",
+   "includes": [],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Re2O 1 syringe + LDM care 6 min + LED care",
+    "ja": "Re2O 1シリンジ + LDMケア 6分 + LEDケア",
+    "zh": "Re2O 1支注射器 + LDM护理 6分钟 + LED护理",
+    "zh-TW": "Re2O 1支針筒 + LDM 護理 6分鐘 + LED 護理",
+    "vi": "Re2O 1 ống tiêm + chăm sóc LDM 6 phút + chăm sóc LED",
+    "th": "Re2O 1 กระบอกฉีดยา + การดูแล LDM 6 นาที + การดูแล LED",
+    "ru": "Re2O 1 шприц + уход LDM 6 мин + уход LED",
+    "fr": "Re2O 1 seringue + soin LDM 6 min + soin LED",
+    "mn": "Re2O 1 тариур + LDM арчилгаа 6 мин + LED арчилгаа",
+    "ar": "Re2O 1 حقنة + عناية LDM 6 دقائق + عناية LED"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[콜라겐 Full 충전] 리투오 2시린지 + LDM 6분 + LED",
+   "amount": 1200000,
+   "unit": "fixed",
+   "includes": [],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Re2O 2 syringes + LDM care 6 min + LED care",
+    "ja": "Re2O 2シリンジ + LDMケア 6分 + LEDケア",
+    "zh": "Re2O 2支注射器 + LDM护理 6分钟 + LED护理",
+    "zh-TW": "Re2O 2支針筒 + LDM 護理 6分鐘 + LED 護理",
+    "vi": "Re2O 2 ống tiêm + chăm sóc LDM 6 phút + chăm sóc LED",
+    "th": "Re2O 2 กระบอกฉีดยา + การดูแล LDM 6 นาที + การดูแล LED",
+    "ru": "Re2O 2 шприца + уход LDM 6 мин + уход LED",
+    "fr": "Re2O 2 seringues + soin LDM 6 min + soin LED",
+    "mn": "Re2O 2 тариур + LDM арчилгаа 6 мин + LED арчилгаа",
+    "ar": "Re2O 2 حقنتان + عناية LDM 6 دقائق + عناية LED"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[프리미엄 디자인 필러] 벨로테로 / 쥬비덤 / 레스틸렌 (1cc)",
+   "amount": 459000,
+   "unit": "fixed",
+   "includes": [
+    "guide.filler.imported"
+   ],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Belotero / Juvederm / Restylane (1cc)",
+    "ja": "Belotero / Juvederm / Restylane (1cc)",
+    "zh": "Belotero / Juvederm / Restylane (1cc)",
+    "zh-TW": "Belotero / Juvederm / Restylane (1cc)",
+    "vi": "Belotero / Juvederm / Restylane (1cc)",
+    "th": "Belotero / Juvederm / Restylane (1cc)",
+    "ru": "Belotero / Juvederm / Restylane (1cc)",
+    "fr": "Belotero / Juvederm / Restylane (1cc)",
+    "mn": "Belotero / Juvederm / Restylane (1cc)",
+    "ar": "Belotero / Juvederm / Restylane (1cc)"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[독일산 수입 보톡스] 스킨보톡스 + LED + 수분팩",
+   "amount": 350000,
+   "unit": "fixed",
+   "includes": [],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "skin Botox + LED care + hydrating pack",
+    "ja": "スキンボトックス + LEDケア + 保湿パック",
+    "zh": "皮肤肉毒素 + LED护理 + 补水面膜",
+    "zh-TW": "皮膚肉毒桿菌 + LED 護理 + 補水面膜",
+    "vi": "Botox da + chăm sóc LED + mặt nạ cấp ẩm",
+    "th": "โบท็อกซ์ผิว + การดูแลด้วย LED + มาสก์เติมความชุ่มชื้น",
+    "ru": "кожный ботокс + LED-уход + увлажняющая маска",
+    "fr": "Botox cutané + soin LED + masque hydratant",
+    "mn": "арьсны ботокс + LED арчилгаа + чийгшүүлэгч маск",
+    "ar": "بوتوكس البشرة + عناية LED + قناع ترطيب"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[독일산 수입 보톡스] 주름보톡스 3부위",
+   "amount": 150000,
+   "unit": "fixed",
+   "includes": [],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "wrinkle Botox 3 areas",
+    "ja": "しわボトックス 3部位",
+    "zh": "皱纹肉毒素 3部位",
+    "zh-TW": "皺紋肉毒桿菌 3部位",
+    "vi": "Botox xóa nhăn 3 vùng",
+    "th": "โบท็อกซ์ลดริ้วรอย 3 บริเวณ",
+    "ru": "ботокс от морщин, 3 зоны",
+    "fr": "Botox anti-rides, 3 zones",
+    "mn": "үрчлээний ботокс 3 хэсэг",
+    "ar": "بوتوكس التجاعيد 3 مناطق"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[모공 쫀쫀 케어] 포텐자(모공) + 쥬베룩스킨 5cc or 나비존 스킨보톡스(독일산) + 크라이오 + 모델링",
+   "amount": 450000,
+   "unit": "fixed",
+   "includes": [
+    "pigmentation.potenza"
+   ],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Potenza (pores) + Juvelook Skin 5cc or butterfly zone skin Botox (German-made) + cryo care + modeling mask",
+    "ja": "Potenza（毛穴） + Juvelook Skin 5cc または バタフライゾーン スキンボトックス（ドイツ製） + クライオケア + モデリングマスク",
+    "zh": "Potenza（毛孔） + Juvelook Skin 5cc 或 蝶形区皮肤肉毒素（德国产） + 冷敷护理 + 软膜",
+    "zh-TW": "Potenza（毛孔） + Juvelook Skin 5cc 或 蝴蝶區皮膚肉毒桿菌（德國製） + 冷凍護理 + 軟膜",
+    "vi": "Potenza (lỗ chân lông) + Juvelook Skin 5cc hoặc Botox da vùng cánh bướm (sản xuất tại Đức) + chăm sóc lạnh + mặt nạ tạo hình",
+    "th": "Potenza (รูขุมขน) + Juvelook Skin 5cc หรือ โบท็อกซ์ผิวบริเวณบัตเตอร์ฟลายโซน (ผลิตในเยอรมนี) + การดูแลด้วยความเย็น + มาสก์โมเดลลิ่ง",
+    "ru": "Potenza (поры) + Juvelook Skin 5cc или кожный ботокс для зоны «бабочка» (немецкого производства) + криоуход + моделирующая маска",
+    "fr": "Potenza (pores) + Juvelook Skin 5cc ou Botox cutané de la zone papillon (fabriqué en Allemagne) + soin cryo + masque modelant",
+    "mn": "Potenza (нүх сүв) + Juvelook Skin 5cc эсвэл эрвээхэй бүсийн арьсны ботокс (Германд үйлдвэрлэсэн) + крио арчилгаа + загварчлах маск",
+    "ar": "Potenza (المسام) + Juvelook Skin 5cc أو بوتوكس البشرة لمنطقة الفراشة (صنع في ألمانيا) + عناية بالتبريد + قناع تشكيل"
+   },
+   "notes": {}
+  },
+  {
+   "labelKo": "[모공 쫀쫀 케어] 포텐자(모공) + 쥬베룩스킨 5cc + 프락셀 3회",
+   "amount": 1200000,
+   "unit": "fixed",
+   "includes": [
+    "pigmentation.potenza",
+    "skinbooster.juvelook"
+   ],
+   "benefitStack": "yes",
+   "noteKo": null,
+   "labels": {
+    "en": "Potenza (pores) + Juvelook Skin 5cc + Fraxel 3 sessions",
+    "ja": "Potenza（毛穴） + Juvelook Skin 5cc + Fraxel 3回",
+    "zh": "Potenza（毛孔） + Juvelook Skin 5cc + Fraxel 3次",
+    "zh-TW": "Potenza（毛孔） + Juvelook Skin 5cc + Fraxel 3次",
+    "vi": "Potenza (lỗ chân lông) + Juvelook Skin 5cc + Fraxel 3 buổi",
+    "th": "Potenza (รูขุมขน) + Juvelook Skin 5cc + Fraxel 3 ครั้ง",
+    "ru": "Potenza (поры) + Juvelook Skin 5cc + Fraxel 3 сеанса",
+    "fr": "Potenza (pores) + Juvelook Skin 5cc + Fraxel 3 séances",
+    "mn": "Potenza (нүх сүв) + Juvelook Skin 5cc + Fraxel 3 удаа",
+    "ar": "Potenza (المسام) + Juvelook Skin 5cc + Fraxel 3 جلسات"
+   },
+   "notes": {}
+  }
+ ]
+}
