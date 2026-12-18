@@ -39,7 +39,8 @@ const REACTIONS: ReadonlySet<string> = new Set(['R1', 'R2', 'R3', 'R4', 'R5', 'R
 
 const STAFF_NOTE_MAX = 300;
 const STAFF_REASON_MAX = 80;
-export const STAFF_CHECK_MAX_ITEMS = 12;
+/** 직원 확인 목록의 항목 수 — 실제 재생에서 질문 여섯 가지에 13개가 나왔다. 넉넉히 받아 끝의 항목이 잘리지 않게 한다 */
+export const STAFF_CHECK_MAX_ITEMS = 20;
 const STAFF_CHECK_MAX = 80;
 
 const EMOJI_RE = new RegExp('[\\p{Extended_Pictographic}\\uFE0F\\u200D]', 'gu');

@@ -93,15 +93,16 @@ describe('parseAiOutput — 검사 C-1', () => {
     });
   });
 
-  it('직원 확인 목록: 항목마다 한 줄 · 80자 · 12개까지, 빈 것과 겹치는 것은 버린다 (스펙 2026-12-18 §3.1)', () => {
+  it('직원 확인 목록: 항목마다 한 줄 · 80자 · 20개까지, 빈 것과 겹치는 것은 버린다 (스펙 2026-12-18 §3.1)', () => {
     const out = parseAiOutput(
       JSON.stringify({
         reply: 'ok',
         needs_staff: false,
-        staff_checks_ko: [' 울쎄라 프라임 300샷  시술 가능 여부 ', '울쎄라 프라임 300샷 가격', '', 7, '울쎄라 프라임 300샷 가격', '가'.repeat(200), ...Array.from({ length: 20 }, (_, i) => `항목 ${i}`)],
+        staff_checks_ko: [' 울쎄라 프라임 300샷  시술 가능 여부 ', '울쎄라 프라임 300샷 가격', '', 7, '울쎄라 프라임 300샷 가격', '가'.repeat(200), ...Array.from({ length: 30 }, (_, i) => `항목 ${i}`)],
       })
     )!;
-    expect(out.staffChecksKo).toHaveLength(12);
+    // 실제 재생에서 질문 여섯 가지에 항목 13개가 나왔다 — 12개에서 자르면 끝의 항목(지정 추가 비용)이 빠진다
+    expect(out.staffChecksKo).toHaveLength(20);
     expect(out.staffChecksKo.slice(0, 3)).toEqual(['울쎄라 프라임 300샷 시술 가능 여부', '울쎄라 프라임 300샷 가격', '가'.repeat(80)]);
   });
 
