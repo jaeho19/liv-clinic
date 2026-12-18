@@ -6,7 +6,7 @@
  * 브라우저가 알려 주지 않으므로, 예전 <img> 가 잡던 상자를 여기서 그대로 계산한다.
  */
 import { describe, it, expect } from 'vitest';
-import { popupImageBoxStyle, loadImageSize } from '../popupImage';
+import { popupImageBoxStyle, loadImageSize, popupImagesToLoad, isPopupCardReady } from '../popupImage';
 
 describe('popupImageBoxStyle', () => {
   const style = popupImageBoxStyle({
@@ -73,5 +73,58 @@ describe('loadImageSize', () => {
     const pending = loadImageSize('https://example.com/empty.webp', () => img as unknown as HTMLImageElement);
     img.onload?.();
     await expect(pending).resolves.toBeNull();
+  });
+});
+
+describe('popupImagesToLoad', () => {
+  const A = 'https://example.com/a.webp';
+  const B = 'https://example.com/b.webp';
+  const size = { width: 1200, height: 1600 };
+
+  it('지금 장을 아직 못 읽었으면 지금 장만 읽는다(다음 장과 회선을 나누지 않는다)', () => {
+    expect(popupImagesToLoad({ current: A, next: B, sizes: {} })).toEqual([A]);
+  });
+
+  it('지금 장을 읽었으면 다음 장을 미리 읽는다', () => {
+    expect(popupImagesToLoad({ current: A, next: B, sizes: { [A]: size } })).toEqual([B]);
+  });
+
+  it('읽지 못한 장(null)은 다시 읽지 않고 다음 장으로 넘어간다', () => {
+    expect(popupImagesToLoad({ current: A, next: B, sizes: { [A]: null } })).toEqual([B]);
+  });
+
+  it('둘 다 읽었으면 더 읽지 않는다', () => {
+    expect(popupImagesToLoad({ current: A, next: B, sizes: { [A]: size, [B]: size } })).toEqual([]);
+  });
+
+  it('팝업이 한 장뿐이면(다음 장 = 지금 장) 한 번만 읽는다', () => {
+    expect(popupImagesToLoad({ current: A, next: A, sizes: {} })).toEqual([A]);
+    expect(popupImagesToLoad({ current: A, next: A, sizes: { [A]: size } })).toEqual([]);
+  });
+});
+
+describe('isPopupCardReady', () => {
+  const A = 'https://example.com/a.webp';
+  const B = 'https://example.com/b.webp';
+  const size = { width: 1200, height: 1600 };
+
+  it('첫 그림을 읽기 전에는 카드를 그리지 않는다(아래 바만 먼저 뜨지 않게)', () => {
+    expect(isPopupCardReady({ current: A, sizes: {} })).toBe(false);
+  });
+
+  it('첫 그림을 읽으면 그린다', () => {
+    expect(isPopupCardReady({ current: A, sizes: { [A]: size } })).toBe(true);
+  });
+
+  it('첫 그림을 읽지 못해도 그린다(닫기 단추는 있어야 한다)', () => {
+    expect(isPopupCardReady({ current: A, sizes: { [A]: null } })).toBe(true);
+  });
+
+  it('이미 떠 있는 카드는 다음 장을 읽는 동안 사라지지 않는다', () => {
+    expect(isPopupCardReady({ current: B, sizes: { [A]: size } })).toBe(true);
+  });
+
+  it('그림이 없는 팝업은 바로 그린다', () => {
+    expect(isPopupCardReady({ current: null, sizes: {} })).toBe(true);
   });
 });

@@ -6,7 +6,7 @@ import { useTranslations, useLocale } from 'next-intl';
 import type { PopupRow } from '@/types/admin';
 import { LOCALES, type Locale } from '@/i18n/routing';
 import { pickLocalized } from '@/lib/i18nFallback';
-import { loadImageSize, type ImageSize } from '@/lib/popupImage';
+import { isPopupCardReady, loadImageSize, popupImagesToLoad, type ImageSize } from '@/lib/popupImage';
 import PopupImage from './PopupImage';
 
 interface PopupModalProps {
@@ -115,8 +115,10 @@ export default function PopupModal({ popups, onClose, onDismissToday }: PopupMod
 
   const currentPopup = popups[currentIndex];
   const isMultiple = popups.length > 1;
-  const popupImageSrc =
-    pickLocalized(popupImageSources(currentPopup), locale) || currentPopup.image_url;
+  const imageSrcOf = (popup: PopupRow) =>
+    pickLocalized(popupImageSources(popup), locale) || popup.image_url;
+  const popupImageSrc = imageSrcOf(currentPopup);
+  const nextImageSrc = imageSrcOf(popups[(currentIndex + 1) % popups.length]);
   const cardMaxWidth = currentPopup.width || 400;
 
   // 팝업 그림은 배경으로 그린다(<img> 로 그리면 구글이 페이지 이미지로 색인한다 — @/lib/popupImage).
@@ -124,18 +126,32 @@ export default function PopupModal({ popups, onClose, onDismissToday }: PopupMod
   // 슬라이드가 다시 돌아올 때 바로 그린다. null = 읽지 못한 그림(그 장은 비워 둔다).
   const [imageSizes, setImageSizes] = useState<Record<string, ImageSize | null>>({});
   const popupImageSize = popupImageSrc ? imageSizes[popupImageSrc] : undefined;
-  const needsImageSize = Boolean(popupImageSrc) && popupImageSize === undefined;
+  // 첫 그림을 읽기 전에는 카드를 그리지 않는다(아래 바만 먼저 뜨는 깜빡임 방지).
+  const cardReady = isPopupCardReady({ current: popupImageSrc, sizes: imageSizes });
+  // 지금 장을 먼저, 그다음 다음 장을 미리 읽는다. 주소에는 줄바꿈이 없어 줄바꿈으로 이어 붙인다.
+  const imagesToLoadKey = popupImagesToLoad({
+    current: popupImageSrc,
+    next: nextImageSrc,
+    sizes: imageSizes,
+  }).join('\n');
+  const mountedRef = useRef(true);
 
   useEffect(() => {
-    if (!needsImageSize || !popupImageSrc) return;
-    let active = true;
-    loadImageSize(popupImageSrc).then((size) => {
-      if (active) setImageSizes((prev) => ({ ...prev, [popupImageSrc]: size }));
-    });
+    mountedRef.current = true;
     return () => {
-      active = false;
+      mountedRef.current = false;
     };
-  }, [needsImageSize, popupImageSrc]);
+  }, []);
+
+  useEffect(() => {
+    if (!imagesToLoadKey) return;
+    // 슬라이드가 먼저 넘어가도 읽던 그림은 끝까지 읽어 기억한다(취소하지 않는다).
+    for (const src of imagesToLoadKey.split('\n')) {
+      loadImageSize(src).then((size) => {
+        if (mountedRef.current) setImageSizes((prev) => (src in prev ? prev : { ...prev, [src]: size }));
+      });
+    }
+  }, [imagesToLoadKey]);
 
   const pauseAndResume = useCallback(() => {
     setIsPaused(true);
@@ -146,7 +162,8 @@ export default function PopupModal({ popups, onClose, onDismissToday }: PopupMod
   }, []);
 
   useEffect(() => {
-    if (!isMultiple || isPaused) return;
+    // 카드가 아직 안 떴으면 넘기지 않는다 — 첫 장도 뜬 뒤부터 제 시간만큼 보여 준다.
+    if (!isMultiple || isPaused || !cardReady) return;
     const intervalMs = popups[currentIndex]?.rolling_interval_ms || DEFAULT_INTERVAL_MS;
     autoPlayRef.current = setTimeout(() => {
       setDirection(1);
@@ -158,7 +175,7 @@ export default function PopupModal({ popups, onClose, onDismissToday }: PopupMod
         autoPlayRef.current = null;
       }
     };
-  }, [currentIndex, isMultiple, isPaused, popups]);
+  }, [currentIndex, isMultiple, isPaused, popups, cardReady]);
 
   useEffect(() => {
     return () => {
@@ -203,6 +220,8 @@ export default function PopupModal({ popups, onClose, onDismissToday }: PopupMod
       onClose();
     }
   };
+
+  if (!cardReady) return null;
 
   return (
     <AnimatePresence>

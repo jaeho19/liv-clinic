@@ -59,3 +59,33 @@ export function loadImageSize(
     image.src = src;
   });
 }
+
+type KnownSizes = Record<string, ImageSize | null>;
+
+/**
+ * 지금 읽기 시작할 그림 주소. 지금 장을 먼저 읽고, 그 뒤에 다음 장을 미리 읽어 둔다 —
+ * 슬라이드가 넘어갈 때 그림을 기다리느라 카드가 비어 보이지 않게 한다.
+ * 읽지 못한 장(null)도 "읽은 것"으로 쳐서 되풀이해 받지 않는다.
+ */
+export function popupImagesToLoad({
+  current,
+  next,
+  sizes,
+}: {
+  current?: string | null;
+  next?: string | null;
+  sizes: KnownSizes;
+}): string[] {
+  if (current && !(current in sizes)) return [current];
+  if (next && !(next in sizes)) return [next];
+  return [];
+}
+
+/**
+ * 팝업 카드를 그려도 되는가. 첫 그림을 읽기 전에는 그리지 않는다 — 그림 없이 아래
+ * 「오늘 하루 보지 않기 / 닫기」 바만 먼저 뜨는 깜빡임을 막는다(<img> 일 때는 없던 일).
+ * 한 번 뜬 카드는 다음 장을 읽는 동안에도 그대로 둔다. 그림이 없는 팝업은 바로 그린다.
+ */
+export function isPopupCardReady({ current, sizes }: { current?: string | null; sizes: KnownSizes }): boolean {
+  return !current || Object.keys(sizes).length > 0;
+}
