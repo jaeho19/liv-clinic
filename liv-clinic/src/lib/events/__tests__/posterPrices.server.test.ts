@@ -22,9 +22,9 @@ const R = (label: string, text: string, krw: number, extra: Record<string, unkno
   parent: null,
   ...extra,
 });
-const reply = (rows: unknown[], vat = 'excluded') => ({
+const reply = (rows: unknown[], vat = 'excluded', audience: string | null = null) => ({
   ok: true as const,
-  content: JSON.stringify({ rows, vat }),
+  content: JSON.stringify({ rows, vat, audience }),
   latencyMs: 5000,
   usage: { promptTokens: 1, cachedTokens: 0, completionTokens: 1 },
 });
@@ -60,6 +60,7 @@ describe('readPosterPrices', () => {
     expect(out).toEqual({
       ok: true,
       vat: 'excluded',
+      audience: null,
       rows: [
         { labelKo: '[속건조 탈출 프로젝트] 리쥬란힐러 2cc + LDM 6분 + 수분팩', amount: 199000, unit: 'fixed', benefitStack: 'yes', includes: ['skinbooster.rejuran.'], noteKo: null },
         { labelKo: '[속건조 탈출 프로젝트] 쥬베룩볼륨 2병 + LDM 6분 + LED', amount: 1000000, unit: 'fixed', benefitStack: 'yes', includes: [], noteKo: null },
@@ -74,6 +75,8 @@ describe('readPosterPrices', () => {
     const [messages, , options] = callAi.mock.calls[0] as unknown as [Array<{ role: string; content: unknown }>, unknown, { maxOutputTokens?: number; timeoutMs?: number }];
     expect(messages[0].role).toBe('system');
     expect(String(messages[0].content)).toContain('amount_text');
+    expect(String(messages[0].content)).toContain('"detail"');
+    expect(String(messages[0].content)).toContain('"audience"');
     expect(messages[1].content).toEqual([{ type: 'image_url', image_url: { url: URL_OK, detail: 'high' } }]);
     expect(options.maxOutputTokens).toBeGreaterThanOrEqual(4000);
   });
@@ -89,6 +92,22 @@ describe('readPosterPrices', () => {
       { label: '주름보톡스 3부위', detail: '두 번 읽은 금액이 다릅니다: 150,000원 / 160,000원' },
       { label: '틀린 숫자', detail: '금액을 다시 읽은 값이 다릅니다 (35만원)' },
     ]);
+  });
+
+  it('대상이 정해진 이벤트로 읽히면(두 번 가운데 한 번이라도) 대상을 알리고, 줄마다 조건 · 5% 직원 확인을 넣는다', async () => {
+    const rows = [R('주름보톡스', '1만 5천원', 15000, { section: null })];
+    callAi.mockResolvedValueOnce(reply(rows, 'excluded', '수험생')).mockResolvedValueOnce(reply(rows, 'excluded', null));
+    const out = await readPosterPrices(URL_OK);
+    expect(out).toMatchObject({ ok: true, audience: '수험생', rows: [{ labelKo: '주름보톡스', amount: 15000, benefitStack: 'ask', noteKo: '수험생 대상' }] });
+  });
+
+  it('이름과 구성이 따로 적힌 프로그램은 `이름 (횟수): 구성`으로 돌려준다', async () => {
+    const program = R('홍조 주사피부염 프로그램', '70만원', 700000, { section: null, variant: '5회', detail: '자가세안 + 레이저 (클라리티II 3가지 모드) + LED + 모델링' });
+    callAi.mockResolvedValueOnce(reply([program])).mockResolvedValueOnce(reply([{ ...program, detail: '자가세안 + 레이저 (클라리티Ⅱ 3가지 모드) + LED + 모델링' }]));
+    const out = await readPosterPrices(URL_OK);
+    if (!out.ok) throw new Error('expected ok');
+    expect(out.rows.map((r) => r.labelKo)).toEqual(['홍조 주사피부염 프로그램 (5회): 자가세안 + 레이저 (클라리티II 3가지 모드) + LED + 모델링']);
+    expect(out.skipped).toEqual([]);
   });
 
   it('포스터에 부가세 포함이라고 적혀 있으면 그대로 알린다 — 넣을지는 호출한 쪽이 정한다', async () => {

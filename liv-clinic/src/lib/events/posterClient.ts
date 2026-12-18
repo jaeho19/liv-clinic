@@ -1,4 +1,4 @@
-import type { PosterPriceInput } from './posterPrices';
+import { applyAudience, type PosterPriceInput } from './posterPrices';
 
 // 관리자 이벤트 화면에서 쓰는 포스터 읽기 (스펙 2026-12-18 chat-ai-staff-feedback §11) — 브라우저에서 돈다.
 // 그림 한 장씩 읽기 주소(/api/admin/events/{id}/price-rows/from-poster)를 불러 한 표로 합친다.
@@ -24,6 +24,8 @@ export interface PosterReadSummary {
   ignoredImages: number;
   /** 부가세 포함이라고 적힌 그림이 있다 — 가격 줄은 부가세 별도라 자동으로 저장하지 않는다 */
   vatIncluded: boolean;
+  /** 대상이 정해진 이벤트로 읽혔으면 그 대상(「수험생」) — 조건을 직원이 확인한 뒤 저장한다 */
+  audience: string | null;
 }
 
 /** 읽을 그림 — 한국어 대표 포스터와 갤러리 그림(가격 줄의 이름은 한국어 포스터에서 읽는다) */
@@ -47,6 +49,15 @@ interface ReadOk {
   rows: PosterPriceInput[];
   skipped: PosterSkippedLine[];
   vat: string;
+  audience?: string | null;
+}
+
+/**
+ * 읽은 줄을 직원 확인 없이 바로 저장해도 되는가.
+ * 부가세 포함으로 적힌 포스터(가격 줄은 부가세 별도다)와 대상이 정해진 이벤트(수험생 등 — 조건이 맞는지 봐야 한다)는 표에만 불러온다.
+ */
+export function canAutoSavePosterRows(summary: PosterReadSummary): boolean {
+  return summary.rows.length > 0 && !summary.vatIncluded && !summary.audience;
 }
 
 const dedupeKey = (r: PosterPriceInput): string => `${r.labelKo.replace(/^\s*\[[^\]]*\]\s*/, '').replace(/\s+/g, '').toLowerCase()}|${r.amount}`;
@@ -76,9 +87,11 @@ export async function readPostersForEvent(eventId: string, urls: readonly string
   const rows: PosterPriceInput[] = [];
   const skipped: PosterSkippedLine[] = [];
   let vatIncluded = false;
+  let audience: string | null = null;
   for (const r of results) {
     if (!r) continue;
     if (r.vat === 'included') vatIncluded = true;
+    if (!audience && typeof r.audience === 'string' && r.audience.trim()) audience = r.audience.trim();
     skipped.push(...(r.skipped ?? []));
     for (const row of r.rows ?? []) {
       const key = dedupeKey(row);
@@ -88,11 +101,13 @@ export async function readPostersForEvent(eventId: string, urls: readonly string
     }
   }
   return {
-    rows,
+    // 대상이 정해진 이벤트라고 적힌 그림이 한 장이라도 있으면 그 이벤트의 모든 줄에 조건을 단다
+    rows: applyAudience(rows, audience),
     skipped,
     readImages: targets.length,
     failedImages: results.filter((r) => r === null).length,
     ignoredImages: urls.length - targets.length,
     vatIncluded,
+    audience,
   };
 }

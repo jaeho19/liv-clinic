@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { dedupePosterRows, mergePosterReads, parsePosterRead, posterRowLabel, posterRowsToInputs, type PosterRow } from '../posterPrices';
+import { audienceNote, dedupePosterRows, mergePosterReads, parsePosterRead, posterRowLabel, posterRowsToInputs, type PosterRow } from '../posterPrices';
 import { defaultBenefitStack, deriveIncludes } from '../priceRows';
 
 // 이벤트 포스터에서 가격 줄 읽기 (스펙 2026-12-18 §11) — 모델이 낸 것을 그대로 믿지 않는다.
@@ -9,6 +9,7 @@ import { defaultBenefitStack, deriveIncludes } from '../priceRows';
 const row = (over: Partial<PosterRow> = {}): PosterRow => ({
   section: '속건조 탈출 프로젝트',
   label: '리쥬란힐러 2cc + LDM 6분 + 수분팩',
+  detail: null,
   variant: null,
   amountText: '19만 9천원',
   amount: 199_000,
@@ -21,8 +22,16 @@ const RAW_ROW = { section: '속건조 탈출 프로젝트', label: '리쥬란힐
 
 describe('parsePosterRead — 모델 출력 읽기', () => {
   it('줄을 읽고 부가세 표기를 돌려준다', () => {
-    expect(parsePosterRead(raw([RAW_ROW]))).toEqual({ rows: [row()], rejected: [], vat: 'excluded' });
-    expect(parsePosterRead(raw([], 'weird'))).toEqual({ rows: [], rejected: [], vat: 'unknown' });
+    expect(parsePosterRead(raw([RAW_ROW]))).toEqual({ rows: [row()], rejected: [], vat: 'excluded', audience: null });
+    expect(parsePosterRead(raw([], 'weird'))).toEqual({ rows: [], rejected: [], vat: 'unknown', audience: null });
+  });
+
+  it('이름과 따로 적힌 구성(detail), 대상이 정해진 이벤트(audience)를 읽는다. 로마 숫자 같은 호환 글자는 보통 글자로 바꾼다', () => {
+    const program = { section: null, label: '홍조 주사피부염 프로그램', detail: '자가세안 + 레이저 (클라리티Ⅱ 3가지 모드) + LED', variant: '5회', amount_text: '70만원', amount_krw: 700000, addon: false, parent: null };
+    const read = parsePosterRead(JSON.stringify({ rows: [program], vat: 'excluded', audience: ' 수험생 ' }))!;
+    expect(read.rows[0]).toMatchObject({ label: '홍조 주사피부염 프로그램', detail: '자가세안 + 레이저 (클라리티II 3가지 모드) + LED', variant: '5회', amount: 700_000 });
+    expect(read.audience).toBe('수험생');
+    expect(parsePosterRead(JSON.stringify({ rows: [], vat: 'unknown', audience: 123 }))!.audience).toBeNull();
   });
 
   it('적힌 금액 글자를 다시 읽은 값과 숫자가 다르면 그 줄을 버린다 — 모델이 숫자를 잘못 옮긴 것이다', () => {
@@ -55,6 +64,12 @@ describe('posterRowLabel — 저장할 한국어 이름', () => {
     expect(posterRowLabel(row({ section: null, label: '힐로웨이브 2cc + LDM 6분 + 수분팩', variant: '2시린지' }))).toBe('힐로웨이브 2cc + LDM 6분 + 수분팩 (2시린지)');
     // 같은 수량이면 그대로
     expect(posterRowLabel(row({ section: null, label: '스컬트라 1병 + LED', variant: '1병' }))).toBe('스컬트라 1병 + LED');
+  });
+
+  it('이름과 구성이 따로 적힌 프로그램: `이름 (횟수): 구성`', () => {
+    const program = row({ section: null, label: '홍조 주사피부염 프로그램', detail: '자가세안 + 레이저 (클라리티II 3가지 모드) + LED + 모델링', variant: '5회', amountText: '70만원', amount: 700_000 });
+    expect(posterRowLabel(program)).toBe('홍조 주사피부염 프로그램 (5회): 자가세안 + 레이저 (클라리티II 3가지 모드) + LED + 모델링');
+    expect(posterRowLabel({ ...program, variant: null })).toBe('홍조 주사피부염 프로그램: 자가세안 + 레이저 (클라리티II 3가지 모드) + LED + 모델링');
   });
 
   it('추가 선택 줄: 어느 구성에 더하는 것인지 적는다', () => {
@@ -92,6 +107,25 @@ describe('mergePosterReads — 두 번 읽어 같은 줄만 받는다', () => {
     ]);
   });
 
+  it('이름과 구성이 따로 적힌 프로그램: 두 번 모두 같으면 구성까지 받는다', () => {
+    const program = (over: Partial<PosterRow> = {}) =>
+      row({ section: null, label: '홍조 주사피부염 프로그램', detail: '자가세안 + 레이저 (클라리티II 3가지 모드) + LED + 모델링', variant: '5회', amountText: '70만원', amount: 700_000, ...over });
+    const a = [program(), program({ variant: '10회', amountText: '120만원', amount: 1_200_000 })];
+    const b = [program({ detail: '자가세안 + 레이저(클라리티II 3가지 모드) + LED + 모델링' }), program({ variant: '10회', amountText: '120만원', amount: 1_200_000 })];
+    expect(mergePosterReads(a, b)).toEqual({ rows: a, disagreed: [] });
+  });
+
+  it('이름 · 횟수 · 금액은 같은데 구성만 어긋나면(한쪽에 없거나 다르게 읽음) 구성을 빼고 이름만 받는다', () => {
+    const program = (over: Partial<PosterRow> = {}) => row({ section: null, label: '리프팅 관리 프로그램', detail: '자가세안 + 마취크림 10분 + 레이저 + LED', variant: '5회', amountText: '70만원', amount: 700_000, ...over });
+    expect(mergePosterReads([program()], [program({ detail: null })])).toEqual({ rows: [program({ detail: null })], disagreed: [] });
+    expect(mergePosterReads([program({ detail: null })], [program()])).toEqual({ rows: [program({ detail: null })], disagreed: [] });
+    expect(mergePosterReads([program()], [program({ detail: '자가세안 + 마취크림 20분 + 레이저 + LED' })])).toEqual({ rows: [program({ detail: null })], disagreed: [] });
+    // 이름이 다르면 구성이 같아도 받지 않는다
+    expect(mergePosterReads([program()], [program({ label: '기미 잡티 프로그램' })]).rows).toEqual([]);
+    // 횟수가 다르면 다른 줄이다
+    expect(mergePosterReads([program()], [program({ variant: '10회' })]).rows).toEqual([]);
+  });
+
   it('같은 이름 · 같은 금액이 두 번 나오면 두 번 다 맞아야 한다', () => {
     const a = [row(), row()];
     expect(mergePosterReads(a, [row()]).rows).toHaveLength(1);
@@ -115,6 +149,14 @@ describe('dedupePosterRows · posterRowsToInputs — 여러 장을 합쳐 저장
     ]);
   });
 
+  it('대상이 정해진 이벤트(수험생 등): 줄마다 조건에 대상을 적고, 5%는 직원 확인으로 둔다', () => {
+    const rows = [row({ section: null, label: '주름보톡스', amountText: '1만 5천원', amount: 15_000 })];
+    expect(posterRowsToInputs(rows, { audience: '수험생' })).toEqual([{ labelKo: '주름보톡스', amount: 15_000, unit: 'fixed', benefitStack: 'ask', includes: [], noteKo: '수험생 대상' }]);
+    expect(posterRowsToInputs(rows, { audience: null })[0]).toMatchObject({ benefitStack: 'yes', noteKo: null });
+    expect(audienceNote('수험생 대상')).toBe('수험생 대상');
+    expect(audienceNote(' 첫 방문 고객 ')).toBe('첫 방문 고객 대상');
+  });
+
   it('추가 선택 줄에는 함께 안내할 시술을 달지 않는다', () => {
     const [addon] = posterRowsToInputs([row({ section: null, label: '울쎄라 100샷 추가', addon: true, parent: '울쎄라피 프라임 300샷', amountText: '35만원', amount: 350_000 })]);
     expect(addon.includes).toEqual([]);
@@ -126,6 +168,11 @@ describe('priceRows 의 기본값 — 포스터 글자에 맞춘 보완', () => 
     expect(defaultBenefitStack('[LIV 한정특가 리프팅] 울쎄라피 프라임 400샷')).toBe('yes');
     expect(defaultBenefitStack('[LIV 한정특가 리프팅] (한정특가) 울쎄라피 프라임 300샷')).toBe('ask');
     expect(defaultBenefitStack('(한정특가) 바디온다 100kj')).toBe('ask');
+  });
+
+  it('자갈턱 보톡스(턱끝)는 윤곽 보톡스(사각턱)로 잇지 않는다 — 수험생이벤트 포스터에서 본 것', () => {
+    expect(deriveIncludes('턱끝필러 + 자갈턱보톡스')).toEqual([]);
+    expect(deriveIncludes('온다리프팅 60kj + 턱보톡스')).toEqual(['botox.botoxContour']);
   });
 
   it('포스터의 "텐서티"(덴서티의 오타)도 덴서티로 잇는다', () => {

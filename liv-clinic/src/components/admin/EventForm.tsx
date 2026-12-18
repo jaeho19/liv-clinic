@@ -11,7 +11,7 @@ import EventPriceRows, {
   type PosterNotice,
   type PriceRowDraft,
 } from './EventPriceRows';
-import { posterImageUrls, readPostersForEvent, shouldAutoReadPosters } from '@/lib/events/posterClient';
+import { canAutoSavePosterRows, posterImageUrls, readPostersForEvent, shouldAutoReadPosters } from '@/lib/events/posterClient';
 import ImageUploader from './ImageUploader';
 import { finalizeTempImages } from '@/lib/finalizeTempImages';
 import { EVENT_CATEGORY_LABELS, RELATED_TREATMENT_OPTIONS } from '@/types/admin';
@@ -159,13 +159,13 @@ export default function EventForm({ event, defaults }: EventFormProps) {
 
   /**
    * 포스터를 읽어 가격 줄을 채우고 저장한다 — 이벤트를 저장한 직후에 부른다. 읽은 결과의 알림을 돌려준다.
-   * 부가세 포함이라고 적힌 포스터는 저장하지 않는다(가격 줄은 부가세 별도다) — 직원이 고쳐서 저장한다.
+   * 부가세 포함이라고 적힌 포스터와 대상이 정해진 이벤트(수험생 등)는 저장하지 않는다 — 직원이 보고 저장한다(canAutoSavePosterRows).
    */
   const autoReadPosters = async (id: string, urls: string[]): Promise<{ notice: PosterNotice; drafts: PriceRowDraft[]; error: string | null }> => {
     setSavingNote('포스터에서 가격을 읽는 중입니다… (그림 한 장에 10초쯤)');
     const summary = await readPostersForEvent(id, urls);
     const drafts = draftsFromInputs(summary.rows);
-    if (drafts.length === 0 || summary.vatIncluded) return { notice: { summary, saved: false }, drafts, error: null };
+    if (!canAutoSavePosterRows(summary)) return { notice: { summary, saved: false }, drafts, error: null };
     setSavingNote('읽은 가격을 저장하는 중입니다… (외국어 이름을 만드는 데 30초쯤)');
     const error = await savePriceRows(id, drafts);
     return { notice: { summary, saved: error === null }, drafts, error };

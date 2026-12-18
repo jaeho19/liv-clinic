@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import type { PosterPriceInput } from '@/lib/events/posterPrices';
+import { audienceNote, type PosterPriceInput } from '@/lib/events/posterPrices';
 import type { PosterReadSummary } from '@/lib/events/posterClient';
 import {
   defaultBenefitStack,
@@ -51,7 +51,7 @@ export interface PosterNotice {
 
 /** 알림의 첫 줄 */
 export function posterNoticeHeadline(n: PosterNotice): string {
-  const { rows, vatIncluded, readImages, failedImages } = n.summary;
+  const { rows, vatIncluded, readImages, failedImages, audience } = n.summary;
   if (rows.length === 0) {
     return failedImages >= readImages && readImages > 0
       ? '포스터를 읽지 못했습니다. 잠시 뒤 「포스터에서 가격 읽어 오기」를 다시 눌러 주세요.'
@@ -59,6 +59,9 @@ export function posterNoticeHeadline(n: PosterNotice): string {
   }
   if (vatIncluded) {
     return `포스터에서 가격 ${rows.length}줄을 읽었지만, 부가세 포함 금액으로 적혀 있어 저장하지 않았습니다. 아래 금액을 부가세 별도 금액으로 고친 뒤 저장해 주세요.`;
+  }
+  if (audience) {
+    return `포스터에서 가격 ${rows.length}줄을 불러왔습니다. 「${audience}」만 받는 이벤트로 보여 저장하지 않았습니다. 줄마다 조건 칸에 "${audienceNote(audience)}"을 넣어 두었으니, 맞는지 확인한 뒤 아래 [수정하기]를 눌러야 저장됩니다.`;
   }
   return n.saved
     ? `포스터에서 가격 ${rows.length}줄을 읽어 AI 상담 안내에 넣었습니다. 아래 표가 포스터와 같은지 한 번 봐 주세요. 틀린 곳은 고쳐서 다시 저장하면 됩니다.`
@@ -169,7 +172,11 @@ export default function EventPriceRows({ rows, onChange, loading = false, onRead
       </div>
 
       {notice && (
-        <div className={`rounded-md px-3 py-2 text-xs leading-relaxed ${notice.summary.rows.length > 0 && !notice.summary.vatIncluded ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-800'}`}>
+        <div
+          className={`rounded-md px-3 py-2 text-xs leading-relaxed ${
+            notice.summary.rows.length > 0 && !notice.summary.vatIncluded && !notice.summary.audience ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-800'
+          }`}
+        >
           <p>{posterNoticeHeadline(notice)}</p>
           {notice.summary.skipped.length > 0 && (
             <div className="mt-1.5 text-amber-800">

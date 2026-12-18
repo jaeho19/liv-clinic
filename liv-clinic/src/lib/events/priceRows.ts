@@ -132,6 +132,8 @@ export interface IncludeOption {
   labelKo: string;
   /** 이름에서 찾는 낱말 — 소문자 · 띄어쓰기 없이 */
   keywords: string[];
+  /** 이 낱말이 든 조각에서는 찾지 않는다 — 낱말이 겹치는 다른 시술 */
+  except?: string[];
 }
 
 /** 순서가 중요하다 — 더 좁은 것(아이써마지 · 리쥬란hb)이 넓은 것(써마지 · 리쥬란)보다 앞에 온다 */
@@ -148,7 +150,8 @@ export const INCLUDE_OPTIONS: IncludeOption[] = [
   { prefix: 'thread.name.aptosLight50', labelKo: '압토스 LL50', keywords: ['ll50', 'lightlift50'] },
   { prefix: 'thread.name.silhouette', labelKo: '실루엣소프트', keywords: ['실루엣'] },
   { prefix: 'thread.name.mint', labelKo: '민트 실', keywords: ['민트'] },
-  { prefix: 'botox.botoxContour', labelKo: '윤곽 보톡스(사각턱)', keywords: ['턱보톡스', '사각턱', '윤곽보톡스'] },
+  // '자갈턱보톡스'(턱끝)에도 '턱보톡스'가 들어 있다 — 사각턱과 다른 시술이다
+  { prefix: 'botox.botoxContour', labelKo: '윤곽 보톡스(사각턱)', keywords: ['턱보톡스', '사각턱', '윤곽보톡스'], except: ['자갈턱'] },
   { prefix: 'botox.botoxBody', labelKo: '바디 보톡스', keywords: ['바디보톡스', '승모근', '종아리보톡스'] },
   { prefix: 'skinbooster.hilowave', labelKo: '힐로웨이브', keywords: ['힐로웨이브'] },
   { prefix: 'skinbooster.juvelook', labelKo: '쥬베룩 스킨', keywords: ['쥬베룩스킨'] },
@@ -178,7 +181,7 @@ export function deriveIncludes(labelKo: string): string[] {
   for (const piece of body.split('+')) {
     if (/(^|\s)or(\s|$)|또는/i.test(piece)) continue;
     const norm = piece.toLowerCase().replace(/\s+/g, '');
-    const hit = INCLUDE_OPTIONS.find((o) => o.keywords.some((k) => norm.includes(k)));
+    const hit = INCLUDE_OPTIONS.find((o) => o.keywords.some((k) => norm.includes(k)) && !o.except?.some((k) => norm.includes(k)));
     if (hit && !out.includes(hit.prefix)) out.push(hit.prefix);
     if (out.length >= INCLUDES_FROM_LABEL_MAX) break;
   }

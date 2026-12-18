@@ -83,6 +83,7 @@ describe('포스터에서 가격 읽기 (스펙 2026-12-18 §11)', () => {
     failedImages: 0,
     ignoredImages: 0,
     vatIncluded: false,
+    audience: null,
     ...over,
   });
 
@@ -96,7 +97,18 @@ describe('포스터에서 가격 읽기 (스펙 2026-12-18 §11)', () => {
     expect(posterNoticeHeadline({ summary: summary(), saved: false })).toContain('[수정하기]를 눌러야 저장됩니다');
     expect(posterNoticeHeadline({ summary: summary({ vatIncluded: true }), saved: false })).toContain('부가세 포함 금액으로 적혀 있어 저장하지 않았습니다');
     expect(posterNoticeHeadline({ summary: summary({ rows: [] }), saved: false })).toContain('가격을 찾지 못했습니다');
+    // 대상이 정해진 이벤트는 저장하지 않고 조건을 확인받는다
+    const limited = posterNoticeHeadline({ summary: summary({ audience: '수험생' }), saved: false });
+    expect(limited).toContain('「수험생」');
+    expect(limited).toContain('저장하지 않았습니다');
+    expect(limited).toContain('[수정하기]를 눌러야 저장됩니다');
     expect(posterNoticeHeadline({ summary: summary({ rows: [], failedImages: 4 }), saved: false })).toContain('포스터를 읽지 못했습니다');
+  });
+
+  it('대상이 정해진 이벤트의 알림은 확인이 필요한 색(노랑)으로 보인다', () => {
+    const html = renderToStaticMarkup(<EventPriceRows rows={[]} onChange={() => {}} notice={{ saved: false, summary: summary({ audience: '수험생' }) }} />);
+    expect(html).toContain('bg-amber-50');
+    expect(html).not.toContain('bg-emerald-50');
   });
 
   it('단추는 넘겨받았을 때만 보이고, 읽는 중에는 눌리지 않는다', () => {

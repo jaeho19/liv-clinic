@@ -1,0 +1,57 @@
+{
+  "_about": "수험생이벤트 포스터(2026-11-19 ~ 2027-02-28)를 눈으로 옮긴 것 — test/live/posterPrices.live.ts 의 기대값. DB에 넣는 자료가 아니다.",
+  "audience": "수험생",
+  "compareLabels": true,
+  "rows": [
+    {
+      "labelKo": "입술필러 + 입꼬리보톡스",
+      "amount": 129000,
+      "benefitStack": "ask"
+    },
+    {
+      "labelKo": "턱끝필러 + 자갈턱보톡스",
+      "amount": 129000,
+      "benefitStack": "ask"
+    },
+    {
+      "labelKo": "애교필러",
+      "amount": 129000,
+      "benefitStack": "ask"
+    },
+    {
+      "labelKo": "턱/침샘보톡스",
+      "amount": 30000,
+      "benefitStack": "ask"
+    },
+    {
+      "labelKo": "주름보톡스",
+      "amount": 15000,
+      "benefitStack": "ask"
+    },
+    {
+      "labelKo": "지방분해주사5cc",
+      "amount": 30000,
+      "benefitStack": "ask"
+    },
+    {
+      "labelKo": "포텐자 + 진정관리 (팁별도4)",
+      "amount": 99000,
+      "benefitStack": "ask"
+    },
+    {
+      "labelKo": "아쿠아필1.2.3제 + 모델링",
+      "amount": 30000,
+      "benefitStack": "ask"
+    },
+    {
+      "labelKo": "LDM관리 12분 + 모델링",
+      "amount": 99000,
+      "benefitStack": "ask"
+    },
+    {
+      "labelKo": "V라인 온다리프팅 30kj",
+      "amount": 150000,
+      "benefitStack": "ask"
+    }
+  ]
+}
