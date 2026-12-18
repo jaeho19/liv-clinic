@@ -24,6 +24,14 @@ export interface AiOutput {
   reaction: Reaction | null;
   /** 손님이 제안을 거절했거나 한 가지만 원한다고 했다 — 그 대화에서 제안을 멈춘다 (§4.5) */
   offerDeclined: boolean;
+  /** 손님이 부가세 · 5%를 넣은 금액(최종 금액)을 물었다 — 예상 결제 금액 줄은 프로그램이 붙인다 (스펙 2026-12-18 §2.2) */
+  totalRequested: boolean;
+  /** 직원이 확인하거나 답해야 할 것 — 질문 하나에 항목 하나 (스펙 2026-12-18 §3.1). 있으면 needsStaff 는 참이다 */
+  staffChecksKo: string[];
+  /** 이 답에서 손님에게 연락처를 남겨 달라고 했다 — 다시 묻지 않도록 기록한다 (§4.3) */
+  contactAsked: boolean;
+  /** 맺음말(확인사항 · 연락처 요청 · 예약 질문) — 관련 프로모션 묶음 뒤, 글의 맨 끝에 붙는다 (§2.1). 없으면 '' */
+  closing: string;
 }
 
 export type Reaction = 'R1' | 'R2' | 'R3' | 'R4' | 'R5' | 'R6' | 'R7';
@@ -31,6 +39,8 @@ const REACTIONS: ReadonlySet<string> = new Set(['R1', 'R2', 'R3', 'R4', 'R5', 'R
 
 const STAFF_NOTE_MAX = 300;
 const STAFF_REASON_MAX = 80;
+export const STAFF_CHECK_MAX_ITEMS = 12;
+const STAFF_CHECK_MAX = 80;
 
 const EMOJI_RE = new RegExp('[\\p{Extended_Pictographic}\\uFE0F\\u200D]', 'gu');
 /** [글자](주소) */
@@ -69,16 +79,25 @@ export function parseAiOutput(content: string): AiOutput | null {
   // 정체만 물은 글에는 AI가 쓸 말이 없을 수 있다 — 그때는 프로그램이 붙이는 답만 나간다
   if (!reply && !identityQuestion) return null;
   const reason = short(o.staff_reason_ko, STAFF_REASON_MAX);
+  const checks: string[] = [];
+  for (const item of Array.isArray(o.staff_checks_ko) ? o.staff_checks_ko : []) {
+    const text = short(item, STAFF_CHECK_MAX).replace(/^[•·\-–—\s]+/, '');
+    if (text && !checks.includes(text) && checks.length < STAFF_CHECK_MAX_ITEMS) checks.push(text);
+  }
   const reaction = typeof o.reaction === 'string' && REACTIONS.has(o.reaction.trim().toUpperCase()) ? o.reaction.trim().toUpperCase() : null;
   return {
     reply,
     staffNoteKo: short(o.staff_note_ko, STAFF_NOTE_MAX),
     booking: parseBookingOutput(o.booking),
-    needsStaff: o.needs_staff === true,
+    needsStaff: o.needs_staff === true || checks.length > 0,
     staffReasonKo: reason || null,
     identityQuestion,
     reaction: reaction as Reaction | null,
     offerDeclined: o.offer_declined === true,
+    totalRequested: o.total_requested === true,
+    staffChecksKo: checks,
+    contactAsked: o.contact_asked === true,
+    closing: typeof o.closing === 'string' ? cleanReply(o.closing) : '',
   };
 }
 
@@ -101,7 +120,7 @@ export interface GuardContext {
 
 export const MAX_TAGS = 6;
 /** AI가 쓴 글의 길이 한도 — 한글·한자·가나 같은 넓은 글자는 두 칸으로 센다 */
-export const MAX_REPLY_UNITS = 900;
+export const MAX_REPLY_UNITS = 1200;
 
 // ── C-4 꼬리표 ──────────────────────────────────────────────────────────
 /** 괄호 없이 쓴 꼬리표 (P006 · p006 · P-006 · [[P006]] · 키릴 Р005 · C01 · B01 · T03) — 손님에게 그대로 나가면 안 된다 */

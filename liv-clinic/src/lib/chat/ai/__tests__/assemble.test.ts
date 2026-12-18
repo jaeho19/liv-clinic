@@ -35,6 +35,7 @@ describe('assembleReply — 금액 줄', () => {
       usedRows: [],
       usedOffers: [],
       shownKeys: [],
+      autoChecksKo: [],
     });
   });
 
@@ -124,23 +125,33 @@ describe('assembleReply — 금액 줄', () => {
   });
 });
 
-describe('assembleReply — 이달 프로모션 줄을 붙인다 (2026-10-23)', () => {
+describe('assembleReply — 관련 프로모션 줄을 붙인다 (2026-10-23 · 자리는 스펙 2026-12-18 §2.3)', () => {
   const full: AssembleArgs = { ...base, rowById: K.rowById };
   const CAVEAT = 'The exact amount is decided after your consultation with the doctor; the amounts above are approximate.';
+  const LEAD = 'Related promotions available now:';
+  const THERMAGE_LINE = '• Thermage Laser · 600 shots: from KRW 2,400,000 (KRW 2,640,000 incl. VAT)';
   const M16_LINE =
     "• Ultherapy Prime 200 shots + Thermage FLX 600 shots + LDM care (this month's promotion, until Oct 31): KRW 2,500,000 (KRW 2,750,000 incl. VAT)";
   const M20_LINE =
     "• Thermage FLX 600 shots + ONDA Lifting 30kJ + LDM care (this month's promotion, until Oct 31): KRW 2,200,000 (KRW 2,420,000 incl. VAT)";
 
-  it('AI가 기본 가격 줄만 쓰면, 그 시술이 든 이달 프로모션 줄을 그 아래에 붙이고 금액 안내는 맨 아래 한 번', () => {
-    const a = assembleReply({ ...full, reply: `Here is the price:\n{{${THERMAGE}}}\n{{B01}}\nWhat date would you prefer?`, benefitText: 'BENEFIT' });
+  it('AI가 기본 가격 줄만 쓰면, 그 시술이 든 프로모션 줄을 머리 줄과 함께 맺음말(closing) 앞에 묶어 넣는다', () => {
+    const a = assembleReply({
+      ...full,
+      reply: `Here is the price:\n{{${THERMAGE}}}\nIt takes about 45 minutes.\n{{B01}}`,
+      closing: 'If you leave a WeChat ID or an email, our team can follow up there.\nWhat date would you prefer?',
+      benefitText: 'BENEFIT',
+    });
     expect(a.text.split('\n')).toEqual([
       'Here is the price:',
-      '• Thermage Laser · 600 shots: from KRW 2,400,000 (KRW 2,640,000 incl. VAT)',
+      THERMAGE_LINE,
+      'It takes about 45 minutes.',
+      'BENEFIT',
+      LEAD,
       M16_LINE,
       M20_LINE,
       CAVEAT,
-      'BENEFIT',
+      'If you leave a WeChat ID or an email, our team can follow up there.',
       'What date would you prefer?',
     ]);
     expect(a.usedRows.map((r) => r.key)).toEqual(['thermage.name.shot600', 'promo.2026-10.16', 'promo.2026-10.20']);
@@ -149,24 +160,48 @@ describe('assembleReply — 이달 프로모션 줄을 붙인다 (2026-10-23)', 
       [
         'Here is the price:',
         '[price line shown: 써마지 레이저 · 600샷]',
+        'It takes about 45 minutes.',
+        '[direct-booking benefit sentence shown]',
+        LEAD,
         '[price line shown: [리프팅] 울쎄라피 프라임 200샷 + 써마지 FLX 600샷 + LDM관리]',
         '[price line shown: [리프팅] 써마지 FLX 600샷 + 온다리프팅 30kJ + LDM관리]',
-        '[direct-booking benefit sentence shown]',
+        'If you leave a WeChat ID or an email, our team can follow up there.',
         'What date would you prefer?',
       ].join('\n')
     );
   });
 
-  it('AI가 이미 쓴 프로모션 줄은 다시 붙이지 않고, 빠진 것만 마지막 금액 줄 아래에 붙인다', () => {
+  it('맺음말이 따로 없으면 끝의 질문 · 혜택 줄 앞에 넣는다', () => {
+    const a = assembleReply({ ...full, reply: `Here is the price:\n{{${THERMAGE}}}\n{{B01}}\nWhat date would you prefer?`, benefitText: 'BENEFIT' });
+    expect(a.text.split('\n')).toEqual(['Here is the price:', THERMAGE_LINE, LEAD, M16_LINE, M20_LINE, CAVEAT, 'BENEFIT', 'What date would you prefer?']);
+  });
+
+  it('끝에 질문이 없으면 맨 끝에 붙인다', () => {
+    const a = assembleReply({ ...full, reply: `Here is the price:\n{{${THERMAGE}}}\nIt is done on the same day.` });
+    expect(a.text.split('\n')).toEqual(['Here is the price:', THERMAGE_LINE, 'It is done on the same day.', LEAD, M16_LINE, M20_LINE, CAVEAT]);
+  });
+
+  it('AI가 이미 쓴 프로모션 줄은 다시 붙이지 않고, 빠진 것만 머리 줄 없이 그 아래에 잇는다', () => {
     const a = assembleReply({ ...full, reply: `{{${THERMAGE}}}\nThis month's promotion also includes it:\n{{${PROMO}}}\nOK?` });
-    expect(a.text.split('\n')).toEqual([
-      '• Thermage Laser · 600 shots: from KRW 2,400,000 (KRW 2,640,000 incl. VAT)',
-      "This month's promotion also includes it:",
-      M20_LINE,
-      M16_LINE,
-      CAVEAT,
-      'OK?',
-    ]);
+    expect(a.text.split('\n')).toEqual([THERMAGE_LINE, "This month's promotion also includes it:", M20_LINE, M16_LINE, CAVEAT, 'OK?']);
+  });
+
+  it('이 대화에서 이미 보여 준 프로모션 줄은 다시 붙이지 않는다', () => {
+    const a = assembleReply({
+      ...full,
+      reply: `{{${THERMAGE}}}\nOK?`,
+      shownPromoKeys: new Set(['promo.2026-10.16']),
+    });
+    expect(a.text.split('\n')).toEqual([THERMAGE_LINE, LEAD, M20_LINE, CAVEAT, 'OK?']);
+    const none = assembleReply({ ...full, reply: `{{${THERMAGE}}}\nOK?`, shownPromoKeys: new Set(['promo.2026-10.16', 'promo.2026-10.20']) });
+    expect(none.text.split('\n')).toEqual([THERMAGE_LINE, CAVEAT, 'OK?']);
+  });
+
+  it('시술 하나에 두 줄까지 붙인다 — 울쎄라가 든 10월 묶음은 여럿이지만 둘만', () => {
+    const a = assembleReply({ ...full, reply: `{{${idOf('ulthera.name.shot400')}}}\n{{${idOf('ulthera.name.shot600')}}}` });
+    const promo = a.usedRows.filter((r) => r.group === 'promo');
+    expect(promo).toHaveLength(2);
+    expect(promo.every((r) => r.includes?.some((p) => 'ulthera.name.shot400'.startsWith(p)))).toBe(true);
   });
 
   it('프로모션 묶음에 없는 시술이면 아무것도 붙이지 않는다', () => {
@@ -181,13 +216,21 @@ describe('assembleReply — 이달 프로모션 줄을 붙인다 (2026-10-23)', 
     expect(a.usedRows.map((r) => r.key)).toEqual(['thermage.name.shot600']);
   });
 
-  it('한 답의 금액 줄은 6개를 넘지 않는다 — 넘치는 프로모션 줄은 붙이지 않는다', () => {
-    const tags = ['thermage.name.shot600', 'thermage.name.eyeTip225', 'ulthera.name.shot100', 'ulthera.name.shot400', 'ulthera.name.shot600']
+  it('한 답의 금액 줄은 8개를 넘지 않는다 — 넘치는 프로모션 줄은 붙이지 않는다', () => {
+    const tags = [
+      'thermage.name.shot600',
+      'thermage.name.eyeTip225',
+      'ulthera.name.shot100',
+      'ulthera.name.shot400',
+      'ulthera.name.shot600',
+      'skinbooster.rejuran.volume2cc',
+    ]
       .map((k) => `{{${idOf(k)}}}`)
       .join('\n');
     const a = assembleReply({ ...full, reply: tags });
-    expect(a.usedRows).toHaveLength(6);
-    expect(a.usedRows[5].key).toBe('promo.2026-10.16');
+    expect(a.usedRows.filter((r) => r.group === 'base')).toHaveLength(6);
+    expect(a.usedRows).toHaveLength(8);
+    expect(a.usedRows[6].key).toBe('promo.2026-10.16');
   });
 
   it('제안 줄 안에 나온 기본 가격 줄로는 붙이지 않는다', () => {
@@ -316,5 +359,57 @@ describe('assembleReply — 제안 줄 · 혜택 문장 (제안형 응대)', () 
     expect(lines[lines.length - 1]).toBe('We will send your booking confirmation today via WhatsApp.');
     expect(a.shownKeys).toContain('benefit-line');
     expect(a.historyText).toContain('and the direct-booking benefit]');
+  });
+});
+
+describe('assembleReply — 예상 결제 금액 (스펙 2026-12-18 §2.2)', () => {
+  const CAVEAT = 'The exact amount is decided after your consultation with the doctor; the amounts above are approximate.';
+  const ULTHERA_400 = idOf('ulthera.name.shot400');
+
+  it('총액을 물었으면 시술 금액 줄마다 계산 줄을 붙이고, 금액 안내는 마지막 계산 줄 아래에 한 번', () => {
+    const a = assembleReply({ ...base, reply: `1. Ultherapy Prime 400 shots:\n{{${ULTHERA_400}}}\n2. Consultation:\n{{${FEE}}}`, totalRequested: true });
+    const lines = a.text.split('\n');
+    expect(lines[0]).toBe('1. Ultherapy Prime 400 shots:');
+    expect(lines[1]).toMatch(/^• Ultherapy Prime · 400 shots: from KRW 1,800,000 \(KRW 1,980,000 incl\. VAT\)$/);
+    expect(lines[2]).toBe('  → With the 5% chat-booking discount (−KRW 99,000): estimated from KRW 1,881,000 incl. VAT');
+    expect(lines[3]).toBe(CAVEAT);
+    expect(lines[4]).toBe('2. Consultation:');
+    expect(lines[5]).toContain('KRW 10,000');
+    expect(lines).toHaveLength(6);
+    expect(a.autoChecksKo).toEqual([]);
+  });
+
+  it('이력용 글에는 계산한 금액이 없고 보여 줬다는 표시만 남는다', () => {
+    const a = assembleReply({ ...base, reply: `{{${ULTHERA_400}}}`, totalRequested: true });
+    expect(a.historyText).toBe('[price line shown: 울쎄라피 프라임 · 400샷]\n[estimated total with VAT and the 5% chat-booking discount shown]');
+    expect(a.historyText).not.toMatch(/KRW|\d{1,3},\d{3}/);
+  });
+
+  it('5% 겹침을 직원이 확인해야 하는 줄은 계산하지 않고, 직원 확인 항목을 만든다', () => {
+    const rows = new Map(
+      [...base.rowById].map(([id, row]) => [id, id === PROMO ? { ...row, benefitStack: 'ask' as const } : row])
+    );
+    const a = assembleReply({ ...base, rowById: rows, reply: `{{${THERMAGE}}}\n{{${PROMO}}}`, totalRequested: true });
+    const lines = a.text.split('\n');
+    expect(lines[1]).toMatch(/^  → With the 5% chat-booking discount/);
+    expect(lines[3]).toBe('  → 5% chat-booking discount: our team will confirm whether it applies to this offer.');
+    expect(a.autoChecksKo).toEqual(['「[리프팅] 써마지 FLX 600샷 + 온다리프팅 30kJ + LDM관리」 채팅 예약 5% 적용 여부']);
+    expect(a.historyText).toContain('[told the visitor that our team will confirm whether the 5% discount applies to this offer]');
+  });
+
+  it('총액을 묻지 않았으면 계산 줄도 직원 확인 항목도 없다', () => {
+    const rows = new Map([...base.rowById].map(([id, row]) => [id, { ...row, benefitStack: 'ask' as const }]));
+    const a = assembleReply({ ...base, rowById: rows, reply: `{{${THERMAGE}}}` });
+    expect(a.text.split('\n')).toHaveLength(2);
+    expect(a.autoChecksKo).toEqual([]);
+  });
+
+  it('프로그램이 붙인 관련 프로모션 줄에도 계산 줄이 붙는다', () => {
+    const a = assembleReply({ ...base, rowById: K.rowById, reply: `{{${THERMAGE}}}\nOK?`, totalRequested: true });
+    const lines = a.text.split('\n');
+    expect(lines.filter((l) => l.startsWith('• '))).toHaveLength(3);
+    expect(lines.filter((l) => l.startsWith('  → With the 5% chat-booking discount'))).toHaveLength(3);
+    expect(lines[lines.length - 2]).toBe(CAVEAT);
+    expect(lines[lines.length - 1]).toBe('OK?');
   });
 });

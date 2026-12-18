@@ -29,9 +29,26 @@ export interface PriceRowSource {
   includes?: readonly string[];
   /** 손님에게 보이는 이름 — 10개 언어 */
   labels: Record<VisitorLocale, string>;
+  /**
+   * 채팅 예약 5%가 이 줄에 겹쳐 적용되는가 — 예상 결제 금액 계산에 쓴다 (스펙 2026-12-18 §2.2).
+   * 없으면 'yes'. 'ask' 는 계산하지 않고 직원 확인으로 넘긴다(한정특가 등).
+   */
+  benefitStack?: BenefitStack;
+  /** 조건(첫 방문 한정 등) — 관리자 이벤트 화면에서 넣은 줄만. 금액 줄의 이름 뒤에 붙는다 */
+  noteKo?: string;
+  notes?: Record<VisitorLocale, string>;
+  /** 관리자 이벤트 화면에서 넣은 줄: 그 이벤트 페이지의 주소 끝부분 */
+  eventSlug?: string;
 }
+
+export type BenefitStack = 'yes' | 'no' | 'ask';
+
+/** 프로모션 줄의 표시: month = 이달 프로모션(~까지), event = 이벤트가(~까지), open = 이벤트가(상시) */
+export type PromoKind = 'month' | 'event' | 'open';
 
 export interface PriceRow extends PriceRowSource {
   /** 꼬리표. AI가 {{P031}} 꼴로 쓴다. 자료를 읽을 때마다 순서대로 붙인다(저장하지 않는다) */
   id: string;
+  /** 프로모션 줄만 — 오늘 기준으로 정한다 */
+  promoKind?: PromoKind;
 }

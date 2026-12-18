@@ -186,6 +186,17 @@ describe('relayAiTurnToSlack', () => {
     expect(sent[1].attachments?.[0].fallback).toBe('🙋 직원 확인 필요 · 추가 할인 요청');
   });
 
+  it('직원 확인 목록이 있으면 빨간 막대에 제목 · 목록 · AI가 이미 답한 것을 올린다 (스펙 2026-12-18 §3.2)', async () => {
+    useAdmin(ROOM_SESSION);
+    const checks = ['울쎄라 프라임 300샷 가격', '대표원장 지정 추가 비용 여부'];
+    await relayAiTurnToSlack({ ...args, staffNeeded: { reason: '원장 지정 문의', checks, answered: '400샷 금액을 안내했습니다.' } });
+    const bar = posts()[1].attachments?.[0];
+    expect(posts()[1].text).toBe(ALL);
+    expect(bar).toMatchObject({ color: BAR_COLOR.alert, fallback: '🙋 [직원 확인 필요] 2건 — 울쎄라 프라임 300샷 가격 외 1건' });
+    expect(JSON.stringify(bar?.blocks)).toContain('• 울쎄라 프라임 300샷 가격\\n• 대표원장 지정 추가 비용 여부');
+    expect(JSON.stringify(bar?.blocks)).toContain('AI가 이미 답한 것: 400샷 금액을 안내했습니다.');
+  });
+
   it('선점 조회가 실패하면(043 미적용 등) 알리는 쪽을 고른다', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     useAdmin(ROOM_SESSION, (op) => (op.table === 'chat_sessions' && op.op === 'update' ? { error: { code: '42703' } } : undefined));

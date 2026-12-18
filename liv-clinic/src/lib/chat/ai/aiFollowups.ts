@@ -74,7 +74,9 @@ export async function finishAiTurn(args: { sessionId: string; locale: VisitorLoc
               benefit: outcome.bookingBenefit ? benefitKo(outcome.bookingBenefit) : null,
             }
           : null,
-        staffNeeded: outcome.needsStaff ? { reason: outcome.staffReasonKo } : null,
+        staffNeeded: outcome.needsStaff
+          ? { reason: outcome.staffReasonKo, checks: outcome.staffChecksKo, answered: outcome.staffNoteKo.trim() || null }
+          : null,
       });
       // 가예약이 차지 않았는데 연락처만 받았다 → 지금의 연락처 알림(초록 막대 + 피드 줄)
       if (outcome.contactSaved) {

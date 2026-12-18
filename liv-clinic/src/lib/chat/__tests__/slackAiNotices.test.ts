@@ -166,6 +166,60 @@ describe('직원 확인 필요 — 빨간 막대', () => {
   });
 });
 
+describe('직원 확인 필요 — 확인할 항목의 목록 (스펙 2026-12-18 §3.2)', () => {
+  const CHECKS = [
+    '울쎄라 프라임 300샷 시술 가능 여부',
+    '울쎄라 프라임 300샷 가격',
+    '아이리쥬란 대표원장 직접 수기 주입 여부',
+    '눈 밑 및 눈가 마이크로 보톡스 시술 가능 여부와 가격',
+    '대표원장 직접 상담 및 시술 여부',
+    '대표원장 지정 추가 비용 여부',
+  ];
+  const ANSWERED = '울쎄라 프라임 400샷 · 아이리쥬란 1cc 금액과 채팅 예약 5%를 안내했습니다.';
+
+  it('큰 줄은 제목과 건수', () => {
+    expect(staffNeededHeadline('원장 지정 문의', CHECKS.length)).toBe('🙋 *[직원 확인 필요]* 6건');
+  });
+
+  it('꾸민 글: 빨간 막대 하나에 제목 · 목록(접히지 않게) · AI가 이미 답한 것. 멘션은 최상위 글에', () => {
+    const m = styledStaffNeeded({ reason: '원장 지정 문의', mention: MENTION, checks: CHECKS, answered: ANSWERED });
+    expect(m.text).toBe(MENTION);
+    expect(m.username).toBe('LIV 알림');
+    expect(m.attachments).toHaveLength(1);
+    const bar = m.attachments![0];
+    expect(bar.color).toBe(BAR_COLOR.alert);
+    expect(bar.blocks).toEqual([
+      { type: 'section', text: { type: 'mrkdwn', text: '🙋 *[직원 확인 필요]* 6건' } },
+      { type: 'section', expand: true, text: { type: 'mrkdwn', text: CHECKS.map((c) => `• ${c}`).join('\n') } },
+      { type: 'context', elements: [{ type: 'mrkdwn', text: `AI가 이미 답한 것: ${ANSWERED}` }] },
+    ]);
+    // 알림 미리보기에는 첫 항목과 나머지 건수
+    expect(bar.fallback).toBe('🙋 [직원 확인 필요] 6건 — 울쎄라 프라임 300샷 시술 가능 여부 외 5건');
+  });
+
+  it('글자만 문구: 제목 줄(멘션) 아래에 항목을 한 줄씩, 끝에 AI가 이미 답한 것', () => {
+    const m = styledStaffNeeded({ reason: null, mention: MENTION, checks: CHECKS, answered: ANSWERED });
+    expect(m.plainText).toBe(
+      [`🙋 *[직원 확인 필요]* 6건 ${MENTION}`, ...CHECKS.map((c) => `• ${c}`), `_AI가 이미 답한 것: ${ANSWERED}_`].join('\n')
+    );
+    const quiet = buildStaffNeededText({ reason: null, mention: '', checks: ['대표원장 지정 추가 비용 여부'] });
+    expect(quiet).toBe('🙋 *[직원 확인 필요]* 1건\n• 대표원장 지정 추가 비용 여부');
+  });
+
+  it('항목의 꺾쇠 · 멘션 글자는 그대로 보이게 바꾼다. 항목이 하나면 미리보기에 그 항목만', () => {
+    const m = styledStaffNeeded({ reason: null, mention: '', checks: ['<!channel> 할인 문의'] });
+    expect(JSON.stringify(m.attachments![0].blocks)).not.toContain('<!channel>');
+    expect(m.attachments![0].fallback).toBe('🙋 [직원 확인 필요] 1건 — <!channel> 할인 문의'.replace('<!channel>', '&lt;!channel&gt;'));
+    expect(m.attachments![0].blocks).toHaveLength(2);
+  });
+
+  it('목록이 비어 있으면 지금의 한 줄 그대로', () => {
+    const m = styledStaffNeeded({ reason: '스컬트라 금액 문의', mention: MENTION, checks: [] });
+    expect(m.plainText).toBe(`🙋 *직원 확인 필요* ${MENTION} · 스컬트라 금액 문의`);
+    expect(m.attachments![0].blocks).toHaveLength(1);
+  });
+});
+
 describe('AI가 답하는 대화의 손님 글 — 멘션 없이', () => {
   const who = { visitorName: 'Emma', visitorLocale: 'en' };
   const body = { originalText: 'How much is Ulthera?', translatedText: '울쎄라 얼마인가요?' };

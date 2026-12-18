@@ -320,6 +320,97 @@ const TEMPLATES: Record<VisitorLocale, Templates> = {
 
 const t = (locale: VisitorLocale): Templates => TEMPLATES[locale] ?? TEMPLATES.en;
 
+// ── 스펙 2026-12-18 (직원 의견 반영): 이벤트 표시 · 예상 결제 금액 · 관련 프로모션의 머리 줄 ─────────────
+// en 기준문에서 옮겼다(원어민 검수 전). 금액은 프로그램이 넣는다.
+
+interface ExtraTemplates {
+  /** 이번 달 밖에 끝나는 이벤트의 표시 — until 은 그 언어의 날짜, null 이면 상시 */
+  eventTag: (until: string | null) => string;
+  /** 예상 결제 금액 줄 — discount 는 할인액, final 은 예상 금액("부터" 꼴까지 넣은 글자) */
+  estimate: (discount: string, final: string) => string;
+  /** 5%가 겹치는지 직원이 확인해야 하는 줄(한정특가 등) */
+  estimateAsk: string;
+  /** 5%가 겹치지 않는 줄 */
+  estimateNo: string;
+  /** 프로그램이 붙이는 관련 프로모션 묶음의 머리 줄 */
+  relatedLead: string;
+}
+
+const EXTRA: Record<VisitorLocale, ExtraTemplates> = {
+  en: {
+    eventTag: (d) => (d ? `promotion price, until ${d}` : 'promotion price'),
+    estimate: (d, f) => `With the 5% chat-booking discount (−${d}): estimated ${f} incl. VAT`,
+    estimateAsk: '5% chat-booking discount: our team will confirm whether it applies to this offer.',
+    estimateNo: 'The 5% chat-booking discount does not apply to this offer.',
+    relatedLead: 'Related promotions available now:',
+  },
+  ja: {
+    eventTag: (d) => (d ? `イベント価格・${d}まで` : 'イベント価格'),
+    estimate: (d, f) => `チャット直接予約の5%割引を適用（−${d}）：税込 ${f}（目安）`,
+    estimateAsk: 'チャット直接予約の5%割引：この特価に適用できるか、スタッフが確認してご案内いたします。',
+    estimateNo: 'この特価にはチャット直接予約の5%割引は適用されません。',
+    relatedLead: '現在ご利用いただける関連プロモーション：',
+  },
+  zh: {
+    eventTag: (d) => (d ? `活动价，至${d}` : '活动价'),
+    estimate: (d, f) => `享聊天直接预约5%折扣后（−${d}）：含税约 ${f}`,
+    estimateAsk: '聊天直接预约5%折扣：是否适用于此特价，将由工作人员确认后告知。',
+    estimateNo: '此特价不适用聊天直接预约5%折扣。',
+    relatedLead: '目前可享的相关优惠：',
+  },
+  'zh-TW': {
+    eventTag: (d) => (d ? `活動價，至${d}` : '活動價'),
+    estimate: (d, f) => `享聊天直接預約5%折扣後（−${d}）：含稅約 ${f}`,
+    estimateAsk: '聊天直接預約5%折扣：是否適用於此特價，將由本院人員確認後告知。',
+    estimateNo: '此特價不適用聊天直接預約5%折扣。',
+    relatedLead: '目前可享的相關優惠：',
+  },
+  vi: {
+    eventTag: (d) => (d ? `giá khuyến mãi, đến ${d}` : 'giá khuyến mãi'),
+    estimate: (d, f) => `Áp dụng giảm 5% khi đặt lịch qua chat (−${d}): dự kiến ${f} đã gồm VAT`,
+    estimateAsk: 'Giảm 5% khi đặt lịch qua chat: nhân viên sẽ xác nhận ưu đãi này có được áp dụng hay không.',
+    estimateNo: 'Ưu đãi này không áp dụng giảm 5% khi đặt lịch qua chat.',
+    relatedLead: 'Khuyến mãi liên quan hiện có:',
+  },
+  th: {
+    eventTag: (d) => (d ? `ราคาโปรโมชั่น ถึง ${d}` : 'ราคาโปรโมชั่น'),
+    estimate: (d, f) => `เมื่อใช้ส่วนลด 5% จากการจองผ่านแชท (−${d}): ประมาณ ${f} รวม VAT`,
+    estimateAsk: 'ส่วนลด 5% จากการจองผ่านแชท: เจ้าหน้าที่จะตรวจสอบว่าใช้กับข้อเสนอนี้ได้หรือไม่แล้วแจ้งให้ทราบ',
+    estimateNo: 'ข้อเสนอนี้ไม่สามารถใช้ร่วมกับส่วนลด 5% จากการจองผ่านแชทได้',
+    relatedLead: 'โปรโมชั่นที่เกี่ยวข้องในขณะนี้:',
+  },
+  ru: {
+    eventTag: (d) => (d ? `акционная цена, до ${d}` : 'акционная цена'),
+    estimate: (d, f) => `Со скидкой 5% за запись через чат (−${d}): ориентировочно ${f} с НДС`,
+    estimateAsk: 'Скидка 5% за запись через чат: наши сотрудники уточнят, действует ли она на это предложение.',
+    estimateNo: 'Скидка 5% за запись через чат на это предложение не распространяется.',
+    relatedLead: 'Действующие акции по вашему запросу:',
+  },
+  fr: {
+    eventTag: (d) => (d ? `prix promotionnel, jusqu'au ${d}` : 'prix promotionnel'),
+    estimate: (d, f) => `Avec la réduction de 5 % pour réservation par chat (−${d}) : environ ${f} TTC`,
+    estimateAsk: "Réduction de 5 % pour réservation par chat : notre équipe vérifiera si elle s'applique à cette offre.",
+    estimateNo: "La réduction de 5 % pour réservation par chat ne s'applique pas à cette offre.",
+    relatedLead: 'Promotions en cours liées à votre demande :',
+  },
+  mn: {
+    eventTag: (d) => (d ? `урамшууллын үнэ, ${d} хүртэл` : 'урамшууллын үнэ'),
+    estimate: (d, f) => `Чатаар захиалсны 5% хөнгөлөлтийг тооцвол (−${d}): ойролцоогоор ${f} (НӨАТ орсон)`,
+    estimateAsk: 'Чатаар захиалсны 5% хөнгөлөлт: энэ саналд хамаарах эсэхийг манай ажилтан шалгаж мэдэгдэнэ.',
+    estimateNo: 'Энэ саналд чатаар захиалсны 5% хөнгөлөлт хамаарахгүй.',
+    relatedLead: 'Одоо хүчинтэй холбогдох урамшуулал:',
+  },
+  ar: {
+    eventTag: (d) => (d ? `سعر العرض، حتى ${d}` : 'سعر العرض'),
+    estimate: (d, f) => `مع خصم 5% للحجز عبر الدردشة (−${d}): تقريبًا ${f} شاملة ضريبة القيمة المضافة`,
+    estimateAsk: 'خصم 5% للحجز عبر الدردشة: سيتأكد فريقنا مما إذا كان ينطبق على هذا العرض.',
+    estimateNo: 'لا ينطبق خصم 5% للحجز عبر الدردشة على هذا العرض.',
+    relatedLead: 'العروض الحالية ذات الصلة:',
+  },
+};
+
+const x = (locale: VisitorLocale): ExtraTemplates => EXTRA[locale] ?? EXTRA.en;
+
 /** 금액은 모든 언어에서 `KRW 1,170,000` 꼴로 적는다. */
 export function formatKrw(amount: number): string {
   return `KRW ${amount.toLocaleString('en-US')}`;
@@ -344,16 +435,56 @@ export function formatDate(locale: VisitorLocale, dateKey: string, style: DateSt
   );
 }
 
-/** 금액 줄 하나: `• 이름: from KRW 1,170,000 (KRW 1,287,000 incl. VAT)` — 프로모션 줄은 이름 뒤에 `(이달 프로모션 · ~까지)` */
+/** 프로모션 줄의 표시 글자 — 이달 프로모션(~까지) · 이벤트가(~까지) · 이벤트가(상시). 프로모션 줄이 아니면 '' */
+function promoTagText(row: PriceRow, locale: VisitorLocale): string {
+  if (row.group !== 'promo' || !row.validUntil) return '';
+  const kind = row.promoKind ?? 'month';
+  if (kind === 'open') return x(locale).eventTag(null);
+  const until = formatDate(locale, row.validUntil, 'monthDay');
+  return kind === 'event' ? x(locale).eventTag(until) : t(locale).promoTag(until);
+}
+
+/**
+ * 금액 줄 하나: `• 이름: from KRW 1,170,000 (KRW 1,287,000 incl. VAT)` — 프로모션 줄은 이름 뒤에 `(이달 프로모션 · ~까지)`.
+ * 조건(notes)이 있는 줄은 같은 괄호 안에 잇는다.
+ */
 export function renderPriceLine(row: PriceRow, locale: VisitorLocale, vat: VatDisplay): string {
   const T = t(locale);
-  const tag = row.group === 'promo' && row.validUntil ? T.paren(T.promoTag(formatDate(locale, row.validUntil, 'monthDay'))) : '';
+  const inner = [promoTagText(row, locale), row.notes?.[locale] ?? row.notes?.en ?? ''].filter(Boolean).join(' · ');
+  const tag = inner ? T.paren(inner) : '';
   // 상담비 같은 '그 밖의 금액'(fee)은 적힌 금액 그대로다 — 부가세 포함 금액을 따로 계산해 붙이지 않는다
   const plain = row.group === 'fee';
   const shown = formatKrw(vat === 'included' && !plain ? withVat(row.amount) : row.amount);
   const price = row.unit === 'starting' ? T.from(shown) : shown;
   const extra = vat === 'both' && !plain ? T.paren(T.vatIncluded(formatKrw(withVat(row.amount)))) : '';
   return `• ${row.labels[locale] ?? row.labels.en}${tag}${T.sep}${price}${extra}`;
+}
+
+/** 예상 결제 금액의 셈 — 부가세 포함(×1.1), 채팅 예약 5%를 뺀 예상 결제 금액(×1.045), 할인액(그 차). 원 단위 반올림. */
+export function estimateTotals(amount: number): { withVat: number; discount: number; final: number } {
+  const vatIncluded = withVat(amount);
+  const final = Math.round((amount * 1045) / 1000);
+  return { withVat: vatIncluded, discount: vatIncluded - final, final };
+}
+
+/**
+ * 금액 줄 바로 아래의 예상 결제 금액 줄 (스펙 2026-12-18 §2.2) — 손님이 부가세 · 5%를 넣은 금액을 물었을 때만 붙인다.
+ * 5%가 겹치는 줄은 할인액과 예상 금액을, 직원 확인(ask) · 미적용(no) 줄은 그 안내만 적는다. 상담비 줄에는 없다(null).
+ */
+export function estimateLine(row: PriceRow, locale: VisitorLocale): string | null {
+  if (row.group === 'fee') return null;
+  const X = x(locale);
+  const stack = row.benefitStack ?? 'yes';
+  if (stack === 'ask') return `  → ${X.estimateAsk}`;
+  if (stack === 'no') return `  → ${X.estimateNo}`;
+  const { discount, final } = estimateTotals(row.amount);
+  const shown = formatKrw(final);
+  return `  → ${X.estimate(formatKrw(discount), row.unit === 'starting' ? t(locale).from(shown) : shown)}`;
+}
+
+/** 프로그램이 붙이는 관련 프로모션 묶음의 머리 줄. */
+export function relatedPromotionsLead(locale: VisitorLocale): string {
+  return x(locale).relatedLead;
 }
 
 /** 금액 줄이 있는 답의 끝에 한 번 붙이는 안내. */

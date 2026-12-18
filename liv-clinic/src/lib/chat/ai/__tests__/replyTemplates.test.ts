@@ -4,12 +4,15 @@ import { EMPTY_BOOKING, type BookingFields } from '../booking';
 import type { PriceRow } from '../knowledge/types';
 import {
   channelName,
+  estimateLine,
+  estimateTotals,
   formatDate,
   formatKrw,
   identityAnswer,
   lineHint,
   priceCaveat,
   promiseSentence,
+  relatedPromotionsLead,
   renderBookingBlock,
   renderPriceLine,
   withVat,
@@ -325,6 +328,106 @@ describe('LINE 안내 · "사람인가요?"의 답', () => {
     for (const locale of CHAT_VISITOR_LOCALES) {
       expect(identityAnswer(locale).length, locale).toBeGreaterThan(20);
       expect(lineHint(locale), locale).toContain('https://line.me/ti/p/VJYu9BSnsX');
+    }
+  });
+});
+
+// ── 스펙 2026-12-18 (직원 의견 반영) ───────────────────────────────────────
+
+describe('이벤트 줄의 표시 · 조건 (스펙 2026-12-18 §5.2)', () => {
+  const EVENT: PriceRow = { ...PROMO, id: 'M02', key: 'event.11111111.aaaaaaaa', eventSlug: 'student-event', validUntil: '2027-02-28', promoKind: 'event' };
+  const NOTE = labels('first visit only', '初診の方のみ', '仅限首次到院', '僅限首次到院');
+
+  it('이번 달에 끝나는 줄은 지금처럼 이달 프로모션으로 적는다 (promoKind 가 없거나 month)', () => {
+    expect(renderPriceLine({ ...PROMO, promoKind: 'month' }, 'en', 'both')).toBe(renderPriceLine(PROMO, 'en', 'both'));
+  });
+
+  it('더 길게 가는 이벤트: (이벤트가, ~까지)', () => {
+    expect(renderPriceLine(EVENT, 'en', 'both')).toBe(
+      '• Ultherapy Prime 300 shots + ONDA Lifting 60kJ + calming pack (promotion price, until Feb 28): KRW 1,590,000 (KRW 1,749,000 incl. VAT)'
+    );
+    expect(renderPriceLine(EVENT, 'ja', 'both')).toContain('（イベント価格・2月28日まで）：KRW 1,590,000');
+    expect(renderPriceLine(EVENT, 'zh', 'both')).toContain('（活动价，至2月28日）：KRW 1,590,000');
+  });
+
+  it('상시 이벤트는 날짜 없이 (이벤트가)', () => {
+    expect(renderPriceLine({ ...EVENT, validUntil: '2099-01-31', promoKind: 'open' }, 'en', 'both')).toBe(
+      '• Ultherapy Prime 300 shots + ONDA Lifting 60kJ + calming pack (promotion price): KRW 1,590,000 (KRW 1,749,000 incl. VAT)'
+    );
+  });
+
+  it('조건이 있으면 같은 괄호 안에 잇는다', () => {
+    expect(renderPriceLine({ ...EVENT, noteKo: '첫 방문 한정', notes: NOTE }, 'en', 'both')).toContain(
+      'calming pack (promotion price, until Feb 28 · first visit only): KRW 1,590,000'
+    );
+    expect(renderPriceLine({ ...PROMO, noteKo: '첫 방문 한정', notes: NOTE }, 'ja', 'both')).toContain('（今月のプロモーション・10月31日まで · 初診の方のみ）：');
+  });
+
+  it('10개 언어 모두 이벤트 표시가 들어간다', () => {
+    for (const locale of CHAT_VISITOR_LOCALES) {
+      const dated = renderPriceLine(EVENT, locale, 'both');
+      const open = renderPriceLine({ ...EVENT, promoKind: 'open' }, locale, 'both');
+      expect(dated, locale).toContain('KRW 1,590,000');
+      expect(dated.length, locale).toBeGreaterThan(open.length);
+      expect(open, locale).not.toBe(renderPriceLine({ ...EVENT, group: 'base', promoKind: undefined }, locale, 'both'));
+    }
+  });
+});
+
+describe('estimateLine — 예상 결제 금액 (스펙 2026-12-18 §2.2)', () => {
+  it('계산: 부가세 포함 = ×1.1, 예상 결제 = ×1.045, 할인액은 그 차 — 원 단위 반올림', () => {
+    expect(estimateTotals(1560000)).toEqual({ withVat: 1716000, discount: 85800, final: 1630200 });
+    expect(estimateTotals(1590000)).toEqual({ withVat: 1749000, discount: 87450, final: 1661550 });
+    expect(estimateTotals(33333)).toEqual({ withVat: 36666, discount: 1833, final: 34833 });
+    expect(estimateTotals(199000)).toEqual({ withVat: 218900, discount: 10945, final: 207955 });
+  });
+
+  it('시작가 줄은 예상 시작가로 적는다', () => {
+    expect(estimateLine(ULTHERA, 'en')).toBe(
+      '  → With the 5% chat-booking discount (−KRW 85,800): estimated from KRW 1,630,200 incl. VAT'
+    );
+    expect(estimateLine(ULTHERA, 'ja')).toBe('  → チャット直接予約の5%割引を適用（−KRW 85,800）：税込 KRW 1,630,200〜（目安）');
+    expect(estimateLine(ULTHERA, 'zh')).toBe('  → 享聊天直接预约5%折扣后（−KRW 85,800）：含税约 KRW 1,630,200 起');
+  });
+
+  it('정해진 금액 줄', () => {
+    expect(estimateLine(PROMO, 'en')).toBe('  → With the 5% chat-booking discount (−KRW 87,450): estimated KRW 1,661,550 incl. VAT');
+  });
+
+  it("5% 겹침이 'ask' 면 계산하지 않고 직원이 확인한다고 적는다. 'no' 면 적용되지 않는다고 적는다", () => {
+    const ask = estimateLine({ ...PROMO, benefitStack: 'ask' }, 'en');
+    const no = estimateLine({ ...PROMO, benefitStack: 'no' }, 'en');
+    expect(ask).toBe('  → 5% chat-booking discount: our team will confirm whether it applies to this offer.');
+    expect(no).toBe('  → The 5% chat-booking discount does not apply to this offer.');
+    expect(`${ask}${no}`).not.toMatch(/KRW/);
+  });
+
+  it('상담비 줄에는 없다', () => {
+    expect(estimateLine({ ...PROMO, group: 'fee' }, 'en')).toBeNull();
+  });
+
+  it('10개 언어 모두: 계산 줄에는 할인액과 예상 금액, 확인 · 미적용 줄에는 금액이 없다', () => {
+    for (const locale of CHAT_VISITOR_LOCALES) {
+      const line = estimateLine(ULTHERA, locale)!;
+      expect(line, locale).toContain('KRW 85,800');
+      expect(line, locale).toContain('KRW 1,630,200');
+      expect(line, locale).toMatch(/5\s?%/);
+      expect(line.startsWith('  → '), locale).toBe(true);
+      for (const stack of ['ask', 'no'] as const) {
+        const other = estimateLine({ ...ULTHERA, benefitStack: stack }, locale)!;
+        expect(other, locale).not.toMatch(/KRW|\d{3}/);
+        expect(other, locale).toMatch(/5\s?%/);
+      }
+    }
+  });
+});
+
+describe('관련 프로모션 묶음의 머리 줄', () => {
+  it('10개 언어 모두 비어 있지 않고 금액 · 퍼센트가 없다', () => {
+    expect(relatedPromotionsLead('en')).toBe('Related promotions available now:');
+    for (const locale of CHAT_VISITOR_LOCALES) {
+      expect(relatedPromotionsLead(locale).length, locale).toBeGreaterThan(3);
+      expect(relatedPromotionsLead(locale), locale).not.toMatch(/\d|%/);
     }
   });
 });

@@ -5,8 +5,10 @@ import {
   buildHistory,
   buildStaticPrompt,
   buildSystemPrompt,
+  contactStateText,
   maskAmounts,
   offerStateText,
+  shownPromotionsText,
   type DynamicPromptArgs,
   type HistoryMessage,
 } from '../prompt';
@@ -17,8 +19,8 @@ const DYNAMIC: DynamicPromptArgs = {
   locale: 'ja',
   calendarText: '2026-10-02 Fri (today): open 10:00-19:00\n2026-10-03 Sat (tomorrow): open 10:00-16:00',
   nowLine: '2026-10-02 Fri 16:20 — the clinic is open right now.',
-  replyPromise: 'today (Korea time)',
   bookingText: 'date: (not given yet)\ncontact: (not given yet)',
+  contactStateText: 'No contact on file. You have not asked for one yet in this conversation.',
 };
 
 describe('buildStaticPrompt', () => {
@@ -69,7 +71,7 @@ describe('buildStaticPrompt', () => {
 });
 
 describe('buildDynamicPrompt · buildSystemPrompt', () => {
-  it('달력 → 지금 → 약속 → 가예약 → 언어 순서다', () => {
+  it('달력 → 지금 → 가예약 → 연락처 → 언어 순서다. 답할 시점의 약속은 주지 않는다 (스펙 2026-12-18 §3.1)', () => {
     const text = buildDynamicPrompt(DYNAMIC);
     expect(text).toBe(
       [
@@ -80,17 +82,24 @@ describe('buildDynamicPrompt · buildSystemPrompt', () => {
         '# NOW (Korea time)',
         '2026-10-02 Fri 16:20 — the clinic is open right now.',
         '',
-        '# REPLY PROMISE',
-        'today (Korea time)',
-        '',
         '# BOOKING SO FAR (server record)',
         'date: (not given yet)',
         'contact: (not given yet)',
+        '',
+        '# CONTACT STATE',
+        'No contact on file. You have not asked for one yet in this conversation.',
         '',
         '# VISITOR LANGUAGE',
         "The visitor is on the Japanese site. Write the reply in the language of the visitor's latest message if that language is English, Japanese, Chinese, Vietnamese, Thai, Russian, French, Mongolian, Arabic or Korean. In any other case, or if you cannot tell, use Japanese.",
       ].join('\n')
     );
+  });
+
+  it('이미 보여 준 프로모션은 연락처 뒤 · 언어 앞에, 있을 때만', () => {
+    const text = buildDynamicPrompt({ ...DYNAMIC, shownPromotionsText: 'SHOWN' });
+    expect(text.indexOf('# PROMOTIONS ALREADY SHOWN\nSHOWN')).toBeGreaterThan(text.indexOf('# CONTACT STATE'));
+    expect(text.indexOf('# VISITOR LANGUAGE')).toBeGreaterThan(text.indexOf('# PROMOTIONS ALREADY SHOWN'));
+    expect(buildDynamicPrompt(DYNAMIC)).not.toContain('# PROMOTIONS ALREADY SHOWN');
   });
 
   it('바뀌지 않는 부분이 앞에 온다', () => {
@@ -234,5 +243,76 @@ describe('제안형 응대 (스펙 2026-10-12 §4.1 · §4.2)', () => {
     expect(text.indexOf('# OFFER STATE\nSTATE')).toBeGreaterThan(text.indexOf('# BOOKING SO FAR'));
     expect(text.indexOf('# VISITOR LANGUAGE')).toBeGreaterThan(text.indexOf('# OFFER STATE'));
     expect(buildDynamicPrompt(DYNAMIC)).not.toContain('# OFFER STATE');
+  });
+});
+
+describe('직원 의견 반영 (스펙 2026-12-18)', () => {
+  const text = buildStaticPrompt(getKnowledge('en', MORNING));
+  const rules = text.slice(0, text.indexOf('# CLINIC FACTS (Korean)'));
+
+  it('답의 순서: 직접 답(질문마다 번호) → 금액 → 필요한 설명 → 맺음말은 따로', () => {
+    expect(rules).toContain('# Reply structure');
+    const at = (s: string) => rules.indexOf(s);
+    expect(at('a. The direct answer')).toBeGreaterThan(at('# Reply structure'));
+    expect(at('b. Prices')).toBeGreaterThan(at('a. The direct answer'));
+    expect(at('c. An extra explanation only when')).toBeGreaterThan(at('b. Prices'));
+    expect(rules).toContain('as its own numbered item ("1.", "2.", …) in the order asked');
+    expect(rules).toContain('Never skip a question');
+    expect(rules).toContain('Do not open with a general description of a treatment');
+    expect(rules).toContain('"closing": string');
+  });
+
+  it('관련 프로모션은 프로그램이 붙인다 — AI는 손님이 물었거나 정가 줄이 없는 시술일 때만 프로모션 꼬리표를 쓴다', () => {
+    expect(rules).toContain('the system adds the current promotion rows that include the treatments you priced');
+    expect(rules).toContain('Never mention a promotion, discount or event that is not in PRICE ROWS');
+    expect(rules).not.toContain('show it together with the regular row');
+  });
+
+  it('총액은 프로그램이 계산한다 — AI는 total_requested 만 세우고 "계산할 수 없다"고 말하지 않는다', () => {
+    expect(rules).toContain('set total_requested=true');
+    expect(rules).toContain('never say that we cannot calculate it');
+    expect(rules).toContain('"total_requested": boolean');
+  });
+
+  it('직원 확인: 질문 하나에 항목 하나, 확정해 말하지 않을 것, 답할 시점을 약속하지 않는다', () => {
+    expect(rules).toContain('"staff_checks_ko": string[]');
+    expect(rules).toContain('one item per question');
+    expect(rules).toContain('Do not merge different questions into one item');
+    expect(rules).toContain('whether a particular doctor');
+    expect(rules).toContain('Never say when our team will reply');
+    expect(text).not.toContain('REPLY PROMISE');
+    // 가격 줄이 없는 금액도 직원 확인 항목이다(예: 울쎄라 300샷 가격)
+    expect(rules).toContain('any price that has no PRICE ROW');
+  });
+
+  it('연락처: 있으면 묻지 않고, 없으면 한 번만 부담 없이 — WeChat · LINE · WhatsApp · 이메일', () => {
+    expect(rules).toContain('# Contact — see CONTACT STATE');
+    expect(rules).toContain('WeChat ID, LINE ID, WhatsApp number or email');
+    expect(rules).toContain('"contact_asked": boolean');
+  });
+
+  it('CONTACT STATE: 있는 연락처 · 아직 안 물음 · 이미 물음 · 병원 WeChat 을 열어 봄', () => {
+    expect(contactStateText({ contact: { channel: 'wechat', handle: 'emma_0328' }, askedCount: 2, wechatOpened: true })).toBe(
+      'On file: WeChat emma_0328. Do not ask for a contact.'
+    );
+    expect(contactStateText({ contact: null, askedCount: 0, wechatOpened: false })).toBe(
+      'No contact on file. You have not asked for one yet in this conversation.'
+    );
+    expect(contactStateText({ contact: null, askedCount: 1, wechatOpened: false })).toBe(
+      'No contact on file. You already asked for one in this conversation (1 time): do not ask again unless the visitor wants to book and a date and time are known.'
+    );
+    expect(contactStateText({ contact: null, askedCount: 0, wechatOpened: true })).toBe(
+      'No contact on file. You have not asked for one yet in this conversation.\nThe visitor opened our WeChat QR code in the chat window: ask for their WeChat ID or the name shown on their WeChat profile so that our team can recognise their friend request.'
+    );
+  });
+
+  it('PROMOTIONS ALREADY SHOWN: 오늘의 꼬리표와 이름 — 없으면 빈 글자', () => {
+    const k = getKnowledge('en', MORNING);
+    const shown = shownPromotionsText(k.rows, new Set(['promo.2026-10.16', 'promo.2026-10.20', 'promo.2099-01.01']));
+    expect(shown).toBe(
+      'Already shown in this conversation — do not show these again unless the visitor asks about them: {{M16}} [리프팅] 울쎄라피 프라임 200샷 + 써마지 FLX 600샷 + LDM관리; {{M20}} [리프팅] 써마지 FLX 600샷 + 온다리프팅 30kJ + LDM관리'
+    );
+    expect(shownPromotionsText(k.rows, new Set())).toBe('');
+    expect(shownPromotionsText(k.rows, new Set(['thermage.name.shot600']))).toBe('');
   });
 });

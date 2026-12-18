@@ -33,6 +33,7 @@ const SENT: AiTurnSent = {
   contact: null,
   needsStaff: false,
   staffReasonKo: null,
+  staffChecksKo: [],
   contactSaved: null,
   usedOffers: [],
   reaction: null,
@@ -102,7 +103,13 @@ describe('finishAiTurn — 답이 나간 차례', () => {
 
   it('직원 확인 필요와 사유를 넘긴다', async () => {
     await finish({ ...SENT, needsStaff: true, staffReasonKo: '스컬트라 금액 문의' });
-    expect(relayAi.mock.calls[0][0].staffNeeded).toEqual({ reason: '스컬트라 금액 문의' });
+    expect(relayAi.mock.calls[0][0].staffNeeded).toEqual({ reason: '스컬트라 금액 문의', checks: [], answered: '인사에 답했습니다.' });
+  });
+
+  it('직원 확인 목록과 "AI가 이미 답한 것"(요지)을 함께 넘긴다 (스펙 2026-12-18 §3.2)', async () => {
+    const checks = ['울쎄라 프라임 300샷 가격', '대표원장 지정 추가 비용 여부'];
+    await finish({ ...SENT, needsStaff: true, staffReasonKo: '원장 지정 문의', staffChecksKo: checks, staffNoteKo: '400샷 금액을 안내했습니다.' });
+    expect(relayAi.mock.calls[0][0].staffNeeded).toEqual({ reason: '원장 지정 문의', checks, answered: '400샷 금액을 안내했습니다.' });
   });
 
   it('가예약 없이 연락처만 받았으면 연락처 알림을 요지 뒤에 올린다', async () => {

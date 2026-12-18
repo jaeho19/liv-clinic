@@ -69,6 +69,10 @@ describe('parseAiOutput — 검사 C-1', () => {
       identityQuestion: false,
       reaction: null,
       offerDeclined: false,
+      totalRequested: false,
+      staffChecksKo: [],
+      contactAsked: false,
+      closing: '',
     });
   });
 
@@ -82,6 +86,43 @@ describe('parseAiOutput — 검사 C-1', () => {
       identityQuestion: false,
       reaction: null,
       offerDeclined: false,
+      totalRequested: false,
+      staffChecksKo: [],
+      contactAsked: false,
+      closing: '',
+    });
+  });
+
+  it('직원 확인 목록: 항목마다 한 줄 · 80자 · 12개까지, 빈 것과 겹치는 것은 버린다 (스펙 2026-12-18 §3.1)', () => {
+    const out = parseAiOutput(
+      JSON.stringify({
+        reply: 'ok',
+        needs_staff: false,
+        staff_checks_ko: [' 울쎄라 프라임 300샷  시술 가능 여부 ', '울쎄라 프라임 300샷 가격', '', 7, '울쎄라 프라임 300샷 가격', '가'.repeat(200), ...Array.from({ length: 20 }, (_, i) => `항목 ${i}`)],
+      })
+    )!;
+    expect(out.staffChecksKo).toHaveLength(12);
+    expect(out.staffChecksKo.slice(0, 3)).toEqual(['울쎄라 프라임 300샷 시술 가능 여부', '울쎄라 프라임 300샷 가격', '가'.repeat(80)]);
+  });
+
+  it('직원 확인 목록이 있으면 needs_staff 를 빠뜨려도 직원 확인이 필요한 답이다', () => {
+    expect(parseAiOutput(JSON.stringify({ reply: 'ok', staff_checks_ko: ['대표원장 지정 추가 비용 여부'] }))?.needsStaff).toBe(true);
+    expect(parseAiOutput(JSON.stringify({ reply: 'ok', staff_checks_ko: 'not a list' }))).toMatchObject({ needsStaff: false, staffChecksKo: [] });
+  });
+
+  it('맺음말(closing)은 reply 와 같은 방식으로 다듬는다. 글자가 아니면 빈 글자', () => {
+    expect(parseAiOutput(JSON.stringify({ reply: 'ok', closing: ' **Which** date suits you? 😊 ' }))?.closing).toBe('Which date suits you?');
+    expect(parseAiOutput(JSON.stringify({ reply: 'ok', closing: 5 }))?.closing).toBe('');
+  });
+
+  it('총액 요청 · 연락처를 물었다는 표시는 true 일 때만 참', () => {
+    expect(parseAiOutput(JSON.stringify({ reply: 'ok', total_requested: true, contact_asked: true }))).toMatchObject({
+      totalRequested: true,
+      contactAsked: true,
+    });
+    expect(parseAiOutput(JSON.stringify({ reply: 'ok', total_requested: 'yes', contact_asked: 1 }))).toMatchObject({
+      totalRequested: false,
+      contactAsked: false,
     });
   });
 
@@ -517,7 +558,9 @@ describe('checkReplyText — C-9 길이', () => {
     expect(check('a'.repeat(MAX_REPLY_UNITS))).toEqual([]);
     expect(check('a'.repeat(MAX_REPLY_UNITS + 1))).toEqual([`too_long:${MAX_REPLY_UNITS + 1}`]);
     expect(check(`${'a'.repeat(MAX_REPLY_UNITS - 10)}\n{{P006}}\n{{M18}}`)).toEqual([]);
-    expect(check('가'.repeat(451))).toEqual(['too_long:902']);
+    expect(check('가'.repeat(MAX_REPLY_UNITS / 2 + 1))).toEqual([`too_long:${MAX_REPLY_UNITS + 2}`]);
+    // 번호를 붙여 여러 질문에 답하는 글이 들어가야 한다 (스펙 2026-12-18 §2.1)
+    expect(MAX_REPLY_UNITS).toBe(1200);
   });
 });
 

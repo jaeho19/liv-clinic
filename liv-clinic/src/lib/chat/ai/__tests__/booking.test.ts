@@ -237,6 +237,19 @@ describe('mergeBooking', () => {
     expect(merge(EMPTY_BOOKING, { contactChannel: 'email', contactHandle: 'not-an-email' }).contactRejected).toBe(true);
   });
 
+  it('위챗은 아이디가 아닌 표시 이름(한자 · 띄어쓰기)도 받는다 — 주소 · 메일 꼴 · 한 글자 · 너무 긴 것은 받지 않는다 (스펙 2026-12-18 §4.3)', () => {
+    expect(merge(EMPTY_BOOKING, { contactChannel: 'wechat', contactHandle: '小美 Emma' }).next).toMatchObject({
+      contactChannel: 'wechat',
+      contactHandle: '小美 Emma',
+    });
+    expect(merge(EMPTY_BOOKING, { contactChannel: 'wechat', contactHandle: 'emma_0328' }).contactRejected).toBe(false);
+    for (const bad of ['美', 'https://weixin.qq.com/x', 'emma@example.com', '美'.repeat(41), 'a\nb']) {
+      expect(merge(EMPTY_BOOKING, { contactChannel: 'wechat', contactHandle: bad }).contactRejected, bad).toBe(true);
+    }
+    // 다른 채널은 그대로 엄격하다
+    expect(merge(EMPTY_BOOKING, { contactChannel: 'line', contactHandle: '小美 Emma' }).contactRejected).toBe(true);
+  });
+
   it('입국일·출국일은 실제 날짜일 때만 받는다', () => {
     const r = merge(EMPTY_BOOKING, { arrivalDate: '2026-10-14', departureDate: '2026-02-30' });
     expect(r.next).toMatchObject({ arrivalDate: '2026-10-14', departureDate: null });

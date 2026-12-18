@@ -60,6 +60,7 @@ const SENT: AiTurnSent = {
   contact: null,
   needsStaff: false,
   staffReasonKo: null,
+  staffChecksKo: [],
   contactSaved: null,
   usedOffers: [],
   reaction: null,

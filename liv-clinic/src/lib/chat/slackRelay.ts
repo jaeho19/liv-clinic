@@ -637,8 +637,8 @@ export interface AiSlackArgs {
   reply: AiReplyArgs | null;
   /** 가예약이 처음 찼거나 바뀌었으면 그 내용. when 은 피드 줄에 쓰는 날짜·시각, benefit 은 안내한 혜택(`혜택: …`, 없으면 null) */
   booking: { changed: boolean; summary: string; when: string; benefit?: string | null } | null;
-  /** 직원 확인이 필요하면 그 사유 */
-  staffNeeded: { reason: string | null } | null;
+  /** 직원 확인이 필요하면 그 사유. checks = 확인할 항목의 목록, answered = AI가 이미 답한 것 (스펙 2026-12-18 §3.2) */
+  staffNeeded: { reason: string | null; checks?: readonly string[]; answered?: string | null } | null;
 }
 
 /**
@@ -724,7 +724,7 @@ export async function relayAiTurnToSlack(args: AiSlackArgs): Promise<void> {
       const mentionAll = staff.mentionAll();
       const claim = mentionAll ? await claimHandoffMention(admin, args.sessionId) : { mention: false, claimed: false };
       const posted = await post(
-        styledStaffNeeded({ reason: args.staffNeeded.reason, mention: claim.mention ? mentionAll : '' }),
+        styledStaffNeeded({ ...args.staffNeeded, mention: claim.mention ? mentionAll : '' }),
         'staff needed notice',
         true
       );

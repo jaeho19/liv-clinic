@@ -29,7 +29,10 @@ import {
   messengerClickParts,
   ROOM_REOPENED_LEAD,
   roomFirstNoticeHeadline,
+  staffAnsweredNote,
   staffChannelLabel,
+  staffChecksBody,
+  staffNeededFallback,
   staffNeededHeadline,
   type AiReplyArgs,
   type AiSummaryArgs,
@@ -39,6 +42,7 @@ import {
   type MessengerClickArgs,
   type NoticeParts,
   type RoomFirstNoticeArgs,
+  type StaffNeededArgs,
 } from '@/lib/chat/slackText';
 
 // 손님 방 안의 글 모양 (스펙 2026-10-01 slack-room-look §3.2~§3.4). 순수 함수 — I/O 없음.
@@ -308,7 +312,26 @@ export function styledCrmResult(args: CrmResultNoticeArgs): StyledMessage {
   return notice(kind, crmResultHeadline(args), buildCrmResultText(args));
 }
 
-/** 직원 확인 필요: 빨간 막대. mention 이 '' 이면(같은 대화에서 이미 알렸다) 막대만 조용히 올라간다. */
-export function styledStaffNeeded(args: { reason: string | null; mention: string }): StyledMessage {
-  return notice('alert', staffNeededHeadline(args.reason), buildStaffNeededText(args), { text: args.mention });
+/**
+ * 직원 확인 필요: 빨간 막대. mention 이 '' 이면(같은 대화에서 이미 알렸다) 막대만 조용히 올라간다.
+ * 확인할 항목이 있으면(스펙 2026-12-18 §3.2) 막대 하나에 제목 · 목록 · "AI가 이미 답한 것"을 올린다 —
+ * 목록은 section 의 expand 로 "더 보기"에 접히지 않게 한다. 이 알림은 직원이 그 자리에서 움직이는 데 필요한 내용이라 한 줄로 줄이지 않는다.
+ */
+export function styledStaffNeeded(args: StaffNeededArgs): StyledMessage {
+  const checks = args.checks ?? [];
+  if (checks.length === 0) {
+    return notice('alert', staffNeededHeadline(args.reason), buildStaffNeededText(args), { text: args.mention });
+  }
+  const blocks: SlackBlock[] = [
+    { type: 'section', text: { type: 'mrkdwn', text: staffNeededHeadline(args.reason, checks.length) } },
+    { type: 'section', expand: true, text: { type: 'mrkdwn', text: staffChecksBody(checks) } },
+  ];
+  const answered = args.answered?.trim();
+  if (answered) blocks.push({ type: 'context', elements: [{ type: 'mrkdwn', text: staffAnsweredNote(answered) }] });
+  return {
+    ...NOTICE_LOOK,
+    text: args.mention,
+    attachments: [{ color: BAR_COLOR.alert, fallback: staffNeededFallback(checks), blocks }],
+    plainText: buildStaffNeededText(args),
+  };
 }

@@ -13,6 +13,7 @@ import { saveVisitorContact } from '@/lib/chat/contactService';
 import { _resetRateLimitForTesting } from '@/lib/chat/rateLimit';
 import { fakeAdmin, hasFilter, type FakeOp, type FakeResult } from '@/lib/chat/__tests__/fakeAdmin';
 import { getKnowledge } from '../knowledge';
+import { resetEventPriceCache } from '../knowledge/eventRows.server';
 import { callChatAi, type AiMessage } from '../openai';
 import { AI_SENDER_LABEL, decideAiTurn, runAiTurn, type AiTurnContext } from '../turn';
 
@@ -104,6 +105,7 @@ beforeEach(() => {
   process.env.CHAT_CLOSED_DATES = '2026-10-05,2026-10-15';
   _resetBusinessHoursForTesting();
   _resetRateLimitForTesting();
+  resetEventPriceCache();
 });
 afterEach(() => {
   delete process.env.OPENAI_API_KEY;
@@ -140,7 +142,11 @@ describe('decideAiTurn', () => {
 
   it('내용이 없는 글(이모지·문장부호뿐)에는 답하지 않는다 — AI가 맡은 대화라는 것은 ctx 로 알린다', async () => {
     const admin = decideAdmin(SESSION_ROW);
-    expect(await decideAiTurn(admin as never, SESSION_ID, '👍', NOW)).toEqual({ run: false, reason: 'no_substance', ctx: CTX });
+    expect(await decideAiTurn(admin as never, SESSION_ID, '👍', NOW)).toEqual({
+      run: false,
+      reason: 'no_substance',
+      ctx: { ...CTX, wechatOpened: false },
+    });
     expect(opsOf(admin, 'chat_ai_turns', 'select')).toHaveLength(0);
   });
 
@@ -170,8 +176,12 @@ describe('decideAiTurn', () => {
         visitorEmail: 'emma@example.com',
         sessionContact: { channel: 'email', handle: 'emma@example.com' },
         handoffAt: '2026-10-02T07:00:00Z',
+        wechatOpened: false,
       },
     });
+    // 손님이 카드에서 병원 WeChat QR · 아이디를 열어 봤으면 알린다 (스펙 2026-12-18 §4.3)
+    const opened = await decideAiTurn(decideAdmin({ ...SESSION_ROW, visitor_messenger_clicked: 'wechat' }) as never, SESSION_ID, 'Hello', NOW);
+    expect(opened.ctx?.wechatOpened).toBe(true);
   });
 
   it('시험 모드에서는 이름이 ai-test 로 시작하는 문의만', async () => {
@@ -321,7 +331,9 @@ describe('runAiTurn — 답이 나간다', () => {
     expect(messages[0].role).toBe('system');
     expect(messages[0].content).toContain('# PRICE ROWS (Korean; amounts exclude VAT)');
     expect(messages[0].content).toContain('2026-10-02 Fri 16:20 — the clinic is open right now.');
-    expect(messages[0].content).toContain('# REPLY PROMISE\ntoday (Korea time)');
+    // 답할 시점은 약속하지 않는다 — 대신 연락처 상태를 준다 (스펙 2026-12-18 §3.1 · §4.3)
+    expect(messages[0].content).not.toContain('REPLY PROMISE');
+    expect(messages[0].content).toContain('# CONTACT STATE\nNo contact on file. You have not asked for one yet in this conversation.');
     expect(messages[0].content).toContain('treatment: Thermage');
     expect(messages[0].content).toContain('2026-10-05 Mon: CLOSED (clinic holiday)');
     expect(messages.slice(1)).toEqual([
@@ -336,10 +348,11 @@ describe('runAiTurn — 답이 나간다', () => {
     const admin = adminFor(world());
     const out = await run(admin, 'How much is Thermage 600?');
     if (out.kind !== 'sent') throw new Error('expected sent');
-    // 써마지가 든 이달 프로모션 줄 둘은 AI가 쓰지 않았어도 붙는다 (2026-10-23)
+    // 써마지가 든 이달 프로모션 줄 둘은 AI가 쓰지 않았어도 붙는다 (2026-10-23) — 끝의 질문 앞에 머리 줄과 함께 (2026-12-18)
     expect(out.text.split('\n')).toEqual([
       'Here is the price:',
       '• Thermage Laser · 600 shots: from KRW 2,400,000 (KRW 2,640,000 incl. VAT)',
+      'Related promotions available now:',
       "• Ultherapy Prime 200 shots + Thermage FLX 600 shots + LDM care (this month's promotion, until Oct 31): KRW 2,500,000 (KRW 2,750,000 incl. VAT)",
       "• Thermage FLX 600 shots + ONDA Lifting 30kJ + LDM care (this month's promotion, until Oct 31): KRW 2,200,000 (KRW 2,420,000 incl. VAT)",
       'The exact amount is decided after your consultation with the doctor; the amounts above are approximate.',
@@ -349,7 +362,7 @@ describe('runAiTurn — 답이 나간다', () => {
     expect(turnLog(admin)).toMatchObject({
       raw_reply: `Here is the price:\n{{${THERMAGE}}}\nWhich date suits you?`,
       history_text:
-        'Here is the price:\n[price line shown: 써마지 레이저 · 600샷]\n[price line shown: [리프팅] 울쎄라피 프라임 200샷 + 써마지 FLX 600샷 + LDM관리]\n[price line shown: [리프팅] 써마지 FLX 600샷 + 온다리프팅 30kJ + LDM관리]\nWhich date suits you?',
+        'Here is the price:\n[price line shown: 써마지 레이저 · 600샷]\nRelated promotions available now:\n[price line shown: [리프팅] 울쎄라피 프라임 200샷 + 써마지 FLX 600샷 + LDM관리]\n[price line shown: [리프팅] 써마지 FLX 600샷 + 온다리프팅 30kJ + LDM관리]\nWhich date suits you?',
     });
   });
 
@@ -907,5 +920,190 @@ describe('runAiTurn — 제안형 응대 (이 대화에 켜짐, 스펙 2026-10-1
     if (out.kind !== 'sent') throw new Error(out.kind);
     expect(out.text).toBe('Yes.\nIf you book through this chat and pay at your visit, you get 5% off.');
     expect(turnLog(admin)?.issues).toEqual(['tag_unknown:C01']);
+  });
+});
+
+describe('runAiTurn — 직원 의견 반영 (스펙 2026-12-18)', () => {
+  const CAVEAT = 'The exact amount is decided after your consultation with the doctor; the amounts above are approximate.';
+  const THERMAGE_LINE = '• Thermage Laser · 600 shots: from KRW 2,400,000 (KRW 2,640,000 incl. VAT)';
+  const systemOf = (call = 0) => (callAi.mock.calls[call][0] as AiMessage[])[0].content;
+
+  it('맺음말(closing)은 관련 프로모션 묶음 뒤에 붙는다', async () => {
+    callAi.mockResolvedValue(ok({ reply: `1. Thermage 600 shots:\n{{${THERMAGE}}}`, closing: 'Which date suits you?' }));
+    const admin = adminFor(world());
+    const out = await run(admin, 'How much is Thermage 600?');
+    if (out.kind !== 'sent') throw new Error('expected sent');
+    const lines = out.text.split('\n');
+    expect(lines.slice(0, 3)).toEqual(['1. Thermage 600 shots:', THERMAGE_LINE, 'Related promotions available now:']);
+    expect(lines.slice(-2)).toEqual([CAVEAT, 'Which date suits you?']);
+    expect(turnLog(admin)).toMatchObject({ raw_reply: `1. Thermage 600 shots:\n{{${THERMAGE}}}\nWhich date suits you?` });
+  });
+
+  it('맺음말도 검사를 받는다 — 금액을 쓰면 다시 쓰게 한다', async () => {
+    callAi
+      .mockResolvedValueOnce(ok({ reply: 'Sure.', closing: 'It is 2,400,000 won. Which date suits you?' }))
+      .mockResolvedValueOnce(ok({ reply: 'Sure.', closing: 'Which date suits you?' }));
+    const out = await run(adminFor(world()), 'ok');
+    expect(out).toMatchObject({ kind: 'sent', text: 'Sure.\nWhich date suits you?' });
+    expect(callAi).toHaveBeenCalledTimes(2);
+  });
+
+  it('직원 확인 목록을 넘기고 기록한다 — 목록이 있으면 needs_staff 를 빠뜨려도 참', async () => {
+    const checks = ['울쎄라 프라임 300샷 시술 가능 여부', '울쎄라 프라임 300샷 가격', '대표원장 지정 추가 비용 여부'];
+    callAi.mockResolvedValue(ok({ reply: '1. Our team will check this.', staff_checks_ko: checks, staff_note_ko: '400샷 금액을 안내했습니다.' }));
+    const admin = adminFor(world());
+    const out = await run(admin, 'Can I do 300 shots?');
+    expect(out).toMatchObject({ kind: 'sent', needsStaff: true, staffChecksKo: checks, staffNoteKo: '400샷 금액을 안내했습니다.' });
+    expect(turnLog(admin)).toMatchObject({ needs_staff: true, staff_checks_ko: checks });
+  });
+
+  it('직원 확인 목록이 없으면 기록 칸은 null', async () => {
+    callAi.mockResolvedValue(ok({ reply: 'Hello!' }));
+    const admin = adminFor(world());
+    const out = await run(admin);
+    expect(out).toMatchObject({ kind: 'sent', needsStaff: false, staffChecksKo: [] });
+    expect(turnLog(admin)).toMatchObject({ staff_checks_ko: null });
+  });
+
+  it('054 적용 전이라 직원 확인 칸이 없으면, 그 칸을 빼고 기록을 다시 남긴다', async () => {
+    callAi.mockResolvedValue(ok({ reply: 'Hello!', staff_checks_ko: ['대표원장 지정 추가 비용 여부'] }));
+    let first = true;
+    const admin = adminFor(
+      world({
+        override: (op) => {
+          if (op.table !== 'chat_ai_turns' || op.op !== 'insert') return undefined;
+          if (!first) return { data: null };
+          first = false;
+          return { error: { code: 'PGRST204' } };
+        },
+      })
+    );
+    const out = await run(admin);
+    expect(out).toMatchObject({ kind: 'sent', staffChecksKo: ['대표원장 지정 추가 비용 여부'] });
+    const logs = opsOf(admin, 'chat_ai_turns', 'insert').map((o) => o.payload as Record<string, unknown>);
+    expect(logs).toHaveLength(2);
+    expect('staff_checks_ko' in logs[1]).toBe(false);
+    expect(logs[1]).toMatchObject({ outcome: 'sent', needs_staff: true });
+  });
+
+  it('연락처를 물었으면 기록(shown_keys)에 남기고, 다음 차례 지시문은 "이미 물었다"', async () => {
+    callAi.mockResolvedValue(ok({ reply: 'Hello!', closing: 'Could you leave a WeChat ID or an email?', contact_asked: true }));
+    const admin = adminFor(world());
+    await run(admin);
+    expect(systemOf()).toContain('# CONTACT STATE\nNo contact on file. You have not asked for one yet in this conversation.');
+    expect(turnLog(admin)).toMatchObject({ shown_keys: ['contact-ask'] });
+
+    callAi.mockClear();
+    callAi.mockResolvedValue(ok({ reply: 'Sure.' }));
+    await run(adminFor(world({ turns: [{ reply_message_id: 'a-0', history_text: 'Hello!', shown_keys: ['contact-ask'] }] })));
+    expect(systemOf()).toContain('You already asked for one in this conversation (1 time)');
+  });
+
+  it('연락처가 있으면 지시문에 그 연락처를 주고, 손님이 병원 WeChat 을 열어 봤으면 그것도 알린다', async () => {
+    callAi.mockResolvedValue(ok({ reply: 'Hello!' }));
+    await run(adminFor(world()), 'Hello', { ...CTX, messengerChannel: 'wechat', messengerHandle: 'emma_0328', sessionContact: { channel: 'wechat', handle: 'emma_0328' } });
+    expect(systemOf()).toContain('# CONTACT STATE\nOn file: WeChat emma_0328. Do not ask for a contact.');
+
+    callAi.mockClear();
+    await run(adminFor(world()), 'Hello', { ...CTX, wechatOpened: true });
+    expect(systemOf()).toContain('The visitor opened our WeChat QR code in the chat window');
+  });
+
+  it('위챗은 아이디가 아닌 표시 이름도 연락처로 저장한다 — 손님 글에 있는 것만', async () => {
+    callAi.mockResolvedValue(
+      ok({ reply: 'Thank you!', booking: { contact_channel: 'wechat', contact_handle: '小美 Emma' } })
+    );
+    const admin = adminFor(
+      world({
+        messages: [{ id: 'v-1', sender: 'visitor', source: 'app', original_text: 'My WeChat name is 小美 Emma', translated_text: null }],
+        recentVisitor: [{ id: 'v-1', original_text: 'My WeChat name is 小美 Emma' }],
+      })
+    );
+    const out = await run(admin, 'My WeChat name is 小美 Emma');
+    expect(out).toMatchObject({ kind: 'sent', contactSaved: { channel: 'wechat', handle: '小美 Emma' } });
+    expect(saveContact).toHaveBeenCalledWith(expect.anything(), expect.anything(), { channel: 'wechat', handle: '小美 Emma' }, { confirm: false });
+  });
+
+  it('이 대화에서 이미 보여 준 프로모션 줄은 다시 붙이지 않고, 지시문에도 알린다', async () => {
+    callAi.mockResolvedValue(ok({ reply: `{{${THERMAGE}}}`, closing: 'Which date suits you?' }));
+    const admin = adminFor(
+      world({ turns: [{ reply_message_id: 'a-0', history_text: 'x', shown_keys: ['thermage.name.shot600', 'promo.2026-10.16', 'benefit'] }] })
+    );
+    const out = await run(admin, 'And the price again?');
+    if (out.kind !== 'sent') throw new Error('expected sent');
+    expect(out.usedRows.map((r) => r.key)).toEqual(['thermage.name.shot600', 'promo.2026-10.20']);
+    expect(systemOf()).toContain('# PROMOTIONS ALREADY SHOWN\nAlready shown in this conversation');
+    expect(systemOf()).toContain('{{M16}} [리프팅] 울쎄라피 프라임 200샷 + 써마지 FLX 600샷 + LDM관리');
+  });
+
+  describe('관리자 이벤트 화면에서 넣은 가격 줄 (event_price_rows)', () => {
+    const EVENT = {
+      id: 'eeeeeeee-1111-2222-3333-444444444444',
+      slug: '2026-10-special',
+      start_date: '2026-09-30T15:00:00.000Z',
+      end_date: '2026-10-30T15:00:00.000Z',
+      is_published: true,
+    };
+    const EVENT_ROW = {
+      id: 'rrrrrrrr-1111-2222-3333-444444444444',
+      event_id: EVENT.id,
+      sort_order: 1,
+      label_ko: '(한정특가) 써마지 FLX 600샷 + LDM',
+      amount: 2000000,
+      unit: 'fixed',
+      includes: ['thermage.name.shot'],
+      benefit_stack: 'ask',
+      note_ko: null,
+      labels: { en: '(Limited offer) Thermage FLX 600 shots + LDM' },
+      notes: {},
+    };
+    const withEvents = (patch: Partial<World> = {}) =>
+      world({
+        ...patch,
+        override: (op) => {
+          if (op.table === 'event_price_rows') return { data: [EVENT_ROW] };
+          if (op.table === 'events') return { data: [EVENT] };
+          return undefined;
+        },
+      });
+
+    it('DB 줄이 지시문의 프로모션 줄이 되고, 물은 시술의 금액 줄 아래 묶음으로 붙는다', async () => {
+      callAi.mockResolvedValue(ok({ reply: `{{${THERMAGE}}}`, closing: 'Which date suits you?' }));
+      const out = await run(adminFor(withEvents()), 'How much is Thermage 600?');
+      if (out.kind !== 'sent') throw new Error('expected sent');
+      expect(systemOf()).toContain('{{M01}} (한정특가) 써마지 FLX 600샷 + LDM — KRW 2,000,000 [5% 적용 여부: 직원 확인]');
+      expect(systemOf()).not.toContain('promo.2026-10');
+      expect(out.text.split('\n')).toEqual([
+        THERMAGE_LINE,
+        'Related promotions available now:',
+        "• (Limited offer) Thermage FLX 600 shots + LDM (this month's promotion, until Oct 31): KRW 2,000,000 (KRW 2,200,000 incl. VAT)",
+        CAVEAT,
+        'Which date suits you?',
+      ]);
+      expect(out.usedRows.map((r) => r.key)).toEqual(['thermage.name.shot600', 'event.eeeeeeee.rrrrrrrr']);
+    });
+
+    it('총액을 물었으면 계산 줄이 붙고, 5% 확인이 필요한 줄은 직원 확인 목록에 더해진다', async () => {
+      callAi.mockResolvedValue(
+        ok({ reply: `{{${THERMAGE}}}`, closing: 'Which date suits you?', total_requested: true, staff_checks_ko: ['대표원장 지정 추가 비용 여부'] })
+      );
+      const admin = adminFor(withEvents());
+      const out = await run(admin, 'What is the final price with VAT and the 5% discount?');
+      if (out.kind !== 'sent') throw new Error('expected sent');
+      const lines = out.text.split('\n');
+      expect(lines[1]).toBe('  → With the 5% chat-booking discount (−KRW 132,000): estimated from KRW 2,508,000 incl. VAT');
+      expect(lines[4]).toBe('  → 5% chat-booking discount: our team will confirm whether it applies to this offer.');
+      expect(out.staffChecksKo).toEqual(['대표원장 지정 추가 비용 여부', '「(한정특가) 써마지 FLX 600샷 + LDM」 채팅 예약 5% 적용 여부']);
+      expect(out.needsStaff).toBe(true);
+      expect(turnLog(admin)).toMatchObject({ needs_staff: true, staff_checks_ko: out.staffChecksKo });
+    });
+
+    it('이벤트 줄을 읽지 못하면 코드의 프로모션 줄로 답한다 (던지지 않는다)', async () => {
+      callAi.mockResolvedValue(ok({ reply: `{{${THERMAGE}}}` }));
+      const admin = adminFor(world({ override: (op) => (op.table === 'event_price_rows' ? { error: { code: '42P01' } } : undefined) }));
+      const out = await run(admin, 'How much is Thermage 600?');
+      if (out.kind !== 'sent') throw new Error('expected sent');
+      expect(out.usedRows.map((r) => r.key)).toEqual(['thermage.name.shot600', 'promo.2026-10.16', 'promo.2026-10.20']);
+    });
   });
 });

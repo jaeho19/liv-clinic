@@ -233,6 +233,7 @@ export type Database = {
           reply_message_id: string | null
           session_id: string
           shown_keys: string[] | null
+          staff_checks_ko: string[] | null
           staff_note_ko: string | null
           staff_reason_ko: string | null
           trigger_message_id: string | null
@@ -257,6 +258,7 @@ export type Database = {
           reply_message_id?: string | null
           session_id: string
           shown_keys?: string[] | null
+          staff_checks_ko?: string[] | null
           staff_note_ko?: string | null
           staff_reason_ko?: string | null
           trigger_message_id?: string | null
@@ -281,6 +283,7 @@ export type Database = {
           reply_message_id?: string | null
           session_id?: string
           shown_keys?: string[] | null
+          staff_checks_ko?: string[] | null
           staff_note_ko?: string | null
           staff_reason_ko?: string | null
           trigger_message_id?: string | null
@@ -517,6 +520,7 @@ export type Database = {
           updated_at: string
           user_agent: string | null
           visitor_email: string | null
+          visitor_key: string | null
           visitor_locale: string
           visitor_messenger_channel: string | null
           visitor_messenger_clicked: string | null
@@ -555,6 +559,7 @@ export type Database = {
           updated_at?: string
           user_agent?: string | null
           visitor_email?: string | null
+          visitor_key?: string | null
           visitor_locale: string
           visitor_messenger_channel?: string | null
           visitor_messenger_clicked?: string | null
@@ -593,6 +598,7 @@ export type Database = {
           updated_at?: string
           user_agent?: string | null
           visitor_email?: string | null
+          visitor_key?: string | null
           visitor_locale?: string
           visitor_messenger_channel?: string | null
           visitor_messenger_clicked?: string | null
@@ -987,6 +993,62 @@ export type Database = {
             columns: ["item_id"]
             isOneToOne: false
             referencedRelation: "inventory_items"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      event_price_rows: {
+        Row: {
+          amount: number
+          benefit_stack: string
+          created_at: string
+          event_id: string
+          id: string
+          includes: string[]
+          label_ko: string
+          labels: Json
+          note_ko: string | null
+          notes: Json
+          sort_order: number
+          unit: string
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          benefit_stack?: string
+          created_at?: string
+          event_id: string
+          id?: string
+          includes?: string[]
+          label_ko: string
+          labels?: Json
+          note_ko?: string | null
+          notes?: Json
+          sort_order?: number
+          unit?: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          benefit_stack?: string
+          created_at?: string
+          event_id?: string
+          id?: string
+          includes?: string[]
+          label_ko?: string
+          labels?: Json
+          note_ko?: string | null
+          notes?: Json
+          sort_order?: number
+          unit?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_price_rows_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
             referencedColumns: ["id"]
           },
         ]

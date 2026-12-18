@@ -20,19 +20,35 @@ import {
   type ContactRef,
 } from './booking';
 import { loadBooking, saveBooking } from './bookingStore';
-import { buildCalendarText, currentCalendarContext, nowLine, promiseEnglish, replyPromise } from './calendar';
+import { buildCalendarText, currentCalendarContext, nowLine, replyPromise } from './calendar';
 import { aiAppliesTo, decideAi, hasSubstance, readAiLimits, type AiSkipReason } from './eligibility';
-import { checkReplyText, parseAiOutput, retryFeedback, sanitizeBookingText, type AiOutput, type GuardContext } from './guards';
+import { checkReplyText, parseAiOutput, retryFeedback, sanitizeBookingText, STAFF_CHECK_MAX_ITEMS, type AiOutput, type GuardContext } from './guards';
 import { CLINIC_HANDLES, CLINIC_PHONE_DIGITS, getKnowledge, priceTagPattern, type OfferRow, type PriceRow } from './knowledge';
+import { loadEventPriceData, readEventPriceRecords } from './knowledge/eventRows.server';
 import { BENEFIT_TAG, benefitBookingLine, benefitSentence, OFFER_SOURCES, type BookingBenefit } from './knowledge/offers';
 import { ALLOWED_PERCENTS } from './knowledge/scope';
 import { applyOfferCaps, MAX_OFFERS_PER_CONVERSATION, type OfferHistory } from './offerCaps';
 import { callChatAi, readAiCallConfig, type AiMessage, type AiUsage } from './openai';
+import { isMissingColumnError } from '@/lib/crm/consent';
 import { loadChatPriceAmounts, readCrmPriceRows } from '@/lib/prices/crmPrices.server';
-import { buildHistory, buildSystemPrompt, HISTORY_MAX_MESSAGES, offerStateText, type HistoryMessage } from './prompt';
+import {
+  buildHistory,
+  buildSystemPrompt,
+  contactStateText,
+  HISTORY_MAX_MESSAGES,
+  offerStateText,
+  shownPromotionsText,
+  type HistoryMessage,
+} from './prompt';
 
 /** 제안 줄의 key — 기록(shown_keys)에서 가격 줄 key 와 가른다 */
 const OFFER_KEYS: ReadonlySet<string> = new Set(OFFER_SOURCES.map((o) => o.key));
+/** 기록(shown_keys)에 남기는 표시: 이 답에서 손님에게 연락처를 남겨 달라고 했다 (스펙 2026-12-18 §4.3) */
+export const CONTACT_ASK_KEY = 'contact-ask';
+/** 프로모션 줄의 key — 코드의 줄(promo.YYYY-MM.NN)과 관리자 이벤트 화면에서 넣은 줄(event.…) */
+const isPromoKey = (k: string): boolean => k.startsWith('promo.') || k.startsWith('event.');
+/** 제안 줄 꼬리표 — 맺음말에는 두지 않는다(상한은 본문에만 적용한다) */
+const OFFER_TAG_RE = /\{\{C\d{2}\}\}/g;
 
 // AI 응대의 한 차례 (스펙 2026-10-02 chat-ai-first-response §4.1 · §4.2 · §4.9). throw 하지 않는다.
 //   decideAiTurn : 이 손님 글에 AI가 답할 차례인가 (스위치 · 직원 담당 · 한도)
@@ -62,6 +78,8 @@ export interface AiTurnContext {
   handoffAt: string | null;
   /** 이 대화에 제안형 응대를 쓰는가 — CHAT_AI_OFFERS 가 on, 또는 test 이고 이름이 ai-test 로 시작 (스펙 2026-10-12 §6) */
   offersOn: boolean;
+  /** 손님이 카드에서 병원 WeChat QR · 아이디를 열어 봤다 (chat_sessions.visitor_messenger_clicked) */
+  wechatOpened?: boolean;
 }
 
 /**
@@ -91,7 +109,7 @@ export async function decideAiTurn(
     const { data: s, error } = await admin
       .from('chat_sessions')
       .select(
-        'id, visitor_locale, visitor_name, visitor_email, visitor_messenger_channel, visitor_messenger_handle, staff_engaged_at, ai_handoff_at'
+        'id, visitor_locale, visitor_name, visitor_email, visitor_messenger_channel, visitor_messenger_handle, visitor_messenger_clicked, staff_engaged_at, ai_handoff_at'
       )
       .eq('id', sessionId)
       .maybeSingle();
@@ -108,6 +126,7 @@ export async function decideAiTurn(
       sessionContact: sessionContactOf(s),
       handoffAt: s.ai_handoff_at,
       offersOn: aiAppliesTo(chatAiOffersMode(), s.visitor_name),
+      wechatOpened: s.visitor_messenger_clicked === 'wechat',
     };
     if (!aiAppliesTo(mode, s.visitor_name)) return { run: false, reason: 'off', ctx };
     if (s.staff_engaged_at) return { run: false, reason: 'staff_engaged', ctx };
@@ -163,6 +182,8 @@ export interface AiTurnSent {
   contact: ContactRef | null;
   needsStaff: boolean;
   staffReasonKo: string | null;
+  /** 직원이 확인하거나 답해야 할 것 — AI가 낸 목록 + 프로그램이 더한 것(5% 적용 여부). 없으면 빈 목록 (스펙 2026-12-18 §3) */
+  staffChecksKo: string[];
   /** 가예약이 차지 않았는데 연락처를 새로 저장했다 → 방에 연락처 알림(초록 막대)을 올린다 */
   contactSaved: ContactRef | null;
   /** 이 답에 나간 제안 줄 (제안형 응대) — Slack 요지의 "> 제안:" 줄 */
@@ -201,6 +222,7 @@ interface Accepted {
   assembled: Assembled;
   offersDropped: string[];
   bookingBenefit: BookingBenefit | null;
+  staffChecksKo: string[];
 }
 
 interface TurnLog {
@@ -214,6 +236,7 @@ interface TurnLog {
   staffNoteKo?: string | null;
   needsStaff?: boolean;
   staffReasonKo?: string | null;
+  staffChecksKo?: string[];
   issues: string[];
   /** 제안형 응대의 기록 (스펙 2026-10-12 §4.8) */
   shownKeys?: string[];
@@ -237,7 +260,7 @@ export async function runAiTurn(admin: ChatAdminClient, args: RunAiTurnArgs): Pr
 
   const log = async (entry: TurnLog): Promise<void> => {
     try {
-      const { error } = await admin.from('chat_ai_turns').insert({
+      const row = {
         session_id: ctx.sessionId,
         trigger_message_id: args.triggerMessageId,
         reply_message_id: entry.replyMessageId ?? null,
@@ -259,7 +282,11 @@ export async function runAiTurn(admin: ChatAdminClient, args: RunAiTurnArgs): Pr
         reaction: entry.reaction ?? null,
         offer_declined: entry.offerDeclined ?? false,
         offers_dropped: entry.offersDropped && entry.offersDropped.length > 0 ? entry.offersDropped : null,
-      });
+      };
+      // 직원 확인 목록은 054 의 칸 — 아직 없는 DB 면 그 칸을 빼고 다시 남긴다(기록이 통째로 빠지면 대화당 한도 · 이력이 어긋난다)
+      const staffChecks = entry.staffChecksKo && entry.staffChecksKo.length > 0 ? entry.staffChecksKo : null;
+      let { error } = await admin.from('chat_ai_turns').insert({ ...row, staff_checks_ko: staffChecks });
+      if (error && isMissingColumnError(error)) ({ error } = await admin.from('chat_ai_turns').insert(row));
       if (error) console.warn('[chat ai] turn log failed:', error.code ?? 'unknown');
     } catch (e) {
       console.warn('[chat ai] turn log threw:', e);
@@ -273,7 +300,8 @@ export async function runAiTurn(admin: ChatAdminClient, args: RunAiTurnArgs): Pr
 
   try {
     // 1. 대화 이력 · 가예약 · AI가 냈던 답의 이력용 글 · 리브 CRM 이 승인한 금액(5분 캐시, 읽지 못하면 코드 금액 — 던지지 않는다)
-    const [messagesRes, stored, turnsRes, crmAmounts] = await Promise.all([
+    //    · 관리자 이벤트 화면에서 넣은 가격 줄(5분 캐시, 읽지 못하면 코드의 프로모션 줄 — 던지지 않는다)
+    const [messagesRes, stored, turnsRes, crmAmounts, eventPrices] = await Promise.all([
       admin
         .from('chat_messages')
         .select('id, sender, source, original_text, translated_text, created_at')
@@ -289,6 +317,7 @@ export async function runAiTurn(admin: ChatAdminClient, args: RunAiTurnArgs): Pr
         .order('created_at', { ascending: false })
         .limit(HISTORY_MAX_MESSAGES + 10),
       loadChatPriceAmounts(() => readCrmPriceRows(admin)),
+      loadEventPriceData(() => readEventPriceRecords(admin)),
     ]);
     if (messagesRes.error || turnsRes.error || !stored) return fallback('context_read_failed');
 
@@ -305,7 +334,7 @@ export async function runAiTurn(admin: ChatAdminClient, args: RunAiTurnArgs): Pr
     const offerHistory: OfferHistory = {
       sentReplies: sentTurns.length,
       shownOfferKeys: new Set(shownBefore.filter((k) => OFFER_KEYS.has(k))),
-      shownPriceKeys: new Set(shownBefore.filter((k) => !OFFER_KEYS.has(k) && !isBenefitKey(k))),
+      shownPriceKeys: new Set(shownBefore.filter((k) => !OFFER_KEYS.has(k) && !isBenefitKey(k) && k !== CONTACT_ASK_KEY)),
       declined: sentTurns.some((t) => t.offer_declined === true),
       benefitInLastReply: (sentTurns[0]?.shown_keys ?? []).some(isBenefitKey),
     };
@@ -316,16 +345,27 @@ export async function runAiTurn(admin: ChatAdminClient, args: RunAiTurnArgs): Pr
 
     // 2. 지시문
     const offersOn = ctx.offersOn;
-    const knowledge = getKnowledge(ctx.locale, now, { offers: offersOn, amounts: crmAmounts });
+    const knowledge = getKnowledge(ctx.locale, now, { offers: offersOn, amounts: crmAmounts, events: eventPrices });
     const calendar = currentCalendarContext();
     const promise = replyPromise(now, calendar);
     const offerByKey = new Map(knowledge.offers.map((o) => [o.key, o]));
+    const storedContact: ContactRef | null =
+      stored.fields.contactChannel && stored.fields.contactHandle
+        ? { channel: stored.fields.contactChannel, handle: stored.fields.contactHandle }
+        : null;
+    /** 이 대화에서 이미 보여 준 프로모션 줄 — 프로그램이 다시 붙이지 않고, AI에게도 알린다 (스펙 2026-12-18 §2.3) */
+    const shownPromoKeys = new Set(shownBefore.filter(isPromoKey));
     const system = buildSystemPrompt(knowledge, {
       locale: ctx.locale,
       calendarText: buildCalendarText(now, calendar),
       nowLine: nowLine(now, calendar),
-      replyPromise: promiseEnglish(promise),
       bookingText: bookingPromptText(stored.fields, ctx.sessionContact),
+      contactStateText: contactStateText({
+        contact: ctx.sessionContact ?? storedContact,
+        askedCount: sentTurns.filter((t) => (t.shown_keys ?? []).includes(CONTACT_ASK_KEY)).length,
+        wechatOpened: ctx.wechatOpened === true,
+      }),
+      shownPromotionsText: shownPromotionsText(knowledge.rows, shownPromoKeys),
       offerStateText: offerStateText({
         offersOn: knowledge.offers.length > 0,
         sentReplies: offerHistory.sentReplies,
@@ -346,10 +386,6 @@ export async function runAiTurn(admin: ChatAdminClient, args: RunAiTurnArgs): Pr
       .filter((m) => m.sender === 'visitor')
       .map((m) => m.original_text)
       .concat(args.text);
-    const storedContact: ContactRef | null =
-      stored.fields.contactChannel && stored.fields.contactHandle
-        ? { channel: stored.fields.contactChannel, handle: stored.fields.contactHandle }
-        : null;
     const groundContact = (given: BookingFields): BookingFields => {
       if (given.contactHandle === null) return given;
       const ref: ContactRef | null = given.contactChannel ? { channel: given.contactChannel, handle: given.contactHandle } : null;
@@ -410,7 +446,9 @@ export async function runAiTurn(admin: ChatAdminClient, args: RunAiTurnArgs): Pr
         const clean = sanitizeBookingText(given, guard);
         if (clean.dropped.length > 0) console.warn('[chat ai] booking text dropped:', clean.dropped.join(','));
         const merged = mergeBooking(stored.fields, clean.booking, now, calendar);
-        issues = [...checkReplyText(output.reply, guard), ...merged.issues];
+        // 맺음말도 손님에게 나가는 글이다 — 본문과 함께 검사한다. 제안 줄 꼬리표는 본문에서만 받는다
+        const closing = output.closing.replace(OFFER_TAG_RE, '').trim();
+        issues = [...checkReplyText(closing ? `${output.reply}\n${closing}` : output.reply, guard), ...merged.issues];
         if (issues.length === 0) {
           const event = bookingEvent({ status: stored.status, notifiedKey: stored.notifiedKey }, merged.next, ctx.sessionContact);
           const contact = effectiveContact(merged.next, ctx.sessionContact);
@@ -436,6 +474,9 @@ export async function runAiTurn(admin: ChatAdminClient, args: RunAiTurnArgs): Pr
           const assembled = assembleReply({
             locale: ctx.locale,
             reply: caps.reply,
+            closing,
+            totalRequested: output.totalRequested,
+            shownPromoKeys,
             rowById: knowledge.rowById,
             offerById: knowledge.offerById,
             benefitText: benefitSentence(ctx.locale, offersOn),
@@ -448,7 +489,11 @@ export async function runAiTurn(admin: ChatAdminClient, args: RunAiTurnArgs): Pr
           });
           if (assembled.text.length > MAX_ASSEMBLED_CHARS) issues.push(`too_long:${assembled.text.length}`);
           else if (!assembled.text.trim()) issues.push('empty_after_caps');
-          else candidate = { output, booking: merged.next, event, contact, assembled, offersDropped: caps.dropped, bookingBenefit };
+          else {
+            // 직원 확인 목록: AI가 낸 것 + 프로그램이 더한 것(5% 적용 여부를 직원이 확인해야 하는 줄의 총액을 물었다)
+            const staffChecksKo = [...new Set([...output.staffChecksKo, ...assembled.autoChecksKo])].slice(0, STAFF_CHECK_MAX_ITEMS + 4);
+            candidate = { output, booking: merged.next, event, contact, assembled, offersDropped: caps.dropped, bookingBenefit, staffChecksKo };
+          }
         }
       }
       if (candidate) {
@@ -492,7 +537,9 @@ export async function runAiTurn(admin: ChatAdminClient, args: RunAiTurnArgs): Pr
     }
 
     // 5. 손님 화면에 내보낸다. original_text 는 한국어 번역이 끝나면 그 번역으로 바뀐다(뒤처리)
-    const { output, booking, event, contact, assembled, offersDropped, bookingBenefit } = accepted;
+    const { output, booking, event, contact, assembled, offersDropped, bookingBenefit, staffChecksKo } = accepted;
+    const needsStaff = output.needsStaff || staffChecksKo.length > 0;
+    const closingSent = output.closing.replace(OFFER_TAG_RE, '').trim();
     const { data: inserted, error: insertError } = await admin
       .from('chat_messages')
       .insert({
@@ -551,13 +598,14 @@ export async function runAiTurn(admin: ChatAdminClient, args: RunAiTurnArgs): Pr
       attempts,
       latencyMs: modelMs,
       usage,
-      rawReply: output.reply,
+      rawReply: closingSent ? `${output.reply}\n${closingSent}` : output.reply,
       historyText: assembled.historyText,
       staffNoteKo: output.staffNoteKo,
-      needsStaff: output.needsStaff,
+      needsStaff,
       staffReasonKo: output.staffReasonKo,
+      staffChecksKo,
       issues: rejected,
-      shownKeys: assembled.shownKeys,
+      shownKeys: output.contactAsked ? [...assembled.shownKeys, CONTACT_ASK_KEY] : assembled.shownKeys,
       reaction: output.reaction,
       offerDeclined: output.offerDeclined,
       offersDropped,
@@ -572,8 +620,9 @@ export async function runAiTurn(admin: ChatAdminClient, args: RunAiTurnArgs): Pr
       bookingEvent: event,
       booking,
       contact,
-      needsStaff: output.needsStaff,
+      needsStaff,
       staffReasonKo: output.staffReasonKo,
+      staffChecksKo,
       contactSaved,
       usedOffers: assembled.usedOffers,
       reaction: output.reaction,

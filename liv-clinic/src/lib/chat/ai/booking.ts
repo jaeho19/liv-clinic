@@ -123,6 +123,27 @@ export function normalizeTime(raw: string): string | null {
   return times.length === 1 && !/\d/.test(rest) ? times[0] : null;
 }
 
+/** 위챗의 표시 이름 — 두 글자 이상 40자까지, 줄바꿈 · 메일 · 주소 꼴이 아닌 것 */
+const WECHAT_NAME_RE = /^[^\n\r@]{2,40}$/u;
+const URL_LIKE_RE = /:\/\/|www\.|\.(com|net|cn|kr|org)\b/i;
+
+/**
+ * AI가 대화에서 받은 연락처의 형식 (스펙 2026-12-18 §4.3).
+ * 카드의 "연락처 남기기"와 같되, 위챗은 아이디가 아닌 표시 이름(한자 · 띄어쓰기)도 받는다 —
+ * 직원이 친구 요청을 알아보는 데는 위챗에 보이는 이름이면 충분하다. 손님 글에 실제로 있는 값인지는 호출자(turn.ts)가 본다.
+ */
+export function isAcceptableAiContact(channel: ContactChannel, handle: string): boolean {
+  if (validateContactHandle(channel, handle)) return true;
+  if (channel !== 'wechat') return false;
+  const trimmed = handle.trim();
+  return Array.from(trimmed).length >= 2 && WECHAT_NAME_RE.test(trimmed) && !URL_LIKE_RE.test(trimmed);
+}
+
+/** 위챗 연락처가 아이디 꼴인가(영문 · 숫자 · 밑줄) — 아니면 직원 화면에 "WeChat 이름"으로 적는다 */
+export function isWechatIdShaped(handle: string): boolean {
+  return validateContactHandle('wechat', handle);
+}
+
 /** 연락처를 견줄 때의 꼴 — WhatsApp 은 숫자만, 그 밖은 소문자. AI가 같은 번호를 "+6591234567" · "+65 9123 4567" 로 다르게 적는다. */
 function contactKey(channel: ContactChannel, handle: string): string {
   return channel === 'whatsapp' ? handle.replace(/\D/g, '') : handle.trim().toLowerCase();
@@ -243,7 +264,7 @@ export function mergeBooking(stored: BookingFields, given: BookingFields, now: D
     const ok =
       incoming.contactChannel !== null &&
       incoming.contactHandle !== null &&
-      validateContactHandle(incoming.contactChannel, incoming.contactHandle);
+      isAcceptableAiContact(incoming.contactChannel, incoming.contactHandle);
     const incomingContact: ContactRef | null = ok
       ? { channel: incoming.contactChannel!, handle: incoming.contactHandle!.trim() }
       : null;

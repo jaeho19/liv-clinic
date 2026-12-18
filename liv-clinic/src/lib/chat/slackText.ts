@@ -557,14 +557,50 @@ export const AI_FALLBACK_REASON = '자동 응대가 답하지 못했습니다';
 /** 대화 하나에서 AI가 낼 수 있는 답의 한도에 닿았을 때의 사유 */
 export const AI_SESSION_CAP_REASON = 'AI 응답 한도에 닿았습니다';
 
-/** 직원 확인 필요 알림의 큰 줄 — 손님 방의 빨간 막대. */
-export function staffNeededHeadline(reason: string | null): string {
+export interface StaffNeededArgs {
+  /** 짧은 사유 — 목록이 없을 때(자동 응대 실패 · 한도 · 예전 답)의 한 줄에 쓴다 */
+  reason: string | null;
+  mention: string;
+  /** 직원이 확인하거나 답해야 할 것 — 질문 하나에 항목 하나 (스펙 2026-12-18 §3). 있으면 목록으로 올린다 */
+  checks?: readonly string[];
+  /** AI가 손님에게 이미 답한 것(요지) — 확인할 것과 가르려고 목록 아래에 한 줄 */
+  answered?: string | null;
+}
+
+/**
+ * 직원 확인 필요 알림의 큰 줄 — 손님 방의 빨간 막대.
+ * 확인할 항목이 있으면 `🙋 [직원 확인 필요] 6건`(목록은 그 아래), 없으면 지금까지의 `🙋 직원 확인 필요 · 사유`.
+ */
+export function staffNeededHeadline(reason: string | null, checkCount = 0): string {
+  if (checkCount > 0) return `🙋 *[직원 확인 필요]* ${checkCount}건`;
   return joinHead(['🙋 *직원 확인 필요*', reason ? escapeSlackText(reason) : null]);
 }
 
+/** 확인할 항목의 목록 — 한 줄에 하나 */
+export function staffChecksBody(checks: readonly string[]): string {
+  return checks.map((c) => `• ${escapeSlackText(c)}`).join('\n');
+}
+
+/** 목록 아래 한 줄 — 확인할 것과 이미 답한 것을 가른다 */
+export function staffAnsweredNote(answered: string): string {
+  return `AI가 이미 답한 것: ${escapeSlackText(answered)}`;
+}
+
+/** 알림 미리보기 한 줄 — 첫 항목과 나머지 건수 */
+export function staffNeededFallback(checks: readonly string[]): string {
+  const rest = checks.length > 1 ? ` 외 ${checks.length - 1}건` : '';
+  return `🙋 [직원 확인 필요] ${checks.length}건 — ${escapeSlackText(checks[0] ?? '')}${rest}`;
+}
+
 /** 직원 확인 필요 알림을 글자만으로. */
-export function buildStaffNeededText(args: { reason: string | null; mention: string }): string {
-  return joinHead([['🙋 *직원 확인 필요*', args.mention].filter(Boolean).join(' '), args.reason ? escapeSlackText(args.reason) : null]);
+export function buildStaffNeededText(args: StaffNeededArgs): string {
+  const checks = args.checks ?? [];
+  if (checks.length === 0) {
+    return joinHead([['🙋 *직원 확인 필요*', args.mention].filter(Boolean).join(' '), args.reason ? escapeSlackText(args.reason) : null]);
+  }
+  const lines = [[staffNeededHeadline(args.reason, checks.length), args.mention].filter(Boolean).join(' '), staffChecksBody(checks)];
+  if (args.answered?.trim()) lines.push(italic(staffAnsweredNote(args.answered.trim())));
+  return lines.join('\n');
 }
 
 export function buildEscalationText(args: {
