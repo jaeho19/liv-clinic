@@ -4,6 +4,8 @@ import type { ChatMessage, VisitorLocale } from '@/lib/chat/chatApi';
 import { adminBookingLine, adminCrmResultOf } from '@/lib/chat/adminBooking';
 import { sessionContactOf } from '@/lib/chat/ai/booking';
 import { loadBooking } from '@/lib/chat/ai/bookingStore';
+import { findPriorSessions } from '@/lib/chat/visitorHistory';
+import { describeUserAgent, kstMonthDay } from '@/lib/chat/visitorInfo';
 import ChatDetailClient from './ChatDetailClient';
 
 export const dynamic = 'force-dynamic';
@@ -45,6 +47,27 @@ export default async function AdminChatDetailPage({
     .maybeSingle();
   const bookingLine = adminBookingLine(booking, sessionContactOf(session), adminCrmResultOf(crmRow));
 
+  // 손님 식별에 쓰는 것 (스펙 2026-12-18 §4) — 따로 읽는다. 새 칸(054)이 없거나 조회가 실패하면 그 줄만 빠진다.
+  const { data: trail } = await admin.from('chat_sessions').select('user_agent, visitor_key').eq('id', sessionId).maybeSingle();
+  const trailRow = trail as { user_agent?: string | null; visitor_key?: string | null } | null;
+  const previous = await findPriorSessions(admin, {
+    sessionId,
+    visitorKey: trailRow?.visitor_key ?? null,
+    email: session.visitor_email,
+    messengerChannel: session.visitor_messenger_channel,
+    messengerHandle: session.visitor_messenger_handle,
+  });
+  // AI가 마지막으로 낸 「직원 확인 필요」 목록 — Slack 빨간 막대와 같은 항목
+  const { data: checkRow } = await admin
+    .from('chat_ai_turns')
+    .select('staff_checks_ko, created_at')
+    .eq('session_id', sessionId)
+    .eq('needs_staff', true)
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  const staffChecks = ((checkRow as { staff_checks_ko?: string[] | null } | null)?.staff_checks_ko ?? []).filter((c) => typeof c === 'string');
+
   return (
     <ChatDetailClient
       session={{
@@ -61,6 +84,9 @@ export default async function AdminChatDetailPage({
       }}
       initialMessages={(messages ?? []) as unknown as ChatMessage[]}
       bookingLine={bookingLine}
+      accessLabel={describeUserAgent(trailRow?.user_agent ?? null)}
+      priorSessions={previous.map((p) => ({ id: p.id, day: kstMonthDay(p.createdAt) }))}
+      staffChecks={staffChecks}
     />
   );
 }

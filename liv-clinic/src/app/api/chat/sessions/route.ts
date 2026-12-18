@@ -7,6 +7,7 @@ import { extractIp, hashIp } from '@/lib/chat/ipHash';
 import { broadcastToSession } from '@/lib/chat/broadcast';
 import { getChatSystemMessage, VISITOR_LOCALES } from '@/lib/chat/serverI18n';
 import { newSessionAiFlags, sessionAiFlags } from '@/lib/chat/ai/visitorFlags';
+import { inheritedContact, newSessionInsertAttempts } from '@/lib/chat/visitorHistory';
 import { createServerClient } from '@/lib/supabase-server';
 import { adConsentColumns, isMissingColumnError } from '@/lib/crm/consent';
 
@@ -18,6 +19,8 @@ const CreateSessionSchema = z.object({
   visitorEmail: z.string().trim().email().optional().or(z.literal('')),
   // 광고성 정보 수신 동의(선택) — 시작 칸의 체크 상자. 바로 시작 단추와 옛 화면은 보내지 않는다(= 묻지 않았다)
   adConsent: z.boolean().optional(),
+  // 이 브라우저의 식별값(무작위 UUID) — 같은 손님의 이전 상담을 잇는다(스펙 2026-12-18 §4.2). 옛 화면은 보내지 않는다
+  visitorKey: z.string().uuid().optional(),
 });
 
 export async function POST(req: NextRequest) {
@@ -30,7 +33,7 @@ export async function POST(req: NextRequest) {
   if (!parsed.success) {
     return NextResponse.json({ error: 'invalid_input', issues: parsed.error.format() }, { status: 400 });
   }
-  const { visitorLocale, visitorName, visitorEmail, adConsent } = parsed.data;
+  const { visitorLocale, visitorName, visitorEmail, adConsent, visitorKey } = parsed.data;
 
   const ip = extractIp(req.headers);
   const ipHash = hashIp(ip);
@@ -49,11 +52,21 @@ export async function POST(req: NextRequest) {
     ip_hash: ipHash,
     user_agent: userAgent,
   };
-  const create = (values: typeof row & ReturnType<typeof adConsentColumns>) =>
-    admin.from('chat_sessions').insert(values).select('id, session_token, visitor_locale, status, created_at').single();
-  // 광고 수신 동의는 049 의 칸 — 아직 없는 DB 면 빼고 다시 만든다(대화는 시작된다)
-  let created = await create({ ...row, ...adConsentColumns(adConsent, new Date()) });
-  if (created.error && isMissingColumnError(created.error)) created = await create(row);
+  const create = (values: Record<string, unknown>) =>
+    admin
+      .from('chat_sessions')
+      .insert(values as typeof row)
+      .select('id, session_token, visitor_locale, status, created_at')
+      .single();
+  // 같은 브라우저의 이전 대화에 남은 연락처를 옮겨 온다 — AI가 다시 묻지 않고 직원도 바로 본다(읽지 못하면 없는 것으로 본다)
+  const inherited = await inheritedContact(admin, visitorKey);
+  // 식별값은 054, 광고 수신 동의는 049 의 칸 — 아직 없는 DB 면 그 칸을 빼고 다시 만든다(대화는 시작된다)
+  const attempts = newSessionInsertAttempts(row, adConsentColumns(adConsent, new Date()), visitorKey, inherited);
+  let created = await create(attempts[0]);
+  for (const next of attempts.slice(1)) {
+    if (!(created.error && isMissingColumnError(created.error))) break;
+    created = await create(next);
+  }
   const { data: session, error } = created;
 
   if (error || !session) {

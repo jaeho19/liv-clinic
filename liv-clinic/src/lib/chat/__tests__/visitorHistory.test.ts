@@ -35,6 +35,8 @@ describe('findPriorSessions', () => {
     expect(mail.filters).toContainEqual(['visitor_email', 'ilike', 'Emma@Example.com']);
     const wechat = admin.ops.find((o) => hasIlike(o, 'visitor_messenger_handle'))!;
     expect(hasFilter(wechat, 'visitor_messenger_channel', 'wechat')).toBe(true);
+    // 밑줄은 LIKE 의 와일드카드라 글자 그대로 견주게 바꾼다
+    expect(wechat.filters).toContainEqual(['visitor_messenger_handle', 'ilike', 'emma\\_0328']);
   });
 
   it('아는 것이 없으면 조회하지 않는다', async () => {

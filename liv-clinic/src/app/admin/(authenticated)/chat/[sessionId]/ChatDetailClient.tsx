@@ -42,6 +42,12 @@ interface Props {
   initialMessages: ChatMessage[];
   /** 머리말의 가예약 한 줄 — 화면을 열 때의 값이다. 없으면 null */
   bookingLine?: string | null;
+  /** 접속 기기와 앱 — `iPhone · WeChat 안에서 열람`. 모르면 null (스펙 2026-12-18 §4.1) */
+  accessLabel?: string | null;
+  /** 같은 손님의 이전 상담 — 최근 것부터 */
+  priorSessions?: Array<{ id: string; day: string }>;
+  /** AI가 마지막으로 낸 「직원 확인 필요」 목록 — 화면을 열 때의 값이다 */
+  staffChecks?: string[];
 }
 
 const MAX_LEN = 1000;
@@ -63,7 +69,14 @@ function formatTime(iso: string): string {
   return new Date(iso).toLocaleString('ko-KR', { hour12: false, timeZone: 'Asia/Seoul' });
 }
 
-export default function ChatDetailClient({ session, initialMessages, bookingLine = null }: Props) {
+export default function ChatDetailClient({
+  session,
+  initialMessages,
+  bookingLine = null,
+  accessLabel = null,
+  priorSessions = [],
+  staffChecks = [],
+}: Props) {
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
@@ -260,6 +273,36 @@ export default function ChatDetailClient({ session, initialMessages, bookingLine
               )}
               {/* AI가 받은 가예약 — 확정은 직원이 방(또는 이 화면)에서 답으로 한다 */}
               {bookingLine && <div className="text-xs text-[#2f6fde] mt-0.5 break-all">{bookingLine}</div>}
+              {/* 손님 식별: 접속 기기 · 앱과 같은 손님의 이전 상담 */}
+              {(accessLabel || priorSessions.length > 0) && (
+                <div className="text-xs text-gray-500 mt-0.5 break-all">
+                  {accessLabel && <span>접속: {accessLabel}</span>}
+                  {accessLabel && priorSessions.length > 0 && <span> · </span>}
+                  {priorSessions.length > 0 && (
+                    <span>
+                      이전 상담 {priorSessions.length}건:{' '}
+                      {priorSessions.map((p, i) => (
+                        <span key={p.id}>
+                          {i > 0 && ', '}
+                          <a href={`/admin/chat/${p.id}`} className="underline underline-offset-2 text-[#6d4e42]">
+                            {p.day}
+                          </a>
+                        </span>
+                      ))}
+                    </span>
+                  )}
+                </div>
+              )}
+              {staffChecks.length > 0 && (
+                <div className="text-xs text-[#d8452f] mt-1">
+                  <div className="font-medium">직원 확인 필요 {staffChecks.length}건</div>
+                  <ul className="mt-0.5 list-disc pl-4 text-gray-600">
+                    {staffChecks.map((c) => (
+                      <li key={c}>{c}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <div className="text-[11px] text-gray-400 mt-0.5 sm:hidden">
                 시작 {formatTime(session.created_at)}
               </div>

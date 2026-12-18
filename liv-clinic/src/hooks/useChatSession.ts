@@ -6,6 +6,7 @@ import {
   type CreateSessionResponse,
   type VisitorLocale,
 } from '@/lib/chat/chatApi';
+import { browserUuid, readOrCreateVisitorKey } from '@/lib/chat/visitorKey';
 
 const STORAGE_KEY_PREFIX = 'liv-chat-session-v1';
 const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30일 (재방문 대화 연속성 — spec §5.3)
@@ -86,6 +87,8 @@ export function useChatSession(locale: VisitorLocale): UseChatSessionReturn {
           visitorName: input?.name,
           visitorEmail: input?.email,
           adConsent: input?.adConsent,
+          // 같은 브라우저의 이전 상담을 잇는 무작위 값 — 언어를 바꾸거나 30일이 지나 새 대화가 돼도 직원이 알아본다
+          visitorKey: readOrCreateVisitorKey(typeof window === 'undefined' ? null : window.localStorage, browserUuid),
         });
         const next: StoredSession = {
           sessionId: created.sessionId,
