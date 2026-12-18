@@ -20,12 +20,31 @@ describe('isPopupHiddenPath', () => {
     expect(isPopupHiddenPath(pathname)).toBe(true);
   });
 
-  it.each(['/', '/about', '/pricing', '/laser/events', '/eventsfoo', '/events-guide'])(
-    '다른 페이지 %s 에서는 그대로 띄운다',
-    (pathname) => {
-      expect(isPopupHiddenPath(pathname)).toBe(false);
-    }
-  );
+  // 칼럼·가이드는 검색과 AI 검색에서 바로 들어오는 읽을거리다. 팝업이 제목과 대표 사진을 덮고,
+  // 구글이 팝업 그림을 글의 썸네일로 쓴 적이 있어(2026-12-18) 목록과 글 모두에서 띄우지 않는다.
+  it.each([
+    '/guides',
+    '/guides/',
+    '/guides/skin-botox-resistance',
+    '/guides/ultherapy-cost-seoul',
+  ])('칼럼·가이드 페이지 %s 에서는 숨긴다', (pathname) => {
+    expect(isPopupHiddenPath(pathname)).toBe(true);
+  });
+
+  it.each([
+    '/',
+    '/about',
+    '/pricing',
+    '/laser/events',
+    '/eventsfoo',
+    '/events-guide',
+    '/medical',
+    '/antiaging/botox',
+    '/guidesfoo',
+    '/lifting/guides',
+  ])('다른 페이지 %s 에서는 그대로 띄운다', (pathname) => {
+    expect(isPopupHiddenPath(pathname)).toBe(false);
+  });
 });
 
 describe('PopupManager 배선', () => {
