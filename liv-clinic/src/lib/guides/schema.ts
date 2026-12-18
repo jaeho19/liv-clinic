@@ -73,10 +73,14 @@ export async function buildGuideSchemas(guide: GuideDoc): Promise<object[]> {
       { name: guide.title, url: path },
     ],
   });
+  // 구글이 검색 결과 썸네일을 고를 때 참고하는 「이 페이지의 대표 그림」 표시 세 가지 가운데 하나.
+  // 나머지 둘(Article.image · og:image)과 같은 그림을 가리킨다 — 팝업 그림이 대신 뽑힌 적이 있다(2026-12-18).
+  const shareImage = guideOgImage(guide);
+  const pageSchema = shareImage ? { ...webPage, primaryImageOfPage: shareImage.url } : webPage;
   // 의료 정보 페이지의 신뢰 표시: 누가 언제 검수했는지(MedicalWebPage.reviewedBy·lastReviewed)
   const schemas: object[] = [
     article,
-    reviewed ? { ...webPage, reviewedBy: { '@id': physician['@id'] }, lastReviewed: guide.updated } : webPage,
+    reviewed ? { ...pageSchema, reviewedBy: { '@id': physician['@id'] }, lastReviewed: guide.updated } : pageSchema,
   ];
   if (guide.faq.length > 0) {
     schemas.push(generateFAQSchema(guide.faq.map((f) => ({ question: f.q, answer: f.a }))));

@@ -6,6 +6,8 @@ import { useTranslations, useLocale } from 'next-intl';
 import type { PopupRow } from '@/types/admin';
 import { LOCALES, type Locale } from '@/i18n/routing';
 import { pickLocalized } from '@/lib/i18nFallback';
+import { loadImageSize, type ImageSize } from '@/lib/popupImage';
+import PopupImage from './PopupImage';
 
 interface PopupModalProps {
   popups: PopupRow[];
@@ -115,6 +117,25 @@ export default function PopupModal({ popups, onClose, onDismissToday }: PopupMod
   const isMultiple = popups.length > 1;
   const popupImageSrc =
     pickLocalized(popupImageSources(currentPopup), locale) || currentPopup.image_url;
+  const cardMaxWidth = currentPopup.width || 400;
+
+  // 팝업 그림은 배경으로 그린다(<img> 로 그리면 구글이 페이지 이미지로 색인한다 — @/lib/popupImage).
+  // 배경은 상자 크기를 정해 주지 않아 원본 크기를 먼저 읽는다. 한 번 읽은 주소는 기억해 두어
+  // 슬라이드가 다시 돌아올 때 바로 그린다. null = 읽지 못한 그림(그 장은 비워 둔다).
+  const [imageSizes, setImageSizes] = useState<Record<string, ImageSize | null>>({});
+  const popupImageSize = popupImageSrc ? imageSizes[popupImageSrc] : undefined;
+  const needsImageSize = Boolean(popupImageSrc) && popupImageSize === undefined;
+
+  useEffect(() => {
+    if (!needsImageSize || !popupImageSrc) return;
+    let active = true;
+    loadImageSize(popupImageSrc).then((size) => {
+      if (active) setImageSizes((prev) => ({ ...prev, [popupImageSrc]: size }));
+    });
+    return () => {
+      active = false;
+    };
+  }, [needsImageSize, popupImageSrc]);
 
   const pauseAndResume = useCallback(() => {
     setIsPaused(true);
@@ -200,7 +221,7 @@ export default function PopupModal({ popups, onClose, onDismissToday }: PopupMod
           transition={{ duration: 0.2 }}
           className="pointer-events-auto relative rounded-2xl overflow-hidden flex flex-col shadow-lg"
           style={{
-            maxWidth: `min(${currentPopup.width || 400}px, 88vw)`,
+            maxWidth: `min(${cardMaxWidth}px, 88vw)`,
             maxHeight: '85dvh',
           }}
           onMouseEnter={() => isMultiple && setIsPaused(true)}
@@ -238,19 +259,18 @@ export default function PopupModal({ popups, onClose, onDismissToday }: PopupMod
                 exit="exit"
                 transition={slideTransition}
               >
-                {popupImageSrc && (
+                {popupImageSrc && popupImageSize && (
                   <div
                     className={currentPopup.link_url ? 'cursor-pointer' : ''}
                     onClick={handleImageClick}
                   >
-                    <img
+                    {/* 창 높이(85dvh) 안에 들어가도록 축소한다 — 3:4 포스터·2:3 팝업이 세로 768px 화면에서
+                        잘리는 대신 비율을 유지한 채 작아진다. 크기 계산은 popupImageBoxStyle. */}
+                    <PopupImage
                       src={popupImageSrc}
-                      alt={currentPopup.title}
-                      // 창 높이(85dvh) 안에 들어가도록 축소한다. 44px 은 아래 "오늘 하루 보지 않기/닫기" 바 높이.
-                      // 3:4 포스터·2:3 팝업이 세로 768px 화면에서 잘리는 대신 비율을 유지한 채 작아진다.
-                      className="block h-auto mx-auto"
-                      style={{ maxHeight: 'calc(85dvh - 44px)', width: 'auto', maxWidth: '100%' }}
-                      draggable={false}
+                      title={currentPopup.title}
+                      natural={popupImageSize}
+                      cardMaxWidth={cardMaxWidth}
                     />
                   </div>
                 )}
