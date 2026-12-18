@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase-browser';
+import EventPriceRows, { draftProblems, draftsToPayload, newPriceRowDraft, type PriceRowDraft } from './EventPriceRows';
 import ImageUploader from './ImageUploader';
 import { finalizeTempImages } from '@/lib/finalizeTempImages';
 import { EVENT_CATEGORY_LABELS, RELATED_TREATMENT_OPTIONS } from '@/types/admin';
@@ -61,6 +62,65 @@ export default function EventForm({ event, defaults }: EventFormProps) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
+  // AI 상담 안내용 가격 (스펙 2026-12-18 §5.3) — 이벤트와 따로 저장된다(event_price_rows). 수정 화면에서는 저장해 둔 줄을 읽어 온다.
+  const [priceRows, setPriceRows] = useState<PriceRowDraft[]>([]);
+  const [priceRowsLoading, setPriceRowsLoading] = useState(isEdit);
+  /** 저장해 둔 줄을 읽지 못했다 — 그 상태로 저장하면 있던 줄이 지워지므로 가격 줄은 건드리지 않는다 */
+  const [priceRowsUnavailable, setPriceRowsUnavailable] = useState(false);
+  const eventId = event?.id;
+  useEffect(() => {
+    if (!eventId) return;
+    let alive = true;
+    fetch(`/api/admin/events/${eventId}/price-rows`)
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
+      .then((json: { rows?: Array<{ labelKo: string; amount: number; unit: string; benefitStack: string; includes: string[]; noteKo: string | null }> }) => {
+        if (!alive) return;
+        setPriceRows(
+          (json.rows ?? []).map((r) =>
+            newPriceRowDraft({
+              labelKo: r.labelKo,
+              amountText: String(r.amount),
+              unit: r.unit === 'starting' ? 'starting' : 'fixed',
+              benefitStack: r.benefitStack === 'no' || r.benefitStack === 'ask' ? r.benefitStack : 'yes',
+              includes: r.includes ?? [],
+              noteKo: r.noteKo ?? '',
+            })
+          )
+        );
+      })
+      .catch(() => {
+        if (alive) setPriceRowsUnavailable(true);
+      })
+      .finally(() => {
+        if (alive) setPriceRowsLoading(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [eventId]);
+
+  /** 가격 줄 저장. 문제가 있으면 직원에게 보일 글자를, 없으면 null 을 돌려준다 */
+  const savePriceRows = async (id: string): Promise<string | null> => {
+    if (priceRowsUnavailable) return null;
+    try {
+      const res = await fetch(`/api/admin/events/${id}/price-rows`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ rows: draftsToPayload(priceRows) }),
+      });
+      const json = (await res.json().catch(() => null)) as { errors?: string[]; untranslated?: number } | null;
+      if (!res.ok) return json?.errors?.length ? `AI 안내용 가격을 저장하지 못했습니다: ${json.errors.join(' / ')}` : 'AI 안내용 가격을 저장하지 못했습니다. 잠시 뒤 다시 저장해 주세요.';
+      if (json?.untranslated) {
+        window.alert(
+          `이벤트와 가격은 저장했습니다. 다만 ${json.untranslated}줄은 외국어 이름을 아직 만들지 못했습니다(그 줄은 한국어 이름으로 안내됩니다). 잠시 뒤 이 이벤트를 다시 저장하면 다시 시도합니다.`
+        );
+      }
+      return null;
+    } catch {
+      return 'AI 안내용 가격을 저장하지 못했습니다. 잠시 뒤 다시 저장해 주세요.';
+    }
+  };
+
   const updateField = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) => {
     setForm((prev) => ({ ...prev, [key]: value }));
   };
@@ -82,6 +142,11 @@ export default function EventForm({ event, defaults }: EventFormProps) {
       setError('슬러그, 제목(한국어), 시작일, 종료일은 필수입니다.');
       return;
     }
+    const rowProblems = draftProblems(priceRows);
+    if (rowProblems.length > 0) {
+      setError(rowProblems.join(' '));
+      return;
+    }
 
     setSaving(true);
 
@@ -99,13 +164,29 @@ export default function EventForm({ event, defaults }: EventFormProps) {
         setSaving(false);
         return;
       }
-    } else {
-      const { error: insertError } = await supabase.from('events').insert(payload);
-
-      if (insertError) {
-        setError(insertError.message);
+      const rowsError = await savePriceRows(event.id);
+      if (rowsError) {
+        setError(`이벤트는 저장했습니다. ${rowsError}`);
         setSaving(false);
         return;
+      }
+    } else {
+      const { data: created, error: insertError } = await supabase.from('events').insert(payload).select('id').single();
+
+      if (insertError || !created) {
+        setError(insertError?.message ?? '이벤트를 저장하지 못했습니다.');
+        setSaving(false);
+        return;
+      }
+      if (priceRows.length > 0) {
+        const rowsError = await savePriceRows(created.id);
+        if (rowsError) {
+          // 이벤트는 이미 만들어졌다 — 같은 화면에서 다시 저장하면 이벤트가 하나 더 생기므로 수정 화면으로 보낸다
+          window.alert(`이벤트는 등록했습니다. ${rowsError}\n수정 화면에서 가격을 다시 넣어 주세요.`);
+          router.push(`/admin/events/${created.id}/edit`);
+          router.refresh();
+          return;
+        }
       }
     }
 
@@ -403,6 +484,15 @@ export default function EventForm({ event, defaults }: EventFormProps) {
           ))}
         </div>
       </div>
+
+      {/* AI 상담 안내용 가격 */}
+      {priceRowsUnavailable ? (
+        <p className="text-xs text-amber-700 bg-amber-50 rounded-lg px-4 py-2">
+          AI 상담 안내용 가격을 불러오지 못했습니다. 이 화면에서는 가격을 바꾸지 않고 이벤트만 저장합니다. 새로 고친 뒤 다시 열어 주세요.
+        </p>
+      ) : (
+        <EventPriceRows rows={priceRows} onChange={setPriceRows} loading={priceRowsLoading} />
+      )}
 
       {/* Toggles */}
       <div className="flex gap-6">

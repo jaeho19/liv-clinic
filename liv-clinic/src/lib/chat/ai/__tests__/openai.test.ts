@@ -44,7 +44,7 @@ describe('buildAiRequestBody', () => {
     expect(buildAiRequestBody(CONFIG, MESSAGES, 'none')).toEqual({
       model: 'gpt-6-sol',
       messages: MESSAGES,
-      max_completion_tokens: 900,
+      max_completion_tokens: 1400,
       response_format: { type: 'json_object' },
       reasoning_effort: 'none',
     });

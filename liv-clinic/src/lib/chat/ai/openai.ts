@@ -12,8 +12,11 @@ const DEFAULT_REASONING_EFFORT = 'none';
 const DEFAULT_TIMEOUT_MS = 12_000;
 const MIN_TIMEOUT_MS = 2_000;
 const MAX_TIMEOUT_MS = 30_000;
-/** 답 + 요지 + 가예약 JSON. 시험에서 출력은 120~390토큰이었다 */
-const MAX_OUTPUT_TOKENS = 900;
+/**
+ * 답 + 맺음말 + 요지 + 직원 확인 목록 + 가예약 JSON. 2026-10 시험에서 출력은 120~390토큰이었다 —
+ * 번호를 붙여 여러 질문에 답하고 확인 목록을 내면 늘어나므로(스펙 2026-12-18) 900 에서 올렸다.
+ */
+export const MAX_OUTPUT_TOKENS = 1400;
 
 export interface AiCallConfig {
   model: string;
@@ -44,12 +47,13 @@ export interface AiMessage {
 export function buildAiRequestBody(
   config: Pick<AiCallConfig, 'model'>,
   messages: AiMessage[],
-  reasoningEffort: string | null
+  reasoningEffort: string | null,
+  maxOutputTokens: number = MAX_OUTPUT_TOKENS
 ): Record<string, unknown> {
   return {
     model: config.model,
     messages,
-    max_completion_tokens: MAX_OUTPUT_TOKENS,
+    max_completion_tokens: maxOutputTokens,
     response_format: { type: 'json_object' },
     ...(reasoningEffort ? { reasoning_effort: reasoningEffort } : {}),
   };
@@ -82,6 +86,8 @@ const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFi
 export interface AiCallOptions {
   /** 이번 호출의 시간 한도(ms) — 남은 시간이 config.timeoutMs 보다 짧을 때 호출자가 줄여 준다 */
   timeoutMs?: number;
+  /** 출력 토큰 한도 — 기본은 MAX_OUTPUT_TOKENS. 이벤트 가격 줄 이름을 10개 언어로 옮길 때처럼 긴 출력에만 넘긴다 */
+  maxOutputTokens?: number;
   /** 테스트에서 바꿔 넣는다 */
   fetchImpl?: typeof fetch;
 }
@@ -108,7 +114,7 @@ export async function callChatAi(messages: AiMessage[], config: AiCallConfig, op
         method: 'POST',
         signal: controller.signal,
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-        body: JSON.stringify(buildAiRequestBody(config, messages, effort)),
+        body: JSON.stringify(buildAiRequestBody(config, messages, effort, options.maxOutputTokens)),
       });
       let json: CompletionJson | null = null;
       try {
