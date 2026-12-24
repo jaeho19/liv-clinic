@@ -25,12 +25,17 @@ const LEFT_CLASS =
 
 const noSubscription = () => () => {};
 
-function LeftText({ text, textShort, cta }: { text: string; textShort: string; cta: string }) {
+/** compact: 휴대폰에서는 cta 글자를 빼고 화살표만 둔다. 공지 버튼과 나란히 두면 할인 문구가 잘리는 언어가 많다 */
+function LeftText({ text, textShort, cta, compact = false }: { text: string; textShort: string; cta: string; compact?: boolean }) {
   return (
     <>
       <span className="hidden truncate text-base font-medium text-secondary sm:inline md:text-lg">{text}</span>
       <span className="truncate text-base font-medium text-secondary sm:hidden">{textShort}</span>
-      <span className="whitespace-nowrap text-base font-semibold text-secondary underline underline-offset-4 md:text-lg">{cta}</span>
+      <span
+        className={`whitespace-nowrap text-base font-semibold text-secondary underline underline-offset-4 md:text-lg ${compact ? 'hidden sm:inline' : ''}`}
+      >
+        {cta}
+      </span>
       <span
         aria-hidden="true"
         className="shrink-0 text-secondary transition-transform duration-200 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
@@ -61,7 +66,7 @@ export default function HomeFirstVisitSlimBanner({ closedDates, today }: HomeFir
         aria-label={`${t('slimBanner.chatText')} – ${t('slimBanner.chatCta')}`}
         className={LEFT_CLASS}
       >
-        <LeftText text={t('slimBanner.chatText')} textShort={t('slimBanner.chatTextShort')} cta={t('slimBanner.chatCta')} />
+        <LeftText text={t('slimBanner.chatText')} textShort={t('slimBanner.chatTextShort')} cta={t('slimBanner.chatCta')} compact />
       </button>
     );
   } else {
