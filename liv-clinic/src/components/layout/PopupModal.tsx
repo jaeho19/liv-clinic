@@ -6,6 +6,7 @@ import { useTranslations, useLocale } from 'next-intl';
 import type { PopupRow } from '@/types/admin';
 import { LOCALES, type Locale } from '@/i18n/routing';
 import { pickLocalized } from '@/lib/i18nFallback';
+import { popupImageSources } from '@/lib/popups';
 import { isPopupCardReady, loadImageSize, popupImagesToLoad, type ImageSize } from '@/lib/popupImage';
 import PopupImage from './PopupImage';
 
@@ -38,19 +39,6 @@ const slideTransition = {
   x: { type: 'tween' as const, duration: 0.3, ease: 'easeInOut' as const },
   opacity: { duration: 0.2 },
 };
-
-/**
- * 팝업 행 → 언어별 이미지 소스 맵.
- * PopupManager의 노출 게이팅과 PopupModal의 렌더가 같은 소스를 보도록 한 곳에 둔다.
- */
-export function popupImageSources(popup: PopupRow) {
-  return {
-    ko: popup.image_url,
-    en: popup.image_url_en,
-    ja: popup.image_url_ja,
-    zh: popup.image_url_zh,
-  };
-}
 
 /** 경로의 첫 세그먼트가 로케일이면 현재 로케일로 교체한다 (아니면 원본 그대로). */
 function replaceLocaleSegment(pathname: string, locale: Locale): string {

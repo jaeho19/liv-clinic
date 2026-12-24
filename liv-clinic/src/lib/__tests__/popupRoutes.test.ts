@@ -60,6 +60,6 @@ describe('PopupManager 배선', () => {
   });
 
   it('숨김 페이지면 모달을 그리지 않는다', () => {
-    expect(source).toMatch(/isPopupHiddenPath\(pathname\)[^\n]*\) return null;/);
+    expect(source).toMatch(/shouldAutoShowPopup\(pathname, /);
   });
 });
