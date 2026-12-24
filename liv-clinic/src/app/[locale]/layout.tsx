@@ -6,6 +6,7 @@ import { LOCALE_META } from '@/i18n/locales-meta';
 import { pretendard, cormorant, notoSansArabic } from '@/styles/fonts';
 import { Header, Footer, QuickConsultBar } from '@/components/layout';
 import ClientSideWidgets from '@/components/layout/ClientSideWidgets';
+import PrefetchOnIntent from '@/components/layout/PrefetchOnIntent';
 import ChatWidget from '@/components/chat/ChatWidget';
 import { CHAT_VISITOR_LOCALES, type VisitorLocale } from '@/lib/chat/chatApi';
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
@@ -161,6 +162,7 @@ export default async function LocaleLayout({
           <Footer />
           <QuickConsultBar />
           <ClientSideWidgets />
+          <PrefetchOnIntent />
           {/* ChatWidget: 운영자(ko) ↔ 환자(non-ko). CHAT_VISITOR_LOCALES(SSOT)로 활성.
               ko는 카카오톡 채널로 응대하므로 의도적 제외 — 나머지 외국어 로케일 전체가 대상. */}
           {isChatVisitorLocale(locale) && <ChatWidget locale={locale} />}
