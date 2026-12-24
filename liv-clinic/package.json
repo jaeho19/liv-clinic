@@ -10,9 +10,11 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "verify:i18n": "node scripts/verify-locale-keys.mjs",
+    "verify:assets": "node scripts/verify-public-assets.mjs",
+    "assets:record": "node scripts/verify-public-assets.mjs --record",
     "build:guides": "tsx scripts/compile-guides.mjs",
-    "prebuild": "tsx scripts/compile-concern-rules.mjs && tsx scripts/compile-guides.mjs && npm run verify:i18n",
-    "test:rules": "node --test scripts/__tests__/compile-concern-rules.test.mjs"
+    "prebuild": "tsx scripts/compile-concern-rules.mjs && tsx scripts/compile-guides.mjs && npm run verify:i18n && npm run verify:assets",
+    "test:rules": "node --test scripts/__tests__/compile-concern-rules.test.mjs scripts/__tests__/netlify-ignore.test.mjs scripts/__tests__/verify-public-assets.test.mjs"
   },
   "dependencies": {
     "@google-analytics/data": "^5.2.1",

@@ -7,6 +7,8 @@ import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { trackCTAClick } from '@/lib/analytics-events';
 
+// AV1(460KB)은 VP9(1.3MB)과 화질이 같다. AV1 을 못 읽는 기기(예전 아이폰 등)는 아래 두 영상으로 넘어간다.
+const HERO_VIDEO_AV1 = '/videos/hero-av1.webm';
 const HERO_VIDEO_WEBM = '/videos/hero.webm?v=20260707';
 const HERO_VIDEO = '/videos/hero.mp4?v=20260707';
 const HERO_POSTER = '/images/hero/hero-1.jpg'; // 비디오 로드 전 표시할 포스터 이미지 (LCP candidate)
@@ -136,6 +138,7 @@ export default function Hero() {
           onLoadedData={() => setIsVideoLoaded(true)}
           className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${isVideoLoaded ? 'opacity-100' : 'opacity-0'}`}
         >
+          <source src={HERO_VIDEO_AV1} type='video/webm; codecs="av01.0.05M.08"' />
           <source src={HERO_VIDEO_WEBM} type="video/webm" />
           <source src={HERO_VIDEO} type="video/mp4" />
         </video>
