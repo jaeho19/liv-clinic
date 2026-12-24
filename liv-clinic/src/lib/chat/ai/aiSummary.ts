@@ -7,7 +7,7 @@ import { relayAiSummaryToSlack } from '@/lib/chat/slackRelay';
 import { callChatAi, readAiCallConfig, type AiMessage } from './openai';
 
 // 대화가 멈추면 AI 응대 요약 1개 (스펙 2026-10-22 chat-ai-slack-transcript §2). throw 하지 않는다.
-// 운영 작업(/api/chat/ops)이 3분마다 부른다 — AI는 밤 · 주말에도 답하므로 영업시간 밖에도.
+// 운영 작업(/api/chat/ops)이 15분마다 부른다 — AI는 밤 · 주말에도 답하므로 영업시간 밖에도.
 
 export const SUMMARY_IDLE_MIN = 10;
 export const SUMMARY_LOOKBACK_HOURS = 24;

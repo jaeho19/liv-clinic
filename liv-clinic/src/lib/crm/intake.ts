@@ -10,7 +10,7 @@ import type { CrmInboxItem, CrmPayload } from './payload';
 // 약속: 리브 CRM 저장소 docs/crm-inbox.md §1-2. 홈페이지는 양식을 따로 저장하지 않고 전달함(crm_inbox)에 kind 'intake' 로만 넣는다.
 //   - 받는 것: 이름 · 휴대전화 · 생년월일 · 성별 · 이메일 · 메신저(외국어 화면) · 처음 알게 된 곳 한 문항 · 광고 수신(받음 · 받지 않음) · 개인정보 동의.
 //     주민번호 · 여권번호 · 주소는 받지 않는다(병원 밖 DB 를 거치므로 꼭 필요한 것만). 직원이 신분증으로 확인해 CRM 에 넣는다.
-//   - CRM 이 가져간 줄은 하루 뒤, 가져가지 않은 줄은 사흘 뒤에 지운다(purgeIntake, 운영 작업이 3분마다).
+//   - CRM 이 가져간 줄은 하루 뒤, 가져가지 않은 줄은 사흘 뒤에 지운다(purgeIntake, 운영 작업이 15분마다).
 //   - CRM_INBOX=on 이 아니면 받지 않는다(화면이 '접수대에 말씀해 주세요'를 보인다).
 
 /** 접수 양식의 오류 — 화면이 언어별 문구(checkinCopy.ts errors)로 바꾼다 */
@@ -142,7 +142,7 @@ export const INTAKE_KEEP_DELIVERED_MS = 24 * 3600 * 1000;
 /** CRM 이 가져가지 않은 접수 양식 줄도 이만큼 지나면 지운다(원내 서버가 오래 꺼져 있었으면 직원이 접수대에서 받는다) */
 export const INTAKE_KEEP_UNDELIVERED_MS = 72 * 3600 * 1000;
 
-/** 운영 작업(3분마다)이 부른다. throw 하지 않는다. 돌려주는 값 = 지운 줄 수(실패하면 null) */
+/** 운영 작업(15분마다)이 부른다. throw 하지 않는다. 돌려주는 값 = 지운 줄 수(실패하면 null) */
 export async function purgeIntake(admin: ChatAdminClient, now: Date): Promise<number | null> {
   try {
     const delivered = await admin

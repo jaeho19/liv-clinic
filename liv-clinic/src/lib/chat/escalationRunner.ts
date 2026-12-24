@@ -14,7 +14,7 @@ import {
 } from '@/lib/chat/slackRelay';
 import { buildFeedLine } from '@/lib/chat/slackText';
 
-// 3분마다 호출된다 (netlify/functions/chat-ops.mts → POST /api/chat/ops).
+// 15분마다 호출된다 (netlify/functions/chat-ops.mts → POST /api/chat/ops).
 // 영업시간 판정은 호출자(app/api/chat/ops/route.ts) 한 곳에서만 한다 — 여기서는 반복하지 않는다.
 // 세션당 한 실행에 한 단계만, 조건부 UPDATE로 중복 알림 없이.
 

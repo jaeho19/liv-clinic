@@ -13,7 +13,7 @@ import { isCrmInboxEnabled } from './inbox';
 //   - 노쇼 · 취소(outcome): 노쇼면 no_show, 취소면 cancelled. 다시 대기 · 예약으로 돌아오면 비운다.
 //   - 대기: 처음 받은 결과가 대기면 직원이 적어 둔 값을 그대로 둔다(아직 CRM 에서 한 일이 없다).
 //     예약했다가 풀려(가예약 기한) 대기로 돌아오면 예약 · 내원 · 결과를 비운다.
-// 운영 작업(3분마다)이 부른다. throw 하지 않는다. 옮기기는 조건부(지금 옮겨 둔 판이 그대로일 때만)라 운영 작업이 겹쳐도 한 번만 옮긴다.
+// 운영 작업(15분마다)이 부른다. throw 하지 않는다. 옮기기는 조건부(지금 옮겨 둔 판이 그대로일 때만)라 운영 작업이 겹쳐도 한 번만 옮긴다.
 
 const STATES: readonly CrmState[] = ['waiting', 'held', 'confirmed', 'visited', 'no_show', 'canceled'];
 const BOOKED: readonly CrmState[] = ['held', 'confirmed', 'visited', 'no_show'];

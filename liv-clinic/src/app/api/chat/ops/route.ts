@@ -9,7 +9,7 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 /**
- * 운영 작업 라우트 — Netlify 예약 함수(chat-ops.mts)가 3분마다(매일 24시간 — 2026-10-22부터) 호출한다.
+ * 운영 작업 라우트 — Netlify 예약 함수(chat-ops.mts)가 15분마다(매일 24시간, 밤 · 주말 포함) 호출한다.
  * 공유 시크릿(CHAT_OPS_SECRET)으로만 접근.
  * 영업시간 밖(휴진일 포함): 정리 + AI 응대 요약(스펙 2026-10-22 chat-ai-slack-transcript §2 — AI는 밤에도 답한다)만 하고 끝난다.
  * 영업시간 중: AI 응대 요약과 미응답 확대 알림(기본 꺼짐 — CHAT_ESCALATION=on 일 때만)을 함께 → '오늘 연락할 손님' 요약(하루 두 번, 창 안에서만).

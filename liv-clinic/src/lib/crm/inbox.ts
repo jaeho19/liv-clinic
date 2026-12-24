@@ -14,7 +14,7 @@ import {
 } from './payload';
 
 // 리브 CRM 전달함에 넣기 (약속: 리브 CRM 저장소 docs/crm-inbox.md). throw 하지 않는다 — 실패는 경고 한 줄이고,
-// 운영 작업(3분마다)의 다시 훑기가 빠진 것을 채운다. 같은 내용은 crm_inbox_put 이 한 번만 넣는다.
+// 운영 작업(15분마다)의 다시 훑기가 빠진 것을 채운다. 같은 내용은 crm_inbox_put 이 한 번만 넣는다.
 //   syncChatBookingToCrm   : AI 응대 한 차례 뒤 — 그 대화의 가예약이 '요청됨'이면 넣는다(바뀌었으면 새 판)
 //   syncConsultationToCrm  : 상담 신청 양식이 저장된 뒤
 //   sweepCrmInbox          : 최근 이틀의 요청됨 가예약과 상담 신청을 다시 훑는다(넣지 못했던 것을 채운다)

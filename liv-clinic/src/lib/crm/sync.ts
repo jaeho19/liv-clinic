@@ -5,7 +5,7 @@ import { applyCrmResults, type ResultsApplied } from './results';
 import { applyConsultationResults, type InflowResultsApplied } from './inflowResults';
 import { purgeIntake } from './intake';
 
-// 운영 작업(POST /api/chat/ops, 3분마다 · 밤 · 주말 포함)의 리브 CRM 단계. throw 하지 않는다.
+// 운영 작업(POST /api/chat/ops, 15분마다 · 밤 · 주말 포함)의 리브 CRM 단계. throw 하지 않는다.
 //   1. 전달함 다시 훑기 — 바로 넣지 못한 가예약 · 상담 신청을 채운다
 //   2. CRM 결과 옮기기 — chat_bookings 와 손님 방
 //   3. 상담 신청의 CRM 결과 → 유입 통계(inflow_leads, 예약 · 내원 · 노쇼 · 취소만 — 리브 CRM 7번 묶음)

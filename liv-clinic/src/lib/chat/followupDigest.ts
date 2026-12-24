@@ -20,12 +20,12 @@ import {
 // "오늘 연락할 손님" (스펙 2026-10-01 §4.5).
 // 연락처를 남겼고 직원 답을 기다리는 손님 — 새 상태 컬럼 없이 기존 값에서 파생한다.
 // 하루 두 번(영업 시작 시각, 마감 60분 전) #해외문의에 남은 손님 목록을 올린다.
-// 3분 크론(POST /api/chat/ops)이 확대 알림 다음에 부른다. 영업시간·휴진일 판정은 그 라우트가 한다.
+// 15분 크론(POST /api/chat/ops)이 확대 알림 다음에 부른다. 영업시간·휴진일 판정은 그 라우트가 한다.
 
 const KST_OFFSET_MS = 9 * 60 * 60 * 1000;
 
-/** 요약 창 길이(분) — 3분 크론 3회분. 한 번 빠져도 다음 회가 받는다. */
-export const DIGEST_WINDOW_MIN = 9;
+/** 요약 창 길이(분) — 15분 크론 2회분. 한 번 늦거나 빠져도 다음 회가 받는다. 창마다 게시는 한 번뿐이다. */
+export const DIGEST_WINDOW_MIN = 30;
 /** 이보다 오래 기다린 건은 요약에 올리지 않는다 — 오래된 건이 끝없이 오르지 않게. */
 const LOOKBACK_DAYS = 7;
 const QUERY_LIMIT = 50;
@@ -56,7 +56,7 @@ export interface DigestWindow {
 
 /**
  * 지금이 요약 창 안인가 (순수).
- * 창은 그날 영업 시작 시각부터 9분, 마감 60분 전부터 9분. 휴진일 판정은 호출자가 한다.
+ * 창은 그날 영업 시작 시각부터 30분, 마감 60분 전부터 30분. 휴진일 판정은 호출자가 한다.
  */
 export function digestWindow(now: Date, hours: BusinessHoursConfig): DigestWindow | null {
   const kst = new Date(now.getTime() + KST_OFFSET_MS);
@@ -166,7 +166,7 @@ export interface DigestResult {
 /**
  * 요약 창 안이면 '오늘 연락할 손님'을 #해외문의에 한 번 올린다. throw하지 않는다.
  * 세션마다 followup_digest_at 을 조건부 UPDATE로 선점하고, 선점된 세션만 모아 게시한다 —
- * 크론이 겹치거나 같은 창에서 다시 돌아도 같은 손님이 두 번 오르지 않는다.
+ * 크론이 겹쳐도 같은 손님이 두 번 오르지 않는다. 같은 창에서 다시 돌면 이미 올린 것을 보고 멈춘다.
  */
 export async function runFollowupDigest(now: Date): Promise<DigestResult> {
   if (!isFollowupEnabled() || !isSlackRelayConfigured()) return { window: null, listed: 0 };
@@ -178,6 +178,21 @@ export async function runFollowupDigest(now: Date): Promise<DigestResult> {
     if (staff.responderIds.length === 0) return { window: window.kind, listed: 0 };
 
     const admin = createChatAdminClient();
+    const windowStartMs = window.startsAt.getTime();
+    // 창마다 게시는 한 번 — 이 창에서 이미 올렸으면 그 뒤에 온 손님은 다음 창에서 올린다(하루 두 번을 넘지 않게).
+    // 그새 답했거나 완료한 손님만 올랐던 창도 알아보도록 상태로 거르지 않는다.
+    const { data: already, error: alreadyError } = await admin
+      .from('chat_sessions')
+      .select('id')
+      .gte('followup_digest_at', window.startsAt.toISOString())
+      .limit(1);
+    if (alreadyError) {
+      // 042 적용 전이면 followup_digest_at 이 없어 여기로 온다.
+      console.warn('[chat ops] followup digest window check failed:', alreadyError.code ?? 'unknown');
+      return { window: window.kind, listed: 0 };
+    }
+    if (already && already.length > 0) return { window: window.kind, listed: 0 };
+
     const cutoff = new Date(now.getTime() - LOOKBACK_DAYS * 86_400_000).toISOString();
     const { data, error } = await admin
       .from('chat_sessions')
@@ -190,12 +205,10 @@ export async function runFollowupDigest(now: Date): Promise<DigestResult> {
       .order('awaiting_since', { ascending: true })
       .limit(QUERY_LIMIT);
     if (error) {
-      // 042 적용 전이면 followup_digest_at 이 없어 여기로 온다.
       console.warn('[chat ops] followup digest query failed:', error.code ?? 'unknown');
       return { window: window.kind, listed: 0 };
     }
 
-    const windowStartMs = window.startsAt.getTime();
     const due = ((data ?? []) as DigestRow[]).filter(
       (s) => !s.followup_digest_at || Date.parse(s.followup_digest_at) < windowStartMs
     );

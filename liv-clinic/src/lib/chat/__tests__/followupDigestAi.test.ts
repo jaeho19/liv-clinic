@@ -42,6 +42,7 @@ function useAdmin(extra: (op: FakeOp) => FakeResult | undefined) {
   const admin = fakeAdmin((op) => {
     const custom = extra(op);
     if (custom) return custom;
+    if (op.op === 'select' && op.columns === 'id') return { data: [] }; // 이 창에서 아직 올리지 않았다
     if (op.table === 'chat_sessions' && op.op === 'select') return { data: [row(A, 'Emma'), row(B, 'Yuki')] };
     if (op.table === 'chat_sessions' && op.op === 'update') return { data: [{ id: 'x' }] };
     return { data: null };

@@ -118,7 +118,7 @@ async function claimEvent(eventId: string, eventType: string | null): Promise<Cl
   }
 }
 
-// Slack은 POST만 보낸다. GET은 헬스체크(keep-warm 대상) 용도로만 최소 응답.
+// Slack은 POST만 보낸다. GET은 헬스체크 용도로만 최소 응답.
 export async function GET() {
   return NextResponse.json({ ok: true, endpoint: 'slack-events' });
 }

@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 vi.mock('../db', () => ({ createChatAdminClient: vi.fn() }));
@@ -14,7 +16,7 @@ import { createChatAdminClient } from '../db';
 import { postSlackMessage } from '../slack';
 import { loadStaffDirectory, parseStaffDirectory } from '../slackStaff';
 import { _resetBusinessHoursForTesting, getBusinessHoursConfig } from '../businessHours';
-import { digestWindow, isFollowupDue, runFollowupDigest } from '../followupDigest';
+import { DIGEST_WINDOW_MIN, digestWindow, isFollowupDue, runFollowupDigest } from '../followupDigest';
 import { fakeAdmin, hasFilter, type FakeOp, type FakeResult } from './fakeAdmin';
 
 function resetHours() {
@@ -52,18 +54,18 @@ describe('digestWindow — 하루 두 번 요약 창', () => {
   afterEach(resetHours);
   const hours = () => getBusinessHoursConfig();
 
-  it('평일 영업 시작 10:00~10:08 (KST)', () => {
+  it('평일 영업 시작 10:00~10:29 (KST)', () => {
     // 2026-10-05(월) 10:00 KST = 01:00 UTC
     expect(digestWindow(new Date('2026-10-05T01:00:00Z'), hours())).toEqual({
       kind: 'open',
       startsAt: new Date('2026-10-05T01:00:00Z'),
     });
-    expect(digestWindow(new Date('2026-10-05T01:08:59Z'), hours())?.kind).toBe('open');
-    expect(digestWindow(new Date('2026-10-05T01:09:00Z'), hours())).toBeNull();
+    expect(digestWindow(new Date('2026-10-05T01:29:59Z'), hours())?.kind).toBe('open');
+    expect(digestWindow(new Date('2026-10-05T01:30:00Z'), hours())).toBeNull();
     expect(digestWindow(new Date('2026-10-05T00:59:59Z'), hours())).toBeNull();
   });
 
-  it('평일 마감 60분 전 18:00~18:08', () => {
+  it('평일 마감 60분 전 18:00~18:29', () => {
     expect(digestWindow(new Date('2026-10-05T09:00:00Z'), hours())).toEqual({
       kind: 'closing',
       startsAt: new Date('2026-10-05T09:00:00Z'),
@@ -71,7 +73,24 @@ describe('digestWindow — 하루 두 번 요약 창', () => {
     expect(digestWindow(new Date('2026-10-05T09:06:00Z'), hours())?.startsAt.toISOString()).toBe(
       '2026-10-05T09:00:00.000Z'
     );
-    expect(digestWindow(new Date('2026-10-05T09:09:00Z'), hours())).toBeNull();
+    expect(digestWindow(new Date('2026-10-05T09:30:00Z'), hours())).toBeNull();
+  });
+
+  it('예약 작업이 늦게 시작하거나 한 번 빠져도 창 안에 든다 — 창 길이가 실행 간격의 두 배', () => {
+    // 간격은 예약 함수 파일에서 읽는다. 간격만 늘리고 창을 그대로 두면 여기서 걸린다.
+    const src = readFileSync(path.resolve(__dirname, '../../../../netlify/functions/chat-ops.mts'), 'utf8');
+    const every = Number(/schedule: '\*\/(\d+) \* \* \* \*'/.exec(src)?.[1]);
+    expect(every).toBe(15);
+    expect(DIGEST_WINDOW_MIN).toBeGreaterThanOrEqual(every * 2);
+    // 실행이 정각에서 0~14분 어긋나도 창마다 두 번은 들어온다
+    for (const startUtc of ['2026-10-05T01:00:00Z', '2026-10-05T09:00:00Z']) {
+      for (let late = 0; late < every; late += 1) {
+        const inWindow = [0, 1, 2, 3].filter((n) =>
+          digestWindow(new Date(Date.parse(startUtc) + (late + n * every) * 60_000), hours())
+        );
+        expect(inWindow, `${startUtc} +${late}분`).toHaveLength(2);
+      }
+    }
   });
 
   it('토요일은 15:00 (16시 마감 60분 전)', () => {
@@ -127,8 +146,17 @@ describe('runFollowupDigest', () => {
     ...over,
   });
 
-  function adminWith(rows: unknown[], claim: (op: FakeOp) => FakeResult = () => ({ data: [{ id: 'x' }] })) {
+  /** '이 창에서 이미 올렸는가' 조회 — followup_digest_at 으로 거르는 유일한 select */
+  const isPostedQuery = (op: FakeOp) =>
+    op.op === 'select' && op.filters.some(([col, kind]) => col === 'followup_digest_at' && kind === 'gte');
+
+  function adminWith(
+    rows: unknown[],
+    claim: (op: FakeOp) => FakeResult = () => ({ data: [{ id: 'x' }] }),
+    posted: unknown[] = []
+  ) {
     const admin = fakeAdmin((op: FakeOp) => {
+      if (isPostedQuery(op)) return { data: posted };
       if (op.table === 'chat_sessions' && op.op === 'select') return { data: rows };
       if (op.table === 'chat_sessions' && op.op === 'update') return claim(op);
       return { data: null };
@@ -190,7 +218,7 @@ describe('runFollowupDigest', () => {
   it('대상 조회 조건: 열림·미완료·기다리는 중·연락처 있음·최근 7일', async () => {
     const admin = adminWith([]);
     await runFollowupDigest(NOW);
-    const q = admin.ops.find((o) => o.op === 'select') as FakeOp;
+    const q = admin.ops.find((o) => o.op === 'select' && !isPostedQuery(o)) as FakeOp;
     expect(hasFilter(q, 'status', 'open')).toBe(true);
     expect(q.filters).toContainEqual(['resolved_at', 'is', null]);
     expect(q.filters).toContainEqual(['awaiting_since', 'not.is', null]);
@@ -204,9 +232,8 @@ describe('runFollowupDigest', () => {
     expect(postMock).not.toHaveBeenCalled();
   });
 
-  it('이 창에서 이미 오른 손님은 다시 올리지 않고, 지난 창에서 오른 손님은 다시 올린다', async () => {
+  it('지난 창에서 오른 손님은 다시 올린다', async () => {
     const admin = adminWith([
-      row({ followup_digest_at: '2026-10-05T09:00:30Z' }), // 이번 창(18:00~)에서 이미 올랐다
       row({ id: 'aaaaaaaa-0000-0000-0000-000000000002', visitor_name: 'Aya', followup_digest_at: '2026-10-05T01:02:00Z' }), // 아침 창
     ]);
     expect(await runFollowupDigest(NOW)).toEqual({ window: 'closing', listed: 1 });
@@ -214,8 +241,52 @@ describe('runFollowupDigest', () => {
     expect(claims).toHaveLength(1);
     expect(claims[0].filters).toContainEqual(['followup_digest_at', 'eq', '2026-10-05T01:02:00Z']);
     expect(postMock.mock.calls[0][0].text).toContain('Aya');
-    expect(postMock.mock.calls[0][0].text).not.toContain('Li Wei');
-    expect(Date.parse('2026-10-05T09:00:30Z')).toBeGreaterThan(Date.parse(WINDOW_START));
+  });
+
+  it('이 창에서 이미 올렸으면 그 뒤에 새로 온 손님이 있어도 다시 올리지 않는다 — 하루 두 번', async () => {
+    const admin = adminWith([row({ visitor_name: 'New' })], undefined, [{ id: 'aaaaaaaa-0000-0000-0000-000000000009' }]);
+    expect(await runFollowupDigest(NOW)).toEqual({ window: 'closing', listed: 0 });
+    expect(postMock).not.toHaveBeenCalled();
+    expect(admin.ops.filter((o) => o.op === 'update')).toHaveLength(0); // 선점도 하지 않아 다음 창에서 오른다
+    // 이미 답했거나 완료한 손님만 올랐던 창도 알아본다 — 상태로 거르지 않는다
+    const posted = admin.ops.find((o) => o.op === 'select' && isPostedQuery(o)) as FakeOp;
+    expect(posted.filters).toEqual([['followup_digest_at', 'gte', WINDOW_START]]);
+  });
+
+  it('이미 올렸는지 읽지 못하면 올리지 않는다 (042 미적용 등)', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    adminMock.mockReturnValue(
+      fakeAdmin((op: FakeOp) => (isPostedQuery(op) ? { data: null, error: { code: '42703' } } : { data: [row()] })) as never
+    );
+    expect(await runFollowupDigest(NOW)).toEqual({ window: 'closing', listed: 0 });
+    expect(postMock).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
+  it('하루를 15분 간격으로 돌려도 새 손님이 계속 오는 날에 게시는 두 번을 넘지 않는다', async () => {
+    // 실제 DB 처럼 선점한 시각을 기억하는 가짜 — 실행 때마다 손님이 한 명씩 새로 온다
+    const db = new Map<string, Record<string, unknown>>();
+    const admin = fakeAdmin((op: FakeOp) => {
+      if (op.table !== 'chat_sessions') return { data: null };
+      if (op.op === 'update') {
+        const id = op.filters.find((f) => f[0] === 'id')?.[2] as string;
+        db.set(id, { ...db.get(id), ...(op.payload as object) });
+        return { data: [{ id }] };
+      }
+      if (isPostedQuery(op)) {
+        const since = Date.parse(op.filters[0][2] as string);
+        return { data: [...db.values()].filter((r) => r.followup_digest_at && Date.parse(r.followup_digest_at as string) >= since).slice(0, 1) };
+      }
+      return { data: [...db.values()] };
+    });
+    adminMock.mockReturnValue(admin as never);
+    const dayStart = Date.parse('2026-10-04T15:02:00Z'); // 10/05(월) 00:02 KST — 실행이 2분 늦는 날
+    for (let i = 0; i < 96; i += 1) {
+      const id = `new-${i}`;
+      db.set(id, row({ id, visitor_name: id }));
+      await runFollowupDigest(new Date(dayStart + i * 15 * 60_000));
+    }
+    expect(postMock).toHaveBeenCalledTimes(2);
   });
 
   it('선점된 세션만 게시한다 (겹쳐 돈 크론이 먼저 가져간 손님은 뺀다)', async () => {
@@ -267,9 +338,9 @@ describe('runFollowupDigest', () => {
     expect(postMock).not.toHaveBeenCalled();
   });
 
-  it('조회가 실패하면(042 미적용 등) 경고만 남긴다', async () => {
+  it('대상 조회가 실패하면 경고만 남긴다', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const admin = fakeAdmin(() => ({ error: { code: '42703' } }));
+    const admin = fakeAdmin((op: FakeOp) => (isPostedQuery(op) ? { data: [] } : { error: { code: '42703' } }));
     adminMock.mockReturnValue(admin as never);
     expect(await runFollowupDigest(NOW)).toEqual({ window: 'closing', listed: 0 });
     expect(postMock).not.toHaveBeenCalled();
