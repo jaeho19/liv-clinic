@@ -43,7 +43,7 @@ export default function GuideInline({
             );
           }
           return (
-            <Link key={i} href={`/${locale}${href}`} className="text-primary underline underline-offset-2 hover:text-secondary">
+            <Link prefetch={false} key={i} href={`/${locale}${href}`} className="text-primary underline underline-offset-2 hover:text-secondary">
               {label}
             </Link>
           );

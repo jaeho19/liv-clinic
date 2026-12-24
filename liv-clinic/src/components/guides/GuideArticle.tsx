@@ -101,7 +101,7 @@ export default function GuideArticle({ guide }: { guide: GuideDoc }) {
             <p className="mb-6 rounded-xl border border-amber-300 bg-amber-100 px-4 py-2 text-small text-amber-900">{ui.draftBanner}</p>
           )}
           <nav className="mb-4 text-small text-mono-light" aria-label="Breadcrumb">
-            <Link href={`${prefix}/guides`} className="hover:text-primary">
+            <Link prefetch={false} href={`${prefix}/guides`} className="hover:text-primary">
               {ui.guides}
             </Link>
           </nav>
@@ -113,7 +113,7 @@ export default function GuideArticle({ guide }: { guide: GuideDoc }) {
             {guide.locale === COLUMN_LOCALE ? (
               <>
                 {ui.author}{' '}
-                <Link href={`${prefix}/about/staff`} rel="author" className="underline-offset-4 hover:text-primary hover:underline">
+                <Link prefetch={false} href={`${prefix}/about/staff`} rel="author" className="underline-offset-4 hover:text-primary hover:underline">
                   {ui.doctorAuthor}
                 </Link>
               </>
@@ -183,6 +183,7 @@ export default function GuideArticle({ guide }: { guide: GuideDoc }) {
         <section className="mt-14 rounded-2xl bg-secondary px-6 py-8 text-white md:px-10">
           <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
             <Link
+              prefetch={false}
               href={`${prefix}/contact`}
               className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-white px-7 py-3 font-medium text-secondary transition-colors hover:bg-background"
             >
@@ -191,6 +192,7 @@ export default function GuideArticle({ guide }: { guide: GuideDoc }) {
             {/* 국제환자 안내는 외국인 가이드에만 — 한국어 칼럼에는 내지 않는다 */}
             {isGuideLocale(guide.locale) && (
               <Link
+                prefetch={false}
                 href={`${prefix}/international`}
                 className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/60 px-7 py-3 font-medium transition-colors hover:bg-white/10"
               >
@@ -198,6 +200,7 @@ export default function GuideArticle({ guide }: { guide: GuideDoc }) {
               </Link>
             )}
             <Link
+              prefetch={false}
               href={`${prefix}/pricing`}
               className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/60 px-7 py-3 font-medium transition-colors hover:bg-white/10"
             >
@@ -205,6 +208,7 @@ export default function GuideArticle({ guide }: { guide: GuideDoc }) {
             </Link>
             {guide.treatment && (
               <Link
+                prefetch={false}
                 href={`${prefix}${guide.treatment}`}
                 className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/60 px-7 py-3 font-medium transition-colors hover:bg-white/10"
               >

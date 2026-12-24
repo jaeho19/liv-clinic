@@ -175,6 +175,7 @@ export default function MobileMenu({ isOpen, onClose, navItems }: MobileMenuProp
               />
               <div className="flex items-center">
                 <NextLink
+                  prefetch={false}
                   href="/admin/login"
                   onClick={onClose}
                   className="p-3 min-w-[44px] min-h-[44px] flex items-center justify-center text-mono-light/40 hover:text-primary-ink transition-colors"

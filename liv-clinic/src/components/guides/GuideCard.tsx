@@ -9,6 +9,7 @@ export default function GuideCard({ guide }: { guide: GuideDoc }) {
   const ui = GUIDE_UI[guide.locale];
   return (
     <Link
+      prefetch={false}
       href={`/${guide.locale}/guides/${guide.slug}`}
       className="block h-full overflow-hidden rounded-2xl border border-border bg-white transition-shadow hover:shadow-md"
     >

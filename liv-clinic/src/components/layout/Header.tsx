@@ -381,6 +381,7 @@ export default function Header() {
 
               {/* Admin Link */}
               <NextLink
+                prefetch={false}
                 href="/admin/login"
                 className={`hidden md:flex items-center justify-center w-9 h-9 rounded-full transition-colors ${
                   useDarkStyle

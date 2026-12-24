@@ -1,3 +1,4 @@
+import { createElement, type ComponentProps } from 'react';
 import { defineRouting } from 'next-intl/routing';
 import { createNavigation } from 'next-intl/navigation';
 
@@ -20,5 +21,15 @@ export const routing = defineRouting({
   alternateLinks: false,
 });
 
-export const { Link, redirect, usePathname, useRouter, getPathname } =
-  createNavigation(routing);
+const navigation = createNavigation(routing);
+
+export const { redirect, usePathname, useRouter, getPathname } = navigation;
+
+/**
+ * 공용 링크. 화면에 보이는 링크의 다음 페이지를 미리 받지 않는다(prefetch 기본값 false).
+ * Next 기본값은 보이는 링크마다 요청을 보내 홈 한 번에 PC 97건, 휴대폰 77건이 나갔다(2026-12-24 측정).
+ * 꼭 미리 받아야 하는 링크만 prefetch 를 직접 적는다.
+ */
+export function Link({ prefetch = false, ...props }: ComponentProps<typeof navigation.Link>) {
+  return createElement(navigation.Link, { ...props, prefetch });
+}
