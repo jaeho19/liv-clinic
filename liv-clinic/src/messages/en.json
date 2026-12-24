@@ -5717,6 +5717,7 @@
       "description": "LIV Plastic Surgery first-visit trial prices. From 5,000 KRW hair removal to Botox, Rejuran and Ultherapy — up to 47% off."
     },
     "slimBanner": {
+      "notices": "{count, plural, one {# notice} other {# notices}}",
       "text": "First Visit Trial · Up to 47% Off",
       "textShort": "First Visit Trial",
       "cta": "View",

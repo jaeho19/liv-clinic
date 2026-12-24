@@ -5717,6 +5717,7 @@
       "description": "Tarifs découverte première visite chez LIV Plastic Surgery. De l'épilation à 5 000 KRW au Botox, Rejuran et Ultherapy — jusqu'à -47%."
     },
     "slimBanner": {
+      "notices": "{count, plural, one {# annonce} other {# annonces}}",
       "text": "Tarif Première Visite · Jusqu'à -47%",
       "textShort": "Première visite",
       "cta": "Voir",

@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { routing, type Locale } from '@/i18n/routing';
 import { Hero, HomeFirstVisitSlimBanner } from '@/components/sections';
+import { getClosedDates } from '@/lib/chat/businessHours';
+import { kstDateKey } from '@/lib/closureNotice';
 
 // 동적 임포트 - below-fold 섹션 지연 로드 (Vercel Best Practice: bundle-dynamic-imports)
 // Hero + HomeFirstVisitSlimBanner만 정적 import (LCP 영역 / 헤더 직하 즉시 노출).
@@ -42,7 +44,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
-      <HomeFirstVisitSlimBanner />
+      <HomeFirstVisitSlimBanner closedDates={[...getClosedDates()]} today={kstDateKey(new Date())} />
       <Hero />
       <CoreValues />
       <ConcernPathways />

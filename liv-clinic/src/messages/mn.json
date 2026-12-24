@@ -5717,6 +5717,7 @@
       "description": "LIV Plastic Surgery-ийн анхны айлчлалын туршилтын үнэ. Үс авалт 5,000 KRW-аас Ботокс, Rejuran, Ultherapy хүртэл 47% хүртэл хямдрал."
     },
     "slimBanner": {
+      "notices": "{count} мэдэгдэл",
       "text": "Анхны үзлэгийн үнэ · 47% хүртэл хямдрал",
       "textShort": "Анхны үнэ",
       "cta": "Үзэх",

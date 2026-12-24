@@ -5717,6 +5717,7 @@
       "description": "Giá trải nghiệm lần đầu tại LIV Plastic Surgery. Từ triệt lông 5,000 KRW đến Botox, Rejuran và Ultherapy — giảm tới 47%."
     },
     "slimBanner": {
+      "notices": "{count} thông báo",
       "text": "Giá trải nghiệm lần đầu · Giảm tới 47%",
       "textShort": "Giá trải nghiệm",
       "cta": "Xem",
