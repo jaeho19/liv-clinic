@@ -1,3 +1,4 @@
+import { use } from 'react';
 import { useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
@@ -56,8 +57,9 @@ export default function LiftingPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const resolvedParams = params as unknown as { locale: string };
-  setRequestLocale(resolvedParams.locale);
+  // params 를 기다려 꺼낸다. 그냥 꺼내면 locale 이 undefined 라 페이지가 동적으로 바뀐다(categoryPagesStatic.test.tsx)
+  const { locale } = use(params);
+  setRequestLocale(locale);
 
   const t = useTranslations('liftingPage');
   const tNav = useTranslations('nav');
