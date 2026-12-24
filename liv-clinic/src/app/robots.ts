@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { isPreviewDeployment, SITE_URL as BASE_URL } from '@/lib/siteEnvironment';
+import { BLOCKED_BOT_NAMES } from '@/lib/blockedBots';
 
 // 관리자·API만 차단한다. /_next/(CSS·JS)나 *.json을 막으면 이름을 명시하지 않은 크롤러
 // (Yandex·Applebot·DuckDuckBot 등)가 페이지를 렌더링하지 못한다. (2026-09-05 정리)
@@ -27,6 +28,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
         disallow: BLOCKED_PATHS,
       })),
+      { userAgent: [...BLOCKED_BOT_NAMES], disallow: '/' },
     ],
     sitemap: `${BASE_URL}/sitemap.xml`,
     host: BASE_URL,

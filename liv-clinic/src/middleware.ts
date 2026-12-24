@@ -9,6 +9,7 @@ import { preferTraditionalChinese } from './lib/acceptLanguage';
 import { SURVEY_PUBLIC_PATH, SURVEY_SHARE_PATH } from './lib/survey/questions';
 import { CHECKIN_SHARE_PATH } from './lib/crm/intakeChoices';
 import { classifyAiBot } from './lib/aiBots';
+import { isBlockedBot } from './lib/blockedBots';
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -121,6 +122,11 @@ function logAiBotHit(request: NextRequest, event: NextFetchEvent) {
 }
 
 export default async function middleware(request: NextRequest, event: NextFetchEvent) {
+  // 막는 로봇(src/lib/blockedBots.ts)은 방문 기록·리다이렉트·페이지 생성보다 먼저 돌려보낸다.
+  if (isBlockedBot(request.headers.get('user-agent'))) {
+    return new NextResponse(null, { status: 403, headers: { 'cache-control': 'no-store' } });
+  }
+
   const { pathname } = request.nextUrl;
 
   logAiBotHit(request, event);
