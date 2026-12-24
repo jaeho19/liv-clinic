@@ -10,6 +10,12 @@ import EventDetailClient from './EventDetailClient';
 // (관리자에서 이벤트 정보 수정 시 탭 제목/OG 정보가 빠르게 반영되어야 함)
 export const revalidate = 60;
 
+// 빈 배열이라도 있어야 첫 방문 때 만든 페이지를 저장해 둔다. 없으면 revalidate 와 관계없이 방문마다 서버 함수가 돈다.
+// 관리자가 저장하면 /api/admin/events/revalidate 가 저장본을 바로 비운다.
+export function generateStaticParams() {
+  return [];
+}
+
 // Server-side: Supabase에서 이벤트 데이터 가져오기 (포스터 전용 페이지와 공유 — 슬러그 디코드 포함)
 const getEvent = getPublishedEventRow;
 

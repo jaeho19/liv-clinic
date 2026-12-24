@@ -22,6 +22,11 @@ import PosterViewerClose from './PosterViewerClose';
 // 이벤트 상세와 같은 짧은 ISR — 관리자가 포스터를 바꾸면 곧 반영된다
 export const revalidate = 60;
 
+// 빈 배열이라도 있어야 저장된다 — 이벤트 상세(events/[eventId]/page.tsx)와 같은 이유
+export function generateStaticParams() {
+  return [];
+}
+
 type Params = Promise<{ locale: string; eventId: string }>;
 
 function posterOf(event: EventRow, locale: string): string {

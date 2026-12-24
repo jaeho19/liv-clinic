@@ -16,12 +16,15 @@ export async function getPublishedEventRow(rawSlug: string): Promise<EventRow | 
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
   );
 
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from('events')
     .select('*')
     .eq('slug', decodeEventSlug(rawSlug))
     .eq('is_published', true)
-    .single();
+    .maybeSingle();
 
+  // 이 결과로 만든 페이지는 저장해 두고 내보낸다(ISR). 읽기 실패를 null 로 돌려주면 "없는 이벤트"(noindex) 화면이
+  // 저장된다. 오류를 내면 Next 가 저장해 둔 이전 화면을 계속 내보낸다.
+  if (error) throw new Error(`이벤트를 읽지 못했습니다: ${error.message}`);
   return data;
 }

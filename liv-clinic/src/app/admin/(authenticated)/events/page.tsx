@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { createClient } from '@/lib/supabase-browser';
 import ConfirmDialog from '@/components/admin/ConfirmDialog';
+import { refreshPublicEventPages } from '@/lib/events/refreshPublicEventPages';
 import type { EventRow } from '@/types/admin';
 import { EVENT_CATEGORY_LABELS, getEventStatusFromRow } from '@/types/admin';
 import type { EventCategory } from '@/types/admin';
@@ -66,6 +67,7 @@ export default function EventsAdminPage() {
   const handleDelete = async () => {
     if (!deleteTarget) return;
     await supabase.from('events').delete().eq('id', deleteTarget);
+    await refreshPublicEventPages();
     setDeleteTarget(null);
     fetchEvents();
   };

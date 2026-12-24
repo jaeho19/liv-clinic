@@ -12,6 +12,7 @@ import EventPriceRows, {
   type PriceRowDraft,
 } from './EventPriceRows';
 import { canAutoSavePosterRows, posterImageUrls, readPostersForEvent, shouldAutoReadPosters } from '@/lib/events/posterClient';
+import { refreshPublicEventPages } from '@/lib/events/refreshPublicEventPages';
 import ImageUploader from './ImageUploader';
 import { finalizeTempImages } from '@/lib/finalizeTempImages';
 import { EVENT_CATEGORY_LABELS, RELATED_TREATMENT_OPTIONS } from '@/types/admin';
@@ -235,6 +236,7 @@ export default function EventForm({ event, defaults }: EventFormProps) {
         setSaving(false);
         return;
       }
+      await refreshPublicEventPages();
       if (autoRead) {
         // 수정 화면에 그대로 머문다 — 읽은 표를 바로 확인할 수 있게
         const read = await autoReadPosters(event.id, posterUrls);
@@ -262,6 +264,7 @@ export default function EventForm({ event, defaults }: EventFormProps) {
         setSaving(false);
         return;
       }
+      await refreshPublicEventPages();
       if (autoRead) {
         // 읽은 결과는 수정 화면에서 보여 준다(같은 화면에서 다시 저장하면 이벤트가 하나 더 생긴다)
         const read = await autoReadPosters(created.id, posterUrls);
