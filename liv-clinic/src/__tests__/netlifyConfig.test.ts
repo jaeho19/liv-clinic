@@ -30,13 +30,15 @@ describe('netlify.toml — 빌드 건너뛰기', () => {
 });
 
 describe('예약 함수', () => {
-  it('서버를 15분보다 자주 깨우는 예약 함수가 없다', () => {
-    const dir = path.join(root, 'netlify/functions');
-    const files = readdirSync(dir);
-    expect(files).toEqual(['chat-ops.mts']);
-    for (const f of files) {
-      const every = /schedule: '\*\/(\d+) \* \* \* \*'/.exec(readFileSync(path.join(dir, f), 'utf8'))?.[1];
-      expect(Number(every), f).toBeGreaterThanOrEqual(15);
-    }
+  const dir = path.join(root, 'netlify/functions');
+  const everyMin = (f: string) => Number(/schedule: '\*\/(\d+) \* \* \* \*'/.exec(readFileSync(path.join(dir, f), 'utf8'))?.[1]);
+
+  it('한 번에 2초쯤 도는 chat-ops 는 15분보다 자주 돌지 않는다', () => {
+    expect(readdirSync(dir).sort()).toEqual(['chat-ops.mts', 'keepwarm.mts']);
+    expect(everyMin('chat-ops.mts')).toBeGreaterThanOrEqual(15);
+  });
+
+  it('keepwarm 은 5분마다 — 6분을 쉬면 서버가 식어 첫 응답이 6초로 늘고, Slack 은 3초만 기다린다', () => {
+    expect(everyMin('keepwarm.mts')).toBeLessThanOrEqual(5);
   });
 });
