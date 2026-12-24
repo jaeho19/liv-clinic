@@ -33,7 +33,7 @@ export default function MediaNewsSection() {
         {/* Header */}
         <AnimateOnScroll>
           <div className="mx-auto mb-12 max-w-3xl text-center">
-            <p className="mb-3 font-serif text-lg text-primary md:text-h3">{t('label')}</p>
+            <p className="mb-3 font-serif text-lg text-primary-ink md:text-h3">{t('label')}</p>
             <h2 className="mb-6 text-2xl text-secondary md:text-h1">{t('title')}</h2>
             <p className="text-body leading-relaxed text-mono-light">{t('description')}</p>
             <p className="mt-3 text-body leading-relaxed text-mono-light">{t('description2')}</p>

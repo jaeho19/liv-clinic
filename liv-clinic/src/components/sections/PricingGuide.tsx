@@ -83,7 +83,7 @@ export default function PricingGuide({ fx = null }: { fx?: FxReference | null })
                 ))}
               </div>
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link href="/contact" className="inline-flex min-h-11 items-center rounded-full bg-primary px-6 py-3 text-white hover:bg-secondary transition-colors">
+                <Link href="/contact" className="inline-flex min-h-11 items-center rounded-full bg-cta px-6 py-3 text-white hover:bg-cta/90 transition-colors">
                   {tNav('contact')}
                 </Link>
                 <Link href="/about/staff" className="inline-flex min-h-11 items-center px-4 py-2 text-secondary underline underline-offset-4 hover:text-primary">

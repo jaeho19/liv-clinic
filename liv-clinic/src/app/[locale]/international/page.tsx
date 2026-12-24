@@ -41,7 +41,10 @@ export default function InternationalPage() {
     messenger === 'line' ? tCta('line') : messenger === 'wechat' ? tCta('wechat') : tCta('whatsapp');
   const messengerExternal = messenger === 'line' || messenger === 'whatsapp';
 
-  const ctaButtons = (chatLabel: string, contactLabel: string) => (
+  const pill =
+    'inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 font-medium transition-colors min-h-[48px]';
+  // 맨 아래 구역은 바탕이 진한 갈색이라 버튼을 흰색 계열로 바꿔 그린다
+  const ctaButtons = (chatLabel: string, contactLabel: string, onDark = false) => (
     <div className="flex flex-col sm:flex-row gap-3">
       {chatEnabled && (
         <button
@@ -50,7 +53,7 @@ export default function InternationalPage() {
             trackPromoClick('chat_direct_booking', 'international_landing_click');
             openLivChat();
           }}
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-primary text-white px-7 py-3.5 font-medium hover:bg-secondary transition-colors min-h-[48px]"
+          className={`${pill} ${onDark ? 'bg-white text-secondary hover:bg-background' : 'bg-cta text-white hover:bg-cta/90'}`}
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
@@ -62,7 +65,7 @@ export default function InternationalPage() {
         href={messengerHref}
         target={messengerExternal ? '_blank' : undefined}
         rel={messengerExternal ? 'noopener noreferrer' : undefined}
-        className="inline-flex items-center justify-center gap-2 rounded-full border border-primary text-primary px-7 py-3.5 font-medium hover:bg-primary hover:text-white transition-colors min-h-[48px]"
+        className={`${pill} border ${onDark ? 'border-white text-white hover:bg-white/10' : 'border-primary text-primary-ink hover:bg-cta hover:text-white'}`}
       >
         <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 3C6.48 3 2 6.58 2 11c0 2.8 1.8 5.27 4.5 6.7-.2.74-.72 2.68-.82 3.1-.13.5.18.49.38.36.16-.1 2.52-1.71 3.54-2.4.78.12 1.58.18 2.4.18 5.52 0 10-3.58 10-8s-4.48-8-10-8z" />
@@ -71,7 +74,7 @@ export default function InternationalPage() {
       </a>
       <Link
         href="/contact"
-        className="inline-flex items-center justify-center gap-2 rounded-full bg-secondary text-white px-7 py-3.5 font-medium hover:bg-primary transition-colors min-h-[48px]"
+        className={`${pill} ${onDark ? 'border border-white text-white hover:bg-white/10' : 'bg-secondary text-white hover:bg-secondary/90'}`}
       >
         {contactLabel}
       </Link>
@@ -174,7 +177,7 @@ export default function InternationalPage() {
             {steps.map((step, i) => (
               <StaggerItem key={i}>
                 <div className="flex gap-5 bg-background rounded-2xl p-6">
-                  <div className="shrink-0 w-11 h-11 rounded-full bg-primary text-white flex items-center justify-center font-serif text-h4">
+                  <div className="shrink-0 w-11 h-11 rounded-full bg-cta text-white flex items-center justify-center font-serif text-h4">
                     {i + 1}
                   </div>
                   <div>
@@ -318,7 +321,7 @@ export default function InternationalPage() {
                 <p className="text-body font-medium mb-6">{tChat('promoTitle')}</p>
               )}
               <div className="flex justify-center">
-                {ctaButtons(t('closing.ctaChat'), t('closing.ctaContact'))}
+                {ctaButtons(t('closing.ctaChat'), t('closing.ctaContact'), true)}
               </div>
             </div>
           </AnimateOnScroll>

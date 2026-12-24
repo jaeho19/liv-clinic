@@ -55,7 +55,7 @@ export default async function ReviewsSection() {
       <div className="container-custom">
         <AnimateOnScroll>
           <div className="mx-auto mb-12 max-w-3xl text-center">
-            <p className="mb-3 font-serif text-lg text-primary md:text-h3">{t('footerLabel')}</p>
+            <p className="mb-3 font-serif text-lg text-primary-ink md:text-h3">{t('footerLabel')}</p>
             <h2 className="mb-4 text-2xl text-secondary md:text-h1">{t('hero.title')}</h2>
             <p className="text-body leading-relaxed text-mono-light">{t('hero.subtitle')}</p>
           </div>
@@ -71,7 +71,7 @@ export default async function ReviewsSection() {
               <div className="mb-4 flex items-center justify-between gap-2">
                 <StarRating rating={review.rating} size="sm" />
                 {review.is_verified && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary-ink">
                     <svg className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                       <path
                         fillRule="evenodd"
@@ -105,7 +105,7 @@ export default async function ReviewsSection() {
           <ClickTracker type="review" id="write_cta">
             <Link
               href="/reviews"
-              className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-primary px-8 py-3.5 font-medium text-white transition-colors hover:bg-secondary"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-cta px-8 py-3.5 font-medium text-white transition-colors hover:bg-cta/90"
             >
               {t('writeCta')}
             </Link>
@@ -116,7 +116,7 @@ export default async function ReviewsSection() {
                 href={GOOGLE_BUSINESS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-small text-mono-light underline transition-colors hover:text-primary"
+                className="text-small text-mono-light underline transition-colors hover:text-primary-ink"
               >
                 {t('googleReviews')}
               </a>

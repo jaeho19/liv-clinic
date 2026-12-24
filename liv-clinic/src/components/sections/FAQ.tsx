@@ -113,7 +113,7 @@ export default function FAQ({
                   <motion.span
                     animate={{ rotate: isOpen(index) ? 180 : 0 }}
                     transition={{ duration: 0.2 }}
-                    className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-colors ${isOpen(index) ? 'bg-primary text-white' : 'bg-primary/10 text-primary'}`}
+                    className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-colors ${isOpen(index) ? 'bg-cta text-white' : 'bg-primary/10 text-primary'}`}
                   >
                     <svg
                       className="w-5 h-5"
@@ -158,7 +158,7 @@ export default function FAQ({
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href="tel:02-797-2773"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white rounded-lg hover:bg-secondary transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-cta text-white rounded-lg hover:bg-cta/90 transition-colors"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path

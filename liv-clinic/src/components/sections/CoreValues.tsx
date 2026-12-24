@@ -72,7 +72,7 @@ export default function CoreValues() {
         <AnimateOnScroll animation="fadeInUpSmooth">
           <div className="text-center mb-8 md:mb-20">
             <motion.p
-              className="font-serif text-lg md:text-h3 text-primary mb-2"
+              className="font-serif text-lg md:text-h3 text-primary-ink mb-2"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

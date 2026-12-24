@@ -4,7 +4,7 @@ import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { motion, type HTMLMotionProps } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'outline';
+type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'outline' | 'onDark';
 type ButtonSize = 'sm' | 'md' | 'lg';
 
 interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
@@ -18,10 +18,12 @@ interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'chi
 }
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-primary text-white hover:bg-secondary',
-  secondary: 'bg-secondary text-white hover:bg-primary',
+  primary: 'bg-cta text-white hover:bg-cta/90',
+  secondary: 'bg-secondary text-white hover:bg-secondary/90',
   ghost: 'bg-transparent text-mono hover:text-primary hover:bg-background',
-  outline: 'bg-transparent text-primary border border-primary hover:bg-primary hover:text-white',
+  outline: 'bg-transparent text-primary-ink border border-primary hover:bg-cta hover:text-white',
+  // 진한 갈색(bg-secondary) 띠 위 — primary 를 쓰면 바탕과 같은 색이라 보이지 않는다
+  onDark: 'bg-white text-secondary hover:bg-background',
 };
 
 const sizes: Record<ButtonSize, string> = {

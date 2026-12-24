@@ -74,7 +74,7 @@ function VideoEmbed({
           </svg>
         </span>
       </span>
-      <span className="absolute left-3 top-3 rounded-full bg-primary px-2.5 py-1 text-xs font-medium text-white">
+      <span className="absolute left-3 top-3 rounded-full bg-cta px-2.5 py-1 text-xs font-medium text-white">
         {videoBadge}
       </span>
     </button>
@@ -245,7 +245,7 @@ export default function ReviewsList({ initial }: { initial: ReviewRow[] }) {
             onClick={() => selectCategory(ALL)}
             className={`${tabBase} ${
               category === ALL
-                ? 'border-primary bg-primary text-white'
+                ? 'border-primary bg-cta text-white'
                 : 'border-border bg-white text-mono hover:border-primary hover:text-primary'
             }`}
           >
@@ -258,7 +258,7 @@ export default function ReviewsList({ initial }: { initial: ReviewRow[] }) {
               onClick={() => selectCategory(key)}
               className={`${tabBase} ${
                 category === key
-                  ? 'border-primary bg-primary text-white'
+                  ? 'border-primary bg-cta text-white'
                   : 'border-border bg-white text-mono hover:border-primary hover:text-primary'
               }`}
             >
@@ -292,7 +292,7 @@ export default function ReviewsList({ initial }: { initial: ReviewRow[] }) {
             type="button"
             onClick={loadMore}
             disabled={loading}
-            className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-primary px-8 py-3 font-medium text-primary transition-colors hover:bg-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-primary px-8 py-3 font-medium text-primary-ink transition-colors hover:bg-cta hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
           >
             {t('loadMore')}
           </button>

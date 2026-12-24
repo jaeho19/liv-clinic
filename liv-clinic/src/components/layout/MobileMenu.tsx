@@ -177,7 +177,7 @@ export default function MobileMenu({ isOpen, onClose, navItems }: MobileMenuProp
                 <NextLink
                   href="/admin/login"
                   onClick={onClose}
-                  className="p-3 min-w-[44px] min-h-[44px] flex items-center justify-center text-mono-light/40 hover:text-primary transition-colors"
+                  className="p-3 min-w-[44px] min-h-[44px] flex items-center justify-center text-mono-light/40 hover:text-primary-ink transition-colors"
                   aria-label={tNav('admin')}
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5}>
@@ -187,7 +187,7 @@ export default function MobileMenu({ isOpen, onClose, navItems }: MobileMenuProp
                 <button
                   ref={closeButtonRef}
                   onClick={onClose}
-                  className="p-3 min-w-[44px] min-h-[44px] flex items-center justify-center text-mono hover:text-primary transition-colors"
+                  className="p-3 min-w-[44px] min-h-[44px] flex items-center justify-center text-mono hover:text-primary-ink transition-colors"
                   aria-label={t('closeMenu')}
                 >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -210,7 +210,7 @@ export default function MobileMenu({ isOpen, onClose, navItems }: MobileMenuProp
                     <>
                       <button
                         onClick={() => toggleExpand(item.key)}
-                        className="w-full flex items-center justify-between py-4 text-mono hover:text-primary transition-colors min-h-[52px]"
+                        className="w-full flex items-center justify-between py-4 text-mono hover:text-primary-ink transition-colors min-h-[52px]"
                         aria-expanded={expandedItems.includes(item.key)}
                         aria-controls={`submenu-${item.key}`}
                       >
@@ -250,7 +250,7 @@ export default function MobileMenu({ isOpen, onClose, navItems }: MobileMenuProp
                                     key={child.key}
                                     href={`/${locale}#${child.hash}`}
                                     onClick={(e) => handleHashNav(e, child.hash!)}
-                                    className="block py-3 text-sm text-mono-light hover:text-primary transition-colors min-h-[44px] flex items-center"
+                                    className="block py-3 text-sm text-mono-light hover:text-primary-ink transition-colors min-h-[44px] flex items-center"
                                   >
                                     {child.label}
                                   </a>
@@ -259,7 +259,7 @@ export default function MobileMenu({ isOpen, onClose, navItems }: MobileMenuProp
                                     key={child.key}
                                     href={child.href}
                                     onClick={onClose}
-                                    className="block py-3 text-sm text-mono-light hover:text-primary transition-colors min-h-[44px] flex items-center"
+                                    className="block py-3 text-sm text-mono-light hover:text-primary-ink transition-colors min-h-[44px] flex items-center"
                                   >
                                     {child.label}
                                   </Link>
@@ -274,7 +274,7 @@ export default function MobileMenu({ isOpen, onClose, navItems }: MobileMenuProp
                     <Link
                       href={item.href}
                       onClick={onClose}
-                      className="block py-4 font-medium text-mono hover:text-primary transition-colors min-h-[52px] flex items-center"
+                      className="block py-4 font-medium text-mono hover:text-primary-ink transition-colors min-h-[52px] flex items-center"
                     >
                       {item.label}
                     </Link>
@@ -299,7 +299,7 @@ export default function MobileMenu({ isOpen, onClose, navItems }: MobileMenuProp
               {/* Multilingual support trust badge */}
               <div
                 title={tLang('badgeAria')}
-                className="mb-3 flex items-center gap-2 rounded-lg bg-primary/5 px-3 py-2 text-xs font-medium text-primary"
+                className="mb-3 flex items-center gap-2 rounded-lg bg-primary/5 px-3 py-2 text-xs font-medium text-primary-ink"
               >
                 <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0 0c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3M3.6 9h16.8M3.6 15h16.8" />
@@ -314,7 +314,7 @@ export default function MobileMenu({ isOpen, onClose, navItems }: MobileMenuProp
                     onClick={() => handleLanguageChange(lang.code)}
                     className={`flex items-center gap-2 py-3 px-3 rounded-lg text-sm transition-colors min-h-[44px] ${
                       lang.code === locale
-                        ? 'bg-primary text-white'
+                        ? 'bg-cta text-white'
                         : 'bg-background text-mono hover:bg-border'
                     }`}
                   >
@@ -329,7 +329,7 @@ export default function MobileMenu({ isOpen, onClose, navItems }: MobileMenuProp
             <div className="px-5 py-4 border-t border-border safe-area-pb">
               <a
                 href="tel:02-797-2773"
-                className="flex items-center gap-3 text-mono hover:text-primary transition-colors min-h-[44px]"
+                className="flex items-center gap-3 text-mono hover:text-primary-ink transition-colors min-h-[44px]"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path

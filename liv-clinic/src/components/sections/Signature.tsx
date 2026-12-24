@@ -11,19 +11,19 @@ const programsConfig = [
     id: 'lifting',
     href: '/lifting',
     image: '/images/signature/lifting.webp',
-    color: 'from-primary/80 to-secondary/90',
+    color: 'from-[#7a5a4d]/90 to-[#4f382f]/95',
   },
   {
     id: 'antiaging',
     href: '/antiaging',
     image: '/images/signature/petit.webp',
-    color: 'from-[#c4a99a]/80 to-[#8b6b5d]/90',
+    color: 'from-[#80604f]/95 to-[#5f4337]/95',
   },
   {
     id: 'rejuvenation',
     href: '/laser',
     image: '/images/signature/care.webp',
-    color: 'from-[#a89080]/80 to-[#6d5a4d]/90',
+    color: 'from-[#6f6355]/90 to-[#4d443a]/95',
   },
 ];
 
@@ -47,7 +47,7 @@ export default function Signature() {
         <AnimateOnScroll animation="fadeInUpSmooth">
           <div className="text-center mb-6 md:mb-16">
             <motion.p
-              className="font-serif text-xl md:text-h3 text-primary mb-1 md:mb-2"
+              className="font-serif text-xl md:text-h3 text-primary-ink mb-1 md:mb-2"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -101,20 +101,20 @@ export default function Signature() {
                       {/* Title */}
                       <div className="mb-auto">
                         <h3 className="card-title-ko text-xl md:text-3xl lg:text-4xl mb-0.5 md:mb-1">{program.title}</h3>
-                        <p className="text-[11px] md:text-sm opacity-60 mb-0.5 md:mb-2">{program.titleEn}</p>
-                        <p className="text-xs md:text-base lg:text-lg opacity-80">{program.subtitle}</p>
+                        <p className="text-[11px] md:text-sm mb-0.5 md:mb-2">{program.titleEn}</p>
+                        <p className="text-xs md:text-base lg:text-lg">{program.subtitle}</p>
                       </div>
 
                       {/* Description */}
                       <div className="mt-3 md:mt-6 lg:mt-8">
-                        <p className="text-xs md:text-base opacity-90 mb-3 md:mb-6 leading-relaxed line-clamp-2 sm:line-clamp-3 md:line-clamp-none">
+                        <p className="text-xs md:text-base mb-3 md:mb-6 leading-relaxed line-clamp-2 sm:line-clamp-3 md:line-clamp-none">
                           {program.description}
                         </p>
 
                         {/* Features */}
                         <ul className="space-y-1 md:space-y-2 mb-3 md:mb-6 lg:mb-8">
                           {program.features.map((feature, idx) => (
-                            <li key={idx} className="flex items-center gap-1 md:gap-2 text-[11px] md:text-sm opacity-80">
+                            <li key={idx} className="flex items-center gap-1 md:gap-2 text-[11px] md:text-sm">
                               <svg
                                 className="w-3 h-3 md:w-4 md:h-4 flex-shrink-0"
                                 fill="currentColor"

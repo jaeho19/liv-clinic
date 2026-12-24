@@ -95,7 +95,7 @@ export default function BackToTop() {
 
             {/* 중앙 버튼 */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all duration-300">
+              <div className="w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center group-hover:bg-cta group-hover:text-white transition-all duration-300">
                 <motion.svg
                   className="w-5 h-5"
                   fill="none"

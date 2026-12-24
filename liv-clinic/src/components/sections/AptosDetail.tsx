@@ -565,7 +565,7 @@ export default function AptosDetail() {
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-primary text-white font-medium hover:bg-primary/90 transition-colors"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white text-secondary font-medium hover:bg-background transition-colors"
             >
               {t('lifting.aptos.detail.cta.button')}
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

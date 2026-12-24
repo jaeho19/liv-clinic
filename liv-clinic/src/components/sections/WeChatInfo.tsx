@@ -70,7 +70,7 @@ export default function WeChatInfo() {
               className={`px-4 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer ${
                 copied
                   ? 'bg-emerald-600 text-white'
-                  : 'bg-primary hover:bg-primary/90 text-white'
+                  : 'bg-cta hover:bg-cta/90 text-white'
               }`}
               aria-live="polite"
             >

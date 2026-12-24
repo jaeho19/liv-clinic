@@ -113,7 +113,7 @@ export default function PrepWizard({ concernId, concernTitle, lang, onResult }: 
                   onClick={() => setTiming(key)}
                   className={`rounded-full border px-4 py-2 text-small transition-colors ${
                     timing === key
-                      ? 'border-primary bg-primary text-white'
+                      ? 'border-primary bg-cta text-white'
                       : 'border-border text-mono hover:bg-background'
                   }`}
                 >

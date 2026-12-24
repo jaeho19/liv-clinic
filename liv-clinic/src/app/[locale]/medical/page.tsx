@@ -192,7 +192,7 @@ export default function MedicalPage() {
                   onClick={() => setSelectedCategory(category.id)}
                   className={`flex-shrink-0 px-2.5 md:px-3 py-1 md:py-1.5 rounded-full text-xs md:text-small font-medium transition-colors whitespace-nowrap ${
                     selectedCategory === category.id
-                      ? 'bg-primary text-white'
+                      ? 'bg-cta text-white'
                       : 'bg-background text-mono hover:bg-primary/10'
                   }`}
                 >
@@ -386,9 +386,8 @@ export default function MedicalPage() {
               <div className="flex justify-center gap-4">
                 <ScrollLink href="/contact">
                   <Button
-                    variant="primary"
+                    variant="onDark"
                     size="lg"
-                    className="bg-primary text-white hover:bg-secondary"
                   >
                     {tMedical('cta.reservation')}
                   </Button>

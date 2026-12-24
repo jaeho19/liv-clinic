@@ -309,7 +309,7 @@ export default function Header() {
                 >
                   <Link
                     href={item.href}
-                    className={`whitespace-nowrap font-medium tracking-[0.02em] transition-all duration-300 hover:text-primary ${
+                    className={`whitespace-nowrap font-medium tracking-[0.02em] transition-all duration-300 hover:text-primary-ink ${
                       isScrolled ? 'text-[13px] xl:text-sm' : 'text-sm xl:text-[15px]'
                     } ${
                       useDarkStyle ? 'text-mono' : 'text-white text-shadow-light'
@@ -341,7 +341,7 @@ export default function Header() {
                                   key={child.key}
                                   href={`/${locale}#${child.hash}`}
                                   onClick={(e) => handleHashNav(e, child.hash!)}
-                                  className="block px-5 py-3 text-sm text-mono hover:text-primary hover:bg-background transition-colors min-h-[44px] flex items-center"
+                                  className="block px-5 py-3 text-sm text-mono hover:text-primary-ink hover:bg-background transition-colors min-h-[44px] flex items-center"
                                 >
                                   {child.label}
                                 </a>
@@ -349,7 +349,7 @@ export default function Header() {
                                 <Link
                                   key={child.key}
                                   href={child.href}
-                                  className="block px-5 py-3 text-sm text-mono hover:text-primary hover:bg-background transition-colors min-h-[44px] flex items-center"
+                                  className="block px-5 py-3 text-sm text-mono hover:text-primary-ink hover:bg-background transition-colors min-h-[44px] flex items-center"
                                 >
                                   {child.label}
                                 </Link>
@@ -401,7 +401,7 @@ export default function Header() {
                 title={tLang('badgeAria')}
                 className={`${TRUST_CHIP_VISIBILITY_CLASS[navMinWidth]} items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
                   useDarkStyle
-                    ? 'border-primary/30 bg-primary/5 text-primary/90'
+                    ? 'border-primary/30 bg-primary/5 text-primary-ink'
                     : 'border-white/40 bg-white/10 text-white/90 backdrop-blur-sm'
                 }`}
               >
@@ -421,7 +421,7 @@ export default function Header() {
                 aria-label={tCommon('consultation')}
                 className={`md:hidden flex items-center justify-center w-10 h-10 rounded-full shrink-0 transition-colors ${
                   useDarkStyle
-                    ? 'bg-primary text-white hover:bg-secondary'
+                    ? 'bg-cta text-white hover:bg-cta/90'
                     : 'bg-white/20 text-white hover:bg-white/30 backdrop-blur-sm'
                 }`}
               >

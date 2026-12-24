@@ -38,7 +38,7 @@ export default function LanguageSwitcher({ isScrolled = true }: LanguageSwitcher
         aria-expanded={isOpen}
         aria-controls="language-switcher-dropdown"
         className={`flex items-center gap-2.5 md:gap-3 lg:gap-2 text-base md:text-lg lg:text-sm xl:text-[15px] font-medium transition-colors min-h-[48px] md:min-h-[52px] lg:min-h-[40px] px-3 md:px-4 lg:px-2 xl:px-2.5 ${
-          isScrolled ? 'text-mono hover:text-primary' : 'text-white hover:text-white/80'
+          isScrolled ? 'text-mono hover:text-primary-ink' : 'text-white hover:text-white/80'
         }`}
       >
         <span className="text-xl md:text-2xl lg:text-base xl:text-lg leading-none">{currentLanguage.flag}</span>
@@ -76,7 +76,7 @@ export default function LanguageSwitcher({ isScrolled = true }: LanguageSwitcher
                     key={lang.code}
                     onClick={() => handleLanguageChange(lang.code)}
                     className={`w-full flex items-center gap-3 px-4 py-3.5 text-base transition-colors hover:bg-background min-h-[48px] ${
-                      lang.code === locale ? 'text-primary font-medium' : 'text-mono'
+                      lang.code === locale ? 'text-primary-ink font-medium' : 'text-mono'
                     }`}
                   >
                     <span className="text-xl leading-none">{lang.flag}</span>

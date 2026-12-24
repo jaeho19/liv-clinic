@@ -20,7 +20,7 @@ interface MediaNewsCardProps {
 // press/news 은은한 색·라벨 구분 (브라운 톤 vs 더스티 로즈 톤)
 const badgeStyles: Record<'press' | 'news', string> = {
   press: 'bg-secondary/10 text-secondary',
-  news: 'bg-primary/10 text-primary',
+  news: 'bg-primary/10 text-primary-ink',
 };
 
 // Design Ref: §4.2(b) — 이미지가 카드 모서리까지 닿도록 외곽 패딩 제거(p-6→내부), overflow-hidden 추가
@@ -53,7 +53,7 @@ function CardBody({
       </div>
 
       {/* 제목 */}
-      <h3 className="mb-2 line-clamp-2 text-h4 text-secondary transition-colors group-hover:text-primary">
+      <h3 className="mb-2 line-clamp-2 text-h4 text-secondary transition-colors group-hover:text-primary-ink">
         {item.title}
       </h3>
 
@@ -63,7 +63,7 @@ function CardBody({
       </p>
 
       {/* CTA */}
-      <div className="mt-auto flex items-center gap-2 text-small font-medium text-primary transition-all group-hover:gap-3">
+      <div className="mt-auto flex items-center gap-2 text-small font-medium text-primary-ink transition-all group-hover:gap-3">
         <span>{ctaLabel}</span>
         <svg
           className="h-4 w-4 transition-transform group-hover:translate-x-1"

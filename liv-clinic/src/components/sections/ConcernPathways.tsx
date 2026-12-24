@@ -51,7 +51,7 @@ export default function ConcernPathways() {
         <AnimateOnScroll animation="fadeInUpSmooth">
           <div className="text-center mb-8 md:mb-16">
             <motion.p
-              className="font-serif text-xl md:text-h3 text-primary mb-1 md:mb-2"
+              className="font-serif text-xl md:text-h3 text-primary-ink mb-1 md:mb-2"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -108,9 +108,9 @@ export default function ConcernPathways() {
                   <p className="text-sm text-mono leading-relaxed mb-4 flex-1">{concern.desc}</p>
 
                   {/* 대표 시술 */}
-                  <p className="font-serif text-sm text-primary mb-4">{concern.tags}</p>
+                  <p className="font-serif text-sm text-primary-ink mb-4">{concern.tags}</p>
 
-                  <span className="inline-flex items-center gap-2 text-sm font-medium text-secondary/80 group-hover:text-secondary group-hover:gap-3 transition-all">
+                  <span className="inline-flex items-center gap-2 text-sm font-medium text-secondary group-hover:gap-3 transition-all">
                     <span className="sr-only">{concern.title} — </span>
                     {concern.ctaLabel}
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -122,7 +122,7 @@ export default function ConcernPathways() {
                   <Link
                     href={concern.treatmentHref}
                     onClick={() => trackConcernClick(concern.id, concern.treatmentHref ?? concern.href)}
-                    className="mx-5 mb-4 inline-flex min-h-11 items-center gap-2 border-t border-primary/15 pt-3 text-sm text-secondary underline underline-offset-4 hover:text-primary md:mx-7 md:mb-5"
+                    className="mx-5 mb-4 inline-flex min-h-11 items-center gap-2 border-t border-primary/15 pt-3 text-sm text-secondary underline underline-offset-4 hover:text-primary-ink md:mx-7 md:mb-5"
                   >
                     <span>{tCommon('relatedTreatments')} · {concern.treatmentLabel}</span>
                   </Link>
@@ -139,11 +139,11 @@ export default function ConcernPathways() {
               <Link
                 href="/contact"
                 onClick={() => trackCTAClick('concern_path_domestic', 'home_concern_section')}
-                className="group relative block overflow-hidden rounded-2xl bg-gradient-to-br from-primary/90 to-secondary/95 p-6 md:p-8 text-white"
+                className="group relative block overflow-hidden rounded-2xl bg-gradient-to-br from-primary-ink to-secondary p-6 md:p-8 text-white"
               >
-                <p className="font-serif text-sm opacity-70 mb-1.5">Local Patients</p>
+                <p className="font-serif text-sm mb-1.5">Local Patients</p>
                 <h3 className="card-title-ko text-xl md:text-2xl mb-2">{t('paths.domestic.title')}</h3>
-                <p className="text-sm opacity-85 leading-relaxed mb-5 max-w-md">{t('paths.domestic.desc')}</p>
+                <p className="text-sm leading-relaxed mb-5 max-w-md">{t('paths.domestic.desc')}</p>
                 <span className="inline-flex items-center gap-2 text-sm font-medium border-b border-white/50 pb-0.5 group-hover:gap-3 group-hover:border-white transition-all">
                   {t('paths.domestic.cta')}
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -159,11 +159,11 @@ export default function ConcernPathways() {
               <Link
                 href="/international"
                 onClick={() => trackCTAClick('foreign_patient', 'home_concern_section')}
-                className="group relative block overflow-hidden rounded-2xl bg-gradient-to-br from-[#c4a99a]/90 to-[#6d5a4d]/95 p-6 md:p-8 text-white"
+                className="group relative block overflow-hidden rounded-2xl bg-gradient-to-br from-[#86705f] to-[#6d5a4d] p-6 md:p-8 text-white"
               >
-                <p className="font-serif text-sm opacity-70 mb-1.5">International Patients</p>
+                <p className="font-serif text-sm mb-1.5">International Patients</p>
                 <h3 className="card-title-ko text-xl md:text-2xl mb-2">{t('paths.international.title')}</h3>
-                <p className="text-sm opacity-85 leading-relaxed mb-5 max-w-md">{t('paths.international.desc')}</p>
+                <p className="text-sm leading-relaxed mb-5 max-w-md">{t('paths.international.desc')}</p>
                 <span className="inline-flex items-center gap-2 text-sm font-medium border-b border-white/50 pb-0.5 group-hover:gap-3 group-hover:border-white transition-all">
                   {t('paths.international.cta')}
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

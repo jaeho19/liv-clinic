@@ -76,7 +76,7 @@ export default function Footer() {
                   {BUSINESS_HOURS.saturday.open} - {BUSINESS_HOURS.saturday.close}
                 </span>
               </li>
-              <li className="text-primary">{t('sunday')}</li>
+              <li className="font-medium text-white">{t('sunday')}</li>
             </ul>
           </div>
 
@@ -86,7 +86,7 @@ export default function Footer() {
             {/* 국문 주소는 ko에서만. 외국어 로케일에서는 영문 주소가 대표 줄이 된다. */}
             <address className="not-italic text-sm text-white/70 space-y-2">
               {isKorean && <p>{SITE_INFO.address.ko}</p>}
-              <p className={isKorean ? 'text-white/50' : undefined}>{SITE_INFO.address.en}</p>
+              <p className={isKorean ? 'text-white/80' : undefined}>{SITE_INFO.address.en}</p>
             </address>
             <div className="mt-4 space-y-2">
               <a
@@ -182,7 +182,7 @@ export default function Footer() {
 
             {/* Social Links */}
             <div className="mt-6">
-              <p className="text-sm text-white/50 mb-3">{t('followUs')}</p>
+              <p className="text-sm text-white/80 mb-3">{t('followUs')}</p>
               <div className="flex gap-3">
                 {/* TODO: 인스타그램 연동 구현 후 다시 활성화 */}
                 {/* <a
@@ -258,7 +258,7 @@ export default function Footer() {
                     hrefLang={meta.htmlLang}
                     lang={meta.htmlLang}
                     aria-current={isCurrent ? 'page' : undefined}
-                    className={isCurrent ? 'text-white' : 'text-white/60 hover:text-white transition-colors'}
+                    className={isCurrent ? 'text-white' : 'text-white/80 hover:text-white transition-colors'}
                   >
                     {meta.name}
                   </a>
@@ -272,7 +272,7 @@ export default function Footer() {
       {/* Bottom Bar */}
       <div className="border-t border-white/10">
         <div className="container-custom py-4 md:py-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-white/50">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-white/80">
             {/* 연도는 렌더할 때 정한다. 해가 바뀐 직후 미리 만든 HTML과 어긋나도 경고 없이 넘어가게 한다. */}
             <p className="text-center md:text-left" suppressHydrationWarning>
               {t('copyright', { year: String(new Date().getFullYear()) })}

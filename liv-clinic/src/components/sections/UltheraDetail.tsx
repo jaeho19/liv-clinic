@@ -1504,7 +1504,7 @@ export default function UltheraDetail() {
 
               <div className="flex flex-col sm:flex-row justify-center gap-4">
                 <ScrollLink href="/contact">
-                  <Button variant="ghost" size="lg" className="bg-white !text-secondary hover:bg-primary hover:!text-white w-full sm:w-auto">
+                  <Button variant="ghost" size="lg" className="bg-white !text-secondary hover:bg-background w-full sm:w-auto">
                     {t('lifting.ulthera.detail.cta.bookButton')}
                   </Button>
                 </ScrollLink>

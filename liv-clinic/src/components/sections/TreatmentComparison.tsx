@@ -156,7 +156,7 @@ export default function TreatmentComparison() {
                       <div className="pt-2">
                         <Link
                           href={`/lifting/${id}`}
-                          className="block w-full text-center py-2.5 bg-primary text-white rounded-lg text-sm font-medium hover:bg-secondary transition-colors"
+                          className="block w-full text-center py-2.5 bg-cta text-white rounded-lg text-sm font-medium hover:bg-cta/90 transition-colors"
                         >
                           {t('compare.table.viewDetails')}
                         </Link>

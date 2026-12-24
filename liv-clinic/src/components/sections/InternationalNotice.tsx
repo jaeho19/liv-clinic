@@ -51,13 +51,13 @@ export default function InternationalNotice({ treatmentId }: { treatmentId: Trea
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href="/contact"
-              className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-primary px-6 py-3 font-medium text-white transition-colors hover:bg-secondary"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-cta px-6 py-3 font-medium text-white transition-colors hover:bg-cta/90"
             >
               {c.ctaBook}
             </Link>
             <Link
               href="/international"
-              className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-primary px-6 py-3 font-medium text-primary transition-colors hover:bg-primary hover:text-white"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-primary px-6 py-3 font-medium text-primary-ink transition-colors hover:bg-cta hover:text-white"
             >
               {c.ctaInternational}
             </Link>

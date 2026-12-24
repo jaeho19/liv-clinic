@@ -249,9 +249,8 @@ export default function EventsPageClient({
               <div className="flex justify-center gap-4 flex-wrap">
                 <ScrollLink href="/contact">
                   <Button
-                    variant="primary"
+                    variant="onDark"
                     size="lg"
-                    className="bg-primary text-white hover:bg-primary/90"
                   >
                     {t('bookNow')}
                   </Button>

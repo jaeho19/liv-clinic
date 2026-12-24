@@ -134,7 +134,7 @@ export default function FirstVisitTrialSection() {
               <h2 className="text-h2 md:text-h1 mb-8">{t('cta.title')}</h2>
               <div className="flex flex-wrap justify-center gap-4">
                 <ScrollLink href="/contact">
-                  <Button variant="primary" size="lg" className="bg-primary text-white hover:bg-primary/90">
+                  <Button variant="onDark" size="lg">
                     {t('cta.book')}
                   </Button>
                 </ScrollLink>

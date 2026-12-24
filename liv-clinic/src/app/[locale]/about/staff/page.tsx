@@ -485,7 +485,7 @@ export default function StaffPage() {
               </p>
               <div className="flex justify-center gap-4">
                 <ScrollLink href="/contact">
-                  <Button variant="primary" size="lg" className="bg-primary text-white hover:bg-secondary">
+                  <Button variant="onDark" size="lg">
                     {t('common.consultation')}
                   </Button>
                 </ScrollLink>

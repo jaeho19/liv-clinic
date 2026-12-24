@@ -184,7 +184,7 @@ export default function GuideArticle({ guide }: { guide: GuideDoc }) {
           <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap">
             <Link
               href={`${prefix}/contact`}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-primary px-7 py-3 font-medium transition-colors hover:bg-white hover:text-secondary"
+              className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-white px-7 py-3 font-medium text-secondary transition-colors hover:bg-background"
             >
               {ui.bookCta}
             </Link>

@@ -98,7 +98,7 @@ export default function EventHero({
           <div className="absolute top-4 left-4 z-10">
             <span
               className={`px-4 py-2 rounded-full text-sm font-medium ${
-                isEnded ? 'bg-gray-400 text-white' : 'bg-primary text-white'
+                isEnded ? 'bg-gray-400 text-white' : 'bg-cta text-white'
               }`}
             >
               {t(`status.${status}`)}

@@ -17,7 +17,7 @@ export default function Location() {
         <AnimateOnScroll animation="fadeInUpSmooth">
           <div className="text-center mb-16">
             <motion.p
-              className="font-serif text-h3 text-primary mb-2"
+              className="font-serif text-h3 text-primary-ink mb-2"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -58,7 +58,7 @@ export default function Location() {
                 transition={{ delay: 0.3 }}
               >
                 <div className="flex items-center gap-3 sm:gap-4">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-primary flex items-center justify-center text-white flex-shrink-0">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-cta flex items-center justify-center text-white flex-shrink-0">
                     <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -115,7 +115,7 @@ export default function Location() {
                         <span className="text-mono">{BUSINESS_HOURS.saturday.open} - {BUSINESS_HOURS.saturday.close}</span>
                       </div>
                       <div className="pt-2 border-t border-border">
-                        <span className="text-primary font-medium">{t('holidayClosed')}</span>
+                        <span className="text-primary-ink font-medium">{t('holidayClosed')}</span>
                       </div>
                     </div>
                   </div>
@@ -136,7 +136,7 @@ export default function Location() {
                       href={`tel:${SITE_INFO.phone}`}
                       data-analytics-contact="phone"
                       onClick={() => trackContact('phone')}
-                      className="text-h3 text-primary hover:text-secondary transition-colors"
+                      className="text-h3 text-primary-ink hover:text-secondary transition-colors"
                     >
                       {SITE_INFO.phone}
                     </a>
@@ -157,7 +157,7 @@ export default function Location() {
                   </div>
                   <div>
                     <h3 className="text-h4 text-secondary mb-2">{t('parkingLabel')}</h3>
-                    <p className="text-body text-mono font-medium text-primary">{t('freeParking')}</p>
+                    <p className="text-body text-mono font-medium text-primary-ink">{t('freeParking')}</p>
                     <p className="text-small text-mono-light mt-2 leading-relaxed">
                       {t('parkingDetail')}
                     </p>

@@ -179,7 +179,7 @@ export default function Equipment() {
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <div>
               <motion.p
-                className="font-serif text-h3 text-primary mb-2"
+                className="font-serif text-h3 text-primary-ink mb-2"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -209,7 +209,7 @@ export default function Equipment() {
               <Link
                 href="/about/equipment"
                 onClick={() => trackEquipmentView('view_all')}
-                className="inline-flex items-center gap-2 mt-3 text-sm font-medium text-primary hover:gap-3 transition-all"
+                className="inline-flex items-center gap-2 mt-3 text-sm font-medium text-primary-ink hover:gap-3 transition-all"
               >
                 {t('viewAll')}
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -258,17 +258,12 @@ export default function Equipment() {
 
       {/* 모바일 스와이프 힌트 */}
       <div className="md:hidden text-center mt-4 text-mono-light text-sm">
-        <motion.span
-          animate={{ opacity: [0.5, 1, 0.5] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        >
-          {t('ui.swipeHint')}
-        </motion.span>
+        {t('ui.swipeHint')}
       </div>
 
       {/* 상태 표시 바 */}
       <div className="container-custom mt-6 md:mt-14 relative z-10">
-        <div className="flex justify-between items-center text-xs font-mono" style={{ color: 'rgba(109,78,66,0.5)' }}>
+        <div className="flex justify-between items-center text-xs font-mono text-mono-light">
           <span>{t('autoScrolling')}</span>
           <span className="flex items-center gap-2">
             <span
@@ -373,7 +368,7 @@ function DeviceCard({ device, index, activeIndex, setActiveIndex }: DeviceCardPr
           <h3
             className={`
               font-serif text-xl font-medium mb-1 transition-colors duration-300
-              ${isActive ? 'text-primary' : 'text-secondary'}
+              ${isActive ? 'text-primary-ink' : 'text-secondary'}
             `}
           >
             {device.title}
@@ -386,7 +381,7 @@ function DeviceCard({ device, index, activeIndex, setActiveIndex }: DeviceCardPr
             className={`
               text-sm text-mono leading-relaxed transition-all duration-500
               line-clamp-2 min-h-[48px]
-              ${isActive ? 'opacity-100' : 'opacity-70'}
+              ${isActive ? 'opacity-100' : 'opacity-90'}
             `}
           >
             {device.desc}
@@ -396,7 +391,7 @@ function DeviceCard({ device, index, activeIndex, setActiveIndex }: DeviceCardPr
           <Link
             href={device.link}
             className={`
-              inline-flex items-center gap-2 text-primary text-sm mt-3
+              inline-flex items-center gap-2 text-primary-ink text-sm mt-3
               transition-all duration-300 hover:gap-3
               ${isActive ? 'opacity-100' : 'opacity-0'}
             `}

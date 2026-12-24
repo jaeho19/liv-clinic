@@ -30,10 +30,10 @@ function LeftText({ text, textShort, cta }: { text: string; textShort: string; c
     <>
       <span className="hidden truncate text-base font-medium text-secondary sm:inline md:text-lg">{text}</span>
       <span className="truncate text-base font-medium text-secondary sm:hidden">{textShort}</span>
-      <span className="whitespace-nowrap text-base font-semibold text-primary md:text-lg">{cta}</span>
+      <span className="whitespace-nowrap text-base font-semibold text-secondary underline underline-offset-4 md:text-lg">{cta}</span>
       <span
         aria-hidden="true"
-        className="shrink-0 text-primary transition-transform duration-200 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+        className="shrink-0 text-secondary transition-transform duration-200 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
       >
         <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 7l5 5-5 5M5 12h13" />

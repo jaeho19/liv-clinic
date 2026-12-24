@@ -237,7 +237,7 @@ export default function QuickConsultBar() {
             >
               <button
                 onClick={() => setIsFormOpen(true)}
-                className="w-full h-12 bg-primary text-white rounded-lg font-medium text-base hover:bg-primary/90 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+                className="w-full h-12 bg-cta text-white rounded-lg font-medium text-base hover:bg-cta/90 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
                 aria-expanded={isFormOpen}
                 aria-controls="mobile-consult-sheet"
               >
@@ -278,7 +278,7 @@ export default function QuickConsultBar() {
               exit={{ opacity: 0, y: 100 }}
               onClick={() => setIsMinimized(false)}
               // Pinned physically by owner decision (chat left, socials right, all writing directions) — do not convert to logical properties.
-              className={`fixed bottom-6 z-50 bg-primary text-white px-4 py-2.5 rounded-full shadow-lg hover:bg-primary/90 transition-colors flex items-center gap-2 text-sm font-medium min-h-[44px] ${
+              className={`fixed bottom-6 z-50 bg-cta text-white px-4 py-2.5 rounded-full shadow-lg hover:bg-cta/90 transition-colors flex items-center gap-2 text-sm font-medium min-h-[44px] ${
                 chatEnabled ? 'right-4 sm:right-6' : 'left-4 sm:left-6'
               }`}
               aria-label={t('contact.onlineReservation')}
@@ -302,7 +302,7 @@ export default function QuickConsultBar() {
                     <button
                       type="button"
                       onClick={handleOpenChat}
-                      className="hidden md:flex flex-1 min-h-[48px] bg-primary text-white rounded-lg font-medium text-sm sm:text-base hover:bg-primary/90 active:scale-[0.98] transition-all items-center justify-center gap-2"
+                      className="hidden md:flex flex-1 min-h-[48px] bg-cta text-white rounded-lg font-medium text-sm sm:text-base hover:bg-cta/90 active:scale-[0.98] transition-all items-center justify-center gap-2"
                     >
                       <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
@@ -524,7 +524,7 @@ export default function QuickConsultBar() {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="w-full h-12 bg-primary text-white rounded-lg font-medium text-base hover:bg-primary/90 disabled:opacity-70 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+                        className="w-full h-12 bg-cta text-white rounded-lg font-medium text-base hover:bg-cta/90 disabled:opacity-70 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
                       >
                         {isSubmitting ? (
                           <>
@@ -562,7 +562,7 @@ export default function QuickConsultBar() {
             exit={{ opacity: 0, y: 100 }}
             onClick={() => setIsMinimized(false)}
             // Pinned physically by owner decision (chat left, socials right, all writing directions) — do not convert to logical properties.
-            className="hidden md:flex fixed bottom-6 left-6 z-50 bg-primary text-white px-4 py-2 rounded-full shadow-lg hover:bg-primary/90 transition-colors items-center gap-2 text-sm font-medium"
+            className="hidden md:flex fixed bottom-6 left-6 z-50 bg-cta text-white px-4 py-2 rounded-full shadow-lg hover:bg-cta/90 transition-colors items-center gap-2 text-sm font-medium"
             aria-label={t('contact.onlineReservation')}
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -722,7 +722,7 @@ export default function QuickConsultBar() {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="h-11 px-6 bg-primary text-white rounded-lg font-medium text-sm hover:bg-primary/90 disabled:opacity-70 disabled:cursor-not-allowed transition-colors whitespace-nowrap flex items-center justify-center gap-2 min-w-[80px]"
+                        className="h-11 px-6 bg-cta text-white rounded-lg font-medium text-sm hover:bg-cta/90 disabled:opacity-70 disabled:cursor-not-allowed transition-colors whitespace-nowrap flex items-center justify-center gap-2 min-w-[80px]"
                       >
                         {isSubmitting ? (
                           <>

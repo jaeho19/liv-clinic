@@ -59,14 +59,16 @@
 /* LIV 성형외과 디자인 시스템 */
 :root {
   /* Primary Colors */
-  --color-primary: #b4988d;       /* 더스티 로즈 - 주채색, CTA, 강조 */
+  --color-primary: #b4988d;       /* 더스티 로즈 - 장식, 큰 글자, 테두리. 흰 글자를 얹지 않는다(명암비 2.69) */
+  --color-primary-ink: #8a6656;   /* 로즈색 작은 글자 - 흰 바탕 5.10, 회색 바탕 4.72 */
+  --color-cta: #6d4e42;           /* 흰 글자를 얹는 버튼 바탕 - 7.45. 진한 갈색 띠 위에서는 흰 버튼(Button onDark)을 쓴다 */
   --color-secondary: #6d4e42;     /* 다크 브라운 - 헤딩, 보조 강조 */
 
   /* Neutral Colors */
   --color-background: #f6f6f6;    /* 오프화이트 - 페이지 배경 */
   --color-white: #ffffff;         /* 순백 - 카드, 섹션 배경 */
   --color-mono: #575756;          /* 차콜 그레이 - 본문 텍스트 */
-  --color-mono-light: #8a8a8a;    /* 밝은 그레이 - 보조 텍스트 */
+  --color-mono-light: #6b6b6b;    /* 밝은 그레이 - 보조 텍스트, 흰 바탕 5.33 */
   --color-border: #e5e5e5;        /* 테두리, 구분선 */
 
   /* Spacing */
@@ -133,6 +135,8 @@
 @theme inline {
   /* Colors */
   --color-primary: var(--color-primary);
+  --color-primary-ink: var(--color-primary-ink);
+  --color-cta: var(--color-cta);
   --color-secondary: var(--color-secondary);
   --color-background: var(--color-background);
   --color-mono: var(--color-mono);
@@ -389,7 +393,7 @@ body {
 
 /* Button Styles */
 .btn-primary {
-  background-color: var(--color-primary);
+  background-color: var(--color-cta);
   color: white;
   padding: 12px 32px;
   border-radius: 8px;
@@ -398,13 +402,13 @@ body {
 }
 
 .btn-primary:hover {
-  background-color: var(--color-secondary);
+  background-color: color-mix(in srgb, var(--color-cta) 90%, white);
   transform: scale(1.02);
 }
 
 .btn-secondary {
   background-color: transparent;
-  color: var(--color-primary);
+  color: var(--color-primary-ink);
   border: 1px solid var(--color-primary);
   padding: 12px 32px;
   border-radius: 8px;
@@ -413,7 +417,7 @@ body {
 }
 
 .btn-secondary:hover {
-  background-color: var(--color-primary);
+  background-color: var(--color-cta);
   color: white;
 }
 

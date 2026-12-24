@@ -218,7 +218,7 @@ export default function ConsultationForm() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full h-full px-6 py-3.5 bg-primary text-white font-medium rounded-xl hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 min-h-[48px] sm:min-h-[52px]"
+                  className="w-full h-full px-6 py-3.5 bg-cta text-white font-medium rounded-xl hover:bg-cta/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 min-h-[48px] sm:min-h-[52px]"
                 >
                   {isSubmitting ? (
                     <>

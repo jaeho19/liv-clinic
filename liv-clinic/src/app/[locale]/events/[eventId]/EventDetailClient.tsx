@@ -387,7 +387,7 @@ export default function EventDetailClient() {
                  locale === 'zh' ? '专业顾问将为您详细解答' : 'Our specialists will answer your questions'}
               </p>
               <ScrollLink href="/contact">
-                <Button variant="primary" size="lg" className="bg-primary text-white hover:bg-primary/90">
+                <Button variant="onDark" size="lg">
                   {t('bookNow')}
                 </Button>
               </ScrollLink>

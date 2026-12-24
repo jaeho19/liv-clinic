@@ -186,7 +186,7 @@ export default function Hero() {
         <Link
           href="/contact"
           onClick={() => trackCTAClick('hero_cta')}
-          className="mt-8 sm:mt-10 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-4 text-base font-medium text-white shadow-lg transition-all duration-300 hover:bg-white hover:text-primary focus:outline-none focus:ring-2 focus:ring-white/60 min-h-[52px]"
+          className="mt-8 sm:mt-10 inline-flex items-center justify-center gap-2 rounded-full bg-cta px-8 py-4 text-base font-medium text-white shadow-lg transition-all duration-300 hover:bg-white hover:text-secondary focus:outline-none focus:ring-2 focus:ring-white/60 min-h-[52px]"
         >
           {t('common.consultation')}
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2} aria-hidden>

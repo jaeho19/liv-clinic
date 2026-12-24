@@ -200,7 +200,7 @@ export default function EquipmentPage() {
               </p>
               <div className="flex justify-center gap-4">
                 <ScrollLink href="/contact">
-                  <Button variant="primary" size="lg" className="bg-primary text-white hover:bg-secondary">
+                  <Button variant="onDark" size="lg">
                     {t('cta.buttonPrimary')}
                   </Button>
                 </ScrollLink>

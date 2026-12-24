@@ -93,7 +93,7 @@ export default function Doctor() {
 
               {/* APTOS Global Expert badge */}
               <motion.div
-                className="absolute right-2 sm:-right-4 bottom-4 sm:bottom-8 bg-gradient-to-r from-secondary to-primary rounded-xl sm:rounded-2xl shadow-xl p-3 sm:p-5"
+                className="absolute right-2 sm:-right-4 bottom-4 sm:bottom-8 bg-gradient-to-r from-secondary to-cta rounded-xl sm:rounded-2xl shadow-xl p-3 sm:p-5"
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
@@ -106,7 +106,7 @@ export default function Doctor() {
                     </svg>
                   </div>
                   <div>
-                    <p className="text-xs text-white/80">{t('certifications.globalExpert')}</p>
+                    <p className="text-xs text-white">{t('certifications.globalExpert')}</p>
                     <p className="text-sm font-medium text-white">{t('certifications.aptosCertified')}</p>
                   </div>
                 </div>
@@ -119,7 +119,7 @@ export default function Doctor() {
             <div>
               {/* Section Title */}
               <motion.p
-                className="font-serif text-h3 text-primary mb-2"
+                className="font-serif text-h3 text-primary-ink mb-2"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -141,7 +141,7 @@ export default function Doctor() {
               <div className="mb-5 md:mb-8">
                 <h3 className="text-h2 text-secondary mb-1">{doctor.name}</h3>
                 <p className="font-serif text-xl text-mono-light mb-2">{doctor.nameEn}</p>
-                <p className="text-body text-primary font-medium">{doctor.title}</p>
+                <p className="text-body text-primary-ink font-medium">{doctor.title}</p>
               </div>
 
               {/* Philosophy */}
@@ -187,10 +187,10 @@ export default function Doctor() {
                         className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
                         style={{ backgroundImage: `url(${item.src})` }}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
                       <div className="absolute bottom-0 left-0 right-0 p-2">
                         <p className="text-xs font-medium text-white leading-tight">{activities[item.activityIndex].caption}</p>
-                        <p className="text-[10px] text-white/70">{activities[item.activityIndex].location}</p>
+                        <p className="text-[10px] text-white/90">{activities[item.activityIndex].location}</p>
                       </div>
                     </motion.div>
                   ))}
@@ -214,7 +214,7 @@ export default function Doctor() {
         <AnimateOnScroll>
           <div className="mt-12 md:mt-20 pt-10 md:pt-16 border-t border-border">
             <div className="text-center mb-10">
-              <p className="font-serif text-h3 text-primary mb-2">{t('youtube.title')}</p>
+              <p className="font-serif text-h3 text-primary-ink mb-2">{t('youtube.title')}</p>
               <h3 className="text-h2 text-secondary">{t('youtube.subtitle')}</h3>
             </div>
 
@@ -245,7 +245,7 @@ export default function Doctor() {
                       style={{ backgroundImage: `url(${FEATURED_VIDEO.thumbnail})` }}
                     />
                     {/* Fallback Gradient */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-secondary/50" />
+                    <div className="absolute inset-0 bg-gradient-to-br from-secondary/60 to-secondary/80" />
 
                     {/* Play Button */}
                     <div className="absolute inset-0 flex flex-col items-center justify-center">

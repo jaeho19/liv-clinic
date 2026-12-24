@@ -109,7 +109,7 @@ export default function ReviewForm() {
         <button
           type="button"
           onClick={reset}
-          className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-primary px-8 py-3 font-medium text-primary transition-colors hover:bg-primary hover:text-white"
+          className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-primary px-8 py-3 font-medium text-primary-ink transition-colors hover:bg-cta hover:text-white"
         >
           {t('form.writeAnother')}
         </button>
@@ -239,7 +239,7 @@ export default function ReviewForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-primary px-8 py-3.5 font-medium text-white transition-colors hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+          className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-cta px-8 py-3.5 font-medium text-white transition-colors hover:bg-cta/90 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
           {submitting ? t('form.submitting') : t('form.submit')}
         </button>

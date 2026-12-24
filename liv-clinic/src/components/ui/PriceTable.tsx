@@ -30,7 +30,7 @@ export function PriceTableGrid({ treatmentIds }: { treatmentIds: readonly string
     <div className="overflow-x-auto rounded-2xl shadow-sm border border-border bg-white">
       <table className="w-full border-collapse text-left">
         <thead>
-          <tr className="bg-primary text-white">
+          <tr className="bg-cta text-white">
             <th scope="col" className="px-4 py-4 text-small md:text-body font-medium">
               {t('header.treatment')}
             </th>

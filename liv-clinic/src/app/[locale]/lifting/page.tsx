@@ -219,9 +219,8 @@ export default function LiftingPage({
               </p>
               <ScrollLink href="/contact">
                 <Button
-                  variant="primary"
+                  variant="onDark"
                   size="lg"
-                  className="bg-primary text-white hover:bg-secondary"
                 >
                   {t('cta.button')}
                 </Button>

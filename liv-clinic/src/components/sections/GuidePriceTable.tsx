@@ -29,7 +29,7 @@ export default function GuidePriceTable({ categoryId, linkRows = true }: { categ
     <div className="overflow-x-auto rounded-2xl shadow-sm border border-border bg-white">
       <table className="w-full border-collapse text-start">
         <thead>
-          <tr className="bg-primary text-white">
+          <tr className="bg-cta text-white">
             <th scope="col" className="px-4 py-4 text-small md:text-body font-medium text-start">
               {t('tableHeader.treatment')}
             </th>

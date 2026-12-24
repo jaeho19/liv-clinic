@@ -90,7 +90,7 @@ export default function InquiryLookupPage() {
           <button
             type="submit"
             disabled={loading || !phone.trim() || !password.trim()}
-            className="w-full bg-primary text-white font-medium h-12 rounded-xl hover:bg-primary/90 disabled:opacity-60 transition-colors"
+            className="w-full bg-cta text-white font-medium h-12 rounded-xl hover:bg-cta/90 disabled:opacity-60 transition-colors"
           >
             {loading ? t('submitting') : t('submit')}
           </button>

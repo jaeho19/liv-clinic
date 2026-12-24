@@ -31,7 +31,7 @@ export default function InternationalPricingNote({ fx = null }: { fx?: FxReferen
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <Link
           href="/international"
-          className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-primary px-5 py-2 text-small font-medium text-primary transition-colors hover:bg-primary hover:text-white"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-primary px-5 py-2 text-small font-medium text-primary-ink transition-colors hover:bg-cta hover:text-white"
         >
           {copy.ctaInternational}
         </Link>

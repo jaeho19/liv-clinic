@@ -79,7 +79,7 @@ export default function EventCard({ event, index = 0, featured = false }: EventC
                   className={`inline-flex items-center rounded-full px-3 py-1.5 text-xs font-medium ${
                     isEnded
                       ? 'bg-gray-400 text-white'
-                      : 'bg-primary text-white'
+                      : 'bg-cta text-white'
                   }`}
                 >
                   {t(`status.${status}`)}

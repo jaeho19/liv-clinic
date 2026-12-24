@@ -44,7 +44,7 @@ export default function TabSection({
               px-4 py-2 rounded-full text-sm font-medium transition-all
               ${
                 activeTab === tab.id
-                  ? 'bg-primary text-white'
+                  ? 'bg-cta text-white'
                   : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
               }
             `}
