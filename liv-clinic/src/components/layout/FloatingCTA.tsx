@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { useLocale, useTranslations } from 'next-intl';
@@ -9,7 +9,7 @@ import { trackContact } from '@/lib/analytics-events';
 import { buildWhatsAppLink } from '@/lib/messengerLinks';
 import WeChatQRModal from '@/components/ui/WeChatQRModal';
 import ChannelIcon from '@/components/ui/ChannelIcon';
-import type { Locale } from '@/i18n/routing';
+import { usePathname, type Locale } from '@/i18n/routing';
 import { pickLocalized } from '@/lib/i18nFallback';
 type ContactMethod = 'instagram' | 'youtube' | 'phone' | 'kakao' | 'line' | 'whatsapp' | 'wechat';
 
@@ -55,7 +55,7 @@ const ctaButtons: Record<ContactMethod, CtaButton> = {
         />
       </svg>
     ),
-    color: 'bg-primary hover:bg-primary/90',
+    color: 'bg-cta hover:bg-cta/90',
     textColor: 'text-white',
   },
   kakao: {
@@ -108,9 +108,27 @@ const BUTTON_ORDER_NON_KO: ContactMethod[] = [
   'whatsapp',
 ];
 
+function subscribeScroll(onChange: () => void) {
+  window.addEventListener('scroll', onChange, { passive: true });
+  window.addEventListener('resize', onChange);
+  return () => {
+    window.removeEventListener('scroll', onChange);
+    window.removeEventListener('resize', onChange);
+  };
+}
+
+/** 첫 화면을 거의 지났는가. true/false 만 돌려주므로 스크롤할 때마다 다시 그리지 않는다. */
+const getPastFirstScreen = () => window.scrollY > window.innerHeight * 0.7;
+const getServerPastFirstScreen = () => false;
+
 export default function FloatingCTA() {
   const locale = useLocale() as Locale;
   const t = useTranslations('messengers');
+  // 홈 첫 화면에는 머리글의 상담예약과 하단 상담바가 이미 있다. 이 버튼들은 첫 화면을 지난 뒤에 보인다(PC만 —
+  // 휴대폰에서는 떠 있지 않고 페이지 맨 아래에 놓인다).
+  const isHome = usePathname() === '/';
+  const pastFirstScreen = useSyncExternalStore(subscribeScroll, getPastFirstScreen, getServerPastFirstScreen);
+  const waiting = isHome && !pastFirstScreen;
   const buttonOrder =
     locale === 'ko' ? BUTTON_ORDER_KO : locale === 'zh' ? BUTTON_ORDER_ZH : BUTTON_ORDER_NON_KO;
 
@@ -139,7 +157,9 @@ export default function FloatingCTA() {
     <>
       {/* Pinned physically by owner decision (chat left, socials right, all writing directions) — do not convert to logical properties. */}
       <div
-        className="social-contact-links flex flex-wrap justify-center gap-3 px-4 pt-4 pb-44 md:fixed md:right-6 md:z-40 md:flex-col md:items-end md:gap-2 md:p-0"
+        className={`social-contact-links flex flex-wrap justify-center gap-3 px-4 pt-4 pb-44 md:fixed md:right-6 md:z-40 md:flex-col md:items-end md:gap-2 md:p-0 md:transition-[opacity,visibility] md:duration-300 ${
+          waiting ? 'md:invisible md:opacity-0' : ''
+        }`}
       >
         {buttonOrder.map((key, index) => {
           const button = ctaButtons[key];
