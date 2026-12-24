@@ -99,7 +99,7 @@ export default function CoreValues() {
           </div>
         </AnimateOnScroll>
 
-        <StaggerChildren className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-8" staggerDelay={0.12}>
+        <StaggerChildren className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-8" staggerDelay={0.12}>
           {values.map((value, index) => (
             <StaggerItem key={value.id} variant="scale">
               <motion.div
@@ -116,9 +116,9 @@ export default function CoreValues() {
                     }}
                   />
 
-                  {/* Image Section */}
+                  {/* Image Section — 휴대폰에서는 사진을 빼고 2×2로 줄인다(숨긴 사진은 내려받지 않는다) */}
                   {value.image && (
-                    <div className="relative aspect-square overflow-hidden">
+                    <div className="relative hidden aspect-square overflow-hidden md:block">
                       {/* Base Image with unified tone filter */}
                       <motion.div
                         className="absolute inset-0"
@@ -156,10 +156,10 @@ export default function CoreValues() {
                   )}
 
                   {/* Content */}
-                  <div className="relative p-3 sm:p-4 md:p-8">
+                  <div className="relative p-4 md:p-8">
                     {/* Title */}
                     <motion.h3
-                      className="font-serif text-xl text-secondary mb-2"
+                      className="font-serif text-base md:text-xl text-secondary mb-1 md:mb-2"
                       initial={{ opacity: 0 }}
                       whileInView={{ opacity: 1 }}
                       viewport={{ once: true }}
@@ -169,12 +169,12 @@ export default function CoreValues() {
                     </motion.h3>
 
                     {/* Korean Subtitle */}
-                    <p className="text-h4 text-mono mb-2 md:mb-4">
+                    <p className="text-base font-medium md:text-h4 md:font-normal text-mono mb-1.5 md:mb-4">
                       {t(`${value.id}.subtitle`)}
                     </p>
 
                     {/* Description */}
-                    <p className="text-body text-mono-light leading-relaxed">
+                    <p className="text-sm md:text-body text-mono-light leading-relaxed">
                       {t(`${value.id}.description`)}
                     </p>
                   </div>

@@ -15,6 +15,8 @@ interface MediaNewsCardProps {
   index?: number;
   /** 홈 1행(첫 3장)만 true → LCP 대상 최소화. 아카이브는 기본 false(lazy) */
   priority?: boolean;
+  /** 휴대폰에서 사진을 왼쪽 작은 칸에 두고 설명을 감춘 낮은 카드로 그린다(홈) */
+  compactOnMobile?: boolean;
 }
 
 // press/news 은은한 색·라벨 구분 (브라운 톤 vs 더스티 로즈 톤)
@@ -30,14 +32,16 @@ const cardClass =
 function CardBody({
   item,
   ctaLabel,
+  compact,
 }: {
   item: MediaNewsItem | FeaturedMediaCard;
   ctaLabel: string;
+  compact?: boolean;
 }) {
   return (
     <>
       {/* 메타: badge + year + source */}
-      <div className="mb-4 flex flex-wrap items-center gap-2">
+      <div className={`mb-4 flex flex-wrap items-center gap-2 ${compact ? 'max-sm:mb-1.5' : ''}`}>
         <span
           className={`rounded-full px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.15em] ${badgeStyles[item.type]}`}
         >
@@ -53,17 +57,25 @@ function CardBody({
       </div>
 
       {/* 제목 */}
-      <h3 className="mb-2 line-clamp-2 text-h4 text-secondary transition-colors group-hover:text-primary-ink">
+      <h3
+        className={`mb-2 line-clamp-2 text-h4 text-secondary transition-colors group-hover:text-primary-ink ${
+          compact ? 'max-sm:mb-0 max-sm:text-base' : ''
+        }`}
+      >
         {item.title}
       </h3>
 
       {/* 설명 */}
-      <p className="mb-6 line-clamp-3 text-small leading-relaxed text-mono-light">
+      <p className={`mb-6 line-clamp-3 text-small leading-relaxed text-mono-light ${compact ? 'max-sm:hidden' : ''}`}>
         {item.description}
       </p>
 
       {/* CTA */}
-      <div className="mt-auto flex items-center gap-2 text-small font-medium text-primary-ink transition-all group-hover:gap-3">
+      <div
+        className={`mt-auto flex items-center gap-2 text-small font-medium text-primary-ink transition-all group-hover:gap-3 ${
+          compact ? 'max-sm:hidden' : ''
+        }`}
+      >
         <span>{ctaLabel}</span>
         <svg
           className="h-4 w-4 transition-transform group-hover:translate-x-1"
@@ -85,14 +97,16 @@ function CardContent({
   ctaLabel,
   imageSrc,
   priority,
+  compact,
 }: {
   item: MediaNewsItem | FeaturedMediaCard;
   ctaLabel: string;
   imageSrc: string | null;
   priority?: boolean;
+  compact?: boolean;
 }) {
   return (
-    <>
+    <div className={`flex flex-1 flex-col ${compact ? 'max-sm:flex-row' : ''}`}>
       <MediaNewsCardMedia
         src={imageSrc}
         alt={item.title}
@@ -100,16 +114,17 @@ function CardContent({
         badge={item.badge}
         priority={priority}
         imagePosition={item.imagePosition}
+        compact={compact}
       />
       {/* mt-auto(CTA) 동작 위해 flex-col flex-1 명시 */}
-      <div className="flex flex-1 flex-col p-6">
-        <CardBody item={item} ctaLabel={ctaLabel} />
+      <div className={`flex flex-1 flex-col p-6 ${compact ? 'max-sm:min-w-0 max-sm:justify-center max-sm:p-3.5' : ''}`}>
+        <CardBody item={item} ctaLabel={ctaLabel} compact={compact} />
       </div>
-    </>
+    </div>
   );
 }
 
-export default function MediaNewsCard({ item, onSelect, index = 0, priority }: MediaNewsCardProps) {
+export default function MediaNewsCard({ item, onSelect, index = 0, priority, compactOnMobile }: MediaNewsCardProps) {
   const t = useTranslations('mediaNews');
   const locale = useLocale() as Locale;
   // 표시용 텍스트만 로케일 병합(ko는 원본 그대로). onSelect엔 원본을 넘기고 모달이 다시 해상한다.
@@ -139,7 +154,7 @@ export default function MediaNewsCard({ item, onSelect, index = 0, priority }: M
         className={cardClass}
         {...motionProps}
       >
-        <CardContent item={localized} ctaLabel={ctaLabel} imageSrc={imageSrc} priority={priority} />
+        <CardContent item={localized} ctaLabel={ctaLabel} imageSrc={imageSrc} priority={priority} compact={compactOnMobile} />
       </motion.a>
     );
   }
@@ -154,7 +169,7 @@ export default function MediaNewsCard({ item, onSelect, index = 0, priority }: M
         className={cardClass}
         {...motionProps}
       >
-        <CardContent item={localized} ctaLabel={ctaLabel} imageSrc={imageSrc} priority={priority} />
+        <CardContent item={localized} ctaLabel={ctaLabel} imageSrc={imageSrc} priority={priority} compact={compactOnMobile} />
       </motion.button>
     );
   }
@@ -167,7 +182,7 @@ export default function MediaNewsCard({ item, onSelect, index = 0, priority }: M
   return (
     <Link href={mediaHref} className="block h-full focus:outline-none">
       <motion.div className={cardClass} {...motionProps}>
-        <CardContent item={localized} ctaLabel={ctaLabel} imageSrc={imageSrc} priority={priority} />
+        <CardContent item={localized} ctaLabel={ctaLabel} imageSrc={imageSrc} priority={priority} compact={compactOnMobile} />
       </motion.div>
     </Link>
   );

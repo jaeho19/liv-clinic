@@ -222,6 +222,7 @@
     "statusPending": "Received"
   },
   "mediaNews": {
+    "showMore": "Show {count} more",
     "label": "Media & News",
     "title": "LIV's care philosophy, shared through media and news",
     "description": "Grounded in a philosophy of natural anti-aging, precise lifting, and regeneration, LIV Plastic Surgery shares its story through broadcasts, professional media interviews, academic activities, global programs, and LIV news.",

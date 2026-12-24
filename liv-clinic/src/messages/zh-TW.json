@@ -222,6 +222,7 @@
     "statusPending": "已受理"
   },
   "mediaNews": {
+    "showMore": "再看 {count} 則",
     "label": "Media & News",
     "title": "透過媒體與消息傳遞LIV的診療理念",
     "description": "LIV整形外科秉持自然抗老、精密拉提、再生為核心的診療理念，透過電視節目、專業媒體採訪、學術活動、全球計畫及LIV消息傳遞多元故事。",

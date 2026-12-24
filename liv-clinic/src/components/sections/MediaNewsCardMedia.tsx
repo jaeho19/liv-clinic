@@ -17,6 +17,8 @@ interface MediaNewsCardMediaProps {
   priority?: boolean;
   /** 얼굴 검출 기반 초점(object-position). 없으면 중앙 크롭 */
   imagePosition?: string;
+  /** 휴대폰에서 왼쪽 작은 칸으로 그린다 */
+  compact?: boolean;
 }
 
 // Design Ref: §4.1 — 16:9 미디어 슬롯(이미지 | 폴백), 카드 3개 wrapper 공용
@@ -27,15 +29,20 @@ export default function MediaNewsCardMedia({
   badge,
   priority = false,
   imagePosition,
+  compact,
 }: MediaNewsCardMediaProps) {
   return (
-    <div className="relative aspect-[16/9] overflow-hidden rounded-t-2xl bg-background">
+    <div
+      className={`relative aspect-[16/9] overflow-hidden rounded-t-2xl bg-background ${
+        compact ? 'max-sm:aspect-auto max-sm:min-h-24 max-sm:w-28 max-sm:shrink-0 max-sm:rounded-none' : ''
+      }`}
+    >
       {src ? (
         <Image
           src={src}
           alt={alt}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          sizes={`(max-width: 640px) ${compact ? '112px' : '100vw'}, (max-width: 1024px) 50vw, 33vw`}
           priority={priority}
           style={imagePosition ? { objectPosition: imagePosition } : undefined}
           className="object-cover transition-transform duration-500 group-hover:scale-105"

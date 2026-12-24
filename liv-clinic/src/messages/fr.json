@@ -222,6 +222,7 @@
     "statusPending": "Reçue"
   },
   "mediaNews": {
+    "showMore": "Voir {count} de plus",
     "label": "Media & News",
     "title": "La philosophie de soin de LIV, partagée à travers les médias et l'actualité",
     "description": "Fondée sur une philosophie d'anti-âge naturel, de lifting précis et de régénération, LIV Plastic Surgery partage son histoire à travers des émissions, des interviews dans des médias spécialisés, des activités académiques, des programmes internationaux et l'actualité LIV.",
