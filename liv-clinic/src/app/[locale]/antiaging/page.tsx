@@ -6,6 +6,7 @@ import { AnimateOnScroll, Button, Card, ScrollLink, Breadcrumb } from '@/compone
 import { TREATMENTS } from '@/lib/constants';
 import { routing } from '@/i18n/routing';
 import { buildLocalizedMetadata } from '@/lib/pageMeta';
+import { optimizedImageUrl } from '@/lib/optimizedImageUrl';
 
 const antiagingTreatments = Object.values(TREATMENTS.antiaging);
 
@@ -70,7 +71,7 @@ export default function AntiagingPage({
                     <div className="aspect-[4/3] bg-gradient-to-br from-primary/20 to-secondary/20 relative overflow-hidden">
                       <div
                         className="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-                        style={{ backgroundImage: `url(${treatment.thumbnail})` }}
+                        style={{ backgroundImage: `url(${optimizedImageUrl(treatment.thumbnail, 828)})` }}
                       />
                       <div className="absolute inset-0 flex items-center justify-center">
                         <span className="font-serif text-5xl text-white/30">
@@ -168,7 +169,7 @@ export default function AntiagingPage({
               <div className="aspect-square rounded-3xl bg-gradient-to-br from-primary/20 to-secondary/20 overflow-hidden">
                 <div
                   className="w-full h-full bg-cover bg-center"
-                  style={{ backgroundImage: 'url(/images/antiaging-hero.jpg)' }}
+                  style={{ backgroundImage: `url(${optimizedImageUrl('/images/antiaging-hero.jpg', 1200)})` }}
                 />
               </div>
             </AnimateOnScroll>

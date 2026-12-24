@@ -177,10 +177,11 @@ export default function AboutPage() {
                   >
                     <Card padding="lg" className="text-center h-full hover:border-primary/30 hover:shadow-lg transition-all">
                       <div className="w-full h-20 mx-auto mb-6 flex items-center justify-center">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
+                        <Image
                           src={cert.logo}
                           alt={certName}
+                          {...cert.logoSize}
+                          sizes="224px"
                           className={`object-contain hover:scale-105 transition-transform ${cert.id === "ulthera" ? "w-56" : "w-48"}`}
                         />
                       </div>

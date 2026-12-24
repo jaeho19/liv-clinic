@@ -449,9 +449,12 @@ export default function AptosDetail() {
               className="flex-shrink-0 rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow cursor-pointer"
               aria-label={tCommon('viewLarger', { label: t('lifting.aptos.detail.trainingSection.certificateTitle') })}
             >
-              <img
+              <Image
                 src="/images/aptos/certificate.jpg"
                 alt="APTOS Professional Course Certificate – Kim Sooyoung"
+                width={1214}
+                height={1707}
+                sizes="288px"
                 className="w-48 sm:w-60 md:w-72 h-auto"
                 draggable={false}
               />
@@ -525,10 +528,12 @@ export default function AptosDetail() {
                 className={`rounded-2xl bg-white shadow-lg overflow-hidden${index === 1 ? ' ring-2 ring-primary/20' : ''}`}
               >
                 <div className="aspect-[4/3] relative bg-white flex items-center justify-center overflow-hidden">
-                  <img
+                  <Image
                     src={productImages[index]}
                     alt={product.name}
-                    className="w-full h-full object-cover"
+                    fill
+                    sizes="(max-width: 1023px) 100vw, 400px"
+                    className="object-cover"
                   />
                 </div>
                 <div className="p-6">
@@ -626,9 +631,12 @@ export default function AptosDetail() {
             className="relative max-w-3xl w-full"
             onClick={(e) => e.stopPropagation()}
           >
-            <img
+            <Image
               src="/images/aptos/certificate.jpg"
               alt="APTOS Professional Course Certificate – Kim Sooyoung"
+              width={1214}
+              height={1707}
+              sizes="(max-width: 768px) 100vw, 768px"
               className="w-full h-auto rounded-lg"
             />
             <button

@@ -67,6 +67,7 @@ export const CERTIFICATIONS = [
     name: '울쎄라피 프라임 정품 인증',
     nameEn: 'Ultherapy Prime Certified',
     logo: '/images/certifications/ulthera.png',
+    logoSize: { width: 300, height: 186 },
     link: 'https://merz.co.kr/',
   },
   {
@@ -74,6 +75,7 @@ export const CERTIFICATIONS = [
     name: '써마지 FLX 파트너',
     nameEn: 'Thermage FLX Partner',
     logo: '/images/certifications/thermage.png',
+    logoSize: { width: 657, height: 302 },
     link: 'https://www.thermage.co.kr/',
   },
 ] as const;

@@ -2,6 +2,7 @@
 
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { motion, type HTMLMotionProps } from 'framer-motion';
+import Image from 'next/image';
 import { cn } from '@/lib/utils';
 
 interface CardProps extends HTMLAttributes<HTMLDivElement> {
@@ -151,11 +152,9 @@ export const CardImage = ({ src, alt, className, aspectRatio = 'thumbnail' }: Ca
 
   return (
     <div className={cn('overflow-hidden rounded-t-2xl -mx-4 md:-mx-6 -mt-4 md:-mt-6 mb-4', className)}>
-      <img
-        src={src}
-        alt={alt}
-        className={cn('w-full object-cover', aspectRatios[aspectRatio])}
-      />
+      <div className={cn('relative w-full', aspectRatios[aspectRatio])}>
+        <Image src={src} alt={alt} fill sizes="(max-width: 767px) 100vw, 400px" className="object-cover" />
+      </div>
     </div>
   );
 };

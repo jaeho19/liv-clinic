@@ -6,6 +6,7 @@ import { useState, useCallback, useRef } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { getLocalizedTreatment, getRelatedTreatmentLabel } from '@/lib/treatmentsI18n';
 import { motion, AnimatePresence } from 'framer-motion';
+import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import {
   AnimateOnScroll,
@@ -811,9 +812,12 @@ export default function UltheraDetail() {
                       className="w-16 h-16 rounded-xl flex items-center justify-center"
                       style={{ backgroundColor: `${transducer.color}20` }}
                     >
-                      <img
+                      <Image
                         src={transducer.image}
                         alt={transducer.name}
+                        width={1500}
+                        height={1156}
+                        sizes="48px"
                         className="w-12 h-12 object-contain"
                       />
                     </div>
@@ -949,9 +953,12 @@ export default function UltheraDetail() {
                       className="w-16 h-16 rounded-xl flex items-center justify-center"
                       style={{ backgroundColor: `${transducer.color}20` }}
                     >
-                      <img
+                      <Image
                         src={transducer.image}
                         alt={transducer.name}
+                        width={1500}
+                        height={1156}
+                        sizes="48px"
                         className="w-12 h-12 object-contain"
                       />
                     </div>

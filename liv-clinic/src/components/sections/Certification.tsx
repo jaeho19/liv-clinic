@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import { AnimateOnScroll } from '@/components/ui';
 
 export default function Certification() {
@@ -14,6 +15,7 @@ export default function Certification() {
       nameEn: t('ultheraEn'),
       description: t('ultheraDesc'),
       logo: '/images/certifications/ulthera.png',
+      logoSize: { width: 300, height: 186 },
       link: 'https://merz.co.kr/',
       logoWidth: 'w-56',
     },
@@ -23,6 +25,7 @@ export default function Certification() {
       nameEn: t('thermageEn'),
       description: t('thermageDesc'),
       logo: '/images/certifications/thermage.png',
+      logoSize: { width: 657, height: 302 },
       link: 'https://www.thermage.co.kr/',
       logoWidth: 'w-48',
     },
@@ -32,6 +35,7 @@ export default function Certification() {
       nameEn: t('densityEn'),
       description: t('densityDesc'),
       logo: '/images/certifications/density.png',
+      logoSize: { width: 335, height: 140 },
       link: 'https://densityrf.com/kr/',
       logoWidth: 'w-44',
     },
@@ -41,6 +45,7 @@ export default function Certification() {
       nameEn: t('potenzaEn'),
       description: t('potenzaDesc'),
       logo: '/images/certifications/potenza.png',
+      logoSize: { width: 960, height: 344 },
       link: 'https://www.potenza.co.kr/kr/',
       logoWidth: 'w-44',
     },
@@ -50,6 +55,7 @@ export default function Certification() {
       nameEn: t('sculptraEn'),
       description: t('sculptraDesc'),
       logo: '/images/certifications/sculptra.png',
+      logoSize: { width: 1691, height: 680 },
       link: 'https://sculptra.co.kr/',
       logoWidth: 'w-48',
     },
@@ -59,6 +65,7 @@ export default function Certification() {
       nameEn: t('juvelookEn'),
       description: t('juvelookDesc'),
       logo: '/images/certifications/juvelook.png',
+      logoSize: { width: 250, height: 94 },
       link: 'https://juvelook.cafe24.com/',
       logoWidth: 'w-44',
     },
@@ -90,10 +97,11 @@ export default function Certification() {
                 <div className="bg-background rounded-xl md:rounded-2xl p-4 md:p-6 text-center h-full border border-transparent group-hover:border-primary/20 group-hover:shadow-lg transition-all flex flex-col">
                   {/* Logo Image */}
                   <div className="relative w-full h-20 mb-5 flex items-center justify-center">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <Image
                       src={cert.logo}
                       alt={cert.name}
+                      {...cert.logoSize}
+                      sizes="224px"
                       className={`object-contain group-hover:scale-105 transition-transform ${cert.logoWidth}`}
                     />
                   </div>

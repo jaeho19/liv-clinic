@@ -7,6 +7,7 @@ import { Link } from '@/i18n/routing';
 import { AnimateOnScroll, Button } from '@/components/ui';
 import { SOCIAL_LINKS } from '@/lib/constants';
 import { trackDoctorView, trackSocialClick } from '@/lib/analytics-events';
+import { optimizedImageUrl } from '@/lib/optimizedImageUrl';
 
 // 대표 유튜브 영상 (제목은 다국어 메시지에서 조회)
 const FEATURED_VIDEO = {
@@ -185,7 +186,7 @@ export default function Doctor() {
                     >
                       <div
                         className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
-                        style={{ backgroundImage: `url(${item.src})` }}
+                        style={{ backgroundImage: `url(${optimizedImageUrl(item.src, 640)})` }}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
                       <div className="absolute bottom-0 left-0 right-0 p-2">

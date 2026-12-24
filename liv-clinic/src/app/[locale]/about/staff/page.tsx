@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { Link } from '@/i18n/routing';
 import { AnimateOnScroll, Button, Card, ScrollLink } from '@/components/ui';
 import CollapsibleContent from '@/components/ui/CollapsibleContent';
+import { optimizedImageUrl } from '@/lib/optimizedImageUrl';
 import { KIM_JOURNAL_PUBLICATIONS, KIM_PRESENTATIONS, KIM_THESIS } from '@/lib/doctors/kimAcademic';
 
 // Collapsible Section Component
@@ -226,7 +227,7 @@ export default function StaffPage() {
                             <div
                               className="absolute inset-0 bg-cover bg-center transition-all duration-500 group-hover:scale-110"
                               style={{
-                                backgroundImage: `url(${activity.src})`,
+                                backgroundImage: `url(${optimizedImageUrl(activity.src, 640)})`,
                                 filter: 'saturate(0.7) sepia(0.15) brightness(1.02)',
                               }}
                             />

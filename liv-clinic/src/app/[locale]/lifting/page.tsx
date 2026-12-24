@@ -1,4 +1,5 @@
 import { use } from 'react';
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
@@ -101,7 +102,7 @@ export default function LiftingPage({
                 <Link href={TREATMENT_LINKS[treatmentId]}>
                   <Card padding="none" className="overflow-hidden group cursor-pointer h-full">
                     <div className="aspect-[4/3] md:aspect-[4/5] bg-gradient-to-b from-white to-background relative overflow-hidden flex items-center justify-center p-4 md:p-6">
-                      <img
+                      <Image
                         src={TREATMENT_IMAGES[treatmentId]}
                         alt={
                           t.has(`treatments.${treatmentId}.imageAlt`)
@@ -110,6 +111,7 @@ export default function LiftingPage({
                         }
                         width={TREATMENT_IMAGE_SIZES[treatmentId].width}
                         height={TREATMENT_IMAGE_SIZES[treatmentId].height}
+                        sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 400px"
                         className="max-w-full max-h-full object-contain transition-transform duration-500 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

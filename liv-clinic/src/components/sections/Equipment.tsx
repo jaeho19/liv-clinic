@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import { AnimateOnScroll } from '@/components/ui';
 import { Link } from '@/i18n/routing';
 import { trackEquipmentView } from '@/lib/analytics-events';
+import { optimizedImageUrl } from '@/lib/optimizedImageUrl';
 
 // Lazy Loading을 위한 Intersection Observer 훅 (성능 최적화)
 function useImageLazy(threshold = 0.1) {
@@ -291,15 +292,16 @@ interface DeviceCardProps {
 function DeviceCard({ device, index, activeIndex, setActiveIndex }: DeviceCardProps) {
   const isActive = activeIndex === index;
   const { imgRef, isInView, isLoaded, handleLoad } = useImageLazy(0.1);
+  const imageUrl = optimizedImageUrl(device.image, 640); // 카드 폭 약 300px
 
   // 이미지 프리로드 (isInView가 true일 때만)
   useEffect(() => {
     if (isInView && !isLoaded) {
       const img = new Image();
       img.onload = handleLoad;
-      img.src = device.image;
+      img.src = imageUrl;
     }
-  }, [isInView, isLoaded, device.image, handleLoad]);
+  }, [isInView, isLoaded, imageUrl, handleLoad]);
 
   return (
     <motion.div
@@ -344,7 +346,7 @@ function DeviceCard({ device, index, activeIndex, setActiveIndex }: DeviceCardPr
               ${isLoaded ? 'opacity-100' : 'opacity-0'}
             `}
             style={{
-              backgroundImage: isInView ? `url(${device.image})` : 'none',
+              backgroundImage: isInView ? `url(${imageUrl})` : 'none',
               filter: isActive ? 'none' : 'saturate(0.9)',
             }}
           />

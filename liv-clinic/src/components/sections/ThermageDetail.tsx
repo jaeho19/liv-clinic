@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { getLocalizedTreatment, getRelatedTreatmentLabel } from '@/lib/treatmentsI18n';
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { AnimateOnScroll, StaggerChildren, StaggerItem, Button, Card, ScrollLink, PriceTable, Breadcrumb } from '@/components/ui';
 import TreatmentGuideLinks from './TreatmentGuideLinks';
@@ -411,9 +412,12 @@ const TipTypes = ({ items }: { items: TipItem[] }) => {
           whileHover={{ y: -5 }}
         >
           <div className="relative w-24 h-24 mx-auto mb-4 rounded-2xl overflow-hidden shadow-lg bg-gradient-to-br from-[#FF6B35]/10 to-primary/10">
-            <img
+            <Image
               src={tipImages[tip.shots] || tipImages['600']}
               alt={`Total Tip ${tip.shots}`}
+              width={600}
+              height={600}
+              sizes="96px"
               className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
             />
             <div className="absolute inset-0 flex items-center justify-center bg-black/30">
@@ -863,9 +867,12 @@ export default function ThermageDetail() {
                   </ul>
                 </div>
                 <div className="relative aspect-video rounded-2xl overflow-hidden shadow-lg group">
-                  <img
+                  <Image
                     src="/images/lifting/thermage/treatment/thermage-eye.png"
                     alt={t('lifting.thermage.detail.tipsSection.eye.title')}
+                    width={800}
+                    height={600}
+                    sizes="(max-width: 1023px) 100vw, 600px"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
