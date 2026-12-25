@@ -27,7 +27,8 @@ function isRateLimited(key: string, now: number): boolean {
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    // 깨진 JSON 은 아래 검증에서 400 이 된다 — 해석 오류 문구에 보낸 내용이 섞여 로그에 남지 않게 여기서 거른다
+    const body = await request.json().catch(() => null);
     const parsed = lookupSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json({ error: 'invalid_input' }, { status: 400 });
@@ -50,7 +51,7 @@ export async function POST(request: NextRequest) {
       .limit(20);
 
     if (error) {
-      console.error('inquiry lookup error:', error);
+      console.error('inquiry lookup error:', error.code || 'unknown');
       return NextResponse.json({ error: 'internal_error' }, { status: 500 });
     }
 

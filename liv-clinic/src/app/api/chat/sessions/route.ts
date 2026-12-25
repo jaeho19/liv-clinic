@@ -70,7 +70,7 @@ export async function POST(req: NextRequest) {
   const { data: session, error } = created;
 
   if (error || !session) {
-    console.error('[chat/sessions] insert failed:', error);
+    console.error('[chat/sessions] insert failed:', error?.code || 'unknown');
     return NextResponse.json({ error: 'db_error' }, { status: 500 });
   }
 
@@ -98,7 +98,7 @@ export async function POST(req: NextRequest) {
 
   if (msgError) {
     // system 메시지 실패는 세션 생성 자체를 막지 않음 — warn만 기록
-    console.warn('[chat/sessions] system message insert failed:', msgError);
+    console.warn('[chat/sessions] system message insert failed:', msgError.code || 'unknown');
   } else if (systemMsg) {
     // 방문자 위젯이 broadcast로 system 메시지를 수신할 수 있도록 알림
     await broadcastToSession(session.id, {

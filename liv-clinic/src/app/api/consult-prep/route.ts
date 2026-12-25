@@ -47,7 +47,8 @@ async function createTreatmentNameResolver(lang: PrepLang): Promise<TreatmentNam
 
 export async function POST(request: NextRequest) {
   try {
-    const parsed = schema.safeParse(await request.json());
+    // 깨진 JSON 은 아래 검증에서 400 이 된다 — 해석 오류 문구에 보낸 내용이 섞여 로그에 남지 않게 여기서 거른다
+    const parsed = schema.safeParse(await request.json().catch(() => null));
     if (!parsed.success) {
       return NextResponse.json<ConsultPrepResponse>(
         { success: false, error: parsed.error.issues[0]?.message ?? '입력이 올바르지 않습니다' },

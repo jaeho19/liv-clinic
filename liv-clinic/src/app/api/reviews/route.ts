@@ -58,7 +58,8 @@ function clientIp(request: NextRequest): string {
 // POST: 공개 후기 제출 (게시 전 모더레이션 대기 상태로 저장)
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    // 깨진 JSON 은 아래 검증에서 400 이 된다 — 해석 오류 문구에 보낸 내용이 섞여 로그에 남지 않게 여기서 거른다
+    const body = await request.json().catch(() => null);
 
     // 허니팟: 숨김 필드(company)가 채워졌다면 봇 — 검증/삽입 없이 조용히 성공 응답
     if (typeof body?.company === 'string' && body.company.trim().length > 0) {
@@ -96,7 +97,7 @@ export async function POST(request: NextRequest) {
     });
 
     if (error) {
-      console.error('Review insert error:', error);
+      console.error('Review insert error:', error.code || 'unknown');
       return NextResponse.json({ success: false, error: 'Internal error' }, { status: 500 });
     }
 

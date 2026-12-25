@@ -71,7 +71,7 @@ export async function PATCH(
       .is('resolved_at', null)
       .select('id');
     if (error) {
-      console.error('[chat/sessions/[id]] resolve failed:', error);
+      console.error('[chat/sessions/[id]] resolve failed:', error.code || 'unknown');
       return NextResponse.json({ error: 'db_error' }, { status: 500 });
     }
     if (updated && updated.length > 0) {
@@ -89,7 +89,7 @@ export async function PATCH(
       .not('resolved_at', 'is', null)
       .select('id');
     if (error) {
-      console.error('[chat/sessions/[id]] unresolve failed:', error);
+      console.error('[chat/sessions/[id]] unresolve failed:', error.code || 'unknown');
       return NextResponse.json({ error: 'db_error' }, { status: 500 });
     }
     if (updated && updated.length > 0) {
@@ -117,7 +117,7 @@ export async function PATCH(
     .eq('id', sessionId);
 
   if (updateError) {
-    console.error('[chat/sessions/[id]] close failed:', updateError);
+    console.error('[chat/sessions/[id]] close failed:', updateError.code || 'unknown');
     return NextResponse.json({ error: 'db_error' }, { status: 500 });
   }
 
@@ -138,7 +138,7 @@ export async function PATCH(
     .single();
 
   if (msgError) {
-    console.warn('[chat/sessions/[id]] sessionEnded message insert failed:', msgError);
+    console.warn('[chat/sessions/[id]] sessionEnded message insert failed:', msgError.code || 'unknown');
   } else if (sysMsg) {
     await broadcastToSession(sessionId, {
       type: 'message_created',

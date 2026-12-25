@@ -1097,7 +1097,7 @@ export async function relaySlackReplyToVisitor(args: RelayInboundArgs): Promise<
         .update({ status: 'open', closed_at: null })
         .eq('id', session.id);
       if (error) {
-        console.error('[slack relay] reopen failed:', error);
+        console.error('[slack relay] reopen failed:', error.code || 'unknown');
         return 'error';
       }
     }
@@ -1128,7 +1128,7 @@ export async function relaySlackReplyToVisitor(args: RelayInboundArgs): Promise<
       .select('id')
       .single();
     if (insertError || !inserted) {
-      console.error('[slack relay] inbound insert failed:', insertError);
+      console.error('[slack relay] inbound insert failed:', insertError?.code || 'unknown');
       return 'error';
     }
 

@@ -41,7 +41,7 @@ async function issueGiftCode(admin: ReturnType<typeof createAdminClient>): Promi
     const { error } = await admin.from('survey_gift_codes').insert({ code });
     if (!error) return code;
     if (error.code !== UNIQUE_VIOLATION) {
-      console.error('survey gift code insert failed:', error);
+      console.error('survey gift code insert failed:', error.code || 'unknown');
       return null;
     }
   }
@@ -70,7 +70,7 @@ export async function POST(request: NextRequest) {
     const admin = createAdminClient();
     const { error } = await admin.from('survey_responses').insert(toSurveyResponseInsert(parsed.data));
     if (error) {
-      console.error('survey response insert failed:', error);
+      console.error('survey response insert failed:', error.code || 'unknown');
       return NextResponse.json({ success: false, error: 'internal' }, { status: 500 });
     }
 

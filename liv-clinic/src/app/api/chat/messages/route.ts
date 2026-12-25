@@ -69,7 +69,7 @@ async function handleVisitorMessage(body: unknown) {
       .update({ status: 'open', closed_at: null })
       .eq('id', session.id);
     if (reopenError) {
-      console.error('[chat/messages] session reopen failed:', reopenError);
+      console.error('[chat/messages] session reopen failed:', reopenError.code || 'unknown');
       return NextResponse.json({ error: 'db_error' }, { status: 500 });
     }
     // 종료했던 대화에 손님이 다시 왔다 → 직원 담당을 풀어 AI가 다시 먼저 답하게 한다 (스펙 2026-10-02 chat-ai-first-response §4.13).
@@ -183,7 +183,7 @@ async function persistAndBroadcast(
     .select('id, created_at')
     .single();
   if (insertError || !pending) {
-    console.error('[chat/messages] insert failed:', insertError);
+    console.error('[chat/messages] insert failed:', insertError?.code || 'unknown');
     return NextResponse.json({ error: 'db_error' }, { status: 500 });
   }
 
@@ -210,7 +210,7 @@ async function persistAndBroadcast(
     .select(MESSAGE_COLUMNS)
     .single();
   if (updateError || !updated) {
-    console.error('[chat/messages] update failed:', updateError);
+    console.error('[chat/messages] update failed:', updateError?.code || 'unknown');
     // 자동 안내·AI 답은 이미 나갔거나 나가는 중이다 — 함수가 끝나기 전에 마저 끝나게 하고, AI 결과는 방에 올린다.
     if (early) {
       const ackPromise = early.ackPromise;
