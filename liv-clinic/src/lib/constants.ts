@@ -1457,8 +1457,8 @@ export interface EventItem {
 }
 
 // 이벤트 상태를 날짜 기반으로 계산하는 헬퍼 함수
-export function getEventStatus(event: EventItem): EventStatus {
-  return event.endDate >= koreaToday() ? 'active' : 'ended';
+export function getEventStatus(event: EventItem, today: string = koreaToday()): EventStatus {
+  return event.endDate >= today ? 'active' : 'ended';
 }
 
 // 이벤트 데이터 (sortOrder: 레거시 사이트 노출 순서 기준)

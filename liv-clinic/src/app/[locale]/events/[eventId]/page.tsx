@@ -2,7 +2,10 @@ import { Metadata } from 'next';
 import { BASE_URL, buildHreflangMap, getSiteName } from '@/lib/seo';
 import { pickLocalized } from '@/lib/i18nFallback';
 import { buildEventMetaDescription, eventsMetaFor } from '@/lib/eventsMeta';
-import { getPublishedEventRow } from '@/lib/eventsServer';
+import { getPublishedEventRow, getPublishedEventRows } from '@/lib/eventsServer';
+import { eventRowToEventItem } from '@/lib/eventApi';
+import { koreaToday } from '@/lib/eventDates';
+import { relatedEventsOf } from '@/lib/events/relatedEvents';
 import type { Locale } from '@/i18n/routing';
 import EventDetailClient from './EventDetailClient';
 
@@ -99,6 +102,27 @@ export async function generateMetadata({
   };
 }
 
-export default function EventDetailPage() {
-  return <EventDetailClient />;
+export default async function EventDetailPage({
+  params,
+}: {
+  params: Promise<{ locale: string; eventId: string }>;
+}) {
+  const { eventId } = await params;
+  const [row, rows] = await Promise.all([
+    getEvent(eventId),
+    // 「다른 이벤트」는 곁들이는 내용이라 읽지 못해도 이벤트는 보여 준다
+    getPublishedEventRows().catch((error) => {
+      console.error('related events fetch error:', error);
+      return [];
+    }),
+  ]);
+  const event = row && eventRowToEventItem(row);
+
+  return (
+    <EventDetailClient
+      event={event}
+      relatedEvents={event ? relatedEventsOf(event, rows.map(eventRowToEventItem)) : []}
+      today={koreaToday()}
+    />
+  );
 }

@@ -13,12 +13,14 @@ interface EventCardProps {
   event: EventItem;
   index?: number;
   featured?: boolean;
+  /** 진행 여부를 가를 한국 날짜. 저장해 두는 화면에서 넘긴다. */
+  today?: string;
 }
 
-export default function EventCard({ event, index = 0, featured = false }: EventCardProps) {
+export default function EventCard({ event, index = 0, featured = false, today }: EventCardProps) {
   const t = useTranslations('events');
   const locale = useLocale() as Locale;
-  const status: EventStatus = getEventStatus(event);
+  const status: EventStatus = getEventStatus(event, today);
   const isEnded = status === 'ended';
   const posterSrc = pickLocalized(event.posterImageLocalized, locale) || event.posterImage;
   const isPlaceholder = !posterSrc || posterSrc.includes('placeholder');

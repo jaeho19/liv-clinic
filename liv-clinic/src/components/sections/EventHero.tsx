@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
@@ -25,6 +24,7 @@ interface EventHeroProps {
  *
  * 모든 이벤트에서 동일한 레이아웃을 사용하며,
  * 포스터를 원본 비율 그대로 표시 (잘림 없음).
+ * 서버가 보낸 첫 화면에서 바로 보이도록 나타나는 효과를 쓰지 않는다.
  */
 export default function EventHero({
   imageSrc,
@@ -63,12 +63,7 @@ export default function EventHero({
   );
 
   return (
-    <motion.div
-      initial={{ opacity: 0, x: -20 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.5 }}
-      className="relative"
-    >
+    <div className="relative">
       <div className="relative rounded-2xl overflow-hidden shadow-xl">
         {zoomable ? (
           // 새 탭(target=_blank)이라 next/link 의 클라이언트 내비게이션·프리페치는 쓰지 않는다.
@@ -106,6 +101,6 @@ export default function EventHero({
           </div>
         )}
       </div>
-    </motion.div>
+    </div>
   );
 }

@@ -1,7 +1,6 @@
 'use client';
 
-import { useMemo, useState, useEffect } from 'react';
-import { useParams } from 'next/navigation';
+import { useState } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import type { Locale } from '@/i18n/routing';
 import { pickLocalized, pickLocalizedImages } from '@/lib/i18nFallback';
@@ -12,53 +11,24 @@ import { AnimateOnScroll, Button, Card } from '@/components/ui';
 import { ScrollLink } from '@/components/ui';
 import { getEventStatus, TREATMENTS, EventItem } from '@/lib/constants';
 import { formatEventDate, isOpenEnded } from '@/lib/eventDates';
-import { fetchEventBySlug, fetchPublishedEvents } from '@/lib/eventApi';
+import { useKoreaToday } from '@/hooks/useKoreaToday';
 import EventCard from '@/components/sections/EventCard';
 import EventHero from '@/components/sections/EventHero';
 
-export default function EventDetailClient() {
-  const params = useParams();
-  const eventId = params.eventId as string;
+interface EventDetailClientProps {
+  /** 서버가 읽은 이벤트. 없거나 내려간 이벤트면 null */
+  event: EventItem | null;
+  relatedEvents: EventItem[];
+  /** 서버가 화면을 만든 한국 날짜 */
+  today: string;
+}
+
+/** 이벤트 상세 본문. 내용은 서버가 넣어 주므로 첫 화면부터 보인다(제목·포스터·상세 그림에 나타나는 효과를 쓰지 않는다). */
+export default function EventDetailClient({ event, relatedEvents, today: serverToday }: EventDetailClientProps) {
   const t = useTranslations('events');
-  const tNav = useTranslations('nav');
   const locale = useLocale() as Locale;
+  const today = useKoreaToday(serverToday);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const [event, setEvent] = useState<EventItem | undefined>(undefined);
-  const [allEvents, setAllEvents] = useState<EventItem[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-
-  // API에서 이벤트 로드 (DB 전용 - 관리자에서 삭제한 이벤트 즉시 반영)
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      // 1. 단일 이벤트 가져오기
-      const apiEvent = await fetchEventBySlug(eventId);
-      if (cancelled) return;
-
-      if (apiEvent) {
-        setEvent(apiEvent);
-      }
-
-      // 2. 관련 이벤트를 위해 전체 목록도 로드
-      const { events: apiEvents, fromApi } = await fetchPublishedEvents();
-      if (cancelled) return;
-
-      if (fromApi) {
-        setAllEvents(apiEvents);
-      }
-
-      setIsLoading(false);
-    })();
-    return () => { cancelled = true; };
-  }, [eventId]);
-
-  // 관련 이벤트 (같은 카테고리, 현재 이벤트 제외)
-  const relatedEvents = useMemo(() => {
-    if (!event) return [];
-    return allEvents.filter(
-      (e) => e.id !== event.id && (e.category === event.category || e.category === 'all')
-    ).slice(0, 3);
-  }, [event, allEvents]);
 
   // 날짜 포맷팅
   const formatDate = (day: string) =>
@@ -74,28 +44,6 @@ export default function EventDetailClient() {
     const treatment = treatmentsMap[category]?.[id];
     return treatment ? { name: treatment.name } : null;
   };
-
-  // 로딩 상태
-  if (isLoading) {
-    return (
-      <div className="min-h-screen pt-24 bg-background">
-        <div className="container-custom">
-          <div className="animate-pulse space-y-8">
-            <div className="h-4 bg-gray-200 rounded w-1/3" />
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-              <div className="aspect-[2/3] bg-gray-200 rounded-2xl" />
-              <div className="space-y-4">
-                <div className="h-6 bg-gray-200 rounded w-1/4" />
-                <div className="h-10 bg-gray-200 rounded w-3/4" />
-                <div className="h-4 bg-gray-200 rounded w-1/2" />
-                <div className="h-32 bg-gray-200 rounded" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   if (!event) {
     return (
@@ -114,7 +62,7 @@ export default function EventDetailClient() {
     );
   }
 
-  const status = getEventStatus(event);
+  const status = getEventStatus(event, today);
   const isEnded = status === 'ended';
   const posterSrc = pickLocalized(event.posterImageLocalized, locale) || event.posterImage;
   const resolvedGallery = pickLocalizedImages(event.galleryImagesLocalized, locale);
@@ -126,11 +74,11 @@ export default function EventDetailClient() {
       <section className="pt-20 md:pt-24 bg-background">
         <div className="container-custom">
           <nav className="flex items-center gap-2 text-sm text-mono-light py-4">
-            <Link href="/" className="hover:text-primary transition-colors">
+            <Link href="/" className="inline-flex items-center hover:text-primary transition-colors">
               {locale === 'ko' ? '홈' : locale === 'ja' ? 'ホーム' : locale === 'zh' ? '首页' : 'Home'}
             </Link>
             <span>/</span>
-            <Link href="/events" className="hover:text-primary transition-colors">
+            <Link href="/events" className="inline-flex items-center hover:text-primary transition-colors">
               {t('title')}
             </Link>
             <span>/</span>
@@ -155,12 +103,7 @@ export default function EventDetailClient() {
             />
 
             {/* 이벤트 정보 */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="flex flex-col"
-            >
+            <div className="flex flex-col">
               {/* 카테고리 */}
               {event.category !== 'all' && (
                 <span className="inline-block w-fit px-3 py-1 bg-secondary/10 text-secondary rounded-full text-sm mb-4">
@@ -256,7 +199,7 @@ export default function EventDetailClient() {
                 </svg>
                 {t('backToList')}
               </Link>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -267,12 +210,8 @@ export default function EventDetailClient() {
           <div className="max-w-[800px] mx-auto px-4">
             <div className="flex flex-col gap-4">
               {galleryImages.map((src, idx) => (
-                <motion.div
+                <div
                   key={src}
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true, margin: '-50px' }}
-                  transition={{ duration: 0.4 }}
                   className="relative w-full cursor-pointer"
                   onClick={() => setSelectedImage(src)}
                 >
@@ -283,9 +222,8 @@ export default function EventDetailClient() {
                     height={1000}
                     className="w-full h-auto rounded-lg"
                     sizes="(max-width: 800px) 100vw, 800px"
-                    priority={idx < 2}
                   />
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
@@ -356,7 +294,7 @@ export default function EventDetailClient() {
             </AnimateOnScroll>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {relatedEvents.map((relatedEvent, index) => (
-                <EventCard key={relatedEvent.id} event={relatedEvent} index={index} />
+                <EventCard key={relatedEvent.id} event={relatedEvent} index={index} today={today} />
               ))}
             </div>
           </div>

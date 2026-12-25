@@ -58,17 +58,3 @@ export async function fetchPublishedEvents(): Promise<{ events: EventItem[]; fro
     return { events: [], fromApi: false };
   }
 }
-
-/**
- * 슬러그로 단일 이벤트 가져오기
- */
-export async function fetchEventBySlug(slug: string): Promise<EventItem | null> {
-  try {
-    const res = await fetch(`/api/events/${slug}`);
-    if (!res.ok) return null;
-    const row: EventRow = await res.json();
-    return eventRowToEventItem(row);
-  } catch {
-    return null;
-  }
-}
