@@ -1,0 +1,188 @@
+[
+  {
+    "file": "ko.json",
+    "find": "\"피코세컨드 레이저부터 저자극 토닝까지, 4가지 프리미엄 장비로 완성하는 맞춤 색소 치료\"",
+    "replace": "\"피코세컨드 레이저부터 저자극 토닝까지, 2가지 색소 레이저로 완성하는 맞춤 색소 치료\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"리브성형외과가 보유한 4가지 프리미엄 레이저로 최적의 색소 치료\"",
+    "replace": "\"리브성형외과가 보유한 2가지 색소 레이저로 최적의 색소 치료\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"From picosecond laser to gentle toning, customized pigmentation treatment with 4 premium devices\"",
+    "replace": "\"From picosecond laser to gentle toning, customized pigmentation treatment with 2 pigment lasers\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"Optimal pigmentation treatment with 4 premium lasers at LIV Plastic Surgery\"",
+    "replace": "\"Optimal pigmentation treatment with 2 pigment lasers at LIV Plastic Surgery\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"ピコセカンドレーザーから低刺激トーニングまで、4つのプレミアム機器で完成するカスタム色素治療\"",
+    "replace": "\"ピコセカンドレーザーから低刺激トーニングまで、2種類の色素レーザーで完成するカスタム色素治療\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"LIV美容クリニックが保有する4つのプレミアムレーザーで最適な色素治療\"",
+    "replace": "\"LIV美容クリニックが保有する2種類の色素レーザーで最適な色素治療\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"从皮秒激光到低刺激调光，4种高端设备完成定制色素治疗\"",
+    "replace": "\"从皮秒激光到低刺激调光，2种色素激光完成定制色素治疗\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"LIV整形外科拥有的4种高端激光实现最佳色素治疗\"",
+    "replace": "\"LIV整形外科拥有的2种色素激光实现最佳色素治疗\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"從皮秒激光到低刺激調光，4種高端設備完成定製色素治療\"",
+    "replace": "\"從皮秒激光到低刺激調光，2種色素激光完成定製色素治療\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"LIV 整形外科擁有的4種高端激光實現最佳色素治療\"",
+    "replace": "\"LIV 整形外科擁有的2種色素激光實現最佳色素治療\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"Du laser picoseconde au toning doux, traitement personnalisé de la pigmentation avec 4 appareils premium\"",
+    "replace": "\"Du laser picoseconde au toning doux, traitement personnalisé de la pigmentation avec 2 lasers pigmentaires\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"Traitement optimal de la pigmentation avec 4 lasers premium à LIV Clinic\"",
+    "replace": "\"Traitement optimal de la pigmentation avec 2 lasers pigmentaires à LIV Clinic\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Từ laser picosecond đến làm săn chắc da nhẹ nhàng, điều trị sắc tố tùy chỉnh với 4 thiết bị cao cấp\"",
+    "replace": "\"Từ laser picosecond đến toning nhẹ nhàng, điều trị sắc tố tùy chỉnh với 2 loại laser sắc tố\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Điều trị nám tối ưu bằng 4 tia laser cao cấp tại LIV Clinic\"",
+    "replace": "\"Điều trị sắc tố tối ưu bằng 2 loại laser sắc tố tại LIV Clinic\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"ตั้งแต่เลเซอร์พิโควินาทีไปจนถึงการปรับสีผิวอย่างอ่อนโยน ทรีตเมนต์การสร้างเม็ดสีที่ปรับแต่งตามความต้องการด้วยอุปกรณ์ระดับพรีเมียม 4 ชนิด\"",
+    "replace": "\"ตั้งแต่เลเซอร์พิโควินาทีไปจนถึงโทนนิ่งที่อ่อนโยน การรักษาเม็ดสีที่ปรับให้เหมาะกับแต่ละคนด้วยเลเซอร์เม็ดสี 2 ชนิด\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"การรักษาสีผิวให้เหมาะสมที่สุดด้วยเลเซอร์ระดับพรีเมี่ยม 4 ชนิด ที่ LIV Clinic\"",
+    "replace": "\"การรักษาเม็ดสีที่เหมาะสมที่สุดด้วยเลเซอร์เม็ดสี 2 ชนิด ที่ LIV Clinic\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"Пикосекундын лазераас зөөлөн тонинг хүртэл, 4 премиум төхөөрөмжөөр хувийн пигментацийн эмчилгээ\"",
+    "replace": "\"Пикосекундын лазераас зөөлөн тонинг хүртэл, 2 төрлийн пигментийн лазераар хувийн пигментацийн эмчилгээ\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"LIV Clinic-ийн 4 премиум лазерээр пигментацийн оновчтой эмчилгээ\"",
+    "replace": "\"LIV Clinic-ийн 2 төрлийн пигментийн лазераар пигментацийн оновчтой эмчилгээ\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"От пикосекундного лазера до нежного тонирования и индивидуального лечения пигментации с помощью 4 устройств премиум-класса.\"",
+    "replace": "\"От пикосекундного лазера до мягкого тонинга: индивидуальное лечение пигментации с помощью 2 пигментных лазеров\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Оптимальное лечение пигментации с помощью 4 лазеров премиум-класса в LIV Clinic\"",
+    "replace": "\"Оптимальное лечение пигментации с помощью 2 пигментных лазеров в LIV Clinic\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"من ليزر البيكوسيكند إلى التونينغ اللطيف، علاج مخصص للتصبغات بـ 4 أجهزة فاخرة\"",
+    "replace": "\"من ليزر البيكوسيكند إلى التونينغ اللطيف، علاج مخصص للتصبغات بجهازي ليزر للتصبغات\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"علاج التصبغات الأمثل بـ 4 ليزرات فاخرة في LIV Clinic\"",
+    "replace": "\"علاج التصبغات الأمثل بجهازي ليزر للتصبغات في LIV Clinic\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Книжная консультация\"",
+    "replace": "\"Запись на консультацию\"",
+    "all": true,
+    "expect": 10
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Tư vấn sách\"",
+    "replace": "\"Đặt lịch tư vấn\"",
+    "all": true,
+    "expect": 10
+  },
+  {
+    "file": "th.json",
+    "find": "\"ให้คำปรึกษาเรื่องหนังสือ\"",
+    "replace": "\"จองนัดปรึกษา\"",
+    "all": true,
+    "expect": 10
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Консультация по плотности книги\"",
+    "replace": "\"Запись на консультацию по Density\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Sách Tư Vấn Ultherapy Prime\"",
+    "replace": "\"Đặt lịch tư vấn Ultherapy Prime\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Tư vấn mật độ sách\"",
+    "replace": "\"Đặt lịch tư vấn Density\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Tư vấn sách Shurink\"",
+    "replace": "\"Đặt lịch tư vấn Shurink\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"ให้คำปรึกษาเรื่องความหนาแน่นของหนังสือ\"",
+    "replace": "\"จองนัดปรึกษา Density\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"ให้คำปรึกษาเรื่องหนังสือ Shurink\"",
+    "replace": "\"จองนัดปรึกษา Shurink\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"ปรึกษาหนังสือ Thermage\"",
+    "replace": "\"จองนัดปรึกษา Thermage\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"จอง Ultherapy Prime Consultation\"",
+    "replace": "\"จองนัดปรึกษา Ultherapy Prime\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Крах\"",
+    "replace": "\"Свернуть\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Sụp đổ\"",
+    "replace": "\"Thu gọn\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"ทรุด\"",
+    "replace": "\"ย่อ\""
+  }
+]

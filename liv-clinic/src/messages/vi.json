@@ -253,7 +253,7 @@
     "siteName": "Phẫu thuật thẩm mỹ LIV",
     "siteNameEn": "Phẫu thuật thẩm mỹ LIV",
     "slogan": "Chậm lão hóa, vẻ đẹp tự nhiên",
-    "consultation": "Tư vấn sách",
+    "consultation": "Đặt lịch tư vấn",
     "learnMore": "Tìm hiểu thêm",
     "viewAll": "Xem tất cả",
     "phone": "+82-2-797-2773",
@@ -739,7 +739,7 @@
     "description": "Phòng khám chính thức được chứng nhận Ultherapy Prime & Thermage. Giải pháp nâng hạ ngoài trọng lực, phản trọng lực. 1 phút từ Ga Sinsa Lối ra 4."
   },
   "contact": {
-    "title": "Tư vấn sách",
+    "title": "Đặt lịch tư vấn",
     "subtitle": "Nhận tư vấn cá nhân 1:1\nvới các chuyên gia y tế của chúng tôi.",
     "phone": "Tư vấn qua điện thoại",
     "kakao": "Trò chuyện KakaoTalk",
@@ -798,7 +798,7 @@
       "marketingShort": "[Tùy chọn] Nhận tin ưu đãi",
       "submitError": "Yêu cầu tư vấn không thành công.",
       "submitErrorRetry": "Yêu cầu tư vấn không thành công. Vui lòng thử lại sau.",
-      "consultTitle": "Tư vấn sách",
+      "consultTitle": "Đặt lịch tư vấn",
       "consultSubtitle": "Các chuyên gia của chúng tôi sẽ hướng dẫn bạn tận tình",
       "password": "Mật khẩu (Tùy chọn)",
       "treatmentSelect": "Chọn điều trị",
@@ -852,9 +852,9 @@
       "precautions": "Chăm sóc trước và sau",
       "comparison": "So sánh thiết bị",
       "transducers": "đầu dò",
-      "collapse": "Sụp đổ",
+      "collapse": "Thu gọn",
       "expand": "Mở rộng",
-      "bookConsultation": "Tư vấn sách",
+      "bookConsultation": "Đặt lịch tư vấn",
       "callNow": "Gọi ngay",
       "whyChoose": "Tại sao chọn cái này?",
       "howItWorks": "Nó hoạt động như thế nào",
@@ -889,7 +889,7 @@
       "moderate": "Vừa phải",
       "severe": "Nghiêm trọng",
       "benefits": "Những lợi ích",
-      "consultationCta": "Tư vấn sách",
+      "consultationCta": "Đặt lịch tư vấn",
       "effectDuration": "Thời lượng hiệu ứng",
       "references": {
         "title": "Tài liệu tham khảo",
@@ -1155,7 +1155,7 @@
           },
           "cta": {
             "labelEn": "Sẵn sàng cho sự chuyển đổi?",
-            "title": "Sách Tư Vấn Ultherapy Prime",
+            "title": "Đặt lịch tư vấn Ultherapy Prime",
             "description": "Thông qua tư vấn cá nhân 1:1 với các chuyên gia của chúng tôi,\nthiết lập kế hoạch điều trị tối ưu phù hợp với bạn.",
             "bookButton": "Đặt chỗ tư vấn miễn phí",
             "hours": "Các ngày trong tuần 10:00-19:00"
@@ -1912,7 +1912,7 @@
           },
           "cta": {
             "sectionLabel": "Sẵn sàng cho sự chuyển đổi?",
-            "title": "Tư vấn mật độ sách",
+            "title": "Đặt lịch tư vấn Density",
             "description": "Thông qua tư vấn cá nhân 1:1 với đội ngũ y tế của chúng tôi,<br />thiết lập kế hoạch điều trị tối ưu cho bạn.",
             "bookConsultation": "Đặt chỗ tư vấn miễn phí",
             "businessHours": "Các ngày trong tuần 10:00-19:00",
@@ -2140,7 +2140,7 @@
             "titlePlain": "Phòng ngừa điều trị"
           },
           "cta": {
-            "title": "Tư vấn sách Shurink",
+            "title": "Đặt lịch tư vấn Shurink",
             "description": "Trải nghiệm làn da trẻ trung với HIFU nâng cơ nhanh chóng và hiệu quả. Các chuyên gia của chúng tôi sẽ tạo ra một kế hoạch điều trị tùy chỉnh cho bạn.",
             "onlineButton": "Đặt lịch tư vấn trực tuyến",
             "phoneButton": "Tư vấn qua điện thoại"
@@ -2465,7 +2465,7 @@
           "cta": {
             "title": "Đặt Tư vấn nâng cơ sinh học APTOS",
             "description": "Chuyên gia được chứng nhận toàn cầu của chúng tôi cung cấp tư vấn cá nhân 1:1",
-            "button": "Tư vấn sách"
+            "button": "Đặt lịch tư vấn"
           },
           "lineupSection": {
             "title": "Một đội hình áp đảo cho mọi hình dạng khuôn mặt",
@@ -3804,7 +3804,7 @@
           },
           "hero": {
             "subtitle": "Trị nám cứng đầu với hệ thống 3 giai đoạn của chúng tôi",
-            "description": "Từ laser picosecond đến làm săn chắc da nhẹ nhàng, điều trị sắc tố tùy chỉnh với 4 thiết bị cao cấp"
+            "description": "Từ laser picosecond đến toning nhẹ nhàng, điều trị sắc tố tùy chỉnh với 2 loại laser sắc tố"
           },
           "threeStageSystem": {
             "title": "Hệ thống xử lý sắc tố 3 giai đoạn của LIV",
@@ -3863,7 +3863,7 @@
           },
           "equipment": {
             "title": "Thiết bị điều trị sắc tố được khuyên dùng",
-            "subtitle": "Điều trị nám tối ưu bằng 4 tia laser cao cấp tại LIV Clinic",
+            "subtitle": "Điều trị sắc tố tối ưu bằng 2 loại laser sắc tố tại LIV Clinic",
             "featured": "ĐẶC BIỆT"
           },
           "protocol": {
@@ -4507,7 +4507,7 @@
     "cta": {
       "title": "Có thêm câu hỏi?",
       "subtitle": "Các chuyên gia của chúng tôi sẵn sàng giúp đỡ bạn.",
-      "reservation": "Tư vấn sách",
+      "reservation": "Đặt lịch tư vấn",
       "call": "Gọi cho chúng tôi"
     },
     "faq": [
@@ -5628,7 +5628,7 @@
     "cta": {
       "title": "Trải nghiệm phương pháp điều trị bằng thiết bị cao cấp",
       "description": "Trải nghiệm kết quả an toàn và hiệu quả với thiết bị được chứng nhận và phương pháp điều trị chuyên khoa.",
-      "buttonPrimary": "Tư vấn sách",
+      "buttonPrimary": "Đặt lịch tư vấn",
       "buttonSecondary": "Chương trình chữ ký"
     },
     "quickLinks": {
@@ -5655,7 +5655,7 @@
     "activeCount": "Tích cực",
     "endedCount": "Đã kết thúc",
     "viewDetails": "Xem chi tiết",
-    "bookNow": "Tư vấn sách",
+    "bookNow": "Đặt lịch tư vấn",
     "period": "Giai đoạn",
     "category": "Loại",
     "status": {
@@ -6008,7 +6008,7 @@
     "moreInfoSuffix": ".",
     "consultationTitle": "Đặt tư vấn {name}",
     "consultationDesc": "Nhận tư vấn trực tiếp phù hợp với các chuyên gia y tế của chúng tôi.",
-    "ctaReserve": "Tư vấn sách",
+    "ctaReserve": "Đặt lịch tư vấn",
     "ctaCall": "Gọi cho chúng tôi",
     "related": "Phương pháp điều trị liên quan"
   },
