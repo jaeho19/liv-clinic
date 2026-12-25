@@ -280,17 +280,24 @@ body {
 }
 
 /* 일본어·중국어는 띄어쓰기가 없어 keep-all 이면 문장이 한 줄로 이어져 칸 밖으로 나간다.
-   일본어는 지원하는 브라우저에서 문절 단위로 끊는다. */
-body:is(:lang(ja), :lang(zh)) {
+   일본어는 지원하는 브라우저에서 문절 단위로 끊는다.
+   후기처럼 페이지와 다른 언어로 적힌 글은 lang 을 달면 그 언어의 규칙을 따른다. */
+body:is(:lang(ja), :lang(zh)),
+body [lang]:is(:lang(ja), :lang(zh)) {
   word-break: normal;
   overflow-wrap: anywhere;
   line-break: strict;
 }
 
 @supports (word-break: auto-phrase) {
-  body:lang(ja) {
+  body:lang(ja),
+  body [lang]:lang(ja) {
     word-break: auto-phrase;
   }
+}
+
+body [lang]:lang(ko) {
+  word-break: keep-all;
 }
 
 /* Typography Scale — 크기는 위 :root 의 --text-* 변수가 화면 폭마다 정한다.

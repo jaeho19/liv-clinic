@@ -7,6 +7,7 @@ import { AnimateOnScroll } from '@/components/ui';
 import { GOOGLE_BUSINESS_URL } from '@/lib/constants';
 import ClickTracker from '@/components/analytics/ClickTracker';
 import StarRating from '@/components/reviews/StarRating';
+import { reviewLang } from '@/lib/reviews/display';
 
 type ReviewRow = Database['public']['Tables']['reviews']['Row'];
 
@@ -87,7 +88,10 @@ export default async function ReviewsSection() {
                 )}
               </div>
 
-              <p className="line-clamp-5 flex-1 whitespace-pre-line text-body leading-relaxed text-mono">
+              <p
+                lang={reviewLang(review.content, review.locale)}
+                className="line-clamp-5 flex-1 whitespace-pre-line break-words text-body leading-relaxed text-mono"
+              >
                 {review.content}
               </p>
 

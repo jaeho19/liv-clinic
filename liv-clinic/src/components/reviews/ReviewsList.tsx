@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import type { Database } from '@/types/supabase';
+import { formatReviewDate, reviewLang } from '@/lib/reviews/display';
 import StarRating from './StarRating';
 
 type ReviewRow = Database['public']['Tables']['reviews']['Row'];
@@ -92,13 +93,7 @@ function ReviewCard({
   locale: string;
   t: ReturnType<typeof useTranslations>;
 }) {
-  const date = (() => {
-    try {
-      return new Date(review.created_at).toLocaleDateString(locale);
-    } catch {
-      return new Date(review.created_at).toLocaleDateString('en');
-    }
-  })();
+  const date = formatReviewDate(review.created_at, locale);
 
   return (
     <article className="flex h-full flex-col rounded-2xl border border-border bg-white p-6">
@@ -128,7 +123,10 @@ function ReviewCard({
         </div>
       )}
 
-      <p className="flex-1 whitespace-pre-line text-body leading-relaxed text-mono">
+      <p
+        lang={reviewLang(review.content, review.locale)}
+        className="flex-1 whitespace-pre-line break-words text-body leading-relaxed text-mono"
+      >
         {review.content}
       </p>
 
