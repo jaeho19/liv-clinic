@@ -24,11 +24,12 @@ export const cormorant = Cormorant_Garamond({
 
 // Noto Sans Arabic - 아랍어 locale 전용
 // Pretendard는 아랍어 글리프 미포함 → 별도 폰트 필수
-// next/font/google이 자동 서브셋팅으로 /ar 페이지에만 로드
+// preload 를 켜면 공용 레이아웃 때문에 모든 언어의 첫 화면에서 162KB 를 먼저 받는다.
+// 꺼 두면 아랍어 글자가 있는 화면에서만 CSS 가 찾아 받는다.
 export const notoSansArabic = Noto_Sans_Arabic({
   subsets: ['arabic'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-arabic',
   display: 'swap',
-  preload: true,
+  preload: false,
 });
