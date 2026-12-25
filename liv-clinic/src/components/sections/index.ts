@@ -21,7 +21,6 @@ export { default as FAQ } from './FAQ';
 export { default as InstagramFeed } from './InstagramFeed';
 export { default as BeforeAfterShowcase } from './BeforeAfterShowcase';
 export { default as MedicalBlogSection } from './MedicalBlogSection';
-export { default as TreatmentComparison } from './TreatmentComparison';
 export { default as LaserCenterDetail } from './LaserCenterDetail';
 export { default as PigmentationDetail } from './PigmentationDetail';
 export { default as VascularDetail } from './VascularDetail';

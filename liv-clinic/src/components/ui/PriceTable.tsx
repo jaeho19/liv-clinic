@@ -96,7 +96,7 @@ export default function PriceTable({ treatmentId, children }: PriceTableProps) {
           {children}
         </div>
 
-        <AnimateOnScroll>
+        <AnimateOnScroll className="min-w-0">
           <PriceTableGrid treatmentIds={[treatmentId]} />
           <p className="mt-4 text-small text-mono-light">{t('note')}</p>
         </AnimateOnScroll>

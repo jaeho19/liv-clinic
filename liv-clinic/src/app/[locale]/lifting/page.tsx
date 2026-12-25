@@ -1,48 +1,34 @@
 import { use } from 'react';
-import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
-import { AnimateOnScroll, Button, Card, ScrollLink, Breadcrumb } from '@/components/ui';
-import { TreatmentComparison } from '@/components/sections';
+import { PhotoBand, SectionHeading, TreatmentCta, TreatmentHero } from '@/components/treatment';
+import TreatmentIndex, { type IndexItem } from '@/components/treatment/TreatmentIndex';
 import { routing } from '@/i18n/routing';
 import { buildLocalizedMetadata } from '@/lib/pageMeta';
 
-// Treatment IDs for lifting category
-const liftingTreatmentIds = ['aptos', 'ulthera', 'thermage', 'onda', 'density', 'shurink', 'thread'];
+// 목록 순서와 사진. 울쎄라는 서랍까지 온전한 사진을, 써마지는 다리와 바퀴까지 나온 사진을 쓴다.
+const LINEUP: { id: string; picture: IndexItem['picture'] }[] = [
+  { id: 'aptos', picture: { src: '/images/treatments/aptos.png', fit: 'object' } },
+  { id: 'ulthera', picture: { src: '/images/treatments/ulthera.png', fit: 'stand' } },
+  // 정사각 파일이라 세로로 긴 휴대폰 칸에서만 키운다
+  { id: 'thermage', picture: { src: '/images/equipment/processed/equipment_thermage-stage.png', fit: 'stand', focus: 'origin-bottom max-md:scale-[1.2]' } },
+  { id: 'onda', picture: { src: '/images/treatments/onda.png', fit: 'stand' } },
+  { id: 'density', picture: { src: '/images/treatments/density.png', fit: 'stand' } },
+  { id: 'shurink', picture: { src: '/images/treatments/shurink.png', fit: 'stand' } },
+  { id: 'thread', picture: { src: '/images/treatments/thread.png', fit: 'paper' } },
+];
 
-// Treatment image paths (투명 배경 PNG)
-const TREATMENT_IMAGES: Record<string, string> = {
-  aptos: '/images/treatments/aptos.png',
-  ulthera: '/images/treatments/ulthera.png',
-  thermage: '/images/treatments/thermage.png',
-  onda: '/images/treatments/onda.png',
-  density: '/images/treatments/density.png',
-  shurink: '/images/treatments/shurink.png',
-  thread: '/images/treatments/thread.png',
-};
-
-// Intrinsic image dimensions (CLS 방지용 width/height 속성)
-const TREATMENT_IMAGE_SIZES: Record<string, { width: number; height: number }> = {
-  aptos: { width: 1536, height: 1024 },
-  ulthera: { width: 800, height: 1000 },
-  thermage: { width: 800, height: 1000 },
-  onda: { width: 189, height: 697 },
-  density: { width: 800, height: 1000 },
-  shurink: { width: 800, height: 1000 },
-  thread: { width: 1024, height: 681 },
-};
-
-// Card links — 각 시술 상세 페이지로 연결
-const TREATMENT_LINKS: Record<string, string> = {
-  aptos: '/lifting/aptos',
-  ulthera: '/lifting/ulthera',
-  thermage: '/lifting/thermage',
-  onda: '/lifting/onda',
-  density: '/lifting/density',
-  shurink: '/lifting/shurink',
-  thread: '/lifting/thread',
-};
+const COMPARED = ['ulthera', 'thermage', 'onda', 'density', 'shurink', 'thread'] as const;
+/** 비교표의 칸. key 는 compare.data, label 은 compare.table 의 번역 키 */
+const COMPARE_COLUMNS = [
+  { key: 'technology', label: 'technology' },
+  { key: 'duration', label: 'duration' },
+  { key: 'anesthesia', label: 'anesthesia' },
+  { key: 'recovery', label: 'downtime' },
+  { key: 'results', label: 'results' },
+  { key: 'price', label: 'price' },
+] as const;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -51,6 +37,50 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   return buildLocalizedMetadata(locale, 'lifting', '/lifting');
+}
+
+/** 여섯 시술 비교 — 견주는 칸이 여섯이라 공용 ComparisonTable(다섯 칸까지)을 못 쓴다. 좁은 화면은 시술마다 값을 두세 칸으로 펼친다. */
+function LiftingComparison() {
+  const t = useTranslations('liftingPage');
+  return (
+    <table className="w-full border-collapse text-start max-lg:block">
+      <thead className="max-lg:hidden">
+        <tr className="align-bottom text-small text-mono-light">
+          <th scope="col" className="py-3 pe-2 text-start font-bold xl:pe-4">{t('compare.table.treatment')}</th>
+          {COMPARE_COLUMNS.map(({ key, label }) => (
+            <th key={key} scope="col" className="px-2 py-3 text-start font-bold xl:px-3">{t(`compare.table.${label}`)}</th>
+          ))}
+          <td />
+        </tr>
+      </thead>
+      <tbody className="max-lg:block">
+        {COMPARED.map((id) => {
+          const name = t(`treatments.${id}.name`);
+          const nameEn = t(`treatments.${id}.nameEn`);
+          return (
+            <tr key={id} className="border-t border-secondary/15 last:border-b max-lg:grid max-lg:grid-cols-2 max-lg:gap-x-6 max-lg:gap-y-3 max-lg:py-5 md:max-lg:grid-cols-3">
+              <th scope="row" className="text-start max-lg:col-span-full max-lg:row-start-1 max-lg:pe-28 lg:py-5 lg:pe-2 xl:pe-4">
+                <span className="block text-lg font-bold text-secondary">{name}</span>
+                {nameEn.toLowerCase() !== name.toLowerCase() && <span className="block font-serif text-base font-normal text-primary-ink">{nameEn}</span>}
+              </th>
+              {COMPARE_COLUMNS.map(({ key, label }) => (
+                <td key={key} className="text-mono lg:px-2 lg:py-5 lg:max-xl:text-sm xl:px-3">
+                  <span className="block text-small text-mono-light lg:hidden">{t(`compare.table.${label}`)}</span>
+                  {t(`compare.data.${id}.${key}`)}
+                </td>
+              ))}
+              <td className="text-end max-lg:col-span-full max-lg:row-start-1 max-lg:self-start lg:py-5 lg:ps-2">
+                <Link href={`/lifting/${id}`} className="inline-flex items-center whitespace-nowrap text-small font-bold text-primary-ink underline-offset-4 hover:underline max-lg:-mt-2 max-lg:min-h-11">
+                  <span className="sr-only">{name} — </span>
+                  {t('compare.table.details')}
+                </Link>
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  );
 }
 
 export default function LiftingPage({
@@ -65,174 +95,67 @@ export default function LiftingPage({
   const t = useTranslations('liftingPage');
   const tNav = useTranslations('nav');
 
+  const items = LINEUP.map(({ id, picture }) => ({
+    href: `/lifting/${id}`,
+    name: t(`treatments.${id}.name`),
+    nameEn: t(`treatments.${id}.nameEn`),
+    description: t(`treatments.${id}.description`),
+    duration: t(`treatments.${id}.duration`),
+    recovery: t(`treatments.${id}.recovery`),
+    picture: { ...picture, alt: t(`treatments.${id}.${t.has(`treatments.${id}.imageAlt`) ? 'imageAlt' : 'name'}`) },
+  }));
+
   return (
     <>
-      <Breadcrumb items={[{ navKey: 'lifting' }]} />
+      <TreatmentHero
+        breadcrumb={[{ navKey: 'lifting' }]}
+        title={tNav('lifting')}
+        nameEn={t('hero.subtitle')}
+        description={`${t('hero.description1')}\n${t('hero.description2')}`}
+        media={{ kind: 'photo', src: '/images/treatments/lifting-care.webp', alt: tNav('lifting'), focus: 'object-[45%_20%]' }}
+      />
 
-      {/* Hero */}
-      <section className="relative pt-32 pb-20 bg-gradient-to-b from-primary/10 to-background">
+      <section className="section-gap-lg bg-white">
         <div className="container-custom">
-          <AnimateOnScroll>
-            <div className="max-w-3xl">
-              <p className="font-serif text-h3 text-primary mb-4">{t('hero.subtitle')}</p>
-              <h1 className="text-display text-secondary mb-6">{tNav('lifting')}</h1>
-              <p className="text-h4 text-mono leading-relaxed">
-                {t('hero.description1')}
-                <br />
-                {t('hero.description2')}
-              </p>
-            </div>
-          </AnimateOnScroll>
+          <SectionHeading title={t('lineup.title')} eyebrow={t('lineup.subtitle')} className="mb-8 md:mb-12" />
+          <TreatmentIndex items={items} />
         </div>
       </section>
 
-      {/* Treatments Grid */}
-      <section className="section-gap bg-white">
-        <div className="container-custom">
-          <AnimateOnScroll>
-            <div className="text-center mb-8 md:mb-16">
-              <p className="font-serif text-h3 text-primary mb-2 md:mb-4">{t('lineup.subtitle')}</p>
-              <h2 className="text-h1 text-secondary">{t('lineup.title')}</h2>
-            </div>
-          </AnimateOnScroll>
+      {/* 비교표 앞에 둔다 — 끝에 두면 상담 구역과 호두색 띠가 맞붙는다 */}
+      <PhotoBand
+        title={t('whyChoose.title')}
+        eyebrow={t('whyChoose.subtitle')}
+        image="/images/home/value-natural.webp"
+        rows={(['certification', 'experts', 'customized'] as const).map((key) => ({
+          title: t(`whyChoose.${key}.title`),
+          body: (
+            <>
+              {t(`whyChoose.${key}.description1`)}
+              <br />
+              {t(`whyChoose.${key}.description2`)}
+            </>
+          ),
+        }))}
+      />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8">
-            {liftingTreatmentIds.map((treatmentId) => (
-              <AnimateOnScroll key={treatmentId}>
-                <Link href={TREATMENT_LINKS[treatmentId]}>
-                  <Card padding="none" className="overflow-hidden group cursor-pointer h-full">
-                    <div className="aspect-[4/3] md:aspect-[4/5] bg-gradient-to-b from-white to-background relative overflow-hidden flex items-center justify-center p-4 md:p-6">
-                      <Image
-                        src={TREATMENT_IMAGES[treatmentId]}
-                        alt={
-                          t.has(`treatments.${treatmentId}.imageAlt`)
-                            ? t(`treatments.${treatmentId}.imageAlt`)
-                            : t(`treatments.${treatmentId}.name`)
-                        }
-                        width={TREATMENT_IMAGE_SIZES[treatmentId].width}
-                        height={TREATMENT_IMAGE_SIZES[treatmentId].height}
-                        sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 400px"
-                        className="max-w-full max-h-full object-contain transition-transform duration-500 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                    </div>
-                    <div className="p-4 md:p-6">
-                      <p className="text-small text-primary mb-1 md:mb-2">{t(`treatments.${treatmentId}.nameEn`)}</p>
-                      <h3 className="text-h3 text-secondary group-hover:text-primary transition-colors mb-2 md:mb-3">
-                        {t(`treatments.${treatmentId}.name`)}
-                      </h3>
-                      <p className="text-body text-mono line-clamp-2 mb-3 md:mb-4">
-                        {t(`treatments.${treatmentId}.description`)}
-                      </p>
-                      <div className="flex items-center gap-4 text-small text-mono-light">
-                        <span className="flex items-center gap-1">
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                          </svg>
-                          {t(`treatments.${treatmentId}.duration`)}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                          </svg>
-                          {t(`treatments.${treatmentId}.recovery`)}
-                        </span>
-                      </div>
-                    </div>
-                  </Card>
-                </Link>
-              </AnimateOnScroll>
-            ))}
+      <section className="section-gap-lg bg-white">
+        <div className="container-custom">
+          <SectionHeading title={t('compare.title')} eyebrow={t('compare.subtitle')} lead={t('compare.description')} className="mb-8 md:mb-12" />
+          <LiftingComparison />
+          <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8 md:mt-10">
+            <p className="text-lg font-bold text-secondary">{t('compare.cta.question')}</p>
+            <Link
+              href="/contact"
+              className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-secondary px-8 py-3 font-bold text-secondary transition-colors duration-300 hover:bg-secondary hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
+            >
+              {t('compare.cta.button')}
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* Treatment Comparison Table */}
-      <TreatmentComparison />
-
-      {/* Why Lifting */}
-      <section className="section-gap bg-background">
-        <div className="container-custom">
-          <AnimateOnScroll>
-            <div className="text-center mb-8 md:mb-16">
-              <p className="font-serif text-h3 text-primary mb-2 md:mb-4">{t('whyChoose.subtitle')}</p>
-              <h2 className="text-h1 text-secondary">{t('whyChoose.title')}</h2>
-            </div>
-          </AnimateOnScroll>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-8">
-            <AnimateOnScroll>
-              <div className="text-center">
-                <div className="w-14 h-14 md:w-20 md:h-20 mx-auto mb-3 md:mb-6 rounded-full bg-primary/10 flex items-center justify-center">
-                  <svg className="w-7 h-7 md:w-10 md:h-10 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-                  </svg>
-                </div>
-                <h3 className="text-h4 text-secondary mb-2 md:mb-3">{t('whyChoose.certification.title')}</h3>
-                <p className="text-body text-mono">
-                  {t('whyChoose.certification.description1')}
-                  <br />
-                  {t('whyChoose.certification.description2')}
-                </p>
-              </div>
-            </AnimateOnScroll>
-
-            <AnimateOnScroll>
-              <div className="text-center">
-                <div className="w-14 h-14 md:w-20 md:h-20 mx-auto mb-3 md:mb-6 rounded-full bg-primary/10 flex items-center justify-center">
-                  <svg className="w-7 h-7 md:w-10 md:h-10 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                  </svg>
-                </div>
-                <h3 className="text-h4 text-secondary mb-2 md:mb-3">{t('whyChoose.experts.title')}</h3>
-                <p className="text-body text-mono">
-                  {t('whyChoose.experts.description1')}
-                  <br />
-                  {t('whyChoose.experts.description2')}
-                </p>
-              </div>
-            </AnimateOnScroll>
-
-            <AnimateOnScroll>
-              <div className="text-center">
-                <div className="w-14 h-14 md:w-20 md:h-20 mx-auto mb-3 md:mb-6 rounded-full bg-primary/10 flex items-center justify-center">
-                  <svg className="w-7 h-7 md:w-10 md:h-10 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                  </svg>
-                </div>
-                <h3 className="text-h4 text-secondary mb-2 md:mb-3">{t('whyChoose.customized.title')}</h3>
-                <p className="text-body text-mono">
-                  {t('whyChoose.customized.description1')}
-                  <br />
-                  {t('whyChoose.customized.description2')}
-                </p>
-              </div>
-            </AnimateOnScroll>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-20 bg-secondary text-white">
-        <div className="container-custom">
-          <AnimateOnScroll>
-            <div className="text-center">
-              <h2 className="text-h1 mb-4">{t('cta.title')}</h2>
-              <p className="text-h4 opacity-80 mb-8">
-                {t('cta.description')}
-              </p>
-              <ScrollLink href="/contact">
-                <Button
-                  variant="onDark"
-                  size="lg"
-                >
-                  {t('cta.button')}
-                </Button>
-              </ScrollLink>
-            </div>
-          </AnimateOnScroll>
-        </div>
-      </section>
+      <TreatmentCta title={t('cta.title')} description={t('cta.description')} bookLabel={t('cta.button')} />
     </>
   );
 }

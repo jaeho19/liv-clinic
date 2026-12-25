@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/routing';
@@ -11,10 +12,12 @@ type Props = {
   bookLabel: string;
   /** 진료 시간 한 줄 */
   hours?: string;
+  /** 맨 아랫줄에 덧붙일 링크(카카오 상담 등) */
+  children?: ReactNode;
 };
 
 /** 시술 페이지 끝의 상담 안내 — 첫 화면과 같은 호두색, 오른쪽에 상담실 사진. */
-export default function TreatmentCta({ title, eyebrow, description, bookLabel, hours }: Props) {
+export default function TreatmentCta({ title, eyebrow, description, bookLabel, hours, children }: Props) {
   const tNav = useTranslations('nav');
   return (
     <section className="bg-walnut text-linen">
@@ -28,7 +31,7 @@ export default function TreatmentCta({ title, eyebrow, description, bookLabel, h
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href="/contact"
-              className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-linen px-8 py-3 font-bold text-secondary transition-colors duration-300 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lamp"
+              className="inline-flex min-h-[52px] items-center justify-center rounded-full bg-linen px-8 py-3 text-center font-bold text-secondary transition-colors duration-300 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lamp"
             >
               {bookLabel}
             </Link>
@@ -43,6 +46,7 @@ export default function TreatmentCta({ title, eyebrow, description, bookLabel, h
           <p className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1 text-small text-linen/70">
             {hours && <span>{hours}</span>}
             <Link href="/about/location" className="inline-flex items-center underline underline-offset-4 hover:text-linen">{tNav('aboutLocation')}</Link>
+            {children}
           </p>
         </div>
       </div>

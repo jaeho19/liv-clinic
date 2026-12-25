@@ -1,7 +1,13 @@
 export { default as TreatmentHero, type HeroMedia } from './TreatmentHero';
+export { default as WavelengthPanel } from './WavelengthPanel';
 export { default as DeviceStage } from './DeviceStage';
 export { default as SectionHeading } from './SectionHeading';
 export { default as RowList, type Row } from './RowList';
+export { default as ComparisonTable } from './ComparisonTable';
+export { default as PhotoBand } from './PhotoBand';
+export { ProcessSteps, EffectTimeline } from './Journey';
+export { InfoColumns, Figures } from './InfoColumns';
 export { default as TreatmentFaq } from './TreatmentFaq';
 export { default as TreatmentCta } from './TreatmentCta';
 export { default as RelatedTreatments } from './RelatedTreatments';
+export { default as LinkRows } from './LinkRows';

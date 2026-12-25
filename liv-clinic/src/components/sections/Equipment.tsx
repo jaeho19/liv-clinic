@@ -7,6 +7,7 @@ import { AnimateOnScroll } from '@/components/ui';
 import { Link } from '@/i18n/routing';
 import { trackEquipmentView } from '@/lib/analytics-events';
 import { optimizedImageUrl } from '@/lib/optimizedImageUrl';
+import WavelengthPanel from '@/components/treatment/WavelengthPanel';
 
 // Lazy Loading을 위한 Intersection Observer 훅 (성능 최적화)
 function useImageLazy(threshold = 0.1) {
@@ -44,7 +45,9 @@ interface DeviceItem {
   title: string;
   subTitle: string;
   desc: string;
-  image: string;
+  /** 없으면 사진 자리에 파장을 적는다 */
+  image?: string;
+  nanometers?: readonly number[];
   link: string;
   learnMore: string;
   translationKey: string;
@@ -59,7 +62,7 @@ const devicesConfig = [
   { id: '05', title: 'Shurink', translationKey: 'shurink', image: '/images/equipment/shurink.png', link: '/lifting/shurink' },
   { id: '06', title: 'Potenza', translationKey: 'potenza', image: '/images/equipment/potenza.png', link: '/laser' },
   { id: '07', title: 'Clarity II', translationKey: 'clarity', image: '/images/equipment/clarity-ii.png', link: '/laser' },
-  { id: '08', title: 'PicoLO', translationKey: 'lucas', image: '/images/000.jpg', link: '/laser' },
+  { id: '08', title: 'PicoLO', translationKey: 'lucas', nanometers: [532, 1064], link: '/laser' },
   { id: '09', title: 'CO2 Laser', translationKey: 'co2', image: '/images/equipment/processed/equipment_co2.png', link: '/laser' },
   { id: '10', title: 'Ulblanc', translationKey: 'ulblanc', image: '/images/equipment/ulblanc.png', link: '/laser' },
 ];
@@ -292,16 +295,17 @@ interface DeviceCardProps {
 function DeviceCard({ device, index, activeIndex, setActiveIndex }: DeviceCardProps) {
   const isActive = activeIndex === index;
   const { imgRef, isInView, isLoaded, handleLoad } = useImageLazy(0.1);
-  const imageUrl = optimizedImageUrl(device.image, 640); // 카드 폭 약 300px
+  const hasImage = Boolean(device.image);
+  const imageUrl = optimizedImageUrl(device.image ?? '', 640); // 카드 폭 약 300px
 
   // 이미지 프리로드 (isInView가 true일 때만)
   useEffect(() => {
-    if (isInView && !isLoaded) {
+    if (hasImage && isInView && !isLoaded) {
       const img = new Image();
       img.onload = handleLoad;
       img.src = imageUrl;
     }
-  }, [isInView, isLoaded, imageUrl, handleLoad]);
+  }, [hasImage, isInView, isLoaded, imageUrl, handleLoad]);
 
   return (
     <motion.div
@@ -328,7 +332,8 @@ function DeviceCard({ device, index, activeIndex, setActiveIndex }: DeviceCardPr
         {/* Device Image - Lazy Loading 적용 */}
         <div ref={imgRef} className="relative aspect-[4/5] overflow-hidden bg-gradient-to-b from-white to-gray-50">
           {/* Placeholder skeleton (이미지 로드 전) */}
-          {!isLoaded && (
+          {device.nanometers && <WavelengthPanel nanometers={device.nanometers} className="absolute inset-0" />}
+          {hasImage && !isLoaded && (
             <div
               className="absolute inset-0 animate-pulse"
               style={{
@@ -338,18 +343,20 @@ function DeviceCard({ device, index, activeIndex, setActiveIndex }: DeviceCardPr
             />
           )}
           {/* 실제 이미지 (Lazy Loading) */}
-          <div
-            className={`
-              absolute inset-0 bg-contain bg-center bg-no-repeat
-              transition-all duration-700 ease-out
-              ${isActive ? 'scale-110' : 'scale-100'}
-              ${isLoaded ? 'opacity-100' : 'opacity-0'}
-            `}
-            style={{
-              backgroundImage: isInView ? `url(${imageUrl})` : 'none',
-              filter: isActive ? 'none' : 'saturate(0.9)',
-            }}
-          />
+          {hasImage && (
+            <div
+              className={`
+                absolute inset-0 bg-contain bg-center bg-no-repeat
+                transition-all duration-700 ease-out
+                ${isActive ? 'scale-110' : 'scale-100'}
+                ${isLoaded ? 'opacity-100' : 'opacity-0'}
+              `}
+              style={{
+                backgroundImage: isInView ? `url(${imageUrl})` : 'none',
+                filter: isActive ? 'none' : 'saturate(0.9)',
+              }}
+            />
+          )}
 
           {/* 번호 뱃지 */}
           <div

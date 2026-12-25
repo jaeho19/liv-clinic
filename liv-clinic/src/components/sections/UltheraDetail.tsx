@@ -6,7 +6,10 @@ import Image from 'next/image';
 import { getLocalizedTreatment } from '@/lib/treatmentsI18n';
 import { Link } from '@/i18n/routing';
 import { StickyCtaBar, PriceTable } from '@/components/ui';
-import { DeviceStage, RelatedTreatments, RowList, SectionHeading, TreatmentCta, TreatmentFaq, TreatmentHero } from '@/components/treatment';
+import {
+  ComparisonTable, DeviceStage, EffectTimeline, Figures, InfoColumns, PhotoBand, ProcessSteps, RelatedTreatments, RowList, SectionHeading,
+  TreatmentCta, TreatmentFaq, TreatmentHero,
+} from '@/components/treatment';
 import { TREATMENTS } from '@/lib/constants';
 import { useLocalizedMedicalQA } from '@/hooks/useLocalizedMedicalQA';
 import InternationalNotice from './InternationalNotice';
@@ -92,9 +95,6 @@ const RECOMMENDED_LINES = [
   { key: 'fullFace', lines: '800-1,100' },
   { key: 'fullFaceNeck', lines: '~1,200' },
 ] as const;
-
-/** '슈링크/더블로'처럼 붙여 쓴 이름은 빗금 뒤에서 줄이 바뀔 수 있게 한다(휴대폰의 좁은 칸) */
-const breakable = (text: string) => text.replaceAll('/', '/\u200b');
 
 /** 번역 문구 안의 <strong> 을 살린다 */
 const Rich = ({ html }: { html: string }) => <span dangerouslySetInnerHTML={{ __html: html }} />;
@@ -246,8 +246,8 @@ export default function UltheraDetail() {
                       </a>
                     ),
                   },
-                  { title: d('whyUlthera.cards.deepSee.title'), body: <Rich html={d('whyUlthera.cards.deepSee.description')} /> },
-                  { title: d('whyUlthera.cards.smas.title'), body: <Rich html={d('whyUlthera.cards.smas.description')} /> },
+                  { title: d('whyUlthera.cards.deepSee.title'), body: <Rich html={t.raw('lifting.ulthera.detail.whyUlthera.cards.deepSee.description') as string} /> },
+                  { title: d('whyUlthera.cards.smas.title'), body: <Rich html={t.raw('lifting.ulthera.detail.whyUlthera.cards.smas.description') as string} /> },
                 ]}
               />
             </div>
@@ -261,26 +261,10 @@ export default function UltheraDetail() {
       <section className="section-gap-lg bg-white">
         <div className="container-custom">
           <SectionHeading title={t('lifting.ulthera.ui.comparisonTitle')} lead={t('lifting.ulthera.ui.comparisonSubtitle')} className="mb-8 md:mb-12" />
-          <table className="w-full table-fixed border-collapse text-small md:text-body">
-            <thead>
-              <tr className="hyphens-auto align-bottom [overflow-wrap:anywhere]">
-                <th scope="col" className="w-[24%] py-3 pe-2 text-start font-bold text-mono-light md:py-4">{breakable(comparisonHeaders.feature)}</th>
-                <th scope="col" className="rounded-t-xl bg-linen px-2 py-3 text-center font-bold text-secondary md:px-4 md:py-4 md:text-lg">{breakable(comparisonHeaders.ulthera)}</th>
-                <th scope="col" className="px-2 py-3 text-center font-bold text-mono md:px-4 md:py-4">{breakable(comparisonHeaders.shurink)}</th>
-                <th scope="col" className="px-2 py-3 text-center font-bold text-mono md:px-4 md:py-4">{breakable(comparisonHeaders.thermage)}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {comparisonRows.map((row) => (
-                <tr key={row.feature} className="border-t border-border [overflow-wrap:anywhere] last:border-b">
-                  <th scope="row" className="py-4 pe-2 text-start font-bold text-secondary">{row.feature}</th>
-                  <td className="bg-linen px-2 py-4 text-center font-bold text-secondary md:px-4">{row.ulthera}</td>
-                  <td className="px-2 py-4 text-center text-mono md:px-4">{row.shurink}</td>
-                  <td className="px-2 py-4 text-center text-mono md:px-4">{row.thermage}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <ComparisonTable
+            headers={(['feature', 'ulthera', 'shurink', 'thermage'] as const).map((key) => comparisonHeaders[key])}
+            rows={comparisonRows.map((row) => [row.feature, row.ulthera, row.shurink, row.thermage])}
+          />
 
           <div className="mt-8 grid gap-2 md:mt-10 lg:grid-cols-[4fr_8fr] lg:gap-16">
             <h3 className="text-lg font-bold text-secondary md:text-xl">{d('comparison.synergy.title')}</h3>
@@ -290,27 +274,19 @@ export default function UltheraDetail() {
       </section>
 
       {/* 리브성형외과의 울쎄라피 프라임 — 원장이 장비 화면을 확인하는 사진(홈 "안전과 윤리"와 같은 파일) */}
-      <section className="bg-walnut text-linen">
-        <div className="grid lg:grid-cols-2">
-          <div className="relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:min-h-[600px]">
-            <Image src="/images/home/value-safety.webp" alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-[50%_40%]" />
-          </div>
-          <div className="flex flex-col justify-center px-[var(--container-padding)] py-12 lg:py-20 lg:ps-16 lg:pe-[max(var(--container-padding),calc((100vw_-_var(--container-max))/2_+_var(--container-padding)))]">
-            <SectionHeading title={d('livDifference.title')} eyebrow={d('livDifference.labelEn')} onDark className="mb-6 md:mb-10" />
-            <RowList
-              onDark
-              rows={[
-                { title: d('livDifference.cards.genuine.title'), body: d('livDifference.cards.genuine.description') },
-                { title: d('livDifference.cards.transparency.title'), body: d('livDifference.cards.transparency.description') },
-                {
-                  title: <Link href="/about/staff" className="inline-flex items-center underline underline-offset-4 hover:text-lamp">{tNav('aboutStaff')}</Link>,
-                  body: t('common.references.clinicianNote'),
-                },
-              ]}
-            />
-          </div>
-        </div>
-      </section>
+      <PhotoBand
+        title={d('livDifference.title')}
+        eyebrow={d('livDifference.labelEn')}
+        image="/images/home/value-safety.webp"
+        rows={[
+          { title: d('livDifference.cards.genuine.title'), body: d('livDifference.cards.genuine.description') },
+          { title: d('livDifference.cards.transparency.title'), body: d('livDifference.cards.transparency.description') },
+          {
+            title: <Link href="/about/staff" className="inline-flex items-center underline underline-offset-4 hover:text-lamp">{tNav('aboutStaff')}</Link>,
+            body: t('common.references.clinicianNote'),
+          },
+        ]}
+      />
 
       {/* 시술 여정 — 탭으로 나뉘어 있던 과정과 효과 시기를 함께 */}
       <section className="section-gap-lg bg-white">
@@ -318,29 +294,10 @@ export default function UltheraDetail() {
           <SectionHeading title={d('journey.title')} />
 
           <h3 className="mb-4 mt-8 text-lg font-bold text-primary-ink md:mt-12">{t('common.process')}</h3>
-          <ol className="grid border-secondary/25 lg:grid-cols-5 lg:gap-6 lg:border-t">
-            {treatment.process.map((step) => (
-              <li key={step.step} className="grid grid-cols-[2.5rem_1fr] border-t border-border py-3 lg:block lg:border-0 lg:py-5">
-                <span className="font-serif text-2xl leading-8 text-primary-ink lining-nums lg:text-3xl">{step.step}</span>
-                <span>
-                  <span className="block text-lg font-bold text-secondary lg:mt-3">{step.title}</span>
-                  <span className="mt-0.5 block text-small text-mono lg:mt-1">{step.desc}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
+          <ProcessSteps steps={treatment.process} />
 
           <h3 className="mb-4 mt-10 text-lg font-bold text-primary-ink md:mt-14">{t('common.timeline')}</h3>
-          <ol className="relative grid gap-y-5 border-s border-secondary/25 ps-6 lg:grid-cols-5 lg:gap-6 lg:border-s-0 lg:border-t lg:ps-0 lg:pt-6">
-            {timelineItems.map((item) => (
-              <li key={item.time} className="relative">
-                <span aria-hidden="true" className="absolute -start-[29px] top-2 h-2.5 w-2.5 rounded-full bg-primary-ink lg:-top-[29px] lg:start-0" />
-                <span className="block text-small text-mono-light">{item.time}</span>
-                <span className="mt-0.5 block text-lg font-bold text-secondary">{item.effect}</span>
-                <span className="mt-0.5 block text-small text-mono">{item.desc}</span>
-              </li>
-            ))}
-          </ol>
+          <EffectTimeline items={timelineItems} />
           <p className="mt-6 text-small text-mono-light md:mt-8">{d('timeline.note')}</p>
         </div>
       </section>
@@ -351,27 +308,9 @@ export default function UltheraDetail() {
           <SectionHeading title={d('treatmentInfo.title')} eyebrow={d('treatmentInfo.labelEn')} />
 
           <h3 className="mb-4 mt-8 text-lg font-bold text-primary-ink md:mt-12">{d('treatmentInfo.recommendedLines.title')}</h3>
-          <dl className="grid grid-cols-2 gap-x-6 border-t border-secondary/25 md:grid-cols-4">
-            {RECOMMENDED_LINES.map(({ key, lines }) => (
-              <div key={key} className="flex flex-col-reverse justify-end border-b border-secondary/10 py-4 md:border-b-0 md:py-6">
-                <dt className="text-small text-mono">{d(`treatmentInfo.recommendedLines.${key}`)}</dt>
-                <dd dir="ltr" className="text-start text-2xl text-secondary md:text-4xl">{lines}</dd>
-              </div>
-            ))}
-          </dl>
+          <Figures items={RECOMMENDED_LINES.map(({ key, lines }) => ({ label: d(`treatmentInfo.recommendedLines.${key}`), value: lines }))} />
 
-          <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-3 md:gap-10 lg:gap-16">
-            {infoColumns.map((column) => (
-              <div key={column.title}>
-                <h3 className="mb-2 text-lg font-bold text-secondary">{column.title}</h3>
-                <ul>
-                  {column.items.map((item) => (
-                    <li key={item} className="border-t border-secondary/15 py-2.5 text-body text-mono">{item}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <InfoColumns className="mt-10 md:mt-14" columns={infoColumns} />
         </div>
       </section>
 

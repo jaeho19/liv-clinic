@@ -184,5 +184,15 @@
     "file": "th.json",
     "find": "\"ทรุด\"",
     "replace": "\"ย่อ\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"titlePlain\": \"ระบบตลับหมึกหลายตลับ\"",
+    "replace": "\"titlePlain\": \"ระบบคาร์ทริดจ์หลายแบบ\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"titlePlain\": \"Ưu điểm thu nhỏ\"",
+    "replace": "\"titlePlain\": \"Ưu điểm của Shurink\""
   }
 ]

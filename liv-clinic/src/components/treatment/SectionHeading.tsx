@@ -1,3 +1,5 @@
+import { Fragment } from 'react';
+
 type Props = {
   title: string;
   /** 제목 위의 영문 한 줄. 외국어 페이지에서 제목과 같으면 내지 않는다. */
@@ -19,7 +21,8 @@ export default function SectionHeading({ title, eyebrow, lead, onDark = false, s
         <p className={`mb-1 font-serif text-lg md:mb-2 md:text-xl ${onDark ? 'text-lamp' : 'text-primary-ink'}`}>{eyebrow}</p>
       )}
       <h2 id={id} className={`font-heading ${size === 'h1' ? 'text-h1' : 'text-h2'} ${onDark ? 'text-linen' : 'text-secondary'}`}>
-        {title}
+        {/* 'Melasma/Pigmentation' 처럼 이어 쓴 긴 말은 빗금 뒤에서 줄을 바꿀 수 있게 한다 */}
+        {title.split('/').map((part, i) => (i === 0 ? part : <Fragment key={i}>/<wbr />{part}</Fragment>))}
       </h2>
       {lead && <p className={`mt-4 max-w-2xl text-body ${onDark ? 'text-linen/80' : 'text-mono'}`}>{lead}</p>}
     </div>

@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { AnimateOnScroll, StaggerChildren, StaggerItem, Button, Card, ScrollLink } from '@/components/ui';
 import { Certification } from '@/components/sections';
+import WavelengthPanel from '@/components/treatment/WavelengthPanel';
 
 // 처리된 이미지 경로 (1000x1000 투명 배경 PNG)
 const PROCESSED_IMAGE_PATH = '/images/equipment/processed';
@@ -26,16 +27,18 @@ const EQUIPMENT_CATEGORIES = [
   },
 ];
 
+// 사진 대신 파장을 적는 장비. 피콜로(번역 키 lucas)는 쓸 수 있는 사진이 아직 없다.
+const EQUIPMENT_WAVELENGTHS: Record<string, readonly number[]> = { lucas: [532, 1064] };
+
 // Equipment image paths
 const EQUIPMENT_IMAGES: Record<string, string> = {
   ultherapy: `${PROCESSED_IMAGE_PATH}/equipment_ultherapy.png`,
-  thermage: `${PROCESSED_IMAGE_PATH}/equipment_thermage.png`,
+  thermage: `${PROCESSED_IMAGE_PATH}/equipment_thermage-stage.png`,
   density: `${PROCESSED_IMAGE_PATH}/equipment_density.png`,
   shurink: `${PROCESSED_IMAGE_PATH}/equipment_shurink.png`,
   onda: `${PROCESSED_IMAGE_PATH}/equipment_onda.png`,
   potenza: `${PROCESSED_IMAGE_PATH}/equipment_potenza.png`,
   clarity: `${PROCESSED_IMAGE_PATH}/equipment_clarity.png`,
-  lucas: '/images/000.jpg',
   co2: `${PROCESSED_IMAGE_PATH}/equipment_co2.png`,
   ulblanc: `${PROCESSED_IMAGE_PATH}/equipment_ulblanc.png`,
   markvu: '/images/official/Gemini_Generated_Image_4vgw774vgw774vgw.png',
@@ -135,6 +138,8 @@ export default function EquipmentPage() {
                             className="object-contain"
                             priority={category.id === 'lifting'}
                           />
+                        ) : EQUIPMENT_WAVELENGTHS[equipmentId] ? (
+                          <WavelengthPanel nanometers={EQUIPMENT_WAVELENGTHS[equipmentId]} className="absolute inset-0" />
                         ) : (
                           <div className="absolute inset-0 flex items-center justify-center">
                             <div className="text-center text-mono-light/50">

@@ -5,6 +5,7 @@ import { Link } from '@/i18n/routing';
 import { PRICING_GUIDE } from '@/lib/pricingGuide';
 import { usePriceAmounts } from '@/components/prices/PriceAmountsProvider';
 import { formatGuidePrice } from '@/lib/prices/format';
+import SectionHeading from '@/components/treatment/SectionHeading';
 
 /**
  * 가격 안내(/pricing)의 묶음 하나(리프팅 · 필러 …)를 표로 그린다.
@@ -69,19 +70,16 @@ export default function GuidePriceTable({ categoryId, linkRows = true }: { categ
   );
 }
 
-/** 시술 페이지 안에 넣는 가격 구역 — 시술 페이지 가격표(PriceTable)와 같은 머리말·안내문에 가격 안내의 표를 넣는다. */
+/** 시술 페이지 안에 넣는 가격 구역 — 시술 페이지 가격표(PriceTable)와 같은 배치에 가격 안내의 표를 넣는다. */
 export function GuidePriceSection({ categoryId }: { categoryId: string }) {
   const t = useTranslations('pricing');
   return (
-    <section className="section-gap-md bg-background">
-      <div className="container-custom">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-10 md:mb-12">
-            <p className="font-serif text-h3 text-primary mb-2">Pricing</p>
-            <h2 className="text-h2 text-secondary">{t('sectionTitle')}</h2>
-          </div>
+    <section className="bg-background py-12 md:py-20">
+      <div className="container-custom grid gap-6 lg:grid-cols-[4fr_8fr] lg:gap-16">
+        <SectionHeading title={t('sectionTitle')} eyebrow="Pricing" size="h2" />
+        <div className="min-w-0">
           <GuidePriceTable categoryId={categoryId} linkRows={false} />
-          <p className="text-small text-mono-light mt-6 text-center">{t('note')}</p>
+          <p className="mt-4 text-small text-mono-light">{t('note')}</p>
         </div>
       </div>
     </section>
