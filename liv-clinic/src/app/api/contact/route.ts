@@ -33,13 +33,16 @@ const contactFormSchema = z.object({
   preferredDate: z.string().max(50).nullish(),
   preferredTime: z.string().max(50).nullish(),
   message: z.string().max(2000).nullish(),
+  // 개인정보 수집 동의 — 필수. 거절한 신청은 받지 않는다. 옛 화면은 보내지 않는다(받되 false 로 남긴다)
+  agreePrivacy: z.literal(true, '개인정보 수집 및 이용에 동의해주세요.').nullish(),
   // 광고성 정보 수신 동의 — 선택 항목. 옛 화면은 보내지 않는다
   agreeMarketing: z.boolean().nullish(),
 });
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    // 깨진 JSON 은 아래 검증에서 400 이 된다 — 해석 오류 문구에 보낸 내용이 섞여 로그에 남지 않게 여기서 거른다
+    const body = await request.json().catch(() => null);
 
     const parsed = contactFormSchema.safeParse(body);
     if (!parsed.success) {
@@ -48,7 +51,7 @@ export async function POST(request: NextRequest) {
         { status: 400 }
       );
     }
-    const { name, phone, email, treatment, preferredDate, preferredTime, message, agreeMarketing } = parsed.data;
+    const { name, phone, email, treatment, preferredDate, preferredTime, message, agreePrivacy, agreeMarketing } = parsed.data;
 
     const treatmentLabel = treatmentLabels[treatment] || treatment;
 
@@ -65,6 +68,7 @@ export async function POST(request: NextRequest) {
       preferred_date: preferredDate || '',
       preferred_time: preferredTime || '',
       message: message || '',
+      agree_privacy: agreePrivacy === true,
       status: 'pending',
       source: 'website',
       // 세션 첫 터치 UTM (없으면 null)
@@ -82,7 +86,8 @@ export async function POST(request: NextRequest) {
     const { data, error: dbError } = saved;
 
     if (dbError || !data) {
-      console.error('Supabase insert error:', dbError);
+      // 오류 설명에는 저장하려던 이름과 연락처가 들어올 수 있다 — 코드만 남긴다
+      console.error('Supabase insert error:', dbError?.code || 'unknown');
       return NextResponse.json(
         { error: '상담 신청 저장에 실패했습니다.' },
         { status: 500 }

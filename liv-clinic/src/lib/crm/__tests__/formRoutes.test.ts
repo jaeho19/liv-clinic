@@ -115,6 +115,17 @@ describe('문의 페이지 /api/contact · 빠른 상담 /api/quick-consult', ()
     expect(syncConsultationToCrm).toHaveBeenCalledWith(a, 'c-1');
   });
 
+  it('문의 페이지: 개인정보 동의를 저장하고, 동의하지 않은 신청은 받지 않는다', async () => {
+    const a = db();
+    h.admin = a;
+    const body = { name: '김리브', phone: '010-1234-5678', treatment: 'laser' };
+    expect((await contactPOST(req('/api/contact', { ...body, agreePrivacy: true }))).status).toBe(200);
+    // 새 화면이 나가기 전에 열어 둔 창은 보내지 않는다 — 신청은 받되 동의를 확인하지 못했다고 남긴다
+    expect((await contactPOST(req('/api/contact', body))).status).toBe(200);
+    expect((await contactPOST(req('/api/contact', { ...body, agreePrivacy: false }))).status).toBe(400);
+    expect(inserts(a, 'consultation_requests').map((r) => r.agree_privacy)).toEqual([true, false]);
+  });
+
   it('빠른 상담: 페이지 경로에서 언어, 049 전이면 다시 저장', async () => {
     const a = db({ missingColumns: true });
     h.admin = a;
@@ -123,6 +134,40 @@ describe('문의 페이지 /api/contact · 빠른 상담 /api/quick-consult', ()
     const [first, second] = inserts(a, 'consultation_requests');
     expect(first).toMatchObject({ ad_consent: false, page_locale: 'zh-TW' });
     expect(second).not.toHaveProperty('ad_consent');
+  });
+});
+
+describe('상담 신청이 실패해도 서버 로그에 이름과 연락처를 남기지 않는다', () => {
+  const body = { name: '김리브', phone: '010-1234-5678', treatment: 'laser', agreePrivacy: true };
+  const routes = [
+    ['/api/contact', contactPOST],
+    ['/api/quick-consult', quickPOST],
+    ['/api/consultation', consultationPOST],
+  ] as const;
+
+  it.each(routes)('%s: 저장 오류는 코드만 적는다', async (path, POST) => {
+    h.admin = fakeAdmin(() => ({
+      error: { code: '23514', message: 'new row violates check', details: 'Failing row contains (김리브, 01012345678, 010-1234-5678)' },
+    }));
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const res = await POST(req(path, body));
+    const logged = JSON.stringify(log.mock.calls);
+    log.mockRestore();
+    expect(res.status).toBe(500);
+    expect(logged).toContain('23514');
+    expect(logged).not.toMatch(/김리브|010-?1234/);
+  });
+
+  it.each(routes)('%s: 형식이 깨진 요청은 받지 않고, 내용을 적지 않는다', async (path, POST) => {
+    const a = db();
+    h.admin = a;
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const res = await POST(new NextRequest(`https://liv-clinic.net${path}`, { method: 'POST', body: '{"name":김리브,"phone":"010-1234-5678"}' }));
+    const logged = log.mock.calls.map((args) => args.map(String).join(' ')).join('\n');
+    log.mockRestore();
+    expect(res.status).toBe(400);
+    expect(logged).not.toMatch(/김리브|010-?1234/);
+    expect(inserts(a, 'consultation_requests')).toHaveLength(0);
   });
 });
 

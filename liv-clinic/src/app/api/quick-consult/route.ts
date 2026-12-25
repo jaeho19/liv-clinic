@@ -45,7 +45,8 @@ export interface QuickConsultResponse {
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    // 깨진 JSON 은 아래 검증에서 400 이 된다 — 해석 오류 문구에 보낸 내용이 섞여 로그에 남지 않게 여기서 거른다
+    const body = await request.json().catch(() => null);
 
     // Zod 스키마로 검증
     const validationResult = quickConsultSchema.safeParse(body);
@@ -95,7 +96,8 @@ export async function POST(request: NextRequest) {
     const { data, error } = saved;
 
     if (error || !data) {
-      console.error('Supabase insert error:', error);
+      // 오류 설명에는 저장하려던 이름과 연락처가 들어올 수 있다 — 코드만 남긴다
+      console.error('Supabase insert error:', error?.code || 'unknown');
       return NextResponse.json<QuickConsultResponse>(
         {
           success: false,
