@@ -11,6 +11,7 @@ import { Link } from '@/i18n/routing';
 import { AnimateOnScroll, Button, Card } from '@/components/ui';
 import { ScrollLink } from '@/components/ui';
 import { getEventStatus, TREATMENTS, EventItem } from '@/lib/constants';
+import { formatEventDate, isOpenEnded } from '@/lib/eventDates';
 import { fetchEventBySlug, fetchPublishedEvents } from '@/lib/eventApi';
 import EventCard from '@/components/sections/EventCard';
 import EventHero from '@/components/sections/EventHero';
@@ -60,17 +61,8 @@ export default function EventDetailClient() {
   }, [event, allEvents]);
 
   // 날짜 포맷팅
-  const formatDate = (dateStr: string) => {
-    const date = new Date(dateStr);
-    return date.toLocaleDateString(
-      locale === 'ko' ? 'ko-KR' : locale === 'ja' ? 'ja-JP' : locale === 'zh' ? 'zh-CN' : 'en-US',
-      {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-      }
-    );
-  };
+  const formatDate = (day: string) =>
+    formatEventDate(day, locale, { year: 'numeric', month: 'long', day: 'numeric' });
 
   // 관련 시술 정보 가져오기
   const getRelatedTreatment = (href: string): { name: string } | null => {
@@ -157,7 +149,7 @@ export default function EventDetailClient() {
               imageAlt={pickLocalized(event.title, locale)}
               status={status}
               isEnded={isEnded}
-              isPromotion={new Date(event.endDate).getFullYear() >= 2099}
+              isPromotion={isOpenEnded(event.endDate)}
               // 상세 갤러리 없이 포스터 1장뿐인 이벤트는 포스터를 새 탭에서 원본 크기로 볼 수 있게 한다.
               zoomHref={galleryImages.length === 0 ? `/events/${event.id}/poster` : undefined}
             />
@@ -180,7 +172,7 @@ export default function EventDetailClient() {
               <h1 className="text-h2 md:text-h1 text-secondary mb-4">{pickLocalized(event.title, locale)}</h1>
 
               {/* 기간 (홍보용은 표시 안 함) */}
-              {new Date(event.endDate).getFullYear() < 2099 && (
+              {!isOpenEnded(event.endDate) && (
                 <div className="flex items-center gap-3 text-mono mb-6">
                   <svg className="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path

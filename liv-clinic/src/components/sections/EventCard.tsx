@@ -7,6 +7,7 @@ import { useTranslations, useLocale } from 'next-intl';
 import type { Locale } from '@/i18n/routing';
 import { pickLocalized } from '@/lib/i18nFallback';
 import { EventItem, getEventStatus, EventStatus } from '@/lib/constants';
+import { formatEventDate, isOpenEnded } from '@/lib/eventDates';
 
 interface EventCardProps {
   event: EventItem;
@@ -21,17 +22,11 @@ export default function EventCard({ event, index = 0, featured = false }: EventC
   const isEnded = status === 'ended';
   const posterSrc = pickLocalized(event.posterImageLocalized, locale) || event.posterImage;
   const isPlaceholder = !posterSrc || posterSrc.includes('placeholder');
-  const isPromotion = new Date(event.endDate).getFullYear() >= 2099;
+  const isPromotion = isOpenEnded(event.endDate);
 
   // 날짜 포맷팅
-  const formatDate = (dateStr: string) => {
-    const date = new Date(dateStr);
-    return date.toLocaleDateString(locale === 'ko' ? 'ko-KR' : locale === 'ja' ? 'ja-JP' : locale === 'zh' ? 'zh-CN' : 'en-US', {
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-    });
-  };
+  const formatDate = (day: string) =>
+    formatEventDate(day, locale, { year: 'numeric', month: '2-digit', day: '2-digit' });
 
   return (
     <motion.div

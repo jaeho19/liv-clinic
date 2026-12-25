@@ -3,7 +3,7 @@ import { BASE_URL, buildHreflangMap, getSiteName } from '@/lib/seo';
 import { localizedBreadcrumbSchema } from '@/lib/schemaI18n';
 import { LOCALE_META } from '@/i18n/locales-meta';
 import { pickLocalized } from '@/lib/i18nFallback';
-import { SITE_INFO, EVENTS } from '@/lib/constants';
+import { SITE_INFO, EVENTS, getEventStatus } from '@/lib/constants';
 import type { Locale } from '@/i18n/routing';
 import { eventsMetaFor } from '@/lib/eventsMeta';
 
@@ -18,13 +18,7 @@ export default async function EventsLayout({
   const loc = locale as Locale;
 
   // 진행중인 이벤트만 추출
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const activeEvents = EVENTS.filter(event => {
-    const endDate = new Date(event.endDate);
-    endDate.setHours(23, 59, 59, 999);
-    return endDate >= today;
-  });
+  const activeEvents = EVENTS.filter((event) => getEventStatus(event) === 'active');
 
   const inLanguage = (LOCALE_META[loc] ?? LOCALE_META.ko).hreflang;
   const localeData = eventsMetaFor(locale);

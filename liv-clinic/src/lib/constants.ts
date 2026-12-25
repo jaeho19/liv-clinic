@@ -1,4 +1,5 @@
 import type { LocalizedImage, LocalizedImageList } from '@/lib/i18nFallback';
+import { koreaToday } from '@/lib/eventDates';
 
 // 사이트 정보
 export const SITE_INFO = {
@@ -1457,11 +1458,7 @@ export interface EventItem {
 
 // 이벤트 상태를 날짜 기반으로 계산하는 헬퍼 함수
 export function getEventStatus(event: EventItem): EventStatus {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const endDate = new Date(event.endDate);
-  endDate.setHours(23, 59, 59, 999);
-  return endDate >= today ? 'active' : 'ended';
+  return event.endDate >= koreaToday() ? 'active' : 'ended';
 }
 
 // 이벤트 데이터 (sortOrder: 레거시 사이트 노출 순서 기준)
