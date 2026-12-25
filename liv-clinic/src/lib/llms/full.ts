@@ -65,18 +65,27 @@ function treatmentLines(page: TreatmentPage, locale: FullLocale): string[] {
   ];
 }
 
+/** 병원 정보 영어 문장 — llms-full.txt 와 A2A 안내 에이전트가 같은 말을 쓴다. */
+export const CLINIC_EN = {
+  address: `${SITE_INFO.address.en}, ${SITE_INFO.postalCode}`,
+  station: '1 minute on foot from Sinsa Station (Line 3, Shinbundang Line) Exit 4',
+  hours: `Mon–Fri ${BUSINESS_HOURS.weekday.open}–${BUSINESS_HOURS.weekday.close}, Sat ${BUSINESS_HOURS.saturday.open}–${BUSINESS_HOURS.saturday.close} (Korea time). Closed on Sundays and Korean public holidays.`,
+  doctor: 'Sooyoung Kim, M.D., board-certified plastic surgeon',
+  languages: 'Korean, English, Japanese, Chinese; interpretation is arranged free of charge',
+  reply: 'The clinic replies within one business day.',
+} as const;
+
 function englishFacts(): string[] {
-  const { weekday, saturday } = BUSINESS_HOURS;
   return [
     '## Clinic information (English)',
     '',
     `- Name: ${SITE_INFO.nameEn} (Korean: ${SITE_INFO.name})`,
-    `- Address: ${SITE_INFO.address.en}, ${SITE_INFO.postalCode}`,
-    '- Location: 1 minute on foot from Sinsa Station (Line 3, Shinbundang Line) Exit 4',
-    `- Hours: Mon–Fri ${weekday.open}–${weekday.close}, Sat ${saturday.open}–${saturday.close} (Korea time). Closed on Sundays and Korean public holidays.`,
+    `- Address: ${CLINIC_EN.address}`,
+    `- Location: ${CLINIC_EN.station}`,
+    `- Hours: ${CLINIC_EN.hours}`,
     `- Phone: ${SITE_INFO.phoneInternational}`,
-    '- Doctor: Sooyoung Kim, M.D., board-certified plastic surgeon',
-    '- Languages: Korean, English, Japanese, Chinese; interpretation is arranged free of charge',
+    `- Doctor: ${CLINIC_EN.doctor}`,
+    `- Languages: ${CLINIC_EN.languages}`,
     `- Consultation request: ${LLMS_SITE}/en/contact (name, contact number, treatment of interest and consent to the collection of personal information). Live chat on the website, WhatsApp, LINE and WeChat are also available.`,
     `- Prices: ${LLMS_SITE}/en/pricing (per session, VAT not included). International patients are charged from the same list as Korean patients.`,
     '',

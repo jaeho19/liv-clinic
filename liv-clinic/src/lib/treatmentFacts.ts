@@ -45,10 +45,10 @@ function looseFacts(page: Pick<TreatmentPage, 'category' | 'id'>, locale: string
     const { duration, anesthesia, recovery } = raw('treatments.antiaging.skincare.detail.treatmentValues') as Loose;
     return { ...shared, duration, anesthesia, recovery };
   }
-  // 압토스는 번역이 없다. 시간 · 마취 · 회복이 실리프팅과 같아(테스트로 확인) 그 번역을 쓴다
-  const { duration, anesthesia, recovery } =
+  // 압토스는 번역이 없다. 시간 · 마취 · 회복 · 주의사항이 실리프팅과 같아(테스트로 확인) 그 번역을 쓴다
+  const { duration, anesthesia, recovery, cautions } =
     page.id === 'aptos' ? getLocalizedTreatment(TREATMENTS.lifting.thread as TreatmentL10n, 'thread', locale) : loc;
-  return { ...shared, duration, anesthesia, recovery };
+  return { ...shared, duration, anesthesia, recovery, cautions };
 }
 
 /** raw: 번역 파일에서 키의 값을 그대로 꺼내는 함수(next-intl 의 t.raw 또는 JSON 을 읽는 함수) */

@@ -16,6 +16,7 @@ LIV Plastic Surgery is led by a board-certified plastic surgeon with SCI-indexed
 - Booking from abroad: website live chat, WhatsApp, LINE, WeChat, or the consultation form. No deposit is required to book a consultation.
 - Pricing: the price list is public, per session, in Korean won, VAT not included. International patients are charged from the same list as Korean patients.
 - Detailed Korean and English edition: https://liv-clinic.net/llms-full.txt
+- A2A information agent (Agent Card, general information only, does not accept bookings): https://liv-clinic.net/.well-known/agent-card.json
 
 <!-- korean-summary:start — 자동 생성(npm run build:guides). 손으로 고치지 말 것 -->
 

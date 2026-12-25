@@ -214,7 +214,8 @@ export default async function middleware(request: NextRequest, event: NextFetchE
 
 export const config = {
   matcher: [
-    '/((?!api|_next|_vercel|.*\\..*).*)',
+    // /a2a 는 언어가 없는 A2A 접점(src/app/a2a) — `$` 가 있어 /a2a 하나만 빠지고 /a2ab 나 /ko/a2a 는 그대로다
+    '/((?!api|_next|_vercel|a2a$|.*\\..*).*)',
     // ⚠️ Next.js 제약상 정적 문자열만 허용 — LOCALES (src/i18n/routing.ts)와 수동 동기화 필수.
     // locale 추가/제거 시 반드시 함께 수정. 누락 시 해당 locale 라우팅이 silent하게 실패함.
     '/(ko|en|ja|zh|zh-TW|vi|th|ru|fr|mn|ar)/:path*',

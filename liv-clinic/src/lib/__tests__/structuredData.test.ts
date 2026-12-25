@@ -122,6 +122,7 @@ describe('시술 정보의 값', () => {
   it('압토스의 마취와 회복 기간은 외국어판에서도 번역된 값으로 나간다', async () => {
     expect(TREATMENTS.lifting.aptos.anesthesia).toBe(TREATMENTS.lifting.thread.anesthesia);
     expect(TREATMENTS.lifting.aptos.recovery).toBe(TREATMENTS.lifting.thread.recovery);
+    expect(TREATMENTS.lifting.aptos.cautions).toEqual(TREATMENTS.lifting.thread.cautions);
     const en = ofType(await schemasFor(pageOf('aptos'), 'en'), 'MedicalProcedure')!;
     const thread = getLocalizedTreatment(TREATMENTS.lifting.thread, 'thread', 'en');
     expect(en).toMatchObject({ preparation: thread.anesthesia, followup: thread.recovery });

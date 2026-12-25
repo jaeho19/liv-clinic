@@ -17,6 +17,7 @@
     "test:rules": "node --test scripts/__tests__/compile-concern-rules.test.mjs scripts/__tests__/netlify-ignore.test.mjs scripts/__tests__/verify-public-assets.test.mjs"
   },
   "dependencies": {
+    "@a2a-js/sdk": "^1.3.0",
     "@google-analytics/data": "^5.2.1",
     "@hookform/resolvers": "^5.2.2",
     "@supabase/ssr": "^0.8.0",

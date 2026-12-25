@@ -24,31 +24,42 @@ export function readMessage(messages: LlmsMessages, key: string): unknown {
 
 const rows = Object.fromEntries(CLINIC_FACTS_KO.sections.flatMap((section) => section.rows ?? []));
 
+/** 병원 정보 한국어 문장 — llms.txt 의 요약과 A2A 안내 에이전트가 같은 말을 쓴다. */
+export const CLINIC_KO = {
+  address: rows['주소'],
+  station: rows['가까운 역'],
+  hours: `평일 ${BUSINESS_HOURS.weekday.open}~${BUSINESS_HOURS.weekday.close}, 토요일 ${BUSINESS_HOURS.saturday.open}~${BUSINESS_HOURS.saturday.close}. 일요일과 공휴일은 쉽니다.`,
+  parking: rows['주차'],
+  languages: rows['상담 언어'],
+  reply: rows['답변'],
+  change: rows['변경과 취소'],
+} as const;
+
+export const doctorKo = (ko: LlmsMessages): string =>
+  `${readMessage(ko, 'sections.doctors.kim.name')} ${readMessage(ko, 'sections.doctors.kim.title')}(${readMessage(ko, 'sections.doctors.kim.specialty')})`;
+
 /** 한국어 요약. 사실은 「병원 기본 정보」(/ko/about/facts)와 같은 값이다. */
 export function koreanSummaryLines(ko: LlmsMessages): string[] {
-  const { weekday, saturday } = BUSINESS_HOURS;
-  const title = readMessage(ko, 'sections.doctors.kim.title');
-  const doctor = `${readMessage(ko, 'sections.doctors.kim.name')} ${title}(${readMessage(ko, 'sections.doctors.kim.specialty')})`;
   return [
     '## 한국어 요약 (Korean summary)',
     '',
     CLINIC_FACTS_KO.lead,
     '',
-    `- 주소: ${rows['주소']}`,
-    `- 위치: ${rows['가까운 역']}`,
-    `- 진료시간: 평일 ${weekday.open}~${weekday.close}, 토요일 ${saturday.open}~${saturday.close}. 일요일과 공휴일은 쉽니다.`,
+    `- 주소: ${CLINIC_KO.address}`,
+    `- 위치: ${CLINIC_KO.station}`,
+    `- 진료시간: ${CLINIC_KO.hours}`,
     `- 전화: ${SITE_INFO.phone}`,
-    `- 주차: ${rows['주차']}`,
-    `- 의료진: ${doctor}`,
-    `- 상담 언어: ${rows['상담 언어']}`,
+    `- 주차: ${CLINIC_KO.parking}`,
+    `- 의료진: ${doctorKo(ko)}`,
+    `- 상담 언어: ${CLINIC_KO.languages}`,
     '',
     '### 상담 신청 방법',
     '',
     `- 홈페이지 상담 예약: ${LLMS_SITE}/ko/contact 에서 이름, 연락처, 관심 시술을 적고 개인정보 수집에 동의한 뒤 신청합니다. 희망 날짜와 시간은 적지 않아도 됩니다.`,
     `- 전화: ${SITE_INFO.phone}`,
     `- 카카오톡 채널: ${SOCIAL_LINKS.kakao}`,
-    `- 답변: ${rows['답변']}`,
-    `- 변경과 취소: ${rows['변경과 취소']}`,
+    `- 답변: ${CLINIC_KO.reply}`,
+    `- 변경과 취소: ${CLINIC_KO.change}`,
     '- 어떤 시술이 맞는지 정하려면 전문의 상담이 필요합니다.',
   ];
 }
