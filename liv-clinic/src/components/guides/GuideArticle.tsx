@@ -106,7 +106,7 @@ export default function GuideArticle({ guide }: { guide: GuideDoc }) {
             </Link>
           </nav>
           <p className="mb-3 font-serif text-h4 text-primary">{ui.category[guide.category]}</p>
-          <h1 className="mb-4 text-h1 text-secondary md:text-display">{guide.title}</h1>
+          <h1 className="mb-4 text-h1 text-secondary">{guide.title}</h1>
           <p className="mb-6 text-body leading-relaxed text-mono md:text-h4">{guide.description}</p>
           {/* 한국어 칼럼: 원장 이름만(수정일·읽는 시간은 적지 않는다), 이름은 의료진 소개로 잇는다. 외국인 가이드: 수정일 · 읽는 시간 · 저자 */}
           <p className="text-small text-mono-light">

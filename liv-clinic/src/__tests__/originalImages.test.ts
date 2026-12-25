@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { CORE_VALUES } from '@/lib/constants';
 
 const src = path.resolve(__dirname, '..');
 
@@ -35,13 +36,7 @@ describe('공개 화면은 그림 원본을 그대로 내보내지 않는다', (
     );
     expect(raw.sort()).toEqual([
       'components/sections/Doctor.tsx: ${FEATURED_VIDEO.thumbnail}', // 유튜브 표지
-      'components/sections/Doctor.tsx: ${doctorConfig.image}', // 40KB
-      'components/sections/Signature.tsx: ${program.image}', // webp 11~40KB
     ]);
-    // 다시 압축해도 줄지 않을 만큼 가벼워서 원본을 그대로 쓴다. 무거운 그림으로 바꾸면 여기서 걸린다.
-    for (const f of ['doctor/doctor-main.jpg', 'signature/lifting.webp', 'signature/petit.webp', 'signature/care.webp']) {
-      expect(readFileSync(path.resolve(src, '../public/images', f)).length, f).toBeLessThanOrEqual(50 * 1024);
-    }
   });
 });
 
@@ -51,7 +46,7 @@ describe('첫 화면 영상', () => {
   it('가벼운 AV1 을 먼저 주고, 못 읽는 기기에는 지금까지의 영상을 준다', () => {
     const sources = [...hero.matchAll(/<source src=\{(\w+)\} type=(?:"([^"]+)"|'([^']+)')/g)].map((m) => [m[1], m[2] ?? m[3]]);
     expect(sources).toEqual([
-      ['HERO_VIDEO_AV1', 'video/webm; codecs="av01.0.05M.08"'],
+      ['HERO_VIDEO_AV1', 'video/webm; codecs="av01.0.08M.08"'], // 1920×1080 이라 레벨 4.0
       ['HERO_VIDEO_WEBM', 'video/webm'],
       ['HERO_VIDEO', 'video/mp4'],
     ]);
@@ -60,5 +55,27 @@ describe('첫 화면 영상', () => {
   it('AV1 영상은 500KB 이하다', () => {
     const file = /HERO_VIDEO_AV1 = '([^'?]+)/.exec(hero)?.[1] ?? '';
     expect(readFileSync(path.resolve(src, `../public${file}`)).length).toBeLessThanOrEqual(500 * 1024);
+  });
+});
+
+describe('홈의 병원 사진', () => {
+  const dir = path.resolve(src, '../public/images/home');
+
+  it('4대 핵심 가치는 홈과 병원 소개가 같은 실제 사진을 쓴다', () => {
+    expect(CORE_VALUES.map((v) => v.image)).toEqual(
+      ['natural', 'expertise', 'safety', 'tailored'].map((id) => `/images/home/value-${id}.webp`)
+    );
+    // 만든 그림(가짜 의사·뒤집힌 글자)이 어느 화면에도 다시 나오지 않게
+    expect(files.filter((f) => f.body.includes('/images/values/')).map((f) => f.name)).toEqual([]);
+  });
+
+  it('한 장이 120KB 를 넘지 않는다', () => {
+    const names = readdirSync(dir);
+    expect(names.length).toBe(8);
+    for (const f of names) expect(readFileSync(path.join(dir, f)).length, f).toBeLessThanOrEqual(120 * 1024);
+  });
+
+  it('사진 자리표시 글자가 남아 있지 않다', () => {
+    expect(files.filter((f) => /Doctor Photo/.test(f.body)).map((f) => f.name)).toEqual([]);
   });
 });

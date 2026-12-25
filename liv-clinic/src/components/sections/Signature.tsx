@@ -1,165 +1,84 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { motion } from 'framer-motion';
+import Image from 'next/image';
 import { Link } from '@/i18n/routing';
-import { AnimateOnScroll, StaggerChildren, StaggerItem } from '@/components/ui';
+import { AnimateOnScroll } from '@/components/ui';
 import { trackCTAClick } from '@/lib/analytics-events';
 
 const programsConfig = [
-  {
-    id: 'lifting',
-    href: '/lifting',
-    image: '/images/signature/lifting.webp',
-    color: 'from-[#7a5a4d]/90 to-[#4f382f]/95',
-  },
-  {
-    id: 'antiaging',
-    href: '/antiaging',
-    image: '/images/signature/petit.webp',
-    color: 'from-[#80604f]/95 to-[#5f4337]/95',
-  },
-  {
-    id: 'rejuvenation',
-    href: '/laser',
-    image: '/images/signature/care.webp',
-    color: 'from-[#6f6355]/90 to-[#4d443a]/95',
-  },
-];
+  { id: 'lifting', href: '/lifting', image: '/images/home/program-lifting.webp', focus: 'object-[50%_25%]' },
+  { id: 'antiaging', href: '/antiaging', image: '/images/home/program-antiaging.webp', focus: 'object-[50%_35%]' },
+  { id: 'rejuvenation', href: '/laser', image: '/images/home/program-rejuvenation.webp', focus: 'object-[50%_60%]' },
+] as const;
 
+/** 시그니처 프로그램 — PC 는 리프팅을 왼쪽에 크게, 나머지 둘을 오른쪽에 위아래로 둔다. */
 export default function Signature() {
   const t = useTranslations('sections.signature');
   const tCommon = useTranslations('common');
-
-  // 번역된 프로그램 데이터 생성
-  const programs = programsConfig.map(config => ({
-    ...config,
-    title: t(`programs.${config.id}.title`),
-    titleEn: t(`programs.${config.id}.titleEn`),
-    subtitle: t(`programs.${config.id}.subtitle`),
-    description: t(`programs.${config.id}.description`),
-    features: t.raw(`programs.${config.id}.features`) as string[],
-  }));
 
   return (
     <section className="section-gap bg-background">
       <div className="container-custom">
         <AnimateOnScroll animation="fadeInUpSmooth">
-          <div className="text-center mb-6 md:mb-16">
-            <motion.p
-              className="font-serif text-xl md:text-h3 text-primary-ink mb-1 md:mb-2"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, ease: [0.33, 1, 0.68, 1] }}
-            >
-              {t('title')}
-            </motion.p>
-            <motion.h2
-              className="text-2xl md:text-h1 text-secondary"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.1, ease: [0.33, 1, 0.68, 1] }}
-            >
-              {t('subtitle')}
-            </motion.h2>
+          <div className="mb-8 md:mb-14">
+            <p className="mb-1 font-serif text-xl text-primary-ink md:mb-2 md:text-h3">{t('title')}</p>
+            <h2 className="font-heading text-h1 text-secondary">{t('subtitle')}</h2>
           </div>
         </AnimateOnScroll>
 
-        <StaggerChildren className="grid grid-cols-1 lg:grid-cols-3 gap-3 md:gap-6 lg:gap-8" staggerDelay={0.15}>
-          {programs.map((program, index) => (
-            <StaggerItem key={program.id} variant="scale">
-              <motion.div
-                className="group relative h-full"
-                whileHover={{ y: -12, scale: 1.02 }}
-                transition={{ duration: 0.4, ease: [0.25, 1, 0.5, 1] }}
-              >
+        <div className="grid gap-10 lg:grid-cols-2 lg:grid-rows-2 lg:gap-x-16 lg:gap-y-14">
+          {programsConfig.map((program, index) => {
+            const title = t(`programs.${program.id}.title`);
+            const titleEn = t(`programs.${program.id}.titleEn`);
+            const features = t.raw(`programs.${program.id}.features`) as string[];
+            const lead = index === 0;
+            return (
+              <AnimateOnScroll key={program.id} animation="fadeInUpSmooth" className={lead ? 'lg:row-span-2' : ''}>
                 <Link
                   href={program.href}
                   onClick={() => trackCTAClick('signature_card', program.id)}
-                  className="block h-full"
+                  className="group flex h-full flex-col rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
                 >
-                  <div className="relative h-full bg-white rounded-xl md:rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-500">
-                    {/* Background Image */}
-                    <div className="absolute inset-0">
-                      <div
-                        className="absolute inset-0 bg-cover bg-center"
-                        style={{ backgroundImage: `url(${program.image})` }}
-                      />
-                      {/* Gradient overlay */}
-                      <div className={`absolute inset-0 bg-gradient-to-br ${program.color}`} />
-                    </div>
+                  <div className={`relative overflow-hidden rounded-2xl aspect-[3/2] ${lead ? 'lg:aspect-auto lg:min-h-[560px] lg:flex-1' : 'lg:aspect-[2/1]'}`}>
+                    <Image
+                      src={program.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1280px) 560px, (min-width: 1024px) 46vw, 100vw"
+                      className={`object-cover ${program.focus} transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100`}
+                    />
+                  </div>
 
-                    {/* Content */}
-                    <div className="relative z-10 h-full flex flex-col p-4 md:p-6 lg:p-8 text-white min-h-[260px] md:min-h-[400px] lg:min-h-[480px]">
-                      {/* Number */}
-                      <span className="absolute top-3 right-3 md:top-6 md:right-6 font-serif text-3xl md:text-5xl lg:text-6xl opacity-20">
-                        0{index + 1}
-                      </span>
-
-                      {/* Title */}
-                      <div className="mb-auto">
-                        <h3 className="card-title-ko text-xl md:text-3xl lg:text-4xl mb-0.5 md:mb-1">{program.title}</h3>
-                        <p className="text-[11px] md:text-sm mb-0.5 md:mb-2">{program.titleEn}</p>
-                        <p className="text-xs md:text-base lg:text-lg">{program.subtitle}</p>
-                      </div>
-
-                      {/* Description */}
-                      <div className="mt-3 md:mt-6 lg:mt-8">
-                        <p className="text-xs md:text-base mb-3 md:mb-6 leading-relaxed line-clamp-2 sm:line-clamp-3 md:line-clamp-none">
-                          {program.description}
-                        </p>
-
-                        {/* Features */}
-                        <ul className="space-y-1 md:space-y-2 mb-3 md:mb-6 lg:mb-8">
-                          {program.features.map((feature, idx) => (
-                            <li key={idx} className="flex items-center gap-1 md:gap-2 text-[11px] md:text-sm">
-                              <svg
-                                className="w-3 h-3 md:w-4 md:h-4 flex-shrink-0"
-                                fill="currentColor"
-                                viewBox="0 0 20 20"
-                              >
-                                <path
-                                  fillRule="evenodd"
-                                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                                  clipRule="evenodd"
-                                />
-                              </svg>
-                              {feature}
-                            </li>
-                          ))}
-                        </ul>
-
-                        {/* CTA */}
-                        <div className="flex items-center gap-1 md:gap-2 text-[11px] md:text-sm font-medium group-hover:gap-2 md:group-hover:gap-4 transition-all">
-                          <span className="sr-only">{program.title} — </span>
-                          <span>{tCommon('learnMore')}</span>
-                          <svg
-                            className="w-4 h-4 md:w-5 md:h-5 transform group-hover:translate-x-1 transition-transform"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M17 8l4 4m0 0l-4 4m4-4H3"
-                            />
-                          </svg>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Hover Effect Border */}
-                    <div className="absolute inset-0 rounded-xl md:rounded-3xl border-2 border-white/0 group-hover:border-white/20 transition-colors duration-300" />
+                  <div className="pt-5">
+                    <h3 className="flex flex-wrap items-baseline gap-x-3 text-secondary">
+                      <span className={`font-bold ${lead ? 'text-2xl md:text-3xl' : 'text-xl md:text-2xl'}`}>{title}</span>
+                      {titleEn.toLowerCase() !== title.toLowerCase() && (
+                        <span className="font-serif text-lg text-primary-ink">{titleEn}</span>
+                      )}
+                    </h3>
+                    <p className="mt-1 font-bold text-primary-ink">{t(`programs.${program.id}.subtitle`)}</p>
+                    <p className="mt-2 text-body text-mono">{t(`programs.${program.id}.description`)}</p>
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {features.map((feature) => (
+                        <li key={feature} className="rounded-full border border-primary/50 px-3 py-1 text-small text-secondary">
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                    <span className="mt-4 inline-flex items-center gap-2 font-bold text-secondary">
+                      <span className="sr-only">{title} — </span>
+                      <span className="border-b border-secondary/40 pb-0.5 transition-colors group-hover:border-secondary">{tCommon('learnMore')}</span>
+                      <svg className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:-scale-x-100 rtl:group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                      </svg>
+                    </span>
                   </div>
                 </Link>
-              </motion.div>
-            </StaggerItem>
-          ))}
-        </StaggerChildren>
+              </AnimateOnScroll>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

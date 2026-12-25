@@ -87,28 +87,28 @@ export const CORE_VALUES = [
     title: 'Natural Beauty',
     titleKo: '자연스러운 아름다움',
     description: '과하지 않은, 본연의 아름다움을 추구합니다',
-    image: '/images/values/natural-beauty.png',
+    image: '/images/home/value-natural.webp',
   },
   {
     id: 'expertise',
     title: 'Clinical Expertise',
     titleKo: '전문적 기술',
     description: '풍부한 경험과 노하우로 최상의 결과를 제공합니다',
-    image: '/images/values/clinical-expertise.png',
+    image: '/images/home/value-expertise.webp',
   },
   {
     id: 'safety',
     title: 'Safety & Ethical Care',
     titleKo: '안전과 윤리',
     description: '정품정량 원칙과 철저한 안전 관리를 준수합니다',
-    image: '/images/values/safety-ethics.png',
+    image: '/images/home/value-safety.webp',
   },
   {
     id: 'tailored',
     title: 'Tailored Aging',
     titleKo: '맞춤 안티에이징',
     description: '개인별 맞춤 솔루션으로 최적의 결과를 설계합니다',
-    image: '/images/values/tailored-aging.png',
+    image: '/images/home/value-tailored.webp',
   },
 ] as const;
 

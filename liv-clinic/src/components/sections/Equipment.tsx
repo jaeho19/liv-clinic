@@ -189,7 +189,7 @@ export default function Equipment() {
                 {t('title')}
               </motion.p>
               <motion.h2
-                className="text-h1 text-secondary"
+                className="font-heading text-h1 text-secondary"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

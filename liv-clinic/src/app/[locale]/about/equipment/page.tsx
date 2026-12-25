@@ -75,7 +75,7 @@ export default function EquipmentPage() {
                 transition={{ duration: 0.6 }}
               >
                 <p className="font-serif text-h3 text-primary mb-4">{t('certification.subtitle')}</p>
-                <h2 className="text-h1 md:text-display text-secondary mb-6 leading-tight">
+                <h2 className="text-h1 text-secondary mb-6 leading-tight">
                   {t('certification.title1')}
                   <br />
                   <span className="text-primary">{t('certification.title2')}</span> {t('certification.titleHighlight')}

@@ -108,7 +108,7 @@ export default async function ReviewsPage({ params }: { params: Promise<{ locale
         <div className="container-custom">
           <div className="max-w-3xl">
             <p className="mb-3 font-serif text-h4 text-primary md:text-h3">{t('hero.eyebrow')}</p>
-            <h1 className="mb-4 text-h1 text-secondary md:text-display">{t('hero.title')}</h1>
+            <h1 className="mb-4 text-h1 text-secondary">{t('hero.title')}</h1>
             <p className="text-body leading-relaxed text-mono md:text-h4">{t('hero.subtitle')}</p>
           </div>
         </div>

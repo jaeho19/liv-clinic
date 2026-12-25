@@ -908,7 +908,7 @@ export default function SignatureDetail() {
                 {t('hero.subtitle')}
               </motion.p>
               <motion.h1
-                className="text-4xl md:text-5xl lg:text-display text-secondary mb-6 font-medium"
+                className="text-4xl md:text-5xl text-secondary mb-6 font-medium"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}

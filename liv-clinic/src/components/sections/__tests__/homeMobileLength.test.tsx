@@ -17,7 +17,7 @@ vi.mock('next-intl', async (importOriginal) => {
 vi.mock('framer-motion', () => {
   const strip = ({ initial, animate, exit, transition, whileInView, whileHover, viewport, variants, ...rest }: Record<string, unknown>) => rest;
   const motion = new Proxy({}, { get: (_t, tag: string) => (props: Record<string, unknown>) => createElement(tag, strip(props)) });
-  return { motion };
+  return { motion, useInView: () => false, useReducedMotion: () => false };
 });
 vi.mock('next/image', () => ({ default: ({ src, alt }: { src: string; alt: string }) => createElement('img', { src, alt }) }));
 vi.mock('@/i18n/routing', () => ({ Link: ({ children }: { children: ReactNode }) => createElement('a', null, children) }));
@@ -46,12 +46,13 @@ describe('언론과 소식', () => {
 describe('핵심 가치', () => {
   const html = renderToStaticMarkup(createElement(CoreValues));
 
-  it('네 가지 설명이 모두 있고 사진 칸은 휴대폰에서 숨는다', () => {
+  it('네 가지 설명이 모두 있고 사진은 한 자리에 겹쳐 휴대폰 길이를 늘리지 않는다', () => {
     const values = ko.sections.values;
     for (const { subtitle, description } of [values.natural, values.expertise, values.safety, values.tailored]) {
       expect(html).toContain(subtitle);
       expect(html).toContain(description);
     }
-    expect(html.match(/hidden aspect-square overflow-hidden md:block/g)).toHaveLength(4);
+    expect(html.match(/aspect-\[5\/4\]/g)).toHaveLength(1);
+    expect(html.match(/class="absolute inset-0 transition-opacity[^"]*"/g)).toHaveLength(4);
   });
 });

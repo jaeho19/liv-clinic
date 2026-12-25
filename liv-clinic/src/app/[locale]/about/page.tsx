@@ -128,14 +128,14 @@ export default function AboutPage() {
             {CORE_VALUES.map((value, index) => (
               <StaggerItem key={value.id}>
                 <Card padding="none" className="h-full overflow-hidden">
-                  <div className="relative h-48 overflow-hidden">
+                  <div className="relative aspect-[16/10] overflow-hidden">
                     <Image
                       src={value.image}
                       alt={sectionsT(`values.${value.id}.subtitle`)}
                       fill
-                      className="object-cover"
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      className="object-cover object-[50%_30%]"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-secondary/60 to-transparent" />
                   </div>
                   <div className="p-6">
                     <h3 className="font-serif text-xl text-primary mb-1">

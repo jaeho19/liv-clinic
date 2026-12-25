@@ -42,7 +42,7 @@ export default async function GuidesHubPage({ params }: { params: Promise<{ loca
       <section className="bg-gradient-to-b from-primary/10 to-background pt-28 pb-12 md:pt-32 md:pb-16">
         <div className="container-custom max-w-3xl">
           <p className="mb-3 font-serif text-h4 text-primary">{ui.hubEyebrow}</p>
-          <h1 className="mb-4 text-h1 text-secondary md:text-display">{ui.hubTitle}</h1>
+          <h1 className="mb-4 text-h1 text-secondary">{ui.hubTitle}</h1>
           <p className="text-body leading-relaxed text-mono md:text-h4">{ui.hubIntro}</p>
         </div>
       </section>

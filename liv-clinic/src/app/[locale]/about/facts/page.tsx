@@ -47,7 +47,7 @@ export default async function ClinicFactsPage({ params }: { params: Promise<{ lo
     <article className="pb-16">
       <header className="bg-gradient-to-b from-primary/10 to-background pt-28 pb-10 md:pt-32 md:pb-14">
         <div className="container-custom max-w-3xl">
-          <h1 className="mb-4 text-h1 text-secondary md:text-display">{facts.title}</h1>
+          <h1 className="mb-4 text-h1 text-secondary">{facts.title}</h1>
           <p className="text-body leading-relaxed text-mono md:text-h4">{facts.lead}</p>
         </div>
       </header>

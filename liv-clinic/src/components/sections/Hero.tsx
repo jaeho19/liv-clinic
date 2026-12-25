@@ -1,17 +1,18 @@
 'use client';
 
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { trackCTAClick } from '@/lib/analytics-events';
 
-// AV1(460KB)은 VP9(1.3MB)과 화질이 같다. AV1 을 못 읽는 기기(예전 아이폰 등)는 아래 두 영상으로 넘어간다.
-const HERO_VIDEO_AV1 = '/videos/hero-av1.webm';
-const HERO_VIDEO_WEBM = '/videos/hero.webm?v=20260707';
-const HERO_VIDEO = '/videos/hero.mp4?v=20260707';
-const HERO_POSTER = '/images/hero/hero-1.jpg'; // 비디오 로드 전 표시할 포스터 이미지 (LCP candidate)
+// 병원 4K 홍보 영상에서 로비·대기실·복도·VIP 케어룸을 이은 8초. 끝이 처음으로 겹쳐 넘어가 이음매가 없다.
+// AV1 은 1920×1080 490KB. 못 읽는 기기(예전 아이폰 등)는 아래 두 영상(1280×720)으로 넘어간다.
+const HERO_VIDEO_AV1 = '/videos/hero-space-av1.webm';
+const HERO_VIDEO_WEBM = '/videos/hero-space.webm';
+const HERO_VIDEO = '/videos/hero-space.mp4';
+const HERO_POSTER = '/images/hero/hero-space.jpg'; // 영상의 첫 장면. 비디오 로드 전 표시할 포스터 이미지 (LCP candidate)
 
 const slides = [
   { id: 1, titleKey: 'hero.slide1.title', subtitleKey: 'hero.slide1.subtitle' },
@@ -19,74 +20,20 @@ const slides = [
   { id: 3, titleKey: 'hero.slide3.title', subtitleKey: 'hero.slide3.subtitle' },
 ];
 
-// FloatingParticles 최적화 (Vercel Best Practice: rendering-animate-svg-wrapper)
-// - 15개 → 8개로 감소하여 애니메이션 부하 줄임
-// - will-change: transform으로 GPU 가속 활성화
-// - prefers-reduced-motion 지원
-function FloatingParticles() {
-  const particles = useMemo(() => [...Array(8)].map((_, i) => ({
-    id: i, left: `${(i * 12.5) % 100}%`, top: `${(i * 15) % 100}%`,
-    duration: 10 + (i % 4) * 2, delay: i * 0.8, xOffset: (i % 3) * 30 - 30,
-  })), []);
-
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none motion-reduce:hidden">
-      {particles.map((p) => (
-        <motion.div
-          key={p.id}
-          className="absolute w-1 h-1 bg-white/30 rounded-full"
-          style={{
-            left: p.left,
-            top: p.top,
-            willChange: 'transform, opacity', // GPU 가속 힌트
-          }}
-          animate={{ y: [0, -100, 0], x: [0, p.xOffset, 0], opacity: [0, 0.6, 0], scale: [0, 1.5, 0] }}
-          transition={{ duration: p.duration, repeat: Infinity, delay: p.delay, ease: 'easeInOut' }}
-        />
-      ))}
-    </div>
-  );
-}
-
-// AnimatedShapes 최적화 - GPU 가속 및 prefers-reduced-motion 지원
-function AnimatedShapes() {
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none motion-reduce:hidden">
-      <motion.div
-        className="absolute w-[600px] h-[600px] rounded-full"
-        style={{
-          background: 'radial-gradient(circle, rgba(180,152,141,0.15) 0%, transparent 70%)',
-          left: '-10%',
-          top: '20%',
-          willChange: 'transform',
-        }}
-        animate={{ scale: [1, 1.2, 1], x: [0, 50, 0], y: [0, -30, 0] }}
-        transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
-      />
-      <motion.div
-        className="absolute w-[400px] h-[400px] rounded-full"
-        style={{
-          background: 'radial-gradient(circle, rgba(109,78,66,0.1) 0%, transparent 70%)',
-          right: '-5%',
-          bottom: '10%',
-          willChange: 'transform',
-        }}
-        animate={{ scale: [1.1, 1, 1.1], x: [0, -30, 0], y: [0, 20, 0] }}
-        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-      />
-    </div>
-  );
-}
+/** 이어 쓰거나 위아래에 부호가 붙는 글자(아랍·타이·데바나가리 등)는 한 글자씩 떼면 모양이 깨진다 */
+const JOINED_SCRIPT = /[\u0590-\u08FF\u0900-\u0EFF\uFB1D-\uFDFF\uFE70-\uFEFF]/;
 
 function AnimatedTitle({ text, delay = 0 }: { text: string; delay?: number }) {
+  const byWord = JOINED_SCRIPT.test(text);
+  const pieces = byWord ? text.split(/(\s+)/) : text.split('');
   return (
     <span className="inline-block">
-      {text.split('').map((char, i) => (
+      {pieces.map((piece, i) => (
         <motion.span key={i} className="inline-block"
           initial={{ opacity: 0, y: 50, rotateX: -90 }}
           animate={{ opacity: 1, y: 0, rotateX: 0 }}
-          transition={{ duration: 0.5, delay: delay + i * 0.03, ease: [0.215, 0.61, 0.355, 1] }}>
-          {char === ' ' ? '\u00A0' : char}
+          transition={{ duration: 0.5, delay: delay + i * (byWord ? 0.12 : 0.03), ease: [0.215, 0.61, 0.355, 1] }}>
+          {piece.trim() ? piece : '\u00A0'}
         </motion.span>
       ))}
     </span>
@@ -114,8 +61,7 @@ export default function Hero() {
 
   return (
     <section className="relative h-[100vh] h-[100dvh] sm:h-[85vh] sm:h-[85dvh] min-h-[500px] w-full overflow-hidden">
-      <div className="absolute inset-0 bg-primary">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary via-primary/90 to-secondary/70" />
+      <div className="absolute inset-0 bg-walnut">
         {/* Keep the existing poster visible even while the video is transparent,
             delayed or unable to play. A separate optimized image avoids downloading
             both the original video poster and a responsive replacement. */}
@@ -138,18 +84,11 @@ export default function Hero() {
           onLoadedData={() => setIsVideoLoaded(true)}
           className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${isVideoLoaded ? 'opacity-100' : 'opacity-0'}`}
         >
-          <source src={HERO_VIDEO_AV1} type='video/webm; codecs="av01.0.05M.08"' />
+          <source src={HERO_VIDEO_AV1} type='video/webm; codecs="av01.0.08M.08"' />
           <source src={HERO_VIDEO_WEBM} type="video/webm" />
           <source src={HERO_VIDEO} type="video/mp4" />
         </video>
-        <div className="absolute inset-0 hero-gradient" />
-        <div className="absolute inset-0 hero-vignette" />
-      </div>
-
-      {/* 모바일에서 성능을 위해 애니메이션 요소 숨김 */}
-      <div className="hidden sm:block">
-        <AnimatedShapes />
-        <FloatingParticles />
+        <div className="absolute inset-0 hero-shade" />
       </div>
 
       <div className="absolute top-0 left-0 w-24 sm:w-32 h-24 sm:h-32 pointer-events-none">
@@ -166,7 +105,7 @@ export default function Hero() {
       <div className="relative z-10 h-full flex flex-col items-center justify-center text-center text-white container-custom">
         {/* SEO H1 — 정적·SSR 노출(JS 없이도 표시). 회전 슬로건과 독립적으로 키워드 제공.
             tracking/uppercase는 아랍어 연결서체·CJK를 깨뜨리므로 사용하지 않음. */}
-        <h1 className="text-small sm:text-base font-light text-white/85 mb-5 sm:mb-6 max-w-3xl text-shadow">
+        <h1 className="text-small sm:text-base font-light text-white/95 mb-5 sm:mb-6 max-w-3xl text-shadow">
           {t('heroSeo.h1')}
         </h1>
         <AnimatePresence mode="wait">
@@ -196,19 +135,6 @@ export default function Hero() {
             <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
           </svg>
         </Link>
-
-        <div className="absolute bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2">
-          <motion.div className="flex flex-col items-center gap-2" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }}>
-            <motion.span className="text-small tracking-[0.3em] uppercase" animate={{ opacity: [0.5, 1, 0.5] }} transition={{ duration: 2, repeat: Infinity }}>
-              {t('common.scrollDown')}
-            </motion.span>
-            <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}>
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <motion.path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 2, duration: 1 }} />
-              </svg>
-            </motion.div>
-          </motion.div>
-        </div>
       </div>
 
       <motion.div className="absolute start-8 top-1/2 -translate-y-1/2 hidden xl:block" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 0.3, x: 0 }} transition={{ delay: 2 }}>

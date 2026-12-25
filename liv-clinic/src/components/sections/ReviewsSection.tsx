@@ -55,8 +55,11 @@ export default async function ReviewsSection() {
       <div className="container-custom">
         <AnimateOnScroll>
           <div className="mx-auto mb-12 max-w-3xl text-center">
-            <p className="mb-3 font-serif text-lg text-primary-ink md:text-h3">{t('footerLabel')}</p>
-            <h2 className="mb-4 text-2xl text-secondary md:text-h1">{t('hero.title')}</h2>
+            {/* 한·중·일은 두 문구가 같다 — 같은 말을 두 번 쓰지 않는다 */}
+            {t('footerLabel') !== t('hero.title') && (
+              <p className="mb-3 font-serif text-lg text-primary-ink md:text-h3">{t('footerLabel')}</p>
+            )}
+            <h2 className="font-heading mb-4 text-2xl text-secondary md:text-h1">{t('hero.title')}</h2>
             <p className="text-body leading-relaxed text-mono-light">{t('hero.subtitle')}</p>
           </div>
         </AnimateOnScroll>

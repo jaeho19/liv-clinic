@@ -37,16 +37,29 @@ describe('색 변수의 명암비', () => {
   });
 });
 
-describe('시그니처 카드', () => {
-  const source = fs.readFileSync(path.join(SRC, 'components', 'sections', 'Signature.tsx'), 'utf8');
-  const overlays = [...source.matchAll(/(?:from|to)-\[(#[0-9a-f]{6})\]\/(\d+)/g)].map((hit) => [hit[1], Number(hit[2])] as const);
+describe('4대 핵심 가치', () => {
+  const source = fs.readFileSync(path.join(SRC, 'components', 'sections', 'CoreValues.tsx'), 'utf8');
+  /** 반투명 글자색(text-linen/70 등)이 진갈색 바탕 위에서 실제로 보이는 색 */
+  const onWalnut = (name: string, alpha: number) => {
+    const [fg, bg] = [color(name), color('walnut')];
+    const mixed = [1, 3, 5].map((i) => Math.round((parseInt(fg.slice(i, i + 2), 16) * alpha + parseInt(bg.slice(i, i + 2), 16) * (100 - alpha)) / 100));
+    return `#${mixed.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+  };
+  const used = [...new Set([...source.matchAll(/(?<![\w:-])text-(linen|lamp)(?:\/(\d+))?(?![\w/-])/g)].map((hit) => `${hit[1]}/${hit[2] ?? 100}`))];
 
-  it('카드 3장의 덮개 색 6개를 찾는다', () => {
-    expect(overlays).toHaveLength(6);
+  it('진갈색 바탕에 쓰는 글자색을 찾는다', () => {
+    expect(used.length).toBeGreaterThanOrEqual(4);
   });
-  it.each(overlays)('덮개 %s/%i 밑의 사진이 흰색이어도 흰 글자가 4.5 이상', (hex, alpha) => {
-    const mixed = [1, 3, 5].map((i) => Math.round((parseInt(hex.slice(i, i + 2), 16) * alpha + 255 * (100 - alpha)) / 100));
-    expect(hexRatio('#ffffff', `#${mixed.map((v) => v.toString(16).padStart(2, '0')).join('')}`)).toBeGreaterThanOrEqual(4.5);
+  it.each(used)('%s 글자는 진갈색 바탕에서 4.5 이상', (entry) => {
+    const [name, alpha] = entry.split('/');
+    expect(hexRatio(onWalnut(name, Number(alpha)), color('walnut'))).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+describe('시그니처 카드', () => {
+  it('글자를 사진 위에 얹지 않는다 — 사진 밝기에 따라 읽기 어려워지지 않게', () => {
+    const source = fs.readFileSync(path.join(SRC, 'components', 'sections', 'Signature.tsx'), 'utf8');
+    expect(source).not.toMatch(/text-white|bg-gradient/);
   });
 });
 

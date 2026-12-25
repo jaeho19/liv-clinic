@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { AnimateOnScroll, Button } from '@/components/ui';
 import { SOCIAL_LINKS } from '@/lib/constants';
@@ -16,7 +17,7 @@ const FEATURED_VIDEO = {
 };
 
 const doctorConfig = {
-  image: '/images/doctor/doctor-main.jpg',
+  image: '/images/home/doctor-kim.webp',
   internationalImages: [
     { src: '/images/aptos/certification-ceremony.jpg', activityIndex: 0 },
     { src: '/images/aptos/presentation-mips.jpg', activityIndex: 1 },
@@ -52,66 +53,32 @@ export default function Doctor() {
             <div className="relative">
               {/* Main Image */}
               <div className="relative aspect-[3/4] rounded-3xl overflow-hidden bg-gradient-to-br from-primary/20 to-secondary/30">
-                <div
-                  className="absolute inset-0 bg-cover bg-center"
-                  style={{ backgroundImage: `url(${doctorConfig.image})` }}
+                <Image
+                  src={doctorConfig.image}
+                  alt={`${doctor.name} ${doctor.title}`}
+                  fill
+                  sizes="(min-width: 1280px) 528px, (min-width: 1024px) 45vw, 100vw"
+                  className="object-cover"
                 />
-                {/* Placeholder */}
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="text-center text-white/50">
-                    <svg className="w-24 h-24 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                    </svg>
-                    <p className="font-serif text-2xl">Doctor Photo</p>
-                  </div>
-                </div>
               </div>
 
-              {/* Decorative elements - 모바일에서 숨김 (오버플로우 방지) */}
-              <div className="absolute -top-6 -left-6 w-24 h-24 border-2 border-primary/20 rounded-2xl hidden md:block" />
-              <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-primary/10 rounded-2xl -z-10 hidden md:block" />
-
-              {/* Certification badges */}
-              <motion.div
-                className="absolute right-2 sm:-right-4 bottom-28 sm:bottom-32 bg-white rounded-xl sm:rounded-2xl shadow-xl p-3 sm:p-5"
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.4 }}
-              >
-                <div className="flex items-center gap-2 sm:gap-3">
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-primary/10 flex items-center justify-center">
-                    <svg className="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
+              {/* 인증 표시 — 사진 속 원장을 가리지 않게 사진 아래에 둔다 */}
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                {[
+                  { label: t('certifications.official'), name: t('certifications.ultheraThermage') },
+                  { label: t('certifications.globalExpert'), name: t('certifications.aptosCertified') },
+                ].map((cert) => (
+                  <li key={cert.name} className="flex items-center gap-3 rounded-2xl bg-background px-4 py-3">
+                    <svg className="h-6 w-6 shrink-0 text-primary-ink" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                       <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                     </svg>
-                  </div>
-                  <div>
-                    <p className="text-xs text-mono-light">{t('certifications.official')}</p>
-                    <p className="text-sm font-medium text-secondary">{t('certifications.ultheraThermage')}</p>
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* APTOS Global Expert badge */}
-              <motion.div
-                className="absolute right-2 sm:-right-4 bottom-4 sm:bottom-8 bg-gradient-to-r from-secondary to-cta rounded-xl sm:rounded-2xl shadow-xl p-3 sm:p-5"
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.6 }}
-              >
-                <div className="flex items-center gap-2 sm:gap-3">
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/20 flex items-center justify-center">
-                    <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <p className="text-xs text-white">{t('certifications.globalExpert')}</p>
-                    <p className="text-sm font-medium text-white">{t('certifications.aptosCertified')}</p>
-                  </div>
-                </div>
-              </motion.div>
+                    <div>
+                      <p className="text-small text-mono-light">{cert.label}</p>
+                      <p className="font-bold text-secondary">{cert.name}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
           </AnimateOnScroll>
 
@@ -129,7 +96,7 @@ export default function Doctor() {
                 {t('title')}
               </motion.p>
               <motion.h2
-                className="text-h1 text-secondary mb-4 md:mb-8"
+                className="font-heading text-h1 text-secondary mb-4 md:mb-8"
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
