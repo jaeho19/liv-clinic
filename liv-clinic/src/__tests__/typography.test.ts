@@ -46,3 +46,9 @@ describe('아랍어 글꼴', () => {
     expect(block).toContain('preload: false');
   });
 });
+
+describe('일본어·중국어 줄바꿈', () => {
+  it('한국어용 keep-all 을 풀어 준다 — 띄어쓰기가 없어 글이 칸 밖으로 나간다', () => {
+    expect(css).toMatch(/body:is\(:lang\(ja\), :lang\(zh\)\) \{\s*word-break: normal;/);
+  });
+});

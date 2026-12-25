@@ -279,6 +279,20 @@ body {
   width: 100%;
 }
 
+/* 일본어·중국어는 띄어쓰기가 없어 keep-all 이면 문장이 한 줄로 이어져 칸 밖으로 나간다.
+   일본어는 지원하는 브라우저에서 문절 단위로 끊는다. */
+body:is(:lang(ja), :lang(zh)) {
+  word-break: normal;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+@supports (word-break: auto-phrase) {
+  body:lang(ja) {
+    word-break: auto-phrase;
+  }
+}
+
 /* Typography Scale — 크기는 위 :root 의 --text-* 변수가 화면 폭마다 정한다.
    이 클래스들은 Tailwind 가 만드는 것이 아니라서, 화면 폭별 변형(md:text-h1 등)도 여기에 적어야 먹는다.
    쓰는 변형이 빠지면 src/__tests__/typography.test.ts 가 알려 준다. */
