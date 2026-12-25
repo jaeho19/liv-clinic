@@ -198,97 +198,66 @@ const ImagePlaceholder = ({ label, aspectRatio = "square" }: { label: string; as
   );
 };
 
-// Skin Layer Diagram Component
+// 피부 단면 그림. 눈금은 왼쪽 바깥, 층 이름은 층 안 오른쪽에 둔다.
+// 바늘 선은 피부 겉에서 내려와 그 깊이의 눈금 높이에서 초점과 만난다.
+const DEPTHS = [
+  { label: '1.5mm', x: 85, y: 70, r: 7 },
+  { label: '3.0mm', x: 120, y: 140, r: 8 },
+  { label: '4.5mm', x: 155, y: 200, r: 9 },
+];
+
 const SkinLayerDiagram = ({ labels }: { labels: { epidermis: string; upperDermis: string; lowerDermis: string; smas: string } }) => (
   <div className="relative w-full max-w-xl mx-auto">
-    <svg viewBox="0 0 400 300" className="w-full h-auto">
-      {/* Background gradient */}
+    {/* 아랍어 페이지에서도 textAnchor 가 같은 쪽을 가리키게 방향을 고정한다 */}
+    <svg viewBox="-16 20 376 260" className="w-full h-auto" direction="ltr">
       <defs>
-        <linearGradient id="skinGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#f5e6df" />
-          <stop offset="33%" stopColor="#e8d4c8" />
-          <stop offset="66%" stopColor="#d4b8a8" />
-          <stop offset="100%" stopColor="#b4988d" />
-        </linearGradient>
         <linearGradient id="energyGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#D4AF37" stopOpacity="0.8" />
-          <stop offset="100%" stopColor="#b4988d" stopOpacity="0.6" />
+          <stop offset="0%" stopColor="#D4AF37" />
+          <stop offset="100%" stopColor="#c08a2e" />
         </linearGradient>
       </defs>
 
       {/* Skin layers */}
-      <rect x="50" y="30" width="300" height="40" fill="#f5e6df" stroke="#e5e5e5" strokeWidth="1" rx="4" />
-      <rect x="50" y="70" width="300" height="70" fill="#e8d4c8" stroke="#e5e5e5" strokeWidth="1" rx="4" />
-      <rect x="50" y="140" width="300" height="60" fill="#d4b8a8" stroke="#e5e5e5" strokeWidth="1" rx="4" />
-      <rect x="50" y="200" width="300" height="70" fill="#b4988d" stroke="#e5e5e5" strokeWidth="1" rx="4" />
+      <rect x="55" y="30" width="300" height="40" fill="#f5e6df" stroke="#e5e5e5" strokeWidth="1" rx="4" />
+      <rect x="55" y="70" width="300" height="70" fill="#e8d4c8" stroke="#e5e5e5" strokeWidth="1" rx="4" />
+      <rect x="55" y="140" width="300" height="60" fill="#d4b8a8" stroke="#e5e5e5" strokeWidth="1" rx="4" />
+      <rect x="55" y="200" width="300" height="70" fill="#b4988d" stroke="#e5e5e5" strokeWidth="1" rx="4" />
 
       {/* Layer labels */}
-      <text x="370" y="55" className="text-xs fill-mono" textAnchor="end">{labels.epidermis}</text>
-      <text x="370" y="110" className="text-xs fill-mono" textAnchor="end">{labels.upperDermis}</text>
-      <text x="370" y="175" className="text-xs fill-mono" textAnchor="end">{labels.lowerDermis}</text>
-      <text x="370" y="240" className="text-xs fill-mono" textAnchor="end">{labels.smas}</text>
+      {[
+        { y: 54, text: labels.epidermis },
+        { y: 109, text: labels.upperDermis },
+        { y: 174, text: labels.lowerDermis },
+        { y: 239, text: labels.smas },
+      ].map((layer) => (
+        <text key={layer.y} x="343" y={layer.y} className="text-xs font-medium" fill="#3b2a23" textAnchor="end">{layer.text}</text>
+      ))}
 
-      {/* Depth markers */}
-      <line x1="30" y1="70" x2="45" y2="70" stroke="#b4988d" strokeWidth="2" />
-      <text x="25" y="74" className="text-xs fill-primary font-medium" textAnchor="end">1.5mm</text>
-
-      <line x1="30" y1="140" x2="45" y2="140" stroke="#b4988d" strokeWidth="2" />
-      <text x="25" y="144" className="text-xs fill-primary font-medium" textAnchor="end">3.0mm</text>
-
-      <line x1="30" y1="200" x2="45" y2="200" stroke="#b4988d" strokeWidth="2" />
-      <text x="25" y="204" className="text-xs fill-primary font-medium" textAnchor="end">4.5mm</text>
-
-      {/* Energy focal points */}
-      <motion.circle
-        cx="150" cy="70" r="8"
-        fill="url(#energyGradient)"
-        initial={{ scale: 0.8, opacity: 0.6 }}
-        animate={{ scale: [0.8, 1.2, 0.8], opacity: [0.6, 1, 0.6] }}
-        transition={{ duration: 2, repeat: Infinity }}
-      />
-      <motion.circle
-        cx="200" cy="140" r="10"
-        fill="url(#energyGradient)"
-        initial={{ scale: 0.8, opacity: 0.6 }}
-        animate={{ scale: [0.8, 1.2, 0.8], opacity: [0.6, 1, 0.6] }}
-        transition={{ duration: 2, repeat: Infinity, delay: 0.5 }}
-      />
-      <motion.circle
-        cx="250" cy="220" r="12"
-        fill="url(#energyGradient)"
-        initial={{ scale: 0.8, opacity: 0.6 }}
-        animate={{ scale: [0.8, 1.2, 0.8], opacity: [0.6, 1, 0.6] }}
-        transition={{ duration: 2, repeat: Infinity, delay: 1 }}
-      />
-
-      {/* Ultrasound wave lines */}
-      <motion.path
-        d="M150 30 L150 70"
-        stroke="#D4AF37"
-        strokeWidth="2"
-        strokeDasharray="4 4"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 1.5, repeat: Infinity }}
-      />
-      <motion.path
-        d="M200 30 L200 140"
-        stroke="#D4AF37"
-        strokeWidth="2"
-        strokeDasharray="4 4"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 1.5, repeat: Infinity, delay: 0.3 }}
-      />
-      <motion.path
-        d="M250 30 L250 220"
-        stroke="#D4AF37"
-        strokeWidth="2"
-        strokeDasharray="4 4"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 1.5, repeat: Infinity, delay: 0.6 }}
-      />
+      {DEPTHS.map((depth, i) => (
+        <g key={depth.label}>
+          <line x1="44" y1={depth.y} x2={depth.x} y2={depth.y} stroke="#8a6656" strokeWidth="1" strokeDasharray="2 3" />
+          <text x="40" y={depth.y + 4} className="text-xs font-medium" fill="#8a6656" textAnchor="end">{depth.label}</text>
+          <motion.line
+            x1={depth.x} y1="30" x2={depth.x} y2={depth.y}
+            stroke="#c08a2e"
+            strokeWidth="2"
+            initial={{ pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 + i * 0.3, delay: i * 0.3, ease: 'easeOut' }}
+          />
+          <motion.circle
+            cx={depth.x} cy={depth.y} r={depth.r}
+            fill="url(#energyGradient)"
+            stroke="#ffffff"
+            strokeWidth="1.5"
+            initial={{ scale: 0.4, opacity: 0 }}
+            whileInView={{ scale: 1, opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.5 + i * 0.6 }}
+          />
+        </g>
+      ))}
     </svg>
   </div>
 );
