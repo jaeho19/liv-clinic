@@ -12,7 +12,8 @@ import { CHAT_VISITOR_LOCALES, type VisitorLocale } from '@/lib/chat/chatApi';
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
 import NaverAnalytics from '@/components/analytics/NaverAnalytics';
 import UtmCapture from '@/components/analytics/UtmCapture';
-import { generatePageMetadata, generateLocalBusinessSchema, generateWebSiteSchema } from '@/lib/seo';
+import { generatePageMetadata, generateWebSiteSchema } from '@/lib/seo';
+import { buildClinicSchema } from '@/lib/schemaI18n';
 import { PriceAmountsProvider } from '@/components/prices/PriceAmountsProvider';
 import { loadPagePriceAmounts } from '@/lib/prices/crmPrices.server';
 import '../globals.css';
@@ -63,7 +64,7 @@ export default async function LocaleLayout({
   // 리브 CRM 이 승인해 올린 가격(코드 금액과 다른 줄만). 읽지 못하면 빈 묶음 = 코드 금액(한 시간 캐시, src/lib/prices)
   const priceAmounts = await loadPagePriceAmounts();
 
-  const localBusinessSchema = generateLocalBusinessSchema(locale);
+  const localBusinessSchema = await buildClinicSchema(locale);
   const webSiteSchema = generateWebSiteSchema(locale);
 
   // GA ID: 환경변수 한정 (DB 호출 제거로 TTFB 최적화). 형식 검증 (G-XXXXXXXXXX)

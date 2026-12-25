@@ -13,7 +13,7 @@ const SEARCH_BOTS = ['Googlebot', 'Bingbot', 'Yeti', 'Baiduspider', 'YandexBot',
 const AI_SEARCH_BOTS = ['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot'];
 const USER_REQUEST_AGENTS = ['ChatGPT-User', 'Claude-User', 'Perplexity-User'];
 // Preserve the existing explicit training permissions; changing them needs a policy decision.
-const TRAINING_BOTS = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'CCBot'];
+const TRAINING_BOTS = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'CCBot', 'Applebot-Extended', 'Amazonbot'];
 const LEGACY_AGENTS = ['Claude-Web'];
 
 export default function robots(): MetadataRoute.Robots {

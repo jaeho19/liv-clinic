@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -14,6 +14,28 @@ import { primaryMessengerFor, buildWhatsAppLink } from '@/lib/messengerLinks';
 import { openLivChat, CHAT_VISITOR_LOCALES } from '@/lib/chat/chatApi';
 import { trackFormSubmit, trackContact, trackPromoClick } from '@/lib/analytics-events';
 import { storedUtmBody } from '@/lib/utm';
+import { contactTreatmentValue } from '@/lib/contactTreatment';
+import { answerAgent, attachFormTool } from '@/lib/webmcp/formTool';
+
+// 브라우저 안의 AI 에이전트에게 보여 주는 설명(WebMCP, 지원하는 브라우저에서만 붙는다). 화면에는 나오지 않는다.
+const CONSULTATION_TOOL = {
+  name: 'request-consultation',
+  description:
+    'Fill in the consultation request form of LIV Plastic Surgery (Seoul, Sinsa Station). ' +
+    'This only asks the clinic to contact the visitor; it does not confirm an appointment and gives no diagnosis. ' +
+    'The visitor must review the form, tick the privacy consent and press the submit button in person.',
+  fields: {
+    name: 'Name of the visitor.',
+    phone: 'Phone number the clinic can call, with country code if outside Korea.',
+    email: 'Email address. Optional.',
+    treatment: 'Treatment of interest. Choose "other" if the visitor is not sure.',
+    preferredDate: 'Preferred visit date, YYYY-MM-DD. Optional. Closed on Sundays and Korean public holidays.',
+    preferredTime: 'Preferred visit time, Korea time. Optional. The clinic closes at 16:00 on Saturdays.',
+    message: 'Short question for the clinic. Optional. Do not add health details the visitor did not ask to send.',
+    privacy: 'Leave unchecked. The visitor reads the consent text and ticks this in person.',
+    marketing: 'Leave unchecked. Optional marketing consent that only the visitor may give.',
+  },
+};
 
 export default function ContactPage() {
   const t = useTranslations();
@@ -90,11 +112,35 @@ export default function ContactPage() {
     handleSubmit,
     formState: { errors },
     reset,
+    getValues,
+    setValue,
   } = useForm<ConsultationForm>({
     resolver: zodResolver(consultationSchema),
   });
 
-  const onSubmit = async (data: ConsultationForm) => {
+  // 시술 페이지 · 구조화 데이터의 예약 주소(/contact?treatment=ulthera)로 들어오면 그 시술을 골라 둔다
+  useEffect(() => {
+    const picked = contactTreatmentValue(new URLSearchParams(window.location.search).get('treatment'));
+    if (picked && !getValues('treatment')) setValue('treatment', picked);
+  }, [getValues, setValue]);
+
+  // 에이전트가 폼을 채워도 동의 두 칸은 비워 둔다 — 동의와 제출은 사람이 한다
+  const formToolRef = useCallback(
+    (form: HTMLFormElement | null) => {
+      if (!form) return;
+      return attachFormTool(form, {
+        ...CONSULTATION_TOOL,
+        onFilled: () => {
+          setValue('privacy', false);
+          setValue('marketing', false);
+        },
+      });
+    },
+    [setValue],
+  );
+
+  // reply: 에이전트가 채운 신청일 때 결과를 알리는 함수(개인정보는 넣지 않는다). 사람이 쓴 신청이면 아무 일도 하지 않는다
+  const onSubmit = async (data: ConsultationForm, reply: (result: string) => Promise<void>) => {
     setIsSubmitting(true);
     setSubmitError(null);
 
@@ -112,6 +158,7 @@ export default function ContactPage() {
           preferredDate: data.preferredDate || '',
           preferredTime: data.preferredTime || '',
           message: data.message || '',
+          agreePrivacy: data.privacy,
           agreeMarketing: data.marketing === true,
           ...storedUtmBody(),
         }),
@@ -124,10 +171,13 @@ export default function ContactPage() {
       }
 
       trackFormSubmit('consultation', data.treatment);
+      // 완료 화면으로 바뀌며 폼이 사라지기 전에 알린다
+      await reply('The request was received. The clinic will contact the visitor. This is not a confirmed appointment.');
       setIsSubmitted(true);
       reset();
     } catch (error) {
       console.error('Form submission error:', error);
+      void reply('The request could not be sent. The visitor can try again or call the clinic at +82-2-797-2773.');
       setSubmitError(error instanceof Error ? error.message : '상담 신청에 실패했습니다. 잠시 후 다시 시도해주세요.');
     } finally {
       setIsSubmitting(false);
@@ -282,7 +332,18 @@ export default function ContactPage() {
                     </Button>
                   </motion.div>
                 ) : (
-                  <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+                  <form
+                    ref={formToolRef}
+                    onSubmit={(event) => {
+                      event.preventDefault();
+                      const reply = answerAgent(event.nativeEvent);
+                      void handleSubmit(
+                        (data) => onSubmit(data, reply),
+                        (invalid) => void reply(`Not sent. These fields need the visitor's attention: ${Object.keys(invalid).join(', ')}.`),
+                      )(event);
+                    }}
+                    className="space-y-6"
+                  >
                     {/* Name */}
                     <div>
                       <label htmlFor="contact-name" className="block text-body text-secondary mb-2">

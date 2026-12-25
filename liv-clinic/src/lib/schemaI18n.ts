@@ -12,7 +12,8 @@
  *   - metaSeo.{pageKey}          → WebPage title/description (matches <title>)
  *   - treatments.{cat}.{id}      → procedure name/description
  *   - treatments.common          → "process"/"reservation" schema suffixes
- *   - getLocalizedTreatment()    → localized process steps, FAQs, target areas…
+ *   - getLocalizedTreatment()    → localized process steps, target areas…
+ *   - visibleTreatmentFaqs()     → the Q&A the page actually shows (FAQPage)
  *   - nav / common.home          → breadcrumb labels
  */
 
@@ -23,9 +24,14 @@ import {
   generateHowToSchema,
   generateVoiceOptimizedFAQSchema,
   generateBreadcrumbSchema,
+  generateFAQSchema,
+  generateLocalBusinessSchema,
+  BASE_URL,
 } from './seo';
 import { getLocalizedTreatment, type TreatmentL10n } from './treatmentsI18n';
-import { getTreatmentForeignFaqs, type TreatmentForeignId } from './treatmentsForeign';
+import { visibleTreatmentFaqs } from './treatmentFaqs';
+import { TREATMENT_PAGES, treatmentNameKey, treatmentPath, type LaserPageId, type TreatmentPage } from './treatmentPages';
+import { treatmentFacts } from './treatmentFacts';
 
 /** A breadcrumb node: the site root, a `nav`-namespace key, or a literal label. */
 export type CrumbSpec =
@@ -79,12 +85,41 @@ interface TreatmentBase extends TreatmentL10n {
   id: string;
   category: string;
   nameEn: string;
-  benefits?: readonly { readonly title: string; readonly desc: string }[];
 }
 
 /**
- * MedicalService (+ optional HowTo) + WebPage schemas for a treatment leaf,
- * fully localized. `category` is both the TREATMENTS group and the nav key.
+ * 시술 페이지 한 장의 문서 + 문답. 문답은 화면에 보이는 것만 FAQPage 로 내고, 문서는 그것을 가리키기만 한다
+ * (같은 문답을 두 번 싣지 않는다). 화면에 문답이 없으면 FAQPage 도 없다.
+ */
+async function treatmentPageSchemas(opts: {
+  locale: string;
+  page: Pick<TreatmentPage, 'category' | 'id'>;
+  metaKey: string;
+  crumb: CrumbSpec;
+}): Promise<object[]> {
+  const { locale, page } = opts;
+  const path = treatmentPath(page);
+  const t = await getTranslations({ locale });
+  const web = await localizedWebPageSchema({
+    locale,
+    metaKey: opts.metaKey,
+    path,
+    type: 'MedicalWebPage',
+    breadcrumbs: [{ home: true }, { navKey: page.category, url: `/${page.category}` }, opts.crumb],
+  });
+  const faqs = visibleTreatmentFaqs(page, locale, (key) => t.raw(key));
+  if (faqs.length === 0) return [web];
+
+  const faq = generateFAQSchema(
+    faqs.map(({ q, a }) => ({ question: q, answer: a })),
+    { url: `${BASE_URL}/${locale}${path}`, inLanguage: web.inLanguage },
+  );
+  return [{ ...web, hasPart: { '@id': (faq as { '@id': string })['@id'] } }, faq];
+}
+
+/**
+ * MedicalService (+ optional HowTo) + WebPage + FAQPage schemas for a treatment
+ * leaf, fully localized. `category` is both the TREATMENTS group and the nav key.
  */
 export async function buildTreatmentLeafSchemas(opts: {
   locale: string;
@@ -93,8 +128,8 @@ export async function buildTreatmentLeafSchemas(opts: {
   howTo?: boolean;
 }) {
   const { locale, base, category } = opts;
-  const id = base.id;
-  const path = `/${category}/${id}`;
+  const page = { category, id: base.id } as TreatmentPage;
+  const id = page.id;
 
   const tT = await getTranslations({ locale, namespace: 'treatments' });
   const name = tT(`${category}.${id}.name`);
@@ -103,27 +138,24 @@ export async function buildTreatmentLeafSchemas(opts: {
   const processWord = tT('common.process');
 
   const loc = getLocalizedTreatment(base, id, locale);
-
-  const serviceData = {
-    id: base.id,
-    category: base.category,
-    name,
-    nameEn: base.nameEn,
-    description,
-    shortDesc: loc.shortDesc,
-    duration: loc.duration ?? '',
-    anesthesia: loc.anesthesia,
-    recovery: loc.recovery,
-    targetAreas: [...(loc.targetAreas ?? [])],
-    // 외국인 안내 블록(P1-2)의 Q&A 2개를 같은 페이지의 FAQ에 합친다 — en·ja·zh·zh-TW 외에는 빈 배열
-    faqs: [
-      ...(loc.faqs ?? []).map((f) => ({ q: f.q, a: f.a })),
-      ...getTreatmentForeignFaqs(id as TreatmentForeignId, locale),
-    ],
-  };
+  const t = await getTranslations({ locale });
+  const facts = treatmentFacts(page, locale, (key) => t.raw(key));
 
   const schemas: object[] = [
-    generateMedicalServiceSchema(serviceData, { reservationWord, locale }),
+    generateMedicalServiceSchema(
+      {
+        id: base.id,
+        category: base.category,
+        name,
+        nameEn: base.nameEn,
+        description,
+        duration: facts.duration ?? '',
+        anesthesia: facts.anesthesia,
+        recovery: facts.recovery,
+        targetAreas: facts.areas,
+      },
+      { reservationWord, locale },
+    ),
   ];
 
   if (opts.howTo) {
@@ -137,33 +169,83 @@ export async function buildTreatmentLeafSchemas(opts: {
     schemas.push(generateHowToSchema(processData, { processWord }));
   }
 
-  const pageSchema = await localizedWebPageSchema({
-      locale,
-      metaKey: id,
-      path,
-      type: 'MedicalWebPage',
-      breadcrumbs: [
-        { home: true },
-        { navKey: category, url: `/${category}` },
-        { navKey: id, url: path },
-      ],
-    });
-  // Questions describe the document, not properties of a medical procedure.
-  // Reuse the FAQ copy actually rendered by the detailed UI where it has its own source.
-  const detailFaqKey = id === 'ulthera' ? 'lifting.ulthera.detail.faq.extended'
-    : id === 'thermage' ? 'lifting.thermage.detail.faq.extendedFaqs' : undefined;
-  const detailFaqs = detailFaqKey ? tT.raw(detailFaqKey) : [];
-  const faqs: { q: string; a: string }[] = [
-    ...(loc.faqs ?? []),
-    ...(Array.isArray(detailFaqs) ? detailFaqs : []),
-    ...getTreatmentForeignFaqs(id as TreatmentForeignId, locale),
-  ];
-  pageSchema.hasPart = faqs.map((faq) => ({
-    '@type': 'Question', name: faq.q, acceptedAnswer: { '@type': 'Answer', text: faq.a },
-  }));
-  schemas.push(pageSchema);
-
+  schemas.push(...(await treatmentPageSchemas({ locale, page, metaKey: id, crumb: { navKey: id, url: treatmentPath(page) } })));
   return schemas;
+}
+
+/** 레이저 페이지의 제목과 설명(metaSeo) 키 */
+const LASER_META_KEY: Record<LaserPageId, string> = {
+  pigmentation: 'laserPigmentation',
+  vascular: 'laserVascular',
+  skintone: 'laserSkintone',
+  'hair-removal': 'laserHairRemoval',
+};
+
+/** 레이저 페이지(색소 · 혈관 · 피부결 · 제모)의 구조화 데이터 */
+export async function buildLaserLeafSchemas({ locale, id }: { locale: string; id: LaserPageId }): Promise<object[]> {
+  const t = await getTranslations({ locale });
+  const page = TREATMENT_PAGES.find((p) => p.id === id)!;
+  const metaKey = LASER_META_KEY[id];
+  const name = t(treatmentNameKey(page, locale));
+  const { duration, anesthesia, recovery, areas } = treatmentFacts(page, locale, (key) => t.raw(key));
+
+  return [
+    generateMedicalServiceSchema(
+      {
+        id,
+        category: 'laser',
+        name,
+        nameEn: page.nameEn,
+        description: t(`metaSeo.${metaKey}.description`),
+        duration: duration ?? '',
+        anesthesia,
+        recovery,
+        targetAreas: areas,
+      },
+      { reservationWord: t('treatments.common.consultationCta'), locale },
+    ),
+    ...(await treatmentPageSchemas({ locale, page, metaKey, crumb: { name, url: treatmentPath(page) } })),
+  ];
+}
+
+/** 힐로웨이브 페이지의 구조화 데이터 */
+export async function buildHilowaveSchemas(locale: string): Promise<object[]> {
+  const t = await getTranslations({ locale });
+  const page = TREATMENT_PAGES.find((p) => p.id === 'hilowave')!;
+  return [
+    generateMedicalServiceSchema(
+      {
+        id: page.id,
+        category: page.category,
+        name: t(treatmentNameKey(page, locale)),
+        nameEn: page.nameEn,
+        description: t('treatments.antiaging.hilowave.about.body'),
+        duration: '',
+      },
+      { reservationWord: t('treatments.common.consultationCta'), locale },
+    ),
+    ...(await treatmentPageSchemas({ locale, page, metaKey: 'hilowave', crumb: { navKey: 'hilowave', url: treatmentPath(page) } })),
+  ];
+}
+
+/** 모든 페이지에 나가는 병원 정보. 시술 목록은 시술 페이지와, 의료진은 의료진 소개와 같은 @id 로 잇는다. */
+export async function buildClinicSchema(locale: string) {
+  const t = await getTranslations({ locale });
+  return generateLocalBusinessSchema(locale, {
+    services: TREATMENT_PAGES.map((page) => ({
+      '@type': 'MedicalProcedure',
+      '@id': `${BASE_URL}${treatmentPath(page)}`,
+      name: t(treatmentNameKey(page, locale)),
+      url: `${BASE_URL}/${locale}${treatmentPath(page)}`,
+    })),
+    employee: {
+      '@type': ['Person', 'Physician'],
+      '@id': `${BASE_URL}/about/staff#dr-kim`,
+      name: t('sections.doctors.kim.name'),
+      jobTitle: t('sections.doctors.kim.title'),
+      url: `${BASE_URL}/${locale}/about/staff`,
+    },
+  });
 }
 
 /** FAQ item shape as stored in the `medical.faq` message array. */

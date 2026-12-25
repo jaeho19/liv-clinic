@@ -298,8 +298,7 @@ export const seoConfig: Record<string, {
 //
 // HARD CONSTRAINT: the `ko` entries below must stay byte-identical to what the
 // site shipped before this map existed. They are the historical values, moved
-// verbatim — do not "clean them up" (the ko service descriptions are
-// deliberately still the legacy multi-language blobs).
+// verbatim — do not "clean them up".
 // ============================================
 
 /** Human-readable JSON-LD values that must exist in every published locale. */
@@ -316,8 +315,6 @@ interface SchemaL10n {
   credentials: string[];
   /** knowsAbout keyword list for the clinic entity. */
   knowsAbout: string[];
-  /** availableService alternateName/description — index-aligned with SERVICE_BASE. */
-  services: { alternateName: string[]; description: string }[];
   /** ReserveAction result name ("상담 예약"). */
   reservationWord: string;
   /** Physician hasOccupation.name. */
@@ -366,18 +363,6 @@ const EQUIPMENT_CREDENTIALS: { issuer: string; issuerUrl: string }[] = [
   { issuer: 'APTOS International', issuerUrl: 'https://aptos.global/' },
 ];
 
-/** availableService entries — locale-independent parts (procedure `name` stays canonical/English). */
-const SERVICE_BASE: { name: string }[] = [
-  { name: 'Ultherapy Prime HIFU Lifting' },
-  { name: 'Thermage FLX' },
-  { name: 'APTOS Thread Lifting' },
-  { name: 'Botox' },
-  { name: 'Dermal Filler' },
-  { name: 'Skin Booster' },
-  { name: 'Laser Toning' },
-  { name: 'Pico Laser' },
-];
-
 const SCHEMA_L10N: Record<string, SchemaL10n> = {
   ko: {
     address: { ...KO_ADDRESS },
@@ -415,40 +400,6 @@ const SCHEMA_L10N: Record<string, SchemaL10n> = {
       '韩国医美', 'K美容医疗', '首尔美容诊所',
     ],
     // ko keeps the historical pre-concatenated descriptions verbatim (byte-identity).
-    services: [
-      {
-        alternateName: ['울쎄라피 프라임', 'ウルセラプライム', '超声刀Prime'],
-        description: 'FDA 승인 고강도 집속 초음파 리프팅 | FDA-approved High-Intensity Focused Ultrasound | FDA承認HIFU',
-      },
-      {
-        alternateName: ['써마지 FLX', 'サーマジFLX', '热玛吉FLX'],
-        description: '4세대 프리미엄 고주파 리프팅 | 4th Gen Premium RF Lifting | 第4世代RF',
-      },
-      {
-        alternateName: ['압토스 실리프팅', 'APTOS糸リフト', 'APTOS埋线提升'],
-        description: '글로벌 인증 PDO/PCL 실리프팅 | Global Certified PDO/PCL Thread | 全球认证PDO/PCL埋线',
-      },
-      {
-        alternateName: ['보톡스', 'ボトックス', '肉毒素'],
-        description: '주름 개선 및 윤곽 시술 | Wrinkle & Contour Treatment | しわ改善・輪郭',
-      },
-      {
-        alternateName: ['필러', 'フィラー', '玻尿酸'],
-        description: '볼륨 및 윤곽 개선 | Volume & Contour Enhancement | ボリューム・輪郭',
-      },
-      {
-        alternateName: ['스킨부스터', 'スキンブースター', '水光针'],
-        description: '피부 보습 및 탄력 개선 | Skin Hydration & Elasticity | 保湿・弾力',
-      },
-      {
-        alternateName: ['레이저 토닝', 'レーザートーニング', '激光美白'],
-        description: '색소 치료 및 피부톤 개선 | Pigmentation & Skin Tone | 色素・美白',
-      },
-      {
-        alternateName: ['피코 레이저', 'ピコレーザー', '皮秒激光'],
-        description: '기미/잡티 제거 | Melasma/Spots | シミ・くすみ除去',
-      },
-    ],
     reservationWord: '상담 예약',
     physicianOccupation: '성형외과 전문의',
     physicianExpertise: [
@@ -482,16 +433,6 @@ const SCHEMA_L10N: Record<string, SchemaL10n> = {
       'thread lift', 'laser toning', 'Pico laser', 'wrinkle treatment', 'skin tightening',
       'Korean beauty clinic', 'K-beauty medical', 'Seoul aesthetic clinic',
     ],
-    services: [
-      { alternateName: ['Ultherapy Prime'], description: 'FDA-approved high-intensity focused ultrasound lifting' },
-      { alternateName: ['Thermage FLX'], description: '4th-generation premium RF lifting' },
-      { alternateName: ['APTOS Thread Lift'], description: 'Globally certified PDO/PCL thread lift' },
-      { alternateName: ['Botox'], description: 'Wrinkle and facial contour treatment' },
-      { alternateName: ['Dermal Filler'], description: 'Volume and contour enhancement' },
-      { alternateName: ['Skin Booster'], description: 'Skin hydration and elasticity improvement' },
-      { alternateName: ['Laser Toning'], description: 'Pigmentation treatment and skin tone improvement' },
-      { alternateName: ['Pico Laser'], description: 'Melasma and blemish removal' },
-    ],
     reservationWord: 'Consultation Booking',
     physicianOccupation: 'Plastic Surgery Specialist',
     physicianExpertise: [
@@ -521,16 +462,6 @@ const SCHEMA_L10N: Record<string, SchemaL10n> = {
       'ウルセラプライム', 'サーマジFLX', 'ボトックス', 'フィラー', 'スキンブースター',
       '糸リフト', 'レーザートーニング', 'ピコレーザー', 'しわ改善', '肌引き締め',
       '韓国美容クリニック', 'Kビューティー医療', 'ソウル美容クリニック',
-    ],
-    services: [
-      { alternateName: ['ウルセラプライム'], description: 'FDA承認の高密度焦点式超音波リフティング' },
-      { alternateName: ['サーマジFLX'], description: '第4世代プレミアム高周波リフティング' },
-      { alternateName: ['APTOS糸リフト'], description: 'グローバル認証PDO/PCL糸リフト' },
-      { alternateName: ['ボトックス'], description: 'しわ改善・輪郭治療' },
-      { alternateName: ['フィラー'], description: 'ボリューム・輪郭の改善' },
-      { alternateName: ['スキンブースター'], description: '肌の保湿・弾力の改善' },
-      { alternateName: ['レーザートーニング'], description: '色素治療・肌トーンの改善' },
-      { alternateName: ['ピコレーザー'], description: 'シミ・くすみの除去' },
     ],
     reservationWord: 'カウンセリング予約',
     physicianOccupation: '形成外科専門医',
@@ -562,16 +493,6 @@ const SCHEMA_L10N: Record<string, SchemaL10n> = {
       '埋线提升', '激光美白', '皮秒激光', '祛皱', '皮肤紧致',
       '韩国医美', 'K美容医疗', '首尔美容诊所',
     ],
-    services: [
-      { alternateName: ['超声刀Prime'], description: 'FDA批准的高强度聚焦超声提升' },
-      { alternateName: ['热玛吉FLX'], description: '第四代高端射频提升' },
-      { alternateName: ['APTOS埋线提升'], description: '全球认证PDO/PCL埋线提升' },
-      { alternateName: ['肉毒素'], description: '祛皱及面部轮廓塑造' },
-      { alternateName: ['玻尿酸'], description: '填充塑形与轮廓改善' },
-      { alternateName: ['水光针'], description: '皮肤补水与弹性改善' },
-      { alternateName: ['激光美白'], description: '色素治疗与肤色改善' },
-      { alternateName: ['皮秒激光'], description: '黄褐斑及色斑去除' },
-    ],
     reservationWord: '咨询预约',
     physicianOccupation: '整形外科专科医生',
     physicianExpertise: [
@@ -601,16 +522,6 @@ const SCHEMA_L10N: Record<string, SchemaL10n> = {
       'Ultherapy Prime', 'Thermage FLX', '肉毒桿菌素', '玻尿酸', '水光針',
       '埋線拉提', '雷射淨膚', '皮秒雷射', '除皺', '肌膚緊緻',
       '韓國醫美', 'K-beauty 醫療', '首爾醫美診所',
-    ],
-    services: [
-      { alternateName: ['Ultherapy Prime'], description: 'FDA 核准的高強度聚焦超音波拉提' },
-      { alternateName: ['Thermage FLX'], description: '第四代高階射頻拉提' },
-      { alternateName: ['APTOS埋線拉提'], description: '全球認證PDO/PCL埋線拉提' },
-      { alternateName: ['肉毒桿菌素'], description: '除皺及臉部輪廓雕塑' },
-      { alternateName: ['玻尿酸'], description: '填充塑形與輪廓改善' },
-      { alternateName: ['水光針'], description: '肌膚保濕與彈性改善' },
-      { alternateName: ['雷射淨膚'], description: '色素治療與膚色改善' },
-      { alternateName: ['皮秒雷射'], description: '黑斑及色斑去除' },
     ],
     reservationWord: '諮詢預約',
     physicianOccupation: '整形外科專科醫師',
@@ -642,16 +553,6 @@ const SCHEMA_L10N: Record<string, SchemaL10n> = {
       'Căng chỉ', 'Laser toning', 'Laser Pico', 'Điều trị nếp nhăn', 'Săn chắc da',
       'Thẩm mỹ Hàn Quốc', 'Du lịch y tế Hàn Quốc', 'Phòng khám thẩm mỹ Seoul',
     ],
-    services: [
-      { alternateName: ['Ultherapy Prime'], description: 'Nâng cơ bằng sóng siêu âm hội tụ cường độ cao được FDA phê duyệt' },
-      { alternateName: ['Thermage FLX'], description: 'Nâng cơ bằng sóng RF cao cấp thế hệ thứ 4' },
-      { alternateName: ['Căng chỉ APTOS'], description: 'Căng chỉ PDO/PCL được chứng nhận toàn cầu' },
-      { alternateName: ['Botox'], description: 'Điều trị nếp nhăn và tạo đường nét khuôn mặt' },
-      { alternateName: ['Filler'], description: 'Tăng thể tích và cải thiện đường nét' },
-      { alternateName: ['Skin Booster'], description: 'Cấp ẩm và cải thiện độ đàn hồi cho da' },
-      { alternateName: ['Laser Toning'], description: 'Điều trị sắc tố và cải thiện tông da' },
-      { alternateName: ['Laser Pico'], description: 'Xóa nám, đốm nâu và hình xăm' },
-    ],
     reservationWord: 'Đặt lịch tư vấn',
     physicianOccupation: 'Bác sĩ chuyên khoa Phẫu thuật Thẩm mỹ',
     physicianExpertise: [
@@ -682,16 +583,6 @@ const SCHEMA_L10N: Record<string, SchemaL10n> = {
       'ร้อยไหม', 'เลเซอร์โทนนิ่ง', 'พิโคเลเซอร์', 'รักษาริ้วรอย', 'กระชับผิว',
       'คลินิกความงามเกาหลี', 'ท่องเที่ยวเชิงการแพทย์เกาหลี', 'คลินิกความงามโซล',
     ],
-    services: [
-      { alternateName: ['Ultherapy Prime'], description: 'การยกกระชับด้วยคลื่นอัลตราซาวด์โฟกัสความเข้มสูงที่ได้รับการรับรองจาก FDA' },
-      { alternateName: ['Thermage FLX'], description: 'การยกกระชับด้วยคลื่นวิทยุ RF ระดับพรีเมียม เจเนอเรชันที่ 4' },
-      { alternateName: ['ร้อยไหม APTOS'], description: 'การร้อยไหม PDO/PCL ที่ได้รับการรับรองระดับสากล' },
-      { alternateName: ['โบท็อกซ์'], description: 'การรักษาริ้วรอยและปรับรูปหน้า' },
-      { alternateName: ['ฟิลเลอร์'], description: 'เพิ่มวอลุ่มและปรับรูปหน้า' },
-      { alternateName: ['สกินบูสเตอร์'], description: 'เพิ่มความชุ่มชื้นและความยืดหยุ่นของผิว' },
-      { alternateName: ['เลเซอร์โทนนิ่ง'], description: 'รักษาเม็ดสีและปรับสีผิวให้สม่ำเสมอ' },
-      { alternateName: ['พิโคเลเซอร์'], description: 'กำจัดฝ้า จุดด่างดำ และรอยสัก' },
-    ],
     reservationWord: 'จองคิวปรึกษา',
     physicianOccupation: 'แพทย์เฉพาะทางศัลยกรรมตกแต่ง',
     physicianExpertise: [
@@ -721,16 +612,6 @@ const SCHEMA_L10N: Record<string, SchemaL10n> = {
       'Ultherapy Prime', 'Thermage FLX', 'ботокс', 'филлеры', 'скинбустеры',
       'нитевой лифтинг', 'лазерный тонинг', 'пикосекундный лазер', 'коррекция морщин', 'подтяжка кожи',
       'корейская эстетическая клиника', 'медицинский туризм в Корее', 'эстетическая клиника в Сеуле',
-    ],
-    services: [
-      { alternateName: ['Ultherapy Prime'], description: 'Лифтинг сфокусированным ультразвуком высокой интенсивности, одобренный FDA' },
-      { alternateName: ['Thermage FLX'], description: 'Премиальный RF-лифтинг 4-го поколения' },
-      { alternateName: ['Нитевой лифтинг APTOS'], description: 'Нитевой лифтинг PDO/PCL с международной сертификацией' },
-      { alternateName: ['Ботокс'], description: 'Коррекция морщин и контуров лица' },
-      { alternateName: ['Филлер'], description: 'Восполнение объёма и коррекция контуров' },
-      { alternateName: ['Скинбустер'], description: 'Увлажнение кожи и повышение упругости' },
-      { alternateName: ['Лазерный тонинг'], description: 'Лечение пигментации и выравнивание тона кожи' },
-      { alternateName: ['Пикосекундный лазер'], description: 'Удаление мелазмы, пигментных пятен и татуировок' },
     ],
     reservationWord: 'Запись на консультацию',
     physicianOccupation: 'Врач — специалист по пластической хирургии',
@@ -764,16 +645,6 @@ const SCHEMA_L10N: Record<string, SchemaL10n> = {
       'Fils tenseurs', 'Laser toning', 'Laser Pico', 'Traitement des rides', 'Raffermissement cutané',
       'Clinique esthétique coréenne', 'Tourisme médical en Corée', 'Clinique esthétique à Séoul',
     ],
-    services: [
-      { alternateName: ['Ultherapy Prime'], description: 'Lifting par ultrasons focalisés de haute intensité approuvé par la FDA' },
-      { alternateName: ['Thermage FLX'], description: 'Lifting par radiofréquence premium de 4e génération' },
-      { alternateName: ['Fils tenseurs APTOS'], description: 'Lifting par fils PDO/PCL certifiés à l’international' },
-      { alternateName: ['Botox'], description: 'Traitement des rides et du contour du visage' },
-      { alternateName: ['Filler'], description: 'Restauration du volume et du contour' },
-      { alternateName: ['Skin booster'], description: 'Hydratation de la peau et amélioration de l’élasticité' },
-      { alternateName: ['Laser toning'], description: 'Traitement de la pigmentation et amélioration du teint' },
-      { alternateName: ['Laser Pico'], description: 'Élimination du mélasma, des taches et des tatouages' },
-    ],
     reservationWord: 'Prise de rendez-vous',
     physicianOccupation: 'Médecin spécialiste en chirurgie plastique',
     physicianExpertise: [
@@ -806,16 +677,6 @@ const SCHEMA_L10N: Record<string, SchemaL10n> = {
       'Утсан лифтинг', 'Лазер тонинг', 'Пико лазер', 'Үрчлээ засах', 'Арьс чангаруулах',
       'Солонгосын гоо заслын эмнэлэг', 'Солонгос дахь эмчилгээний аялал', 'Сөүл дэх гоо заслын эмнэлэг',
     ],
-    services: [
-      { alternateName: ['Ultherapy Prime'], description: 'FDA-гийн зөвшөөрсөн өндөр эрчимтэй фокуслосон хэт авиан лифтинг' },
-      { alternateName: ['Thermage FLX'], description: '4-р үеийн премиум RF лифтинг' },
-      { alternateName: ['APTOS утсан лифтинг'], description: 'Олон улсын баталгаатай PDO/PCL утсан лифтинг' },
-      { alternateName: ['Ботокс'], description: 'Үрчлээ засах, нүүрний хэлбэр тодруулах' },
-      { alternateName: ['Филлер'], description: 'Эзэлхүүн нэмэх, хэлбэр сайжруулах' },
-      { alternateName: ['Скин бустер'], description: 'Арьсны чийгшил, уян хатан чанарыг сайжруулах' },
-      { alternateName: ['Лазер тонинг'], description: 'Пигмент эмчилгээ, арьсны өнгө жигдрүүлэх' },
-      { alternateName: ['Пико лазер'], description: 'Сэвх, толбо, шивээс арилгах' },
-    ],
     reservationWord: 'Зөвлөгөө захиалах',
     physicianOccupation: 'Гоо заслын мэс заслын нарийн мэргэжлийн эмч',
     physicianExpertise: [
@@ -847,16 +708,6 @@ const SCHEMA_L10N: Record<string, SchemaL10n> = {
       'Ultherapy Prime', 'Thermage FLX', 'بوتوكس', 'فيلر', 'حقن نضارة البشرة',
       'خيوط شد الوجه', 'تفتيح بالليزر', 'ليزر بيكو', 'علاج التجاعيد', 'شد البشرة',
       'عيادة تجميل كورية', 'السياحة العلاجية في كوريا', 'عيادة تجميل في سيول',
-    ],
-    services: [
-      { alternateName: ['Ultherapy Prime'], description: 'شد بالموجات فوق الصوتية المركزة عالية الكثافة معتمد من إدارة الغذاء والدواء الأمريكية (FDA)' },
-      { alternateName: ['Thermage FLX'], description: 'شد بالترددات الراديوية من الجيل الرابع بمستوى بريميوم' },
-      { alternateName: ['خيوط APTOS'], description: 'شد بالخيوط PDO/PCL المعتمدة عالميًا' },
-      { alternateName: ['بوتوكس'], description: 'علاج التجاعيد ونحت ملامح الوجه' },
-      { alternateName: ['فيلر'], description: 'تعزيز الحجم وتحسين الملامح' },
-      { alternateName: ['حقن نضارة البشرة'], description: 'ترطيب البشرة وتحسين مرونتها' },
-      { alternateName: ['تفتيح بالليزر'], description: 'علاج التصبغات وتحسين لون البشرة' },
-      { alternateName: ['ليزر بيكو'], description: 'إزالة الكلف والبقع والوشوم' },
     ],
     reservationWord: 'حجز استشارة',
     physicianOccupation: 'طبيب متخصص في الجراحة التجميلية',
@@ -980,7 +831,11 @@ export function generatePageMetadata({
 }
 
 // Schema.org structured data for LocalBusiness (확장된 버전 - E-E-A-T 강화 + 다국어)
-export function generateLocalBusinessSchema(locale: string = 'ko') {
+// 시술 목록과 의료진은 번역 파일의 이름이 필요해 밖에서 받는다 — 페이지는 schemaI18n.buildClinicSchema 를 쓴다.
+export function generateLocalBusinessSchema(
+  locale: string = 'ko',
+  parts: { services?: object[]; employee?: object } = {},
+) {
   // 다국어 설명 — locale별 seoConfig.description 사용, 미정의 시 en fallback
   const description = seoConfig[locale]?.description ?? seoConfig.en.description;
 
@@ -1066,12 +921,9 @@ export function generateLocalBusinessSchema(locale: string = 'ko') {
     // AI가 인식할 전문 분야 키워드 (locale별 단일 언어)
     knowsAbout: l10n.knowsAbout,
 
-    availableService: SERVICE_BASE.map((service, i) => ({
-      '@type': 'MedicalProcedure',
-      name: service.name,
-      alternateName: l10n.services[i].alternateName,
-      description: l10n.services[i].description,
-    })),
+    // 진료하는 의사와 시술 페이지 — 설명은 각 페이지의 같은 @id 에 있으므로 여기서는 이름과 주소만 잇는다
+    ...(parts.employee ? { employee: parts.employee } : {}),
+    ...(parts.services ? { availableService: parts.services } : {}),
 
     // AI 커머스 대비: 예약 액션
     potentialAction: {
@@ -1093,10 +945,17 @@ export function generateLocalBusinessSchema(locale: string = 'ko') {
 }
 
 // Schema.org structured data for FAQ
-export function generateFAQSchema(faqs: { question: string; answer: string }[]) {
+// page 를 주면 그 문서에 딸린 문답으로 잇는다(시술 페이지).
+export function generateFAQSchema(
+  faqs: { question: string; answer: string }[],
+  page?: { url: string; inLanguage: unknown },
+) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    ...(page
+      ? { '@id': `${page.url}#faq`, url: page.url, inLanguage: page.inLanguage, isPartOf: { '@id': page.url } }
+      : {}),
     mainEntity: faqs.map((faq) => ({
       '@type': 'Question',
       name: faq.question,

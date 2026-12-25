@@ -46,6 +46,14 @@ describe('robots.txt', () => {
     expect(rules.flatMap(agentsOf)).not.toContain('facebookexternalhit');
   });
 
+  it('states the policy for the remaining AI crawlers by name', () => {
+    for (const name of ['Applebot-Extended', 'Amazonbot', 'Claude-SearchBot', 'PerplexityBot']) {
+      const rule = rules.find((r) => agentsOf(r).includes(name));
+      expect(rule?.allow).toBe('/');
+      expect(rule && disallowOf(rule)).toEqual(['/admin', '/api', '/private/']);
+    }
+  });
+
   it('names Yandex explicitly for the ru locale', () => {
     expect(rules.some((r) => r.userAgent === 'YandexBot')).toBe(true);
   });

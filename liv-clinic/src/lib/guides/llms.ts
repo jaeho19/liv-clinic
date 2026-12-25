@@ -7,11 +7,10 @@
  */
 import { COLUMN_LOCALE, type GuideDoc } from './types';
 import { GUIDE_UI } from './ui';
+import { syncBlock } from '../llms/summary';
 
 /** llms.txt 는 운영 주소를 그대로 적는 정적 파일이다(다른 구역도 같은 주소를 쓴다). */
 const SITE = 'https://liv-clinic.net';
-const START = /<!-- columns:start[^>]*-->/;
-const END = '<!-- columns:end -->';
 
 type Listed = Pick<GuideDoc, 'locale' | 'slug' | 'status' | 'title' | 'description'>;
 
@@ -29,15 +28,7 @@ export function columnsForLlms(docs: readonly Listed[]): string[] {
   ];
 }
 
-/** llms.txt 본문에서 표식 사이만 바꾼다. 표식이 없으면 그대로 돌려준다. 줄바꿈은 파일의 것을 따른다. */
+/** llms.txt 의 칼럼 구역(columns)만 새로 쓴다. */
 export function syncColumnsBlock(text: string, docs: readonly Listed[]): string {
-  const start = text.match(START);
-  if (!start || start.index === undefined) return text;
-  const from = start.index + start[0].length;
-  const to = text.indexOf(END, from);
-  if (to === -1) return text;
-  const eol = text.slice(from, from + 2) === '\r\n' ? '\r\n' : '\n';
-  const lines = columnsForLlms(docs);
-  const block = lines.length ? `${eol}${eol}${lines.join(eol)}${eol}${eol}` : eol;
-  return text.slice(0, from) + block + text.slice(to);
+  return syncBlock(text, 'columns', columnsForLlms(docs));
 }

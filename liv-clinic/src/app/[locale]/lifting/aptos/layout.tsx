@@ -14,7 +14,6 @@ export default async function AptosLayout({
     locale,
     base: TREATMENTS.lifting.aptos,
     category: 'lifting',
-    howTo: true,
   });
 
   return (

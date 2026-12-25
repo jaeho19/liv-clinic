@@ -14,7 +14,6 @@ export default async function SkincareLayout({
     locale,
     base: TREATMENTS.antiaging.skincare,
     category: 'antiaging',
-    howTo: true,
   });
 
   return (

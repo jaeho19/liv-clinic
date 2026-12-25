@@ -4,7 +4,7 @@
 // 원본: content/guides/en/liv-clinic-facts.md (외국인 환자 구역은 뺐다)
 import ko from '@/messages/ko.json';
 import { BUSINESS_HOURS, SITE_INFO, TREATMENTS } from '@/lib/constants';
-import { BASE_URL } from '@/lib/seo';
+import { SITE_URL as BASE_URL } from '@/lib/siteEnvironment';
 import { KIM_JOURNAL_PUBLICATIONS, KIM_PRESENTATIONS } from '@/lib/doctors/kimAcademic';
 
 export type ClinicFactsSection = {
