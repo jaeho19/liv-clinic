@@ -3,7 +3,7 @@ import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server
 import { notFound } from 'next/navigation';
 import { routing, type Locale } from '@/i18n/routing';
 import { LOCALE_META } from '@/i18n/locales-meta';
-import { pretendard, cormorant, notoSansArabic } from '@/styles/fonts';
+import { preloadHeadingFont, pretendard } from '@/styles/fonts';
 import { Header, Footer, QuickConsultBar } from '@/components/layout';
 import ClientSideWidgets from '@/components/layout/ClientSideWidgets';
 import PrefetchOnIntent from '@/components/layout/PrefetchOnIntent';
@@ -71,18 +71,14 @@ export default async function LocaleLayout({
   const rawGaId = process.env.NEXT_PUBLIC_GA_ID;
   const gaId = rawGaId && /^G-[A-Z0-9]+$/i.test(rawGaId) ? rawGaId : undefined;
 
+  preloadHeadingFont();
+
   const meta = LOCALE_META[locale as Locale];
   const htmlLang = meta?.htmlLang ?? locale;
   const htmlDir = meta?.dir ?? 'ltr';
 
-  const fontClasses = [
-    pretendard.variable,
-    cormorant.variable,
-    locale === 'ar' ? notoSansArabic.variable : '',
-  ].filter(Boolean).join(' ');
-
   return (
-    <html lang={htmlLang} dir={htmlDir} className={fontClasses} suppressHydrationWarning>
+    <html lang={htmlLang} dir={htmlDir} className={pretendard.variable} suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/icons/icon-192x192.png" type="image/png" />

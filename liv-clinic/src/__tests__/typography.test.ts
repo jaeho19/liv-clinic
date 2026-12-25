@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { HOME_HEADING_KEYS, headingChars } from '@/lib/homeHeadings';
@@ -39,11 +39,29 @@ describe('한국어 구역 제목 글꼴', () => {
   });
 });
 
-describe('아랍어 글꼴', () => {
-  // 공용 레이아웃이 쓰는 글꼴이라 preload 를 켜면 모든 언어의 첫 화면이 162KB 를 먼저 받는다
-  it('미리 받기를 켜지 않는다', () => {
-    const block = /Noto_Sans_Arabic\(\{[\s\S]*?\}\)/.exec(readFileSync(path.join(src, 'styles/fonts.ts'), 'utf8'))?.[0];
-    expect(block).toContain('preload: false');
+describe('글꼴 파일', () => {
+  const webfonts = readFileSync(path.join(src, 'styles/webfonts.css'), 'utf8');
+  const layouts = ['app/[locale]/layout.tsx', 'app/(viewer)/[locale]/layout.tsx'].map((file) => readFileSync(path.join(src, file), 'utf8'));
+
+  // 빌드가 구글에서 글꼴을 받으면 구글이 주소 형식을 바꿔 줄 때마다 배포가 실패한다(2026-12-18, 24, 25)
+  it('빌드할 때 구글에서 받지 않는다', () => {
+    expect(readFileSync(path.join(src, 'styles/fonts.ts'), 'utf8')).not.toContain('next/font/google');
+    expect(css + webfonts).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
+  });
+
+  it('CSS 가 부르는 글꼴 파일이 모두 있다', () => {
+    const files = [...(css + webfonts).matchAll(/url\('\/(fonts\/[^'?]+)/g)].map((m) => m[1]);
+    expect(files.length).toBeGreaterThanOrEqual(17);
+    for (const file of files) expect(existsSync(path.join(src, '../public', file)), file).toBe(true);
+  });
+
+  it('첫 화면 영문 글꼴만 미리 받고 162KB 인 아랍어 글꼴은 미리 받지 않는다', () => {
+    const fonts = readFileSync(path.join(src, 'styles/fonts.ts'), 'utf8');
+    expect([...fonts.matchAll(/preload\('([^']+)'/g)].map((m) => m[1])).toEqual(['/fonts/cormorant-garamond-latin.woff2']);
+    for (const layout of layouts) {
+      expect(layout).toContain('preloadHeadingFont();');
+      expect(layout).not.toMatch(/rel="preload"[^>]*as="font"/);
+    }
   });
 });
 

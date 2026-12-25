@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { routing, type Locale } from '@/i18n/routing';
 import { LOCALE_META } from '@/i18n/locales-meta';
-import { pretendard, cormorant, notoSansArabic } from '@/styles/fonts';
+import { preloadHeadingFont, pretendard } from '@/styles/fonts';
 import '../../globals.css';
 
 /**
@@ -39,15 +39,11 @@ export default async function ViewerLayout({
 
   setRequestLocale(locale);
 
-  const meta = LOCALE_META[locale as Locale];
-  const fontClasses = [
-    pretendard.variable,
-    cormorant.variable,
-    locale === 'ar' ? notoSansArabic.variable : '',
-  ].filter(Boolean).join(' ');
+  preloadHeadingFont();
 
+  const meta = LOCALE_META[locale as Locale];
   return (
-    <html lang={meta?.htmlLang ?? locale} dir={meta?.dir ?? 'ltr'} className={fontClasses} suppressHydrationWarning>
+    <html lang={meta?.htmlLang ?? locale} dir={meta?.dir ?? 'ltr'} className={pretendard.variable} suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/icons/icon-192x192.png" type="image/png" />
