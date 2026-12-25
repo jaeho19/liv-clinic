@@ -83,14 +83,12 @@ export default function TreatmentSummary({ name, intro, facts, priceFrom, priceI
     .join(' ');
 
   return (
-    <section data-ai-summary aria-labelledby={headingId} className="bg-background pt-10 md:pt-12">
-      <div className="container-custom">
-        <div className="mx-auto max-w-4xl rounded-2xl border border-border bg-white px-6 py-5 md:px-8 md:py-6">
-          <h2 id={headingId} className="mb-2 text-h4 text-secondary">
-            한눈에 보기
-          </h2>
-          <p className="text-body leading-relaxed text-mono">{text}</p>
-        </div>
+    <section data-ai-summary aria-labelledby={headingId} className="bg-background pt-12 md:pt-20">
+      <div className="container-custom grid gap-3 lg:grid-cols-[4fr_8fr] lg:gap-16">
+        <h2 id={headingId} className="font-heading text-h2 text-secondary">
+          한눈에 보기
+        </h2>
+        <p className="text-body leading-relaxed text-mono md:text-lg">{text}</p>
       </div>
     </section>
   );

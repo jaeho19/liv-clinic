@@ -15,18 +15,16 @@ export default function TreatmentGuideLinks({ treatmentId }: {
   ];
 
   return (
-    <div className="bg-background pb-8">
-      <div className="container-custom flex flex-wrap justify-center gap-3">
-        {links.map(({ href, label }) => (
-          <Link
-            key={href}
-            href={href}
-            className="inline-flex min-h-11 items-center rounded-full border border-primary/30 bg-white px-5 py-2 text-small text-secondary hover:border-primary hover:text-primary transition-colors"
-          >
-            {label}
-          </Link>
-        ))}
-      </div>
+    <div className="mt-4 flex flex-wrap gap-x-5">
+      {links.map(({ href, label }) => (
+        <Link
+          key={href}
+          href={href}
+          className="inline-flex min-h-11 items-center text-small text-secondary underline decoration-primary/60 underline-offset-4 transition-colors hover:decoration-secondary"
+        >
+          {label}
+        </Link>
+      ))}
     </div>
   );
 }

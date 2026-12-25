@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/webfonts.css";
+@import "../styles/heading-treatment.css";
 
 /* Paperlogy 폰트 — 라틴/한글 woff2 서브셋. unicode-range로 페이지가 쓰는 조각만 내려받는다
    (라틴 14KB, 한글 126KB × 3 weight; 원본 TTF 680KB × 3 대체). 생성: scripts/build-paperlogy-woff2.sh */
@@ -347,7 +348,8 @@ body [lang]:lang(ko) {
   font-family: var(--font-cormorant), 'Cormorant Garamond', Georgia, 'Paperlogy', sans-serif;
 }
 
-/* 홈 구역 제목 — 한국어만 고운바탕. 글꼴 파일에는 홈 제목의 글자만 있으므로 다른 곳에 쓰지 않는다(src/lib/homeHeadings.ts). */
+/* 구역 제목 — 한국어만 고운바탕. 글꼴 파일에는 홈(src/lib/homeHeadings.ts)과 시술 페이지(src/lib/treatmentHeadings.ts)
+   제목의 글자만 있으므로, 다른 곳에 쓰려면 그 목록에 제목을 더하고 scripts/subset-heading-font.py 를 돌린다. */
 .font-heading {
   text-wrap: balance;
 }
@@ -406,6 +408,17 @@ body [lang]:lang(ko) {
   .hero-shade {
     background: linear-gradient(180deg, rgba(26, 14, 10, 0.35) 0%, rgba(26, 14, 10, 0.62) 32%, rgba(26, 14, 10, 0.62) 70%, rgba(26, 14, 10, 0.78) 100%);
   }
+}
+
+/* 장비 사진을 올려 두는 무대 — 로비의 석회암 벽에 위에서 비치는 간접 조명과 바닥 선(components/treatment/DeviceStage.tsx) */
+.device-stage {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, #ffffff 0%, rgba(255, 255, 255, 0) 100%),
+    linear-gradient(180deg, var(--color-linen) 0%, var(--color-linen) 80%, #e6d6c6 80%, #efe2d5 100%);
+}
+
+.device-stage-plain {
+  background: radial-gradient(ellipse 70% 55% at 50% 0%, #ffffff 0%, rgba(255, 255, 255, 0) 100%), var(--color-linen);
 }
 
 /* 4대 핵심 가치 — 저절로 넘어가는 동안 항목 위의 선이 차오른다(CoreValues.tsx 의 DWELL_MS 와 같은 시간) */

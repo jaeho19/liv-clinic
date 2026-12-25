@@ -2,7 +2,8 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { HOME_HEADING_KEYS, headingChars } from '@/lib/homeHeadings';
-import { HEADING_FONT_CHARS } from '@/lib/headingFontChars';
+import { HEADING_FONT_CHARS, TREATMENT_FONT_CHARS } from '@/lib/headingFontChars';
+import { TREATMENT_HEADING_KEYS, TREATMENT_HEADING_LITERALS } from '@/lib/treatmentHeadings';
 import ko from '@/messages/ko.json';
 
 const src = path.resolve(__dirname, '..');
@@ -34,6 +35,23 @@ describe('한국어 구역 제목 글꼴', () => {
     expect(headingChars(ko).filter((c) => !HEADING_FONT_CHARS.includes(c))).toEqual([]);
   });
 
+  it('시술 페이지 제목의 글자가 두 글꼴 파일에 모두 들어 있다', () => {
+    const text = TREATMENT_HEADING_KEYS.map((key) => {
+      const value = key.split('.').reduce<unknown>((node, part) => (node as Record<string, unknown>)?.[part], ko);
+      expect(typeof value, key).toBe('string');
+      return value;
+    }).join('') + TREATMENT_HEADING_LITERALS;
+    expect([...new Set(text)].filter((c) => c.trim() && !(HEADING_FONT_CHARS + TREATMENT_FONT_CHARS).includes(c))).toEqual([]);
+  });
+
+  // 홈은 시술 쪽 파일을 받지 않아야 한다 — 겹치는 글자가 있으면 홈에서도 내려받는다
+  it('시술 쪽 글꼴에는 홈 글꼴에 없는 글자만 있고, unicode-range 가 그 글자와 같다', () => {
+    const face = readFileSync(path.join(src, 'styles/heading-treatment.css'), 'utf8');
+    const range = [...face.matchAll(/U\+([0-9A-F]+)/g)].map((m) => String.fromCodePoint(parseInt(m[1], 16))).join('');
+    expect([...TREATMENT_FONT_CHARS].filter((c) => HEADING_FONT_CHARS.includes(c))).toEqual([]);
+    expect(range).toBe(TREATMENT_FONT_CHARS);
+  });
+
   it('글꼴 파일은 30KB 이하다', () => {
     expect(readFileSync(path.join(src, '../public/fonts/gowun-batang-home.woff2')).length).toBeLessThanOrEqual(30 * 1024);
   });
@@ -50,7 +68,8 @@ describe('글꼴 파일', () => {
   });
 
   it('CSS 가 부르는 글꼴 파일이 모두 있다', () => {
-    const files = [...(css + webfonts).matchAll(/url\('\/(fonts\/[^'?]+)/g)].map((m) => m[1]);
+    const treatment = readFileSync(path.join(src, 'styles/heading-treatment.css'), 'utf8');
+    const files = [...(css + webfonts + treatment).matchAll(/url\('\/(fonts\/[^'?]+)/g)].map((m) => m[1]);
     expect(files.length).toBeGreaterThanOrEqual(17);
     for (const file of files) expect(existsSync(path.join(src, '../public', file)), file).toBe(true);
   });

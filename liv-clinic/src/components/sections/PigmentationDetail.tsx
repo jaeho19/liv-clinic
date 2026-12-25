@@ -5,7 +5,8 @@ import { useRef, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from '@/i18n/routing';
 import { LASER_CATEGORIES } from '@/lib/constants';
-import { PriceTable, Breadcrumb } from '@/components/ui';
+import { PriceTable } from '@/components/ui';
+import { TreatmentHero } from '@/components/treatment';
 import InternationalNotice from './InternationalNotice';
 import TreatmentSummary from './TreatmentSummary';
 import RelatedColumns from './RelatedColumns';
@@ -367,85 +368,15 @@ export default function PigmentationDetail() {
 
   return (
     <div className="bg-white">
-      <Breadcrumb items={[{ navKey: 'laser', href: '/laser' }, { label: t('laser.pigmentation.name') }]} />
-
-      {/* 히어로 섹션 */}
-      <section className="relative min-h-70-dvh flex items-center justify-center overflow-hidden bg-gradient-to-b from-amber-50 to-white">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 left-20 w-64 h-64 bg-amber-400 rounded-full blur-3xl" />
-          <div className="absolute bottom-20 right-20 w-96 h-96 bg-purple-400 rounded-full blur-3xl" />
-        </div>
-
-        <div className="container mx-auto px-4 py-20 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              <Link
-                href="/laser"
-                className="inline-flex items-center gap-2 text-gray-500 hover:text-gray-700 mb-6"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                </svg>
-                {t('common.laserCenter')}
-              </Link>
-
-              <span
-                className="inline-block px-4 py-2 text-sm font-medium rounded-full mb-6"
-                style={{ backgroundColor: `${category.color}15`, color: category.color }}
-              >
-                {category.nameEn}
-              </span>
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-4xl md:text-5xl lg:text-6xl font-light text-gray-900 mb-6"
-            >
-              {detail.categoryName}
-              <span className="block text-2xl md:text-3xl mt-4 font-normal" style={{ color: category.color }}>
-                {detail.hero.subtitle}
-              </span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto"
-            >
-              {detail.hero.description}
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-              className="flex flex-wrap justify-center gap-4"
-            >
-              <Link
-                href="/contact"
-                className="inline-flex items-center px-8 py-4 text-white font-medium rounded-full transition-colors"
-                style={{ backgroundColor: category.color }}
-              >
-                {t('common.freeConsultation')}
-              </Link>
-              <a
-                href="tel:02-797-2773"
-                className="inline-flex items-center px-8 py-4 border-2 font-medium rounded-full transition-colors"
-                style={{ borderColor: category.color, color: category.color }}
-              >
-                {t('common.phoneConsultation')} 02-797-2773
-              </a>
-            </motion.div>
-          </div>
-        </div>
-      </section>
+      <TreatmentHero
+        breadcrumb={[{ navKey: 'laser', href: '/laser' }, { label: t('laser.pigmentation.name') }]}
+        title={detail.categoryName}
+        nameEn={category.nameEn}
+        tagline={detail.hero.subtitle}
+        description={detail.hero.description}
+        media={{ kind: 'device', src: '/images/equipment/processed/equipment_clarity.png', alt: detail.equipmentCards.clarity.name }}
+        facts={Object.values(detail.equipmentCards).map((card) => ({ label: `${card.name} ${tCommon('duration')}`, value: card.duration }))}
+      />
 
       {/* Price Table Section */}
       {/* 한눈에 보기 — 이 페이지가 보여 주는 값을 한 문단으로(한국어만) */}

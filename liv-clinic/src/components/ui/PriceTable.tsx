@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import AnimateOnScroll from './AnimateOnScroll';
 import { PRICING, type PriceSuffix } from '@/lib/pricing';
@@ -8,6 +9,8 @@ import { formatTablePrice } from '@/lib/prices/format';
 
 interface PriceTableProps {
   treatmentId: string;
+  /** 제목 아래에 둘 것(가격 안내·의료진·오시는 길 링크 등) */
+  children?: ReactNode;
 }
 
 /**
@@ -79,28 +82,24 @@ export function PriceTableGrid({ treatmentIds }: { treatmentIds: readonly string
   );
 }
 
-export default function PriceTable({ treatmentId }: PriceTableProps) {
+export default function PriceTable({ treatmentId, children }: PriceTableProps) {
   const t = useTranslations('pricing');
 
   if (!PRICING[treatmentId]) return null;
 
   return (
-    <section className="section-gap-md bg-background">
-      <div className="container-custom">
-        <div className="max-w-4xl mx-auto">
-          <AnimateOnScroll>
-            <div className="text-center mb-10 md:mb-12">
-              <p className="font-serif text-h3 text-primary mb-2">Pricing</p>
-              <h2 className="text-h2 text-secondary">{t('sectionTitle')}</h2>
-            </div>
-          </AnimateOnScroll>
-
-          <AnimateOnScroll delay={0.1}>
-            <PriceTableGrid treatmentIds={[treatmentId]} />
-
-            <p className="text-small text-mono-light mt-6 text-center">{t('note')}</p>
-          </AnimateOnScroll>
+    <section className="bg-background py-12 md:py-20">
+      <div className="container-custom grid gap-6 lg:grid-cols-[4fr_8fr] lg:gap-16">
+        <div>
+          <p className="mb-1 font-serif text-lg text-primary-ink md:mb-2 md:text-xl">Pricing</p>
+          <h2 className="font-heading text-h2 text-secondary">{t('sectionTitle')}</h2>
+          {children}
         </div>
+
+        <AnimateOnScroll>
+          <PriceTableGrid treatmentIds={[treatmentId]} />
+          <p className="mt-4 text-small text-mono-light">{t('note')}</p>
+        </AnimateOnScroll>
       </div>
     </section>
   );

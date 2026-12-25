@@ -1,0 +1,10 @@
+/* 시술 페이지 제목의 고운바탕 — 홈 파일에 없는 글자만. scripts/subset-heading-font.py 가 쓰므로 손으로 고치지 않는다.
+   홈 글꼴과 같은 이름이라, 브라우저가 unicode-range 를 보고 이 글자가 화면에 있을 때만 받는다. */
+@font-face {
+  font-family: 'Gowun Batang Home';
+  src: url('/fonts/gowun-batang-treatment.woff2?v=a8e1817c') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+AC1C, U+ACA9, U+AD00, U+AED8, U+B208, U+B2F4, U+B4C0, U+B77C, U+B780, U+B79C, U+B7FC, U+B828, U+BA74, U+BB38, U+BB3B, U+BCF4, U+C0C1, U+C0C9, U+C120, U+C2A4, U+C384, U+C57D, U+C5EC, U+C608, U+C65C, U+C6B8, U+C740, U+C774, U+C778, U+C784, U+C790, U+C88B, U+C8FC, U+C9C0, U+C9C8, U+CE7C, U+D0C0, U+D2B8, U+D53C, U+D55C, U+D568;
+}

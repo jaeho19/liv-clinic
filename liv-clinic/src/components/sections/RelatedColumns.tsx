@@ -19,28 +19,26 @@ export default function RelatedColumns({ path }: { path: string }) {
   if (columns.length === 0) return null;
 
   return (
-    <section aria-labelledby={headingId} className="bg-background py-10 md:py-12">
-      <div className="container-custom">
-        <div className="mx-auto max-w-4xl">
-          <h2 id={headingId} className="mb-4 text-h4 text-secondary">
-            관련 칼럼
-          </h2>
-          <ul className="divide-y divide-border rounded-2xl border border-border bg-white">
-            {columns.map((column) => (
-              <li key={column.slug}>
-                <Link
-                  href={`/guides/${column.slug}`}
-                  className="flex min-h-[56px] items-center justify-between gap-4 px-5 py-4 text-body text-secondary transition-colors hover:text-primary"
-                >
-                  <span>{column.title}</span>
-                  <span aria-hidden="true" className="text-primary">
-                    →
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+    <section aria-labelledby={headingId} className="bg-background py-12 md:py-20">
+      <div className="container-custom grid gap-4 lg:grid-cols-[4fr_8fr] lg:gap-16">
+        <h2 id={headingId} className="font-heading text-h2 text-secondary">
+          관련 칼럼
+        </h2>
+        <ul>
+          {columns.map((column) => (
+            <li key={column.slug} className="border-t border-secondary/15 last:border-b">
+              <Link
+                href={`/guides/${column.slug}`}
+                className="flex min-h-[56px] items-center justify-between gap-4 py-4 text-body font-bold text-secondary transition-colors hover:text-primary-ink md:text-lg"
+              >
+                <span>{column.title}</span>
+                <span aria-hidden="true" className="text-primary-ink">
+                  →
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

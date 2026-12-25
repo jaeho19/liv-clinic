@@ -40,12 +40,14 @@ export default function TreatmentReferences({ treatmentId }: {
   return (
     <aside
       aria-labelledby={`${treatmentId}-references`}
-      className="my-10 rounded-2xl border border-border bg-white p-6 md:p-8"
+      className="mt-12 grid gap-4 border-t border-border pt-8 md:mt-16 lg:grid-cols-[4fr_8fr] lg:gap-16"
     >
-      <h3 id={`${treatmentId}-references`} className="text-h4 text-secondary mb-2">
-        {t('title')}
-      </h3>
-      <p className="text-small text-mono-light mb-4">{t('note')}</p>
+      <div>
+        <h3 id={`${treatmentId}-references`} className="mb-1 text-lg font-bold text-secondary">
+          {t('title')}
+        </h3>
+        <p className="text-small text-mono-light">{t('note')}</p>
+      </div>
       <ul className="space-y-3">
         {references[treatmentId].map(({ title, href }) => (
           <li key={href}>
