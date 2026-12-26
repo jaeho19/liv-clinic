@@ -326,17 +326,17 @@
 
 - pigmentation: Pigmentation & Melasma — 기미, 잡티, 주근깨, 검버섯 등 색소 병변 치료 난치성 기미도 리브의 3단계 시스템으로 효과적 개선
 - vascular: Redness & Vascular — 안면홍조, 모세혈관 확장, 주사비 치료 듀얼 파장으로 홍조와 혈관 병변을 효과적으로 개선
-- skintone: Skin Tone Enhancement — 칙칙한 피부톤, 피부 투명감, 전체 화이트닝 울블랑과 토닝의 시너지로 맑고 투명한 피부톤
-- hair-removal: Premium Hair Removal — 얼굴, 겨드랑이, 팔다리, 비키니라인 영구 제모 755nm 알렉산드라이트 - 제모의 골드 스탠다드
+- skintone: Skin Tone Enhancement — 칙칙한 피부톤, 피부 투명감, 전체 화이트닝 레이저 토닝을 반복해 칙칙한 피부톤을 고르게 관리
+- hair-removal: Premium Hair Removal — 얼굴, 겨드랑이, 팔다리, 비키니라인 레이저 제모 755nm 알렉산드라이트 - 제모의 골드 스탠다드
 - layout serviceData(ko): pigmentation 20-40분·마취 크림(선택)·3-7일(미세 딱지 가능) / vascular 15-30분 / skintone 30-45분·즉시 일상 복귀 / hair-removal 15-60분(부위에 따라)·즉시 일상 복귀
 - laser/pigmentation (en, Pigmentation Treatment) FAQ: Q Can melasma be completely cured? → Melasma should be approached as 'management' rather than 'cure'. After significant improvement with intensive treatment, regular maintenance and sun protection minimize recurrence. LIV's 3-stage system includes both treatment and maintenance. | Q Should I choose pico laser or toning? → It depends on your goals. Stubborn melasma or deep pigmentation requires pico laser intensive treatment, while mild pigmentation or maintenance suits toning. Often, a combination protocol of pico treatment followed by toning maintenance is most effective. | Q Can pigmentation get darker after laser? → Temporary post-inflammatory hyperpigmentation (PIH) can occur. This naturally improves within 2-4 weeks and can be prevented with thorough sun protection. LIV provides comprehensive post-treatment care guidance. | Q Can I get pigmentation laser during pregnancy? → Laser treatments are not recommended during pregnancy or breastfeeding. We recommend treatment after completing pregnancy and breastfeeding. During pregnancy, focus on sun protection and moisturizing. | Q Can semi-permanent eyebrow or eyeliner makeup be removed? → Yes. We remove semi-permanent eyebrow and eyeliner makeup with the PicoLO laser. Because it sits shallower than a regular tattoo, it usually takes 3-6 sessions at 4-6 week intervals, and special protective equipment is used around the eyes. We do not offer body tattoo removal.
 - laser/pigmentation (ja, 色素治療) FAQ: Q シミは完治可能ですか？ → シミは完治より「管理」の概念でアプローチする必要があります。集中治療で大きく改善した後、定期的な維持管理と紫外線遮断で再発を最小化します。LIVの3段階システムは治療と維持管理の両方を含みます。 | Q ピコレーザーとトーニング、どちらが良いですか？ → 目的によって異なります。難治性シミや深い色素はピコレーザーで集中治療し、軽微な色素や維持管理はトーニングが適しています。多くの場合、ピコ治療後トーニングで維持する複合プロトコルが効果的です。 | Q レーザー後に色素が濃くなることもありますか？ → 一時的な色素沈着（PIH）が発生する可能性があります。これは2-4週以内に自然に改善され、紫外線遮断を徹底すれば予防できます。LIVでは施術後のケア案内を徹底しています。 | Q 妊娠中でも色素レーザーは可能ですか？ → 妊娠中や授乳中はレーザー施術をお勧めしません。出産および授乳完了後の施術をお勧めします。妊娠中は紫外線遮断と保湿に集中してください。 | Q アートメイク（眉・アイライン）も消せますか？ → はい。PicoLO レーザーで眉・アイラインのアートメイクを除去します。一般のタトゥーより浅く施術されているため、通常3-6回、4-6週間隔で行い、目元の施術時は特殊な保護具を使用します。ボディタトゥーの除去は行っておりません。
 - laser/pigmentation (zh, 色素治疗) FAQ: Q 黄褐斑可以根治吗？ → 黄褐斑需要以'管理'而非根治的理念来对待。集中治疗后大幅改善，通过定期维护和防晒将复发降到最低。LIV的三阶段系统包含治疗和维护两个环节。 | Q 皮秒激光和调光，哪个更好？ → 取决于目的。顽固性黄褐斑或深层色素用皮秒激光集中治疗，轻微色素或维护则调光更合适。很多情况下，皮秒治疗后用调光维护的复合方案最为有效。 | Q 激光后色素会加深吗？ → 可能出现暂时性色素沉着（PIH）。这会在2-4周内自然改善，做好防晒可以预防。LIV会彻底做好术后护理指导。 | Q 怀孕期间可以做色素激光吗？ → 不建议在怀孕或哺乳期间做激光治疗。建议在分娩和哺乳结束后进行治疗。怀孕期间请专注于防晒和保湿。 | Q 半永久眉毛、眼线也能去除吗？ → 可以。我们使用PicoLO皮秒激光去除眉毛、眼线半永久化妆。由于比一般纹身更浅，通常需要3-6次，每4-6周一次，眼部治疗时会使用特殊防护设备。本院不提供身体纹身去除。
 - laser/pigmentation (zh-TW, 色素治療) FAQ: Q 黃褐斑可以根治嗎？ → 黃褐斑需要以'管理'而非根治的理念來對待。集中治療後大幅改善，通過定期維護和防曬將復發降到最低。LIV的三階段系統包含治療和維護兩個環節。 | Q 皮秒激光和調光，哪個更好？ → 取決於目的。頑固性黃褐斑或深層色素用皮秒激光集中治療，輕微色素或維護則調光更合適。很多情況下，皮秒治療後用調光維護的複合方案最為有效。 | Q 激光後色素會加深嗎？ → 可能出現暫時性色素沉著（PIH）。這會在2-4周內自然改善，做好防曬可以預防。LIV會徹底做好術後護理指導。 | Q 懷孕期間可以做色素激光嗎？ → 不建議在懷孕或哺乳期間做激光治療。建議在分娩和哺乳結束後進行治療。懷孕期間請專注於防曬和保溼。 | Q 半永久眉毛、眼線也能去除嗎？ → 可以。我們使用PicoLO皮秒激光去除眉毛、眼線半永久化妝。由於比一般紋身更淺，通常需要3-6次，每4-6週一次，眼部治療時會使用特殊防護設備。本院不提供身體紋身去除。
-- laser/vascular (en, Vascular Treatment) FAQ: Q Will I see results immediately after redness treatment? → Redness may appear temporarily worse immediately after treatment. This is a normal reaction and subsides within 2-3 days. Actual effects gradually appear from 3-4 weeks and progressively improve with repeated sessions. | Q Can redness be completely eliminated? → Results vary depending on the cause and severity of redness. Most cases can expect 50-80% improvement, with the goal of significantly reducing symptoms rather than complete elimination. Maintenance treatments help sustain results. | Q Can rosacea be treated with laser? → Vascular dilation symptoms of rosacea can be effectively treated with laser. However, rosacea is a complex skin condition, so combining laser treatment with skincare and medication is most effective. | Q Are there post-treatment precautions? → Avoid saunas, alcohol, and intense exercise for 2-3 days after treatment. Apply thorough sun protection and avoid irritating cosmetics. Temporary redness or swelling at the treatment site is normal.
-- laser/vascular (ja, 血管治療) FAQ: Q 赤ら顔治療後すぐに効果が出ますか？ → 施術直後は一時的に赤みがひどく見えることがあります。これは正常な反応で、2-3日以内に落ち着きます。実際の効果は3-4週後から徐々に現れ、繰り返し施術により段階的に改善されます。 | Q 赤みは完全になくなりますか？ → 赤みの原因と深刻度によって異なります。ほとんどの場合50-80%改善が期待でき、完全に無くすよりは症状を大幅に緩和させることが目標です。維持管理施術で効果を持続させることができます。 | Q 酒さもレーザーで治療できますか？ → 酒さの血管拡張症状はレーザーで効果的に治療できます。ただし酒さは複合的な皮膚疾患なので、レーザー治療とともにスキンケア、薬物治療を併用することが効果的です。 | Q 施術後の注意点はありますか？ → 施術後2-3日間はサウナ、飲酒、激しい運動を避けてください。紫外線遮断を徹底し、刺激的な化粧品の使用を控えてください。施術部位が一時的に赤くなったり腫れることは正常です。
-- laser/vascular (zh, 血管治疗) FAQ: Q 红血丝治疗后马上见效吗？ → 治疗后可能暂时看起来更红。这是正常反应，2-3天内会消退。实际效果会在3-4周后逐渐显现，随着重复治疗会逐步改善。 | Q 红血丝能完全消除吗？ → 取决于发红的原因和严重程度。大多数情况下可期待50-80%的改善，目标是大幅缓解症状而非完全消除。通过维护治疗可以保持效果。 | Q 酒糟鼻也能用激光治疗吗？ → 酒糟鼻的血管扩张症状可以用激光有效治疗。但酒糟鼻是复杂的皮肤病，激光治疗配合皮肤护理、药物治疗效果更好。 | Q 治疗后有什么注意事项？ → 治疗后2-3天内避免桑拿、饮酒、剧烈运动。做好防晒，避免使用刺激性化妆品。治疗部位暂时发红或肿胀是正常的。
-- laser/vascular (zh-TW, 血管治療) FAQ: Q 紅血絲治療後馬上見效嗎？ → 治療後可能暫時看起來更紅。這是正常反應，2-3天內會消退。實際效果會在3-4周後逐漸顯現，隨著重複治療會逐步改善。 | Q 紅血絲能完全消除嗎？ → 取決於發紅的原因和嚴重程度。大多數情況下可期待50-80%的改善，目標是大幅緩解症狀而非完全消除。通過維護治療可以保持效果。 | Q 酒糟鼻也能用激光治療嗎？ → 酒糟鼻的血管擴張症狀可以用激光有效治療。但酒糟鼻是複雜的皮膚病，激光治療配合皮膚護理、藥物治療效果更好。 | Q 治療後有什麼注意事項？ → 治療後2-3天內避免桑拿、飲酒、劇烈運動。做好防曬，避免使用刺激性化妝品。治療部位暫時發紅或腫脹是正常的。
+- laser/vascular (en, Vascular Treatment) FAQ: Q Will I see results immediately after redness treatment? → Redness may appear temporarily worse immediately after treatment. This is a normal reaction and subsides within 2-3 days. Actual effects gradually appear from 3-4 weeks and progressively improve with repeated sessions. | Q Can redness be completely eliminated? → Results vary depending on the cause and severity of redness. The goal is to ease symptoms rather than eliminate redness completely. Maintenance treatments help sustain results. | Q Can rosacea be treated with laser? → Vascular dilation symptoms of rosacea can be effectively treated with laser. However, rosacea is a complex skin condition, so combining laser treatment with skincare and medication is most effective. | Q Are there post-treatment precautions? → Avoid saunas, alcohol, and intense exercise for 2-3 days after treatment. Apply thorough sun protection and avoid irritating cosmetics. Temporary redness or swelling at the treatment site is normal.
+- laser/vascular (ja, 血管治療) FAQ: Q 赤ら顔治療後すぐに効果が出ますか？ → 施術直後は一時的に赤みがひどく見えることがあります。これは正常な反応で、2-3日以内に落ち着きます。実際の効果は3-4週後から徐々に現れ、繰り返し施術により段階的に改善されます。 | Q 赤みは完全になくなりますか？ → 赤みの原因と深刻度によって異なります。完全に無くすよりは症状を和らげることが目標です。維持管理施術で効果を持続させることができます。 | Q 酒さもレーザーで治療できますか？ → 酒さの血管拡張症状はレーザーで効果的に治療できます。ただし酒さは複合的な皮膚疾患なので、レーザー治療とともにスキンケア、薬物治療を併用することが効果的です。 | Q 施術後の注意点はありますか？ → 施術後2-3日間はサウナ、飲酒、激しい運動を避けてください。紫外線遮断を徹底し、刺激的な化粧品の使用を控えてください。施術部位が一時的に赤くなったり腫れることは正常です。
+- laser/vascular (zh, 血管治疗) FAQ: Q 红血丝治疗后马上见效吗？ → 治疗后可能暂时看起来更红。这是正常反应，2-3天内会消退。实际效果会在3-4周后逐渐显现，随着重复治疗会逐步改善。 | Q 红血丝能完全消除吗？ → 取决于发红的原因和严重程度。目标是缓解症状而非完全消除。通过维护治疗可以保持效果。 | Q 酒糟鼻也能用激光治疗吗？ → 酒糟鼻的血管扩张症状可以用激光有效治疗。但酒糟鼻是复杂的皮肤病，激光治疗配合皮肤护理、药物治疗效果更好。 | Q 治疗后有什么注意事项？ → 治疗后2-3天内避免桑拿、饮酒、剧烈运动。做好防晒，避免使用刺激性化妆品。治疗部位暂时发红或肿胀是正常的。
+- laser/vascular (zh-TW, 血管治療) FAQ: Q 紅血絲治療後馬上見效嗎？ → 治療後可能暫時看起來更紅。這是正常反應，2-3天內會消退。實際效果會在3-4周後逐漸顯現，隨著重複治療會逐步改善。 | Q 紅血絲能完全消除嗎？ → 取決於發紅的原因和嚴重程度。目標是緩解症狀而非完全消除。通過維護治療可以保持效果。 | Q 酒糟鼻也能用激光治療嗎？ → 酒糟鼻的血管擴張症狀可以用激光有效治療。但酒糟鼻是複雜的皮膚病，激光治療配合皮膚護理、藥物治療效果更好。 | Q 治療後有什麼注意事項？ → 治療後2-3天內避免桑拿、飲酒、劇烈運動。做好防曬，避免使用刺激性化妝品。治療部位暫時發紅或腫脹是正常的。
 
 ## 4b. 레이저 상세 페이지의 추가 사실 (treatments.laser.*.detail 메시지 + LASER_CATEGORIES.treatmentProtocol — 회수·간격·유형별 안내가 여기 있다)
 
@@ -635,7 +635,7 @@
 - threeStageSystem.stages[1].description: Precise treatment of shallow pigment with alexandrite wavelength
 - threeStageSystem.stages[2].stage: Stage 3
 - threeStageSystem.stages[2].title: Maintenance
-- threeStageSystem.stages[2].equipment: Toning + Ulblanc
+- threeStageSystem.stages[2].equipment: Laser Toning
 - threeStageSystem.stages[2].description: Gentle repeated treatment for effect maintenance and recurrence prevention
 - picoVsNano.title: Why Picosecond?
 - picoVsNano.subtitle: 1000x faster pulse than nanosecond laser breaks down pigment into finer particles
@@ -710,7 +710,7 @@
 - threeStageSystem.stages[1].description: アレキサンドライト波長で浅い色素を精密治療
 - threeStageSystem.stages[2].stage: 3段階
 - threeStageSystem.stages[2].title: 維持管理
-- threeStageSystem.stages[2].equipment: トーニング + ウルブラン
+- threeStageSystem.stages[2].equipment: レーザートーニング
 - threeStageSystem.stages[2].description: 低刺激繰り返し施術で効果維持と再発防止
 - picoVsNano.title: なぜピコセカンドなのか？
 - picoVsNano.subtitle: ナノ秒レーザー比1000倍速いパルスで色素をより微細に分解
@@ -785,7 +785,7 @@
 - threeStageSystem.stages[1].description: 亚历山大波长精准治疗浅层色素
 - threeStageSystem.stages[2].stage: 第3阶段
 - threeStageSystem.stages[2].title: 维持护理
-- threeStageSystem.stages[2].equipment: 调光 + 美白激光
+- threeStageSystem.stages[2].equipment: 调光
 - threeStageSystem.stages[2].description: 低刺激重复治疗维持效果预防复发
 - picoVsNano.title: 为什么选择皮秒？
 - picoVsNano.subtitle: 比纳秒激光快1000倍的脉冲，更精细地分解色素
@@ -860,7 +860,7 @@
 - threeStageSystem.stages[1].description: 亞歷山大波長精準治療淺層色素
 - threeStageSystem.stages[2].stage: 第3階段
 - threeStageSystem.stages[2].title: 維持護理
-- threeStageSystem.stages[2].equipment: 調光 + 美白激光
+- threeStageSystem.stages[2].equipment: 調光
 - threeStageSystem.stages[2].description: 低刺激重複治療維持效果預防復發
 - picoVsNano.title: 為什麼選擇皮秒？
 - picoVsNano.subtitle: 比納秒激光快1000倍的脈衝，更精細地分解色素
@@ -1214,7 +1214,6 @@
 - concernsSection.concerns[0].description: Skin appears dark and lifeless due to sun exposure, stress, or fatigue
 - concernsSection.concerns[0].solution: Laser toning for overall skin brightness improvement
 - concernsSection.concerns[0].equipment[0]: Laser Toning
-- concernsSection.concerns[0].equipment[1]: Ulblanc
 - concernsSection.concerns[1].title: Partial Pigmentation
 - concernsSection.concerns[1].description: Dark pigmentation deposited on cheeks, forehead, or around cheekbones
 - concernsSection.concerns[1].solution: Intensive laser toning + pico laser combination
@@ -1226,9 +1225,8 @@
 - concernsSection.concerns[2].equipment[0]: Laser Toning
 - concernsSection.concerns[3].title: Reduced Skin Transparency
 - concernsSection.concerns[3].description: Skin looks dull and lacks transparency, appearing unhealthy
-- concernsSection.concerns[3].solution: Ulblanc for skin transparency and radiance recovery
-- concernsSection.concerns[3].equipment[0]: Ulblanc
-- concernsSection.concerns[3].equipment[1]: Laser Toning
+- concernsSection.concerns[3].solution: Repeated laser toning to even out skin tone
+- concernsSection.concerns[3].equipment[0]: Laser Toning
 - toningSection.badge: Treatment Principle
 - toningSection.title: The Science of Laser Toning
 - toningSection.description1: Laser toning uses <strong>1064nm Nd:YAG laser</strong> at low power with repeated pulses to gradually break down melanin in the skin.
@@ -1241,7 +1239,7 @@
 - toningSection.effects[2].title: Pore Reduction
 - toningSection.effects[2].desc: Controls sebaceous gland function and tightens pores
 - equipmentSection.badge: LIV Equipment
-- equipmentSection.title: Dedicated Skin Tone Improvement Equipment
+- equipmentSection.title: Laser Toning Equipment
 - equipmentSection.subtitle: Professional equipment for gradual skin brightening without disrupting daily life
 - equipmentSection.labels.wavelength: Wavelength
 - equipmentSection.labels.feature: Feature
@@ -1258,33 +1256,17 @@
 - equipmentSection.toning.targets[2]: Pores
 - equipmentSection.toning.targets[3]: Texture
 - equipmentSection.toning.targets[4]: Brightness
-- equipmentSection.ulblanc.name: Ulblanc
-- equipmentSection.ulblanc.nameEn: Ulblanc Whitening Laser
-- equipmentSection.ulblanc.wavelength: Dedicated whitening wavelength
-- equipmentSection.ulblanc.feature: Selective melanin targeting
-- equipmentSection.ulblanc.advantage: Improve skin tone without irritation
-- equipmentSection.ulblanc.targets[0]: Skin Whitening
-- equipmentSection.ulblanc.targets[1]: Tone Evenness
-- equipmentSection.ulblanc.targets[2]: Transparency
-- equipmentSection.ulblanc.targets[3]: Radiance
-- equipmentSection.ulblanc.targets[4]: Dullness
-- equipmentSection.synergyTitle: Laser Toning + Ulblanc Synergy Effect
-- equipmentSection.synergyDesc: By improving overall skin condition with laser toning and directly targeting melanin with Ulblanc, you can expect <strong>1.5-2x faster results</strong> compared to single treatments. Both devices have no downtime, making combination therapy easy.
 - protocolSection.badge: Treatment Process
-- protocolSection.title: 3-Step Skin Tone Improvement Program
+- protocolSection.title: 2-Step Skin Tone Improvement Program
 - protocolSection.subtitle: Systematic step-by-step treatment for natural and lasting skin tone improvement
 - protocolSection.steps[0].title: Skin Conditioning
 - protocolSection.steps[0].equipment: Laser Toning
 - protocolSection.steps[0].description: Uniformly delivers low-power energy across the skin with 1064nm wavelength to improve baseline skin condition.
 - protocolSection.steps[0].sessions: Weekly, 4-5 sessions
-- protocolSection.steps[1].title: Melanin Targeting
-- protocolSection.steps[1].equipment: Ulblanc
-- protocolSection.steps[1].description: Uses specialized wavelength that selectively acts on melanin to gradually break down pigments and induce skin whitening.
-- protocolSection.steps[1].sessions: Every 2 weeks, 3-4 sessions
-- protocolSection.steps[2].title: Maintenance
-- protocolSection.steps[2].equipment: Laser Toning + Ulblanc
-- protocolSection.steps[2].description: Monthly maintenance to preserve brightened skin tone and prevent new pigmentation.
-- protocolSection.steps[2].sessions: Monthly maintenance
+- protocolSection.steps[1].title: Maintenance
+- protocolSection.steps[1].equipment: Laser Toning
+- protocolSection.steps[1].description: Monthly maintenance to preserve brightened skin tone and prevent new pigmentation.
+- protocolSection.steps[1].sessions: Monthly maintenance
 - advantagesSection.title: Advantages of Laser Toning
 - advantagesSection.subtitle: Convenient skin care for busy modern lifestyles
 - advantagesSection.items[0].title: Zero Downtime
@@ -1305,7 +1287,6 @@
 - concernsSection.concerns[0].description: 日光、ストレス、疲労などで肌全体が暗く生気がないように見える状態
 - concernsSection.concerns[0].solution: レーザートーニングで全体的な肌の明るさを改善
 - concernsSection.concerns[0].equipment[0]: レーザートーニング
-- concernsSection.concerns[0].equipment[1]: ウルブラン
 - concernsSection.concerns[1].title: 部分的な色素沈着
 - concernsSection.concerns[1].description: 頬、額、頬骨周辺に部分的に暗い色素が沈着している状態
 - concernsSection.concerns[1].solution: レーザートーニング集中治療 + ピコレーザー併用
@@ -1317,9 +1298,8 @@
 - concernsSection.concerns[2].equipment[0]: レーザートーニング
 - concernsSection.concerns[3].title: 肌の透明感低下
 - concernsSection.concerns[3].description: 肌がくすんで透明感がなく健康に見えない状態
-- concernsSection.concerns[3].solution: ウルブランで肌の透明感と光沢を回復
-- concernsSection.concerns[3].equipment[0]: ウルブラン
-- concernsSection.concerns[3].equipment[1]: レーザートーニング
+- concernsSection.concerns[3].solution: レーザートーニングを重ねて肌トーンを均一に整える
+- concernsSection.concerns[3].equipment[0]: レーザートーニング
 - toningSection.badge: 治療原理
 - toningSection.title: レーザートーニングの科学
 - toningSection.description1: レーザートーニングは<strong>1064nm Nd:YAGレーザー</strong>を低出力で繰り返し照射し、肌の中のメラニンを徐々に分解する施術です。
@@ -1332,7 +1312,7 @@
 - toningSection.effects[2].title: 毛穴縮小
 - toningSection.effects[2].desc: 皮脂腺機能調節と毛穴タイトニング
 - equipmentSection.badge: LIV 保有機器
-- equipmentSection.title: 肌トーン改善専用機器
+- equipmentSection.title: レーザートーニング機器
 - equipmentSection.subtitle: 日常生活に支障なく、徐々に明るくなる肌トーンのための専門機器
 - equipmentSection.labels.wavelength: 波長
 - equipmentSection.labels.feature: 特徴
@@ -1349,33 +1329,17 @@
 - equipmentSection.toning.targets[2]: 毛穴
 - equipmentSection.toning.targets[3]: 肌質
 - equipmentSection.toning.targets[4]: 明るさ改善
-- equipmentSection.ulblanc.name: ウルブラン
-- equipmentSection.ulblanc.nameEn: Ulblanc Whitening Laser
-- equipmentSection.ulblanc.wavelength: 専用ホワイトニング波長
-- equipmentSection.ulblanc.feature: メラニン選択的ターゲティング
-- equipmentSection.ulblanc.advantage: 刺激なく肌トーン改善
-- equipmentSection.ulblanc.targets[0]: 肌美白
-- equipmentSection.ulblanc.targets[1]: トーン均一化
-- equipmentSection.ulblanc.targets[2]: 透明感
-- equipmentSection.ulblanc.targets[3]: 光沢
-- equipmentSection.ulblanc.targets[4]: くすみ
-- equipmentSection.synergyTitle: レーザートーニング + ウルブラン シナジー効果
-- equipmentSection.synergyDesc: レーザートーニングで肌全体のコンディションを改善し、ウルブランでメラニンを直接ターゲティングすると、単独施術に比べて<strong>1.5〜2倍速い効果</strong>が期待できます。両機器ともダウンタイムがないため、負担なく併用治療が可能です。
 - protocolSection.badge: 治療過程
-- protocolSection.title: 3ステップ肌トーン改善プログラム
+- protocolSection.title: 2ステップ肌トーン改善プログラム
 - protocolSection.subtitle: 体系的な段階別治療で自然で持続的な肌トーン改善を実現します
 - protocolSection.steps[0].title: 肌コンディショニング
 - protocolSection.steps[0].equipment: レーザートーニング
 - protocolSection.steps[0].description: 1064nm波長で肌全体に低出力エネルギーを均一に照射し、肌のベースコンディションを改善します。
 - protocolSection.steps[0].sessions: 週1回、4-5回
-- protocolSection.steps[1].title: メラニンターゲティング
-- protocolSection.steps[1].equipment: ウルブラン
-- protocolSection.steps[1].description: メラニンに選択的に作用する専用波長で色素を徐々に分解し、肌の美白を促します。
-- protocolSection.steps[1].sessions: 2週間間隔、3-4回
-- protocolSection.steps[2].title: 維持管理
-- protocolSection.steps[2].equipment: レーザートーニング + ウルブラン
-- protocolSection.steps[2].description: 月1回の定期的なケアで明るくなった肌トーンを維持し、新たな色素沈着を予防します。
-- protocolSection.steps[2].sessions: 月1回維持
+- protocolSection.steps[1].title: 維持管理
+- protocolSection.steps[1].equipment: レーザートーニング
+- protocolSection.steps[1].description: 月1回の定期的なケアで明るくなった肌トーンを維持し、新たな色素沈着を予防します。
+- protocolSection.steps[1].sessions: 月1回維持
 - advantagesSection.title: レーザートーニングのメリット
 - advantagesSection.subtitle: 忙しい現代人のための負担のない肌ケア
 - advantagesSection.items[0].title: ダウンタイムゼロ
@@ -1396,7 +1360,6 @@
 - concernsSection.concerns[0].description: 因日晒、压力、疲劳等导致肤色整体暗淡无光
 - concernsSection.concerns[0].solution: 激光嫩肤整体提亮肤色
 - concernsSection.concerns[0].equipment[0]: 激光嫩肤
-- concernsSection.concerns[0].equipment[1]: Ulblanc
 - concernsSection.concerns[1].title: 局部色素沉着
 - concernsSection.concerns[1].description: 脸颊、额头、颧骨周围局部出现深色色素沉着
 - concernsSection.concerns[1].solution: 激光嫩肤密集治疗 + 皮秒激光联合
@@ -1408,9 +1371,8 @@
 - concernsSection.concerns[2].equipment[0]: 激光嫩肤
 - concernsSection.concerns[3].title: 肌肤透明度下降
 - concernsSection.concerns[3].description: 肌肤暗淡无透明感，看起来不健康
-- concernsSection.concerns[3].solution: Ulblanc恢复肌肤透明度和光泽
-- concernsSection.concerns[3].equipment[0]: Ulblanc
-- concernsSection.concerns[3].equipment[1]: 激光嫩肤
+- concernsSection.concerns[3].solution: 重复激光嫩肤，使肤色趋于均匀
+- concernsSection.concerns[3].equipment[0]: 激光嫩肤
 - toningSection.badge: 治疗原理
 - toningSection.title: 激光嫩肤的科学
 - toningSection.description1: 激光嫩肤使用<strong>1064nm Nd:YAG激光</strong>以低能量重复照射，逐渐分解皮肤中的黑色素。
@@ -1423,7 +1385,7 @@
 - toningSection.effects[2].title: 毛孔收缩
 - toningSection.effects[2].desc: 调节皮脂腺功能、收紧毛孔
 - equipmentSection.badge: LIV 设备
-- equipmentSection.title: 肤色改善专用设备
+- equipmentSection.title: 激光嫩肤设备
 - equipmentSection.subtitle: 不影响日常生活，逐渐提亮肤色的专业设备
 - equipmentSection.labels.wavelength: 波长
 - equipmentSection.labels.feature: 特点
@@ -1440,33 +1402,17 @@
 - equipmentSection.toning.targets[2]: 毛孔
 - equipmentSection.toning.targets[3]: 肤质
 - equipmentSection.toning.targets[4]: 提亮
-- equipmentSection.ulblanc.name: Ulblanc
-- equipmentSection.ulblanc.nameEn: Ulblanc Whitening Laser
-- equipmentSection.ulblanc.wavelength: 专用美白波长
-- equipmentSection.ulblanc.feature: 选择性靶向黑色素
-- equipmentSection.ulblanc.advantage: 无刺激改善肤色
-- equipmentSection.ulblanc.targets[0]: 美白
-- equipmentSection.ulblanc.targets[1]: 均匀肤色
-- equipmentSection.ulblanc.targets[2]: 透明感
-- equipmentSection.ulblanc.targets[3]: 光泽
-- equipmentSection.ulblanc.targets[4]: 暗沉
-- equipmentSection.synergyTitle: 激光嫩肤 + Ulblanc 协同效果
-- equipmentSection.synergyDesc: 激光嫩肤改善整体肤质，Ulblanc直接靶向黑色素，与单独治疗相比可期待<strong>1.5-2倍更快的效果</strong>。两种设备都无恢复期，可轻松进行联合治疗。
 - protocolSection.badge: 治疗流程
-- protocolSection.title: 3步肤色改善计划
+- protocolSection.title: 2步肤色改善计划
 - protocolSection.subtitle: 系统性分阶段治疗，实现自然持久的肤色改善
 - protocolSection.steps[0].title: 肌肤调理
 - protocolSection.steps[0].equipment: 激光嫩肤
 - protocolSection.steps[0].description: 使用1064nm波长均匀地向皮肤照射低能量，改善皮肤基础状态。
 - protocolSection.steps[0].sessions: 每周1次，4-5次
-- protocolSection.steps[1].title: 黑色素靶向
-- protocolSection.steps[1].equipment: Ulblanc
-- protocolSection.steps[1].description: 使用选择性作用于黑色素的专用波长，逐步分解色素，促进皮肤美白。
-- protocolSection.steps[1].sessions: 每2周，3-4次
-- protocolSection.steps[2].title: 维护管理
-- protocolSection.steps[2].equipment: 激光嫩肤 + Ulblanc
-- protocolSection.steps[2].description: 每月定期护理维持提亮后的肤色，预防新的色素沉着。
-- protocolSection.steps[2].sessions: 每月1次维护
+- protocolSection.steps[1].title: 维护管理
+- protocolSection.steps[1].equipment: 激光嫩肤
+- protocolSection.steps[1].description: 每月定期护理维持提亮后的肤色，预防新的色素沉着。
+- protocolSection.steps[1].sessions: 每月1次维护
 - advantagesSection.title: 激光嫩肤的优势
 - advantagesSection.subtitle: 为忙碌现代人提供轻松护肤方案
 - advantagesSection.items[0].title: 零恢复期
@@ -1487,7 +1433,6 @@
 - concernsSection.concerns[0].description: 因日曬、壓力、疲勞等導致膚色整體暗淡無光
 - concernsSection.concerns[0].solution: 激光嫩膚整體提亮膚色
 - concernsSection.concerns[0].equipment[0]: 激光嫩膚
-- concernsSection.concerns[0].equipment[1]: Ulblanc
 - concernsSection.concerns[1].title: 局部色素沉著
 - concernsSection.concerns[1].description: 臉頰、額頭、顴骨周圍局部出現深色色素沉著
 - concernsSection.concerns[1].solution: 激光嫩膚密集治療 + 皮秒激光聯合
@@ -1499,9 +1444,8 @@
 - concernsSection.concerns[2].equipment[0]: 激光嫩膚
 - concernsSection.concerns[3].title: 肌膚透明度下降
 - concernsSection.concerns[3].description: 肌膚暗淡無透明感，看起來不健康
-- concernsSection.concerns[3].solution: Ulblanc恢復肌膚透明度和光澤
-- concernsSection.concerns[3].equipment[0]: Ulblanc
-- concernsSection.concerns[3].equipment[1]: 激光嫩膚
+- concernsSection.concerns[3].solution: 重複激光嫩膚，使膚色趨於均勻
+- concernsSection.concerns[3].equipment[0]: 激光嫩膚
 - toningSection.badge: 治療原理
 - toningSection.title: 激光嫩膚的科學
 - toningSection.description1: 激光嫩膚使用<strong>1064nm Nd:YAG激光</strong>以低能量重複照射，逐漸分解皮膚中的黑色素。
@@ -1514,7 +1458,7 @@
 - toningSection.effects[2].title: 毛孔收縮
 - toningSection.effects[2].desc: 調節皮脂腺功能、收緊毛孔
 - equipmentSection.badge: LIV 設備
-- equipmentSection.title: 膚色改善專用設備
+- equipmentSection.title: 激光嫩膚設備
 - equipmentSection.subtitle: 不影響日常生活，逐漸提亮膚色的專業設備
 - equipmentSection.labels.wavelength: 波長
 - equipmentSection.labels.feature: 特點
@@ -1531,33 +1475,17 @@
 - equipmentSection.toning.targets[2]: 毛孔
 - equipmentSection.toning.targets[3]: 膚質
 - equipmentSection.toning.targets[4]: 提亮
-- equipmentSection.ulblanc.name: Ulblanc
-- equipmentSection.ulblanc.nameEn: Ulblanc Whitening Laser
-- equipmentSection.ulblanc.wavelength: 專用美白波長
-- equipmentSection.ulblanc.feature: 選擇性靶向黑色素
-- equipmentSection.ulblanc.advantage: 無刺激改善膚色
-- equipmentSection.ulblanc.targets[0]: 美白
-- equipmentSection.ulblanc.targets[1]: 均勻膚色
-- equipmentSection.ulblanc.targets[2]: 透明感
-- equipmentSection.ulblanc.targets[3]: 光澤
-- equipmentSection.ulblanc.targets[4]: 暗沉
-- equipmentSection.synergyTitle: 激光嫩膚 + Ulblanc 協同效果
-- equipmentSection.synergyDesc: 激光嫩膚改善整體膚質，Ulblanc直接靶向黑色素，與單獨治療相比可期待<strong>1.5-2倍更快的效果</strong>。兩種設備都無恢復期，可輕鬆進行聯合治療。
 - protocolSection.badge: 治療流程
-- protocolSection.title: 3步膚色改善計劃
+- protocolSection.title: 2步膚色改善計劃
 - protocolSection.subtitle: 系統性分階段治療，實現自然持久的膚色改善
 - protocolSection.steps[0].title: 肌膚調理
 - protocolSection.steps[0].equipment: 激光嫩膚
 - protocolSection.steps[0].description: 使用1064nm波長均勻地向皮膚照射低能量，改善皮膚基礎狀態。
 - protocolSection.steps[0].sessions: 每週1次，4-5次
-- protocolSection.steps[1].title: 黑色素靶向
-- protocolSection.steps[1].equipment: Ulblanc
-- protocolSection.steps[1].description: 使用選擇性作用於黑色素的專用波長，逐步分解色素，促進皮膚美白。
-- protocolSection.steps[1].sessions: 每2周，3-4次
-- protocolSection.steps[2].title: 維護管理
-- protocolSection.steps[2].equipment: 激光嫩膚 + Ulblanc
-- protocolSection.steps[2].description: 每月定期護理維持提亮後的膚色，預防新的色素沉著。
-- protocolSection.steps[2].sessions: 每月1次維護
+- protocolSection.steps[1].title: 維護管理
+- protocolSection.steps[1].equipment: 激光嫩膚
+- protocolSection.steps[1].description: 每月定期護理維持提亮後的膚色，預防新的色素沉著。
+- protocolSection.steps[1].sessions: 每月1次維護
 - advantagesSection.title: 激光嫩膚的優勢
 - advantagesSection.subtitle: 為忙碌現代人提供輕鬆護膚方案
 - advantagesSection.items[0].title: 零恢復期
@@ -1573,7 +1501,7 @@
 
 - pigmentation.treatmentProtocol: {"mild":{"treatment":"레이저 토닝","sessions":"5-10회","interval":"2주"},"moderate":{"treatment":"클라리티 II 755nm","sessions":"3-5회","interval":"3-4주"},"severe":{"treatment":"피콜로 + 토닝","sessions":"5-10회","interval":"2-4주"}}
 - vascular.treatmentProtocol: {"mild":{"treatment":"클라리티 II 1064nm","sessions":"3-5회","interval":"3-4주"},"moderate":{"treatment":"클라리티 II 1064nm","sessions":"5-8회","interval":"3-4주"},"severe":{"treatment":"클라리티 II 집중 치료","sessions":"8-10회","interval":"2-3주"}}
-- skintone.treatmentProtocol: {"mild":{"treatment":"울블랑 + 토닝","sessions":"5회","interval":"2주"},"moderate":{"treatment":"울블랑 + 토닝 + 클라리티","sessions":"10회","interval":"2주"},"severe":{"treatment":"집중 복합 관리","sessions":"15회+","interval":"1-2주"}}
+- skintone.treatmentProtocol: {"mild":{"treatment":"레이저 토닝","sessions":"5회","interval":"2주"},"moderate":{"treatment":"레이저 토닝 + 클라리티 II","sessions":"10회","interval":"2주"},"severe":{"treatment":"집중 복합 관리","sessions":"15회+","interval":"1-2주"}}
 - hair-removal.treatmentProtocol: {"face":{"treatment":"클라리티 II 755nm","sessions":"6-8회","interval":"4-6주"},"body":{"treatment":"클라리티 II 755nm","sessions":"6-10회","interval":"6-8주"},"bikini":{"treatment":"클라리티 II 755nm/1064nm","sessions":"8-10회","interval":"6-8주"}}
 - laser.clarity: {"name":"클라리티 II","nameEn":"Clarity II","duration":"15-30분","anesthesia":"무마취 (크라이오겐 쿨링으로 통증 최소화)","recovery":"3-5일 (색소 부위 미세 딱지 가능)","results":"2-4주 간격 3-5회 시술 권장"}
 - laser.lucas: {"name":"피콜로","nameEn":"PicoLO","duration":"20-40분","anesthesia":"마취 크림 (선택)","recovery":"3-7일 (미세 딱지 가능)","results":"2-4주 간격 3-5회 시술 권장"}

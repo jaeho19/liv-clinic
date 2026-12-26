@@ -1,6 +1,6 @@
 ---
 title: "Laser toning in Seoul for skin tone: devices, sessions, downtime and price"
-description: What the skin-tone laser program at LIV Plastic Surgery in Sinsa, Seoul covers — laser toning and Ulblanc, session counts and intervals, treatment time, downtime, the listed price, aftercare, and what fits into a short trip.
+description: What the skin-tone laser program at LIV Plastic Surgery in Sinsa, Seoul covers — laser toning and the devices used for it, session counts and intervals, treatment time, downtime, the listed price, aftercare, and what fits into a short trip.
 keywords:
   - laser toning seoul
   - laser toning korea price
@@ -29,23 +29,25 @@ The skin-tone page groups concerns into four types and names the devices used fo
 
 | Concern | How the page describes it | Approach | Devices named |
 |---|---|---|---|
-| Overall dull skin | Skin looks dark and lifeless from sun exposure, stress or fatigue | Laser toning for overall brightness | Laser Toning, Ulblanc |
+| Overall dull skin | Skin looks dark and lifeless from sun exposure, stress or fatigue | Laser toning for overall brightness | Laser Toning |
 | Partial pigmentation | Darker pigment on the cheeks, forehead or around the cheekbones | Intensive laser toning combined with a pico laser | Laser Toning, PicoLO |
 | Pores and skin texture | Tone looks uneven because of enlarged pores and rough texture | Laser toning's collagen remodeling effect | Laser Toning |
-| Reduced transparency | Skin looks dull and lacks clarity | Ulblanc, with laser toning | Ulblanc, Laser Toning |
+| Reduced transparency | Skin looks dull and lacks clarity | Repeated laser toning to even out skin tone | Laser Toning |
 
 Which type you are, and whether a second device is added, is decided at your consultation after the doctor has looked at your skin in person.
 
 ## The devices at a glance
 
-| | Laser Toning (PicoLO · Clarity II) | Ulblanc |
-|---|---|---|
-| What the page says | 1064nm Nd:YAG, low-power repeated irradiation (MLA mode) | Dedicated whitening wavelength that selectively targets melanin |
-| Used for | Dull skin, fine lines, pores, texture, brightness | Tone evenness, transparency, radiance, dullness |
-| Treatment time | 5–15 minutes | 15–20 minutes |
-| Anesthesia | None | None |
-| Recovery | None — immediate return to daily life | None — immediate return to daily life |
-| Recommended sessions | 10 or more in total; a difference is usually noticed from the 3rd or 4th session | 5–10 in total |
+Laser toning is done with PicoLO or Clarity II. Both devices can deliver the 1064nm wavelength, and which one is used is decided at the consultation.
+
+| | Laser Toning (PicoLO · Clarity II) |
+|---|---|
+| What the page says | 1064nm Nd:YAG, low-power repeated irradiation (MLA mode) |
+| Used for | Dull skin, fine lines, pores, texture, brightness |
+| Treatment time | 5–15 minutes |
+| Anesthesia | None |
+| Recovery | None — immediate return to daily life |
+| Recommended sessions | 10 or more in total; a difference is usually noticed from the 3rd or 4th session |
 
 > The skin-tone page gives 30–45 minutes for a session overall, and describes laser toning itself as a "lunchtime treatment" of 15–20 minutes. Times are general guidance; how long your visit takes depends on what is combined.
 
@@ -53,20 +55,19 @@ When pigment is the main issue, pigment treatment with PicoLO or Clarity II may 
 
 ## Sessions and intervals
 
-The page presents skin-tone treatment as a three-step program.
+The page presents skin-tone treatment as a two-step program.
 
 | Step | Device | What it does | Schedule on the page |
 |---|---|---|---|
 | 1. Skin conditioning | Laser Toning | Low-power energy delivered evenly across the skin to improve its baseline condition | Weekly, 4–5 sessions |
-| 2. Melanin targeting | Ulblanc | A wavelength that acts selectively on melanin to break down pigment gradually | Every 2 weeks, 3–4 sessions |
-| 3. Maintenance | Laser Toning + Ulblanc | Keeps the improved tone and helps prevent new pigmentation | Monthly |
+| 2. Maintenance | Laser Toning | Keeps the improved tone and helps prevent new pigmentation | Monthly |
 
 The clinic also publishes a guide by degree of concern:
 
 | Degree | Combination | Sessions | Interval |
 |---|---|---|---|
-| Mild | Ulblanc + toning | 5 | 2 weeks |
-| Moderate | Ulblanc + toning + Clarity II | 10 | 2 weeks |
+| Mild | Laser toning | 5 | 2 weeks |
+| Moderate | Laser toning + Clarity II | 10 | 2 weeks |
 | Severe | Intensive combined care | 15 or more | 1–2 weeks |
 
 These are the clinic's general protocols, not a prescription. The number of sessions and the interval for you are set by the doctor at the consultation.
@@ -87,7 +88,7 @@ No course or package price is published for skin-tone treatment, so if you are p
 
 What the facts support, plainly:
 
-- **One session fits easily.** Laser toning and Ulblanc need no anesthesia and no recovery period, and the page describes returning to daily activities immediately. A session takes well under an hour.
+- **One session fits easily.** Laser toning needs no anesthesia and no recovery period, and the page describes returning to daily activities immediately. A session takes well under an hour.
 - **One session is one step of a course.** The program is built on weekly or two-weekly sessions, and the clinic says a difference from laser toning is usually noticed from the 3rd or 4th session. A visitor on a one-week trip will not complete a course in Seoul. Treat a single session as exactly that, and ask at the remote consultation whether it makes sense for your skin.
 - **Longer stays and repeat visitors.** If you are in Seoul for several weeks, or come back regularly, the weekly and two-weekly schedules above become realistic. Tell the clinic your dates so the doctor can plan around them.
 - **If a pigment laser is added, plan for scabs.** With Clarity II or PicoLO, allow for 3–7 days in which treated spots may darken or form fine scabs. Put that session early in your trip, or leave it for a visit when you have the time.
@@ -110,11 +111,11 @@ You can message the clinic directly — WhatsApp (+82 10-6888-2773), the live ch
 
 ### How many laser toning sessions do I need?
 
-The clinic recommends 10 or more sessions of laser toning in total, with a difference usually noticed from the 3rd or 4th session, and 5–10 sessions of Ulblanc. Its skin-tone protocols run from 5 sessions at 2-week intervals for mild concerns to 15 or more for severe ones. Your own number is set at the consultation.
+The clinic recommends 10 or more sessions of laser toning in total, with a difference usually noticed from the 3rd or 4th session. Its skin-tone protocols run from 5 sessions at 2-week intervals for mild concerns to 15 or more for severe ones. Your own number is set at the consultation.
 
 ### Is there downtime after laser toning?
 
-The clinic describes laser toning as having almost no downtime, with an immediate return to daily activities; the same is stated for Ulblanc. If Clarity II or PicoLO is added for pigment, allow 3–7 days in which fine scabs or darkening may appear.
+The clinic describes laser toning as having almost no downtime, with an immediate return to daily activities. If Clarity II or PicoLO is added for pigment, allow 3–7 days in which fine scabs or darkening may appear.
 
 ### How much does laser toning cost at LIV?
 

@@ -901,7 +901,7 @@
       "ulthera": {
         "name": "Ultherapy Prime",
         "fullName": "Ultherapy Prime",
-        "tagline": "FDA-аас зөвшөөрөгдсөн цорын ганц мэс заслын бус лифтинг",
+        "tagline": "FDA-аас зөвшөөрөгдсөн мэс заслын бус лифтинг",
         "description": "Патентлагдсан MFU-V (Харагдах микро фокус ультра-авиа) технологи нь энергийг SMAS гүн давхаргад нарийн хүргэж коллагены сэргэлтийг идэвхжүүлдэг.",
         "detail": {
           "skinLayers": {
@@ -1969,8 +1969,7 @@
               "title": "Shurink",
               "shotsPerSec": "7+ шидэлт/сек",
               "duration": "30 мин эмчилгээ"
-            },
-            "speedBadge": "3 дахин хурдан"
+            }
           },
           "hero": {
             "badge": "HIFU ЛИФТИНГ",
@@ -2048,8 +2047,7 @@
             "stats": {
               "duration": {
                 "value": "30 мин",
-                "label": "Эмчилгээний хугацаа",
-                "desc": "Өмнөхтэй харьцуулахад 50% хурдан"
+                "label": "Эмчилгээний хугацаа"
               },
               "shotsPerSec": {
                 "value": "7/сек",
@@ -2164,7 +2162,6 @@
           "timeLegacy": "60+ мин эмчилгээ",
           "shotsShurink": "7+ шидэлт/сек",
           "timeShurink": "~30 мин эмчилгээ",
-          "threeXFaster": "3× хурдан",
           "diagramAlt": "Shurink HIFU эмчилгээний хэсгийн диаграмм"
         }
       },
@@ -3496,7 +3493,7 @@
           "stats": [
             {
               "label": "Equipment",
-              "value": "4 Types",
+              "value": "3 Types",
               "desc": "Premium Lasers"
             },
             {
@@ -3545,9 +3542,9 @@
                 "id": "skintone",
                 "name": "Skin Tone Evening",
                 "nameEn": "Skin Tone Brightening",
-                "description": "Brighten dull skin with Ulblanc for a clearer complexion.",
+                "description": "Care for dull, uneven skin tone with laser toning.",
                 "equipment": [
-                  "Ulblanc"
+                  "Laser Toning"
                 ],
                 "icon": "✨"
               },
@@ -3566,13 +3563,12 @@
           "matrix": {
             "badge": "Тоног төхөөрөмж × Заалт",
             "title": "Аливаа арьсны асуудалд зориулсан тоног төхөөрөмжийн шугам",
-            "subtitle": "LIV Laser Center-ийн 4 премиум төхөөрөмж нь арьсны бүх асуудлыг хамарна",
+            "subtitle": "LIV Laser Center-ийн 3 премиум төхөөрөмж нь арьсны бүх асуудлыг хамарна",
             "chartTitle": "Арьсны асуудал × Тоног төхөөрөмжийн матриц",
             "equipment": [
               "Clarity II",
               "PicoLO",
-              "CO2 Laser",
-              "Ulblanc"
+              "CO2 Laser"
             ],
             "concerns": [
               "Pigmentation",
@@ -3631,7 +3627,7 @@
           "synergy": {
             "badge": "LIV EXCLUSIVE",
             "title": "Clarity II + PicoLO синергийн нөлөө",
-            "subtitle": "Энэхүү премиум тоног төхөөрөмжийн хослол нь ганц эмчилгээтэй харьцуулахад илүү хурдан, илүү үр дүнтэй үр дүн өгнө",
+            "subtitle": "Хоёр премиум төхөөрөмжийг арьсны асуудалд тохируулан хослуулан хэрэглэнэ",
             "benefits": [
               {
                 "title": "Multi-Wavelength Coverage",
@@ -3640,10 +3636,6 @@
               {
                 "title": "Combined Indication Treatment",
                 "desc": "Melasma+redness, pigmentation+pores<br/>Simultaneous treatment of multiple concerns"
-              },
-              {
-                "title": "Faster Results",
-                "desc": "1.5-2x faster results<br/>compared to single treatment"
               }
             ]
           },
@@ -3685,7 +3677,7 @@
               },
               {
                 "q": "How long is the downtime?",
-                "a": "It depends on the laser type. Ulblanc has almost no downtime, allowing immediate return to daily activities. Pico laser may have mild redness for 3-5 days."
+                "a": "It depends on the laser type. Laser toning has almost no downtime, allowing immediate return to daily activities. Pico laser may have mild redness for 3-5 days."
               },
               {
                 "q": "When will I see results?",
@@ -3773,28 +3765,6 @@
               "duration": "5-15 минут",
               "recovery": "Байхгүй (шууд өдөр тутмын амьдралдаа буцна)",
               "sessions": "Нийт 10-аас дээш удаа хийхийг зөвлөнө"
-            },
-            "ulblanc": {
-              "name": "Ulblanc",
-              "nameEn": "Ulblanc",
-              "tagline": "Меланин чиглэсэн цайруулалт – арьсны ерөнхий өнгө сайжруулах",
-              "benefits": [
-                {
-                  "title": "Меланин чиглэсэн үйлдэл",
-                  "desc": "Меланин пигментэд сонгомлоор нөлөөлж үр дүнтэй сайжруулна"
-                },
-                {
-                  "title": "Бүтэн өнгө сайжруулалт",
-                  "desc": "Зөвхөн хэсэгчлэн бус, арьсны ерөнхий өнгийг жигд гэрэлтүүлнэ"
-                },
-                {
-                  "title": "Зөөлөн эмчилгээ",
-                  "desc": "Сэргэлтийн хугацаа бараг байхгүй, шууд өдөр тутмын амьдралдаа буцна"
-                }
-              ],
-              "duration": "15-20 минут",
-              "recovery": "Байхгүй (шууд өдөр тутмын амьдралдаа буцна)",
-              "sessions": "Нийт 5-10 удаа хийхийг зөвлөнө"
             }
           },
           "otherCategories": {
@@ -3825,7 +3795,7 @@
               {
                 "stage": "Stage 3",
                 "title": "Maintenance",
-                "equipment": "Toning + Ulblanc",
+                "equipment": "Laser Toning",
                 "description": "Gentle repeated treatment for effect maintenance and recurrence prevention"
               }
             ]
@@ -4068,7 +4038,7 @@
             },
             {
               "q": "Can redness be completely eliminated?",
-              "a": "Results vary depending on the cause and severity of redness. Most cases can expect 50-80% improvement, with the goal of significantly reducing symptoms rather than complete elimination. Maintenance treatments help sustain results."
+              "a": "Results vary depending on the cause and severity of redness. The goal is to ease symptoms rather than eliminate redness completely. Maintenance treatments help sustain results."
             },
             {
               "q": "Can rosacea be treated with laser?",
@@ -4094,7 +4064,7 @@
           "hero": {
             "title": "Арьсны өнгийн жигдрэлт",
             "subtitle": "Арьсны өнгийг гэрэлтүүлэх ба цайруулах",
-            "description": "Laser Toning болон Ulblanc-ийн синергээр<br/>гундуу арьсыг гэрэлтэй, тунгалаг өнгөтэй болгож сэргээнэ"
+            "description": "Laser Toning-ийг тогтмол зайтай давтан хийж,<br/>гундуу арьсны өнгийг жигд болгон арчилна"
           },
           "concernsSection": {
             "title": "Та эдгээр арьсны асуудалтай юу?",
@@ -4106,8 +4076,7 @@
                 "description": "Skin appears dark and lifeless due to sun exposure, stress, or fatigue",
                 "solution": "Laser toning for overall skin brightness improvement",
                 "equipment": [
-                  "Laser Toning",
-                  "Ulblanc"
+                  "Laser Toning"
                 ]
               },
               {
@@ -4130,9 +4099,8 @@
               {
                 "title": "Reduced Skin Transparency",
                 "description": "Skin looks dull and lacks transparency, appearing unhealthy",
-                "solution": "Ulblanc for skin transparency and radiance recovery",
+                "solution": "Repeated laser toning to even out skin tone",
                 "equipment": [
-                  "Ulblanc",
                   "Laser Toning"
                 ]
               }
@@ -4161,11 +4129,11 @@
           },
           "beforeAfterSection": {
             "title": "Арьсны өнгийн өөрчлөлт",
-            "subtitle": "Laser Toning болон Ulblanc-ийн хослолоор үүсэх арьсны өнгийн өөрчлөлт"
+            "subtitle": "Laser Toning-ийг давтан хийх явцад өөрчлөгдөх арьсны өнгө"
           },
           "equipmentSection": {
             "badge": "LIV тоног төхөөрөмж",
-            "title": "Арьсны өнгийг сайжруулах зориулалтын тоног төхөөрөмж",
+            "title": "Laser Toning-ийн төхөөрөмж",
             "subtitle": "Өдөр тутмын амьдралд саад болохгүй аажмаар арьсыг гэрэлтүүлэх мэргэжлийн тоног төхөөрөмж",
             "labels": {
               "wavelength": "Долгионы урт",
@@ -4187,27 +4155,11 @@
                 "Texture",
                 "Brightness"
               ]
-            },
-            "ulblanc": {
-              "name": "Ulblanc",
-              "nameEn": "Ulblanc Whitening Laser",
-              "wavelength": "Цайруулах зориулалтын долгионы урт",
-              "feature": "Меланиныг сонгомлоор онилох",
-              "advantage": "Өдөөлтгүйгээр арьсны өнгийг сайжруулна",
-              "targets": [
-                "Skin Whitening",
-                "Tone Evenness",
-                "Transparency",
-                "Radiance",
-                "Dullness"
-              ]
-            },
-            "synergyTitle": "Laser Toning + Ulblanc-ийн синерги нөлөө",
-            "synergyDesc": "Laser Toning-аар арьсны нийт нөхцөлийг сайжруулж, Ulblanc-аар меланиныг шууд онилоход <strong>ганц эмчилгээтэй харьцуулахад 1.5-2 дахин хурдан үр дүн</strong> хүлээгдэнэ. Хоёр төхөөрөмж аль аль нь сэргэлтийн хугацаагүй учир хосолсон эмчилгээг хийхэд хялбар."
+            }
           },
           "protocolSection": {
             "badge": "Эмчилгээний явц",
-            "title": "Арьсны өнгийг сайжруулах 3 алхамт хөтөлбөр",
+            "title": "Арьсны өнгийг сайжруулах 2 алхамт хөтөлбөр",
             "subtitle": "Байгалийн бөгөөд тогтвортой арьсны өнгийн сайжруулалтыг хангах системтэй үе шаттай эмчилгээ",
             "steps": [
               {
@@ -4219,15 +4171,8 @@
               },
               {
                 "step": 2,
-                "title": "Melanin Targeting",
-                "equipment": "Ulblanc",
-                "description": "Uses specialized wavelength that selectively acts on melanin to gradually break down pigments and induce skin whitening.",
-                "sessions": "Every 2 weeks, 3-4 sessions"
-              },
-              {
-                "step": 3,
                 "title": "Maintenance",
-                "equipment": "Laser Toning + Ulblanc",
+                "equipment": "Laser Toning",
                 "description": "Monthly maintenance to preserve brightened skin tone and prevent new pigmentation.",
                 "sessions": "Monthly maintenance"
               }
@@ -4267,8 +4212,8 @@
                 "a": "The biggest advantage of laser toning is 'zero downtime.' Mild redness may appear immediately after treatment but subsides within 30 minutes to 1 hour. You can wash your face, apply makeup, and go out right away. However, avoid saunas and intense exercise on the treatment day, and be mindful of sun protection."
               },
               {
-                "q": "What's the difference between Ulblanc and laser toning?",
-                "a": "Laser toning uses 1064nm Nd:YAG laser to gradually improve overall skin pigmentation and promote collagen production. Ulblanc uses a specialized wavelength targeting melanin for more direct whitening effects. Combining both treatments creates synergy for faster, more effective results."
+                "q": "Which devices do you use for laser toning?",
+                "a": "We use PicoLO and Clarity II. Both devices can deliver the 1064nm wavelength, and which one is used is decided at the consultation after looking at your skin."
               },
               {
                 "q": "Can sensitive skin receive laser toning?",
@@ -4276,7 +4221,7 @@
               },
               {
                 "q": "How is melasma treatment different from skin tone improvement?",
-                "a": "Melasma treatment focuses on pigmented lesions with clear boundaries using high-power equipment like pico lasers. Skin tone improvement targets overall dullness, fine pigmentation, and texture using laser toning and Ulblanc. If you have melasma and want to improve overall skin tone, combining both treatments is effective."
+                "a": "Melasma treatment focuses on pigmented lesions with clear boundaries using high-power equipment like pico lasers. Skin tone improvement targets overall dullness, fine pigmentation, and texture using laser toning. If you have melasma and want to improve overall skin tone, combining both treatments is effective."
               }
             ]
           },
@@ -4290,12 +4235,11 @@
             "after": "Дараа",
             "beforeDesc": "Тэгш бус арьсны өнгө",
             "afterDesc": "Тунгалаг, жигд арьсны өнгө",
-            "laserToning": "Laser Toning",
-            "ulblanc": "+ Ulblanc"
+            "laserToning": "Laser Toning"
           },
           "cta": {
             "title": "Тунгалаг, гэрэлтэй арьсны өнгөө сэргээгээрэй",
-            "description": "Сэргэлтийн хугацаагүй, өдөр тутмын амьдралд тохирох<br/>Laser Toning & Ulblanc хөтөлбөрөө эхлүүлээрэй",
+            "description": "Сэргэлтийн хугацаагүй, өдөр тутмын амьдралд тохирох<br/>Laser Toning хөтөлбөрөө эхлүүлээрэй",
             "buttonConsult": "Зөвлөгөө захиалах"
           }
         }
@@ -4303,8 +4247,8 @@
       "hairRemoval": {
         "name": "Лазерээр үс арилгах",
         "fullName": "Лазерээр үс арилгах",
-        "tagline": "Бүрэн үс арилгах шийдэл",
-        "description": "Эмнэлгийн зэрэглэлийн лазерүүд үсний уутыг сонгомлоор устгаж бүрэн үс арилгах үр дүнг өгнө.",
+        "tagline": "Лазераар үс арилгах шийдэл",
+        "description": "Эмнэлгийн зэрэглэлийн лазер үсний уутанд сонгомол үйлчилж, үсийг аажмаар цөөлнө.",
         "detail": {
           "hero": {
             "title": "Премиум үс арилгах",
@@ -4405,7 +4349,7 @@
             "items": [
               {
                 "q": "Is laser hair removal permanent?",
-                "a": "Laser hair removal is classified as \"Permanent Hair Reduction.\" Since it targets hair follicles in the growth phase, you can expect 80-90% permanent reduction after completing treatment. Some dormant follicles may transition to growth phase, causing slight regrowth, so 1-2 maintenance treatments per year are recommended."
+                "a": "We cannot call it permanent. The laser targets hair follicles in the growth phase, so hair decreases as sessions are repeated, but some dormant follicles may move into the growth phase and grow hair again. For this reason, 1-2 maintenance treatments per year are recommended."
               },
               {
                 "q": "Does laser hair removal hurt?",
@@ -4960,11 +4904,7 @@
       "title": "Яагаад Signature-г сонгох вэ?",
       "synergy": {
         "title": "Синержийн нөлөө",
-        "description": "Ганц эмчилгээнээс 2-3 дахин\nүр дүнтэй синержийн нөлөөгөөр"
-      },
-      "price": {
-        "title": "Хямд үнэ",
-        "description": "Тус тусдаа эмчилгээтэй харьцуулахад\n30% хүртэлх хямдрал багц онцгой үнээр"
+        "description": "Өөр өөр эмчилгээг хамтад нь төлөвлөх\nхосолсон эмчилгээний синержийн нөлөө"
       },
       "protocol": {
         "title": "Баталгаажсан протокол",
@@ -4983,12 +4923,7 @@
         "effect": {
           "label": "Үр нөлөө",
           "individual": "Ганц нөлөө",
-          "signature": "2-3 дахин синержи"
-        },
-        "price": {
-          "label": "Үнэ",
-          "individual": "Жирийн үнэ",
-          "signature": "30% хүртэлх хямдрал"
+          "signature": "Хосолсон синержи"
         },
         "time": {
           "label": "Цаг",
@@ -5053,7 +4988,7 @@
       "ulthera": {
         "name": "Ultherapy Prime",
         "nameEn": "Ultherapy Prime",
-        "description": "FDA-аар батлагдсан цорын ганц HIFU лифтинг төхөөрөмж бөгөөд SMAS давхрагын гүн рүү энерги дамжуулж байгалийн лифтинг үр дүнг өгнө.",
+        "description": "FDA-аар батлагдсан HIFU лифтинг төхөөрөмж бөгөөд SMAS давхрагын гүн рүү энерги дамжуулж байгалийн лифтинг үр дүнг өгнө.",
         "duration": "60-90 мин",
         "recovery": "Сэргэлтийн хугацаагүй"
       },
@@ -5241,7 +5176,7 @@
       },
       "skintone": {
         "title": "Арьсны өнгийн жигдрэлт",
-        "description": "Laser Toning болон Ulblanc-аар гундуу арьсыг гэрэлтүүлж тунгалаг, гэрэлтэй өнгөтэй болгоно."
+        "description": "Гундуу, жигд бус арьсны өнгийг Laser Toning-оор арчилна."
       },
       "hairRemoval": {
         "title": "Премиум үс арилгах",
@@ -5251,7 +5186,7 @@
     "matrix": {
       "badge": "Тоног төхөөрөмж × Заалт",
       "title": "Аливаа асуудлыг шийдэх тоног төхөөрөмжийн шугам",
-      "description": "LIV Laser Center-ийн 4 премиум төхөөрөмж нь арьсны бүх асуудлыг хамарна"
+      "description": "LIV Laser Center-ийн 3 премиум төхөөрөмж нь арьсны бүх асуудлыг хамарна"
     },
     "equipment": {
       "badge": "LIV тоног төхөөрөмж",
@@ -5295,7 +5230,7 @@
     },
     "synergy": {
       "title": "Clarity II + PicoLO синергийн нөлөө",
-      "description": "Хоёр премиум төхөөрөмжийн хослол нь ганц эмчилгээтэй харьцуулахад илүү хурдан, илүү үр дүнтэй үр дүн өгдөг",
+      "description": "Хоёр премиум төхөөрөмжийг арьсны асуудалд тохируулан хослуулан хэрэглэнэ",
       "multiWave": {
         "title": "Олон долгионы уртын хамрах хүрээ",
         "description": "532 нм-ээс 1064 нм хүртэлх бүх гүний онилолтод хүрэх боломж"
@@ -5303,10 +5238,6 @@
       "combined": {
         "title": "Хосолсон заалтын эмчилгээ",
         "description": "Мелазма+улайлт, пигментаци+нүх сүв зэрэг нийлмэл асуудлуудыг зэрэг шийднэ"
-      },
-      "fast": {
-        "title": "Хурдан үр дүн",
-        "description": "Ганц эмчилгээтэй харьцуулахад 1.5-2 дахин хурдан үр дүн"
       }
     },
     "process": {
@@ -5342,7 +5273,7 @@
       },
       "q3": {
         "question": "Сэргэлтийн хугацаа ямар вэ?",
-        "answer": "Лазерийн төрлөөс хамаарна. Laser Toning болон Ulblanc нь бараг сэргэлтийн хугацаагүй тул шууд өдөр тутмын үйл ажиллагаагаа үргэлжлүүлэх боломжтой. Pico лазер нь 3-5 хоног хөнгөн улайралт үүсгэж болно."
+        "answer": "Лазерийн төрлөөс хамаарна. Laser Toning нь бараг сэргэлтийн хугацаагүй тул шууд өдөр тутмын үйл ажиллагаагаа үргэлжлүүлэх боломжтой. Pico лазер нь 3-5 хоног хөнгөн улайралт үүсгэж болно."
       },
       "q4": {
         "question": "Үр дүнг хэзээ харах вэ?",
@@ -6387,7 +6318,7 @@
       "keywords": [
         "лазер үсгүйжүүлэлт Сөүл",
         "Alexandrite лазер Солонгос",
-        "байнгын үсгүйжүүлэлт Сөүл",
+        "755nm лазер үсгүйжүүлэлт Сөүл",
         "Clarity лазер Солонгос",
         "Каннам үсгүйжүүлэлт",
         "Шинса метро эмнэлэг",
@@ -6410,7 +6341,7 @@
     },
     "laserSkintone": {
       "title": "Арьсны бүтэц·өнгө лазер Сөүл | LIV Гоо Заслын Эмнэлэг",
-      "description": "Сөүлийн Каннам дахь LIV эмнэлгийн арьсны бүтэц сайжруулах эмчилгээ — лазер тонинг, гэрэлтүүлэх синергиэр нүх сүв, сорви, бүтэц, өнгийг тэнцвэржүүлнэ.",
+      "description": "Сөүлийн Каннам дахь LIV эмнэлгийн арьсны бүтэц сайжруулах эмчилгээ — PicoLO, Clarity II-оор хийх лазер тонингоор нүх сүв, сорви, бүтэц, өнгийг тэнцвэржүүлнэ.",
       "keywords": [
         "лазер тонинг Сөүл",
         "арьсны бүтэц эмчилгээ Солонгос",

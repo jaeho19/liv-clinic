@@ -200,10 +200,7 @@ export default function ShurinkDetail() {
           <ul className="mt-8 md:mt-12">
             {SPEEDS.map((speed) => (
               <li key={speed.name} className="grid gap-3 border-t border-secondary/15 py-5 last:border-b md:grid-cols-[4fr_8fr] md:items-center md:gap-10 md:py-7 lg:gap-16">
-                <div className="flex flex-wrap items-baseline gap-x-3">
-                  <h3 className="text-lg font-bold text-secondary md:text-xl">{ui(speed.name)}</h3>
-                  {speed.name === 'shurinkLabel' && <span className="font-bold text-primary-ink">{ui('threeXFaster')}</span>}
-                </div>
+                <h3 className="text-lg font-bold text-secondary md:text-xl">{ui(speed.name)}</h3>
                 <div>
                   <div aria-hidden="true" className="flex h-9 items-center justify-around rounded-full bg-white px-3">
                     {Array.from({ length: speed.dots }, (_, i) => <span key={i} className={`h-3.5 w-3.5 rounded-full ${speed.dot}`} />)}
@@ -222,7 +219,7 @@ export default function ShurinkDetail() {
               <div key={key} className="flex flex-col py-3">
                 <dt className="order-2 mt-1 font-bold text-secondary">{d(`rapidShotSection.stats.${key}.label`)}</dt>
                 <dd dir="auto" className="order-1 text-start text-3xl text-secondary md:text-4xl">{d(`rapidShotSection.stats.${key}.value`)}</dd>
-                <dd className="order-3 text-small text-mono">{d(`rapidShotSection.stats.${key}.desc`)}</dd>
+                {key !== 'duration' && <dd className="order-3 text-small text-mono">{d(`rapidShotSection.stats.${key}.desc`)}</dd>}
               </div>
             ))}
           </dl>

@@ -42,7 +42,6 @@ interface IllustrationLabels {
   beforeDesc: string;
   afterDesc: string;
   laserToning: string;
-  ulblanc: string;
 }
 
 /** 멜라닌이 놓인 자리 — 표피·진피·심부진피 */
@@ -105,7 +104,13 @@ export default function SkinToneDetail() {
   const concerns = raw('concernsSection.concerns') as SkinConcern[];
   const effects = raw('toningSection.effects') as { title: string; desc: string }[];
   const toning = raw('equipmentSection.toning') as Equipment;
-  const ulblanc = raw('equipmentSection.ulblanc') as Equipment;
+  // 토닝에 쓰는 두 장비 — 이름과 값은 색소·레이저 센터 페이지가 이미 쓰는 번역 키에서 가져온다
+  const cards = t.raw('laser.pigmentation.detail.equipmentCards') as Record<'lucas' | 'clarity', { name: string; nameEn: string }>;
+  const specs = t.raw('laser.center.detail.equipmentSection.items') as { wavelength: string; feature: string }[];
+  const devices = [
+    { name: cards.lucas.name, nameEn: cards.lucas.nameEn, wavelength: specs[1].wavelength, feature: specs[1].feature },
+    { name: cards.clarity.name, nameEn: cards.clarity.nameEn, wavelength: specs[0].wavelength, feature: specs[0].feature },
+  ];
   const steps = raw('protocolSection.steps') as TreatmentStep[];
   const advantages = raw('advantagesSection.items') as { title: string; desc: string }[];
   const labels = raw('illustrationLabels') as IllustrationLabels;
@@ -117,12 +122,12 @@ export default function SkinToneDetail() {
         title={d('hero.title')}
         nameEn={d('hero.subtitle')}
         description={lines(heroDescription)}
-        media={{ kind: 'device', src: '/images/equipment/processed/equipment_ulblanc.png', alt: ulblanc.name }}
+        media={{ kind: 'device', src: '/images/equipment/processed/equipment_clarity.png', alt: cards.clarity.name }}
         facts={[
           { label: `${toning.name} · ${t('common.duration')}`, value: advantages[1].desc },
           { label: `${toning.name} · ${t('common.downtime')}`, value: advantages[0].desc },
           { label: `${toning.name} · ${d('equipmentSection.labels.wavelength')}`, value: toning.wavelength },
-          { label: `${ulblanc.name} · ${d('equipmentSection.labels.feature')}`, value: ulblanc.feature },
+          { label: d('equipmentSection.title'), value: devices.map((item) => item.name).join(' · ') },
         ]}
       />
 
@@ -132,7 +137,7 @@ export default function SkinToneDetail() {
         intro={[heroDescription, raw('toningSection.description1') as string]}
         facts={[
           { label: `${toning.name} ${d('equipmentSection.labels.wavelength')}`, value: toning.wavelength },
-          { label: `${ulblanc.name} ${d('equipmentSection.labels.feature')}`, value: ulblanc.feature },
+          { label: d('equipmentSection.title'), value: devices.map((item) => item.name).join(' · ') },
         ]}
         priceId="skintone"
       />
@@ -205,7 +210,6 @@ export default function SkinToneDetail() {
               <svg viewBox="0 0 80 16" className="mx-auto my-2 h-4 w-14 rtl:-scale-x-100 md:w-20" fill="none" stroke="#a8641c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M2 8h76M71 2l7 6-7 6" />
               </svg>
-              <p>{labels.ulblanc}</p>
             </div>
             <div>
               <svg viewBox="0 0 160 160" className="mx-auto h-auto w-full max-w-[220px]" aria-hidden="true">
@@ -223,7 +227,7 @@ export default function SkinToneDetail() {
         <div className="container-custom">
           <SectionHeading title={d('equipmentSection.title')} eyebrow={d('equipmentSection.badge')} lead={d('equipmentSection.subtitle')} />
           <div className="mt-8 grid gap-10 md:mt-12 md:grid-cols-2 lg:gap-16">
-            {[toning, ulblanc].map((item) => (
+            {devices.map((item) => (
               <div key={item.name}>
                 <h3 className="text-xl font-bold text-secondary md:text-2xl">{item.name}</h3>
                 <p className="font-serif text-lg text-primary-ink">{item.nameEn}</p>
@@ -231,8 +235,6 @@ export default function SkinToneDetail() {
                   {[
                     { label: d('equipmentSection.labels.wavelength'), value: item.wavelength },
                     { label: d('equipmentSection.labels.feature'), value: item.feature },
-                    { label: d('equipmentSection.labels.advantage'), value: item.advantage },
-                    { label: d('equipmentSection.labels.indications'), value: item.targets.join(' · ') },
                   ].map((spec) => (
                     <div key={spec.label} className="grid grid-cols-[7.5rem_1fr] items-baseline gap-x-3 border-t border-secondary/15 py-3">
                       <dt className="text-small text-mono-light">{spec.label}</dt>
@@ -245,8 +247,8 @@ export default function SkinToneDetail() {
           </div>
 
           <div className="mt-10 grid gap-2 md:mt-14 lg:grid-cols-[4fr_8fr] lg:gap-16">
-            <h3 className="text-lg font-bold text-secondary md:text-xl">{d('equipmentSection.synergyTitle')}</h3>
-            <p className="text-body leading-relaxed text-mono"><Rich html={raw('equipmentSection.synergyDesc') as string} /></p>
+            <h3 className="text-lg font-bold text-secondary md:text-xl">{toning.name}</h3>
+            <p className="text-body leading-relaxed text-mono">{[toning.wavelength, toning.feature, toning.advantage].join(' · ')}<br />{d('equipmentSection.labels.indications')}: {toning.targets.join(' · ')}</p>
           </div>
         </div>
       </section>
@@ -255,7 +257,7 @@ export default function SkinToneDetail() {
       <section className="section-gap-lg bg-white">
         <div className="container-custom">
           <SectionHeading title={d('protocolSection.title')} eyebrow={d('protocolSection.badge')} lead={d('protocolSection.subtitle')} className="mb-8 md:mb-12" />
-          <ol className="grid border-secondary/25 lg:grid-cols-3 lg:gap-10 lg:border-t">
+          <ol className="grid border-secondary/25 lg:grid-cols-2 lg:gap-16 lg:border-t">
             {steps.map((step, i) => (
               <li key={step.title} className="grid grid-cols-[2.5rem_1fr] border-t border-border py-5 lg:block lg:border-0">
                 <span className="font-serif text-2xl leading-8 text-primary-ink lining-nums lg:text-3xl">{i + 1}</span>

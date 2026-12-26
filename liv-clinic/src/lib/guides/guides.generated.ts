@@ -3202,7 +3202,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-12-15",
+    "updated": "2026-12-26",
     "reviewer": "clinic",
     "treatment": "/laser",
     "locale": "en",
@@ -3269,7 +3269,7 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "Stage 3",
             "Maintenance",
-            "Toning + Ulblanc",
+            "Laser Toning",
             "Gentle repeated treatment to maintain the effect and help prevent recurrence"
           ]
         ]
@@ -3341,12 +3341,6 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "Laser Toning",
             "5–15 minutes",
-            "None",
-            "None; back to daily life immediately"
-          ],
-          [
-            "Ulblanc",
-            "15–20 minutes",
             "None",
             "None; back to daily life immediately"
           ],
@@ -4497,7 +4491,7 @@ export const GUIDES: readonly GuideDoc[] = [
   },
   {
     "title": "Laser toning in Seoul for skin tone: devices, sessions, downtime and price",
-    "description": "What the skin-tone laser program at LIV Plastic Surgery in Sinsa, Seoul covers — laser toning and Ulblanc, session counts and intervals, treatment time, downtime, the listed price, aftercare, and what fits into a short trip.",
+    "description": "What the skin-tone laser program at LIV Plastic Surgery in Sinsa, Seoul covers — laser toning and the devices used for it, session counts and intervals, treatment time, downtime, the listed price, aftercare, and what fits into a short trip.",
     "keywords": [
       "laser toning seoul",
       "laser toning korea price",
@@ -4553,7 +4547,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "Overall dull skin",
             "Skin looks dark and lifeless from sun exposure, stress or fatigue",
             "Laser toning for overall brightness",
-            "Laser Toning, Ulblanc"
+            "Laser Toning"
           ],
           [
             "Partial pigmentation",
@@ -4570,8 +4564,8 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "Reduced transparency",
             "Skin looks dull and lacks clarity",
-            "Ulblanc, with laser toning",
-            "Ulblanc, Laser Toning"
+            "Repeated laser toning to even out skin tone",
+            "Laser Toning"
           ]
         ]
       },
@@ -4585,42 +4579,39 @@ export const GUIDES: readonly GuideDoc[] = [
         "id": "the-devices-at-a-glance"
       },
       {
+        "type": "p",
+        "text": "Laser toning is done with PicoLO or Clarity II. Both devices can deliver the 1064nm wavelength, and which one is used is decided at the consultation."
+      },
+      {
         "type": "table",
         "header": [
           "",
-          "Laser Toning (PicoLO · Clarity II)",
-          "Ulblanc"
+          "Laser Toning (PicoLO · Clarity II)"
         ],
         "rows": [
           [
             "What the page says",
-            "1064nm Nd:YAG, low-power repeated irradiation (MLA mode)",
-            "Dedicated whitening wavelength that selectively targets melanin"
+            "1064nm Nd:YAG, low-power repeated irradiation (MLA mode)"
           ],
           [
             "Used for",
-            "Dull skin, fine lines, pores, texture, brightness",
-            "Tone evenness, transparency, radiance, dullness"
+            "Dull skin, fine lines, pores, texture, brightness"
           ],
           [
             "Treatment time",
-            "5–15 minutes",
-            "15–20 minutes"
+            "5–15 minutes"
           ],
           [
             "Anesthesia",
-            "None",
             "None"
           ],
           [
             "Recovery",
-            "None — immediate return to daily life",
             "None — immediate return to daily life"
           ],
           [
             "Recommended sessions",
-            "10 or more in total; a difference is usually noticed from the 3rd or 4th session",
-            "5–10 in total"
+            "10 or more in total; a difference is usually noticed from the 3rd or 4th session"
           ]
         ]
       },
@@ -4639,7 +4630,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "p",
-        "text": "The page presents skin-tone treatment as a three-step program."
+        "text": "The page presents skin-tone treatment as a two-step program."
       },
       {
         "type": "table",
@@ -4657,14 +4648,8 @@ export const GUIDES: readonly GuideDoc[] = [
             "Weekly, 4–5 sessions"
           ],
           [
-            "2. Melanin targeting",
-            "Ulblanc",
-            "A wavelength that acts selectively on melanin to break down pigment gradually",
-            "Every 2 weeks, 3–4 sessions"
-          ],
-          [
-            "3. Maintenance",
-            "Laser Toning + Ulblanc",
+            "2. Maintenance",
+            "Laser Toning",
             "Keeps the improved tone and helps prevent new pigmentation",
             "Monthly"
           ]
@@ -4685,13 +4670,13 @@ export const GUIDES: readonly GuideDoc[] = [
         "rows": [
           [
             "Mild",
-            "Ulblanc + toning",
+            "Laser toning",
             "5",
             "2 weeks"
           ],
           [
             "Moderate",
-            "Ulblanc + toning + Clarity II",
+            "Laser toning + Clarity II",
             "10",
             "2 weeks"
           ],
@@ -4751,7 +4736,7 @@ export const GUIDES: readonly GuideDoc[] = [
       {
         "type": "ul",
         "items": [
-          "**One session fits easily.** Laser toning and Ulblanc need no anesthesia and no recovery period, and the page describes returning to daily activities immediately. A session takes well under an hour.",
+          "**One session fits easily.** Laser toning needs no anesthesia and no recovery period, and the page describes returning to daily activities immediately. A session takes well under an hour.",
           "**One session is one step of a course.** The program is built on weekly or two-weekly sessions, and the clinic says a difference from laser toning is usually noticed from the 3rd or 4th session. A visitor on a one-week trip will not complete a course in Seoul. Treat a single session as exactly that, and ask at the remote consultation whether it makes sense for your skin.",
           "**Longer stays and repeat visitors.** If you are in Seoul for several weeks, or come back regularly, the weekly and two-weekly schedules above become realistic. Tell the clinic your dates so the doctor can plan around them.",
           "**If a pigment laser is added, plan for scabs.** With Clarity II or PicoLO, allow for 3–7 days in which treated spots may darken or form fine scabs. Put that session early in your trip, or leave it for a visit when you have the time.",
@@ -4798,11 +4783,11 @@ export const GUIDES: readonly GuideDoc[] = [
     "faq": [
       {
         "q": "How many laser toning sessions do I need?",
-        "a": "The clinic recommends 10 or more sessions of laser toning in total, with a difference usually noticed from the 3rd or 4th session, and 5–10 sessions of Ulblanc. Its skin-tone protocols run from 5 sessions at 2-week intervals for mild concerns to 15 or more for severe ones. Your own number is set at the consultation."
+        "a": "The clinic recommends 10 or more sessions of laser toning in total, with a difference usually noticed from the 3rd or 4th session. Its skin-tone protocols run from 5 sessions at 2-week intervals for mild concerns to 15 or more for severe ones. Your own number is set at the consultation."
       },
       {
         "q": "Is there downtime after laser toning?",
-        "a": "The clinic describes laser toning as having almost no downtime, with an immediate return to daily activities; the same is stated for Ulblanc. If Clarity II or PicoLO is added for pigment, allow 3–7 days in which fine scabs or darkening may appear."
+        "a": "The clinic describes laser toning as having almost no downtime, with an immediate return to daily activities. If Clarity II or PicoLO is added for pigment, allow 3–7 days in which fine scabs or darkening may appear."
       },
       {
         "q": "How much does laser toning cost at LIV?",
@@ -7865,7 +7850,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-12-15",
+    "updated": "2026-12-26",
     "reviewer": "clinic",
     "treatment": "/laser",
     "locale": "ja",
@@ -7932,7 +7917,7 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "3段階",
             "維持管理",
-            "トーニング + ウルブラン",
+            "レーザートーニング",
             "低刺激の繰り返し施術で効果維持と再発防止"
           ]
         ]
@@ -8004,12 +7989,6 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "レーザートーニング",
             "5〜15分",
-            "無麻酔",
-            "なし（すぐに日常復帰）"
-          ],
-          [
-            "ウルブラン",
-            "15〜20分",
             "無麻酔",
             "なし（すぐに日常復帰）"
           ],
@@ -9157,7 +9136,7 @@ export const GUIDES: readonly GuideDoc[] = [
   },
   {
     "title": "韓国のレーザートーニング — 回数・間隔・ダウンタイム・料金と、旅行中に受けるときの考え方（新沙・LIV美容クリニック）",
-    "description": "ソウル・新沙(シンサ)駅徒歩1分のLIV美容クリニックの肌トーン改善レーザーについて、レーザートーニングとウルブランの違い、推奨回数と間隔、施術時間、ダウンタイム、公開料金、施術後のケア、短い旅行日程での受け方をまとめました。",
+    "description": "ソウル・新沙(シンサ)駅徒歩1分のLIV美容クリニックの肌トーン改善レーザーについて、レーザートーニングと使用機器、推奨回数と間隔、施術時間、ダウンタイム、公開料金、施術後のケア、短い旅行日程での受け方をまとめました。",
     "keywords": [
       "韓国 レーザートーニング",
       "レーザートーニング 韓国 料金",
@@ -9214,7 +9193,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "全体的にくすんだ肌",
             "日光・ストレス・疲労などで肌全体が暗く見える",
             "レーザートーニングで全体の明るさを改善",
-            "レーザートーニング、ウルブラン"
+            "レーザートーニング"
           ],
           [
             "部分的な色素沈着",
@@ -9231,8 +9210,8 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "透明感の低下",
             "くすんで透明感がない",
-            "ウルブラン、レーザートーニング併用",
-            "ウルブラン、レーザートーニング"
+            "レーザートーニングを重ねて肌トーンを均一に整える",
+            "レーザートーニング"
           ]
         ]
       },
@@ -9242,46 +9221,43 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "h2",
-        "text": "機器の比較",
+        "text": "使用する機器",
         "id": "s3"
+      },
+      {
+        "type": "p",
+        "text": "レーザートーニングは PicoLO またはクラリティII（Clarity II）で行います。どちらも1064nm波長に対応しており、どの機器で行うかはカウンセリングで決めます。"
       },
       {
         "type": "table",
         "header": [
           "項目",
-          "レーザートーニング（PicoLO・クラリティII）",
-          "ウルブラン（Ulblanc）"
+          "レーザートーニング（PicoLO・クラリティII）"
         ],
         "rows": [
           [
             "ページの説明",
-            "1064nm Nd:YAG、低出力繰り返し照射（MLAモード）",
-            "メラニンに選択的に作用する専用波長"
+            "1064nm Nd:YAG、低出力繰り返し照射（MLAモード）"
           ],
           [
             "適応",
-            "くすみ、小じわ、毛穴、肌質、明るさ",
-            "トーンの均一化、透明感、光沢、くすみ"
+            "くすみ、小じわ、毛穴、肌質、明るさ"
           ],
           [
             "施術時間",
-            "5〜15分",
-            "15〜20分"
+            "5〜15分"
           ],
           [
             "麻酔",
-            "無麻酔",
             "無麻酔"
           ],
           [
             "ダウンタイム",
-            "なし（すぐに日常生活可能）",
             "なし（すぐに日常生活可能）"
           ],
           [
             "推奨回数",
-            "累計10回以上、3〜4回目から変化を感じやすい",
-            "累計5〜10回"
+            "累計10回以上、3〜4回目から変化を感じやすい"
           ]
         ]
       },
@@ -9300,7 +9276,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "p",
-        "text": "ページでは、肌トーン改善を3ステップのプログラムとして紹介しています。"
+        "text": "ページでは、肌トーン改善を2ステップのプログラムとして紹介しています。"
       },
       {
         "type": "table",
@@ -9318,14 +9294,8 @@ export const GUIDES: readonly GuideDoc[] = [
             "週1回、4〜5回"
           ],
           [
-            "2. メラニンターゲティング",
-            "ウルブラン",
-            "メラニンに選択的に作用する波長で色素を徐々に分解",
-            "2週間間隔、3〜4回"
-          ],
-          [
-            "3. 維持管理",
-            "レーザートーニング＋ウルブラン",
+            "2. 維持管理",
+            "レーザートーニング",
             "整えたトーンを保ち、新たな色素沈着を予防",
             "月1回"
           ]
@@ -9346,13 +9316,13 @@ export const GUIDES: readonly GuideDoc[] = [
         "rows": [
           [
             "軽度",
-            "ウルブラン＋トーニング",
+            "レーザートーニング",
             "5回",
             "2週間"
           ],
           [
             "中等度",
-            "ウルブラン＋トーニング＋クラリティII",
+            "レーザートーニング＋クラリティII",
             "10回",
             "2週間"
           ],
@@ -9412,7 +9382,7 @@ export const GUIDES: readonly GuideDoc[] = [
       {
         "type": "ul",
         "items": [
-          "**1回なら日程に入れやすい。** レーザートーニングとウルブランは無麻酔・ダウンタイムなしで、施術直後から日常生活が可能と案内されています。所要時間も1時間かかりません。",
+          "**1回なら日程に入れやすい。** レーザートーニングは無麻酔・ダウンタイムなしで、施術直後から日常生活が可能と案内されています。所要時間も1時間かかりません。",
           "**ただし1回は「コースの1回分」。** プログラムは週1回または2週間間隔で回数を重ねる設計で、レーザートーニングは3〜4回目から変化を感じやすいとされています。数日〜1週間の旅行でコースを終えることはできません。1回は1回として考え、ご自身の肌に意味があるかどうかは事前のオンライン相談で確認してください。",
           "**長期滞在・定期的に渡韓する方。** 数週間滞在する方や定期的にソウルに来る方なら、上の週1回・2週間間隔のスケジュールが現実的になります。滞在日程を伝えていただければ、それに合わせて計画します。",
           "**色素用レーザーが加わる場合はかさぶたを想定。** クラリティIIやPicoLOを使う場合、3〜7日ほど施術部位が濃くなったり細かいかさぶたができたりすることがあります。旅行の前半に入れるか、余裕のある次回に回すのが無難です。",
@@ -9459,11 +9429,11 @@ export const GUIDES: readonly GuideDoc[] = [
     "faq": [
       {
         "q": "レーザートーニングは何回必要ですか？",
-        "a": "クリニックの案内では、レーザートーニングは累計10回以上が推奨で、3〜4回目から変化を感じやすいとされています。ウルブランは累計5〜10回です。肌トーンのプロトコルは、軽度で2週間間隔・5回、重度で15回以上が目安です。実際の回数はカウンセリングで決まります。"
+        "a": "クリニックの案内では、レーザートーニングは累計10回以上が推奨で、3〜4回目から変化を感じやすいとされています。肌トーンのプロトコルは、軽度で2週間間隔・5回、重度で15回以上が目安です。実際の回数はカウンセリングで決まります。"
       },
       {
         "q": "ダウンタイムはありますか？",
-        "a": "レーザートーニングはダウンタイムがほとんどなく、すぐに日常生活が可能と案内されています。ウルブランも同様です。色素治療のためにクラリティIIやPicoLOを併用する場合は、3〜7日ほど色素が濃くなったり細かいかさぶたができたりすることがあります。"
+        "a": "レーザートーニングはダウンタイムがほとんどなく、すぐに日常生活が可能と案内されています。色素治療のためにクラリティIIやPicoLOを併用する場合は、3〜7日ほど色素が濃くなったり細かいかさぶたができたりすることがあります。"
       },
       {
         "q": "料金はいくらですか？",
@@ -14280,7 +14250,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-12-15",
+    "updated": "2026-12-26",
     "reviewer": "clinic",
     "treatment": "/laser",
     "locale": "zh-TW",
@@ -14299,7 +14269,7 @@ export const GUIDES: readonly GuideDoc[] = [
         "type": "ul",
         "items": [
           "診所公開的色素治療方案為3–10次，每次間隔2–4週；幾天的旅行只能完成其中一次。",
-          "儀器依色素深淺選擇：PicoLO、Clarity II 755nm、雷射調光（Laser Toning）與 Ulblanc。",
+          "儀器依色素深淺選擇：PicoLO、Clarity II 755nm 與雷射調光（Laser Toning）。",
           "有公開價格的項目：雙波長雷射（Clarity + PicoLO）單次150,000韓元起，CO2雷射每個10,000韓元起。",
           "術後至少2–4週要認真防曬（SPF 50+）。"
         ]
@@ -14361,7 +14331,7 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "第3階段",
             "維持保養",
-            "調光 + Ulblanc（美白雷射）",
+            "雷射調光",
             "低刺激重複治療，維持效果、預防復發"
           ]
         ]
@@ -14433,12 +14403,6 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "雷射調光（Laser Toning）",
             "5–15分鐘",
-            "不麻醉",
-            "無，立即恢復日常"
-          ],
-          [
-            "Ulblanc",
-            "15–20分鐘",
             "不麻醉",
             "無，立即恢復日常"
           ],
@@ -15605,7 +15569,7 @@ export const GUIDES: readonly GuideDoc[] = [
   },
   {
     "title": "首爾淨膚雷射（Laser Toning）：次數、間隔、恢復期與價格，旅行中怎麼安排",
-    "description": "LIV整形外科位於首爾新沙站步行1分鐘。本文整理官網膚色改善雷射頁面的內容：淨膚雷射（Laser Toning）與Ulblanc的差別、建議次數與間隔、療程時間、恢復期、公開價格、術後照護，以及短期旅行時能做到哪一步。外國患者同價。",
+    "description": "LIV整形外科位於首爾新沙站步行1分鐘。本文整理官網膚色改善雷射頁面的內容：淨膚雷射（Laser Toning）與使用設備、建議次數與間隔、療程時間、恢復期、公開價格、術後照護，以及短期旅行時能做到哪一步。外國患者同價。",
     "keywords": [
       "韓國 淨膚雷射",
       "首爾 淨膚雷射 價格",
@@ -15639,8 +15603,8 @@ export const GUIDES: readonly GuideDoc[] = [
       {
         "type": "ul",
         "items": [
-          "淨膚雷射（Laser Toning，設備為 PicoLO 與 Clarity II）與 Ulblanc 都不需麻醉、沒有恢復期，療程後可立即恢復日常生活。",
-          "這是靠次數累積的療程：淨膚雷射建議累計10次以上，通常第3–4次開始有感；Ulblanc建議累計5–10次。",
+          "淨膚雷射（Laser Toning，設備為 PicoLO 與 Clarity II）不需麻醉、沒有恢復期，療程後可立即恢復日常生活。",
+          "這是靠次數累積的療程：淨膚雷射建議累計10次以上，通常第3–4次開始有感。",
           "公開價格：膚色改善調理單次150,000韓元起，未含加值稅(VAT)。",
           "旅行中做一次很容易安排，但一次只是療程中的一次；術後至少2–4週要認真防曬。"
         ]
@@ -15680,7 +15644,7 @@ export const GUIDES: readonly GuideDoc[] = [
             "整體暗沉",
             "因日曬、壓力、疲勞等，膚色整體暗淡無光",
             "以淨膚雷射整體提亮膚色",
-            "淨膚雷射、Ulblanc"
+            "淨膚雷射"
           ],
           [
             "局部色素沉著",
@@ -15697,8 +15661,8 @@ export const GUIDES: readonly GuideDoc[] = [
           [
             "透明感下降",
             "肌膚暗淡、缺乏透明感",
-            "Ulblanc，搭配淨膚雷射",
-            "Ulblanc、淨膚雷射"
+            "重複淨膚雷射，使膚色趨於均勻",
+            "淨膚雷射"
           ]
         ]
       },
@@ -15708,46 +15672,43 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "h2",
-        "text": "設備比較",
+        "text": "使用的設備",
         "id": "s4"
+      },
+      {
+        "type": "p",
+        "text": "淨膚雷射以 PicoLO 或 Clarity II 進行。兩台設備都具備1064nm波長，使用哪一台在面診時決定。"
       },
       {
         "type": "table",
         "header": [
           "項目",
-          "淨膚雷射（Laser Toning／PicoLO・Clarity II）",
-          "Ulblanc"
+          "淨膚雷射（Laser Toning／PicoLO・Clarity II）"
         ],
         "rows": [
           [
             "頁面說明",
-            "1064nm Nd:YAG，低能量重複照射（MLA模式）",
-            "選擇性作用於黑色素的專用波長"
+            "1064nm Nd:YAG，低能量重複照射（MLA模式）"
           ],
           [
             "適應症",
-            "暗沉、細紋、毛孔、膚質、提亮",
-            "均勻膚色、透明感、光澤、暗沉"
+            "暗沉、細紋、毛孔、膚質、提亮"
           ],
           [
             "療程時間",
-            "5–15分鐘",
-            "15–20分鐘"
+            "5–15分鐘"
           ],
           [
             "麻醉",
-            "不需麻醉",
             "不需麻醉"
           ],
           [
             "恢復期",
-            "無（立即恢復日常）",
             "無（立即恢復日常）"
           ],
           [
             "建議次數",
-            "累計10次以上，第3–4次開始有感",
-            "累計5–10次"
+            "累計10次以上，第3–4次開始有感"
           ]
         ]
       },
@@ -15766,7 +15727,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "p",
-        "text": "官網把膚色改善設計成三個步驟。"
+        "text": "官網把膚色改善設計成兩個步驟。"
       },
       {
         "type": "table",
@@ -15784,14 +15745,8 @@ export const GUIDES: readonly GuideDoc[] = [
             "每週1次，4–5次"
           ],
           [
-            "2. 黑色素靶向",
-            "Ulblanc",
-            "以選擇性作用於黑色素的波長逐步分解色素",
-            "每2週1次，3–4次"
-          ],
-          [
-            "3. 維護管理",
-            "淨膚雷射＋Ulblanc",
+            "2. 維護管理",
+            "淨膚雷射",
             "維持改善後的膚色，預防新的色素沉著",
             "每月1次"
           ]
@@ -15812,13 +15767,13 @@ export const GUIDES: readonly GuideDoc[] = [
         "rows": [
           [
             "輕度",
-            "Ulblanc＋淨膚雷射",
+            "淨膚雷射",
             "5次",
             "2週"
           ],
           [
             "中度",
-            "Ulblanc＋淨膚雷射＋Clarity II",
+            "淨膚雷射＋Clarity II",
             "10次",
             "2週"
           ],
@@ -15878,7 +15833,7 @@ export const GUIDES: readonly GuideDoc[] = [
       {
         "type": "ul",
         "items": [
-          "**做一次很容易排進行程。** 淨膚雷射與Ulblanc不需麻醉、沒有恢復期，頁面寫明療程後可立即恢復日常活動，整個過程不到一小時。",
+          "**做一次很容易排進行程。** 淨膚雷射不需麻醉、沒有恢復期，頁面寫明療程後可立即恢復日常活動，整個過程不到一小時。",
           "**但一次只是療程中的一次。** 方案是以每週或每2週一次累積次數來設計的，診所說明淨膚雷射通常第3–4次開始有感。幾天到一週的旅行無法在首爾做完整個療程。請把一次當成一次，是否值得做，可以在出發前的線上諮詢先問清楚。",
           "**長住或固定往返首爾的人。** 如果你會停留數週或定期到首爾，上面每週、每2週的排程就比較實際。把停留日期告訴診所，方便醫師配合安排。",
           "**加入色素雷射時，要預留結痂時間。** 使用Clarity II或PicoLO時，治療部位可能有3–7天顏色變深或出現細小結痂。建議排在行程前段，或留到時間充裕的下一次。",
@@ -15925,11 +15880,11 @@ export const GUIDES: readonly GuideDoc[] = [
     "faq": [
       {
         "q": "淨膚雷射要做幾次？",
-        "a": "依診所說明，淨膚雷射建議累計10次以上，通常第3–4次開始有感；Ulblanc建議累計5–10次。膚色方案從輕度的每2週1次、共5次，到重度的15次以上。你的實際次數在面診時決定。"
+        "a": "依診所說明，淨膚雷射建議累計10次以上，通常第3–4次開始有感。膚色方案從輕度的每2週1次、共5次，到重度的15次以上。你的實際次數在面診時決定。"
       },
       {
         "q": "做完有恢復期嗎？",
-        "a": "診所說明淨膚雷射幾乎沒有恢復期，可立即恢復日常生活，Ulblanc也一樣。若為了色素搭配Clarity II或PicoLO，可能有3–7天色素變深或出現細小結痂。"
+        "a": "診所說明淨膚雷射幾乎沒有恢復期，可立即恢復日常生活。若為了色素搭配Clarity II或PicoLO，可能有3–7天色素變深或出現細小結痂。"
       },
       {
         "q": "在LIV做淨膚雷射多少錢？",
@@ -15944,7 +15899,7 @@ export const GUIDES: readonly GuideDoc[] = [
         "a": "需要。雷射後皮膚較容易因紫外線產生色素沉著，診所建議至少2–4週使用SPF 50+防曬，並搭配帽子或陽傘。"
       }
     ],
-    "readingMinutes": 7,
+    "readingMinutes": 6,
     "reviewMarkers": 0
   },
   {

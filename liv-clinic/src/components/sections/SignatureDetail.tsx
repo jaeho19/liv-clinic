@@ -163,7 +163,7 @@ export default function SignatureDetail() {
         <div className="container-custom grid gap-8 lg:grid-cols-[4fr_8fr] lg:gap-16">
           <SectionHeading title={t('whySignature.title')} eyebrow={t('whySignature.subtitle')} />
           <RowList
-            rows={(['synergy', 'price', 'protocol'] as const).map((key) => ({
+            rows={(['synergy', 'protocol'] as const).map((key) => ({
               title: t(`whySignature.${key}.title`),
               body: t(`whySignature.${key}.description`),
             }))}
@@ -176,7 +176,7 @@ export default function SignatureDetail() {
           <SectionHeading title={t('comparison.title')} eyebrow={t('comparison.subtitle')} className="mb-8 md:mb-12" />
           <ComparisonTable
             headers={(['item', 'individual', 'signature'] as const).map((key) => t(`comparison.headers.${key}`))}
-            rows={(['effect', 'price', 'time', 'result'] as const).map((row) =>
+            rows={(['effect', 'time', 'result'] as const).map((row) =>
               (['label', 'individual', 'signature'] as const).map((cell) => t(`comparison.rows.${row}.${cell}`))
             )}
             highlight={2}

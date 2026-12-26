@@ -26,12 +26,12 @@ interface EquipmentItem {
   targets: string[];
 }
 
-/** 고민(행) × 장비(칸: Clarity II · 피콜로 · CO2 레이저 · 울블랑). 피부톤에서 CO2 레이저는 토닝 장비가 아니므로 뺀다. */
+/** 고민(행) × 장비(칸: Clarity II · 피콜로 · CO2 레이저). 피부톤에서 CO2 레이저는 토닝 장비가 아니므로 뺀다. */
 const MATRIX = [
-  [true, true, true, false],
-  [true, false, false, false],
-  [false, false, false, true],
-  [true, false, false, false],
+  [true, true, true],
+  [true, false, false],
+  [true, true, false],
+  [true, false, false],
 ];
 
 /** 첫 화면과 상담 안내는 태그를 그리지 않으므로 <br/> 을 줄바꿈으로 바꾼다 */
@@ -175,7 +175,7 @@ export default function LaserCenterDetail() {
 
           <div className="mt-14 md:mt-24">
             <SectionHeading size="h2" title={d('synergy.title')} lead={d('synergy.subtitle')} />
-            <ul className="mt-6 grid gap-x-10 md:mt-10 md:grid-cols-3">
+            <ul className="mt-6 grid gap-x-10 md:mt-10 md:grid-cols-2">
               {benefits.map((benefit) => (
                 <li key={benefit.title} className="border-t border-secondary/25 py-5">
                   <h3 className="text-lg font-bold text-secondary md:text-xl">{benefit.title}</h3>

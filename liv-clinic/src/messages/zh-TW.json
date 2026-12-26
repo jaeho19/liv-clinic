@@ -901,7 +901,7 @@
       "ulthera": {
         "name": "音波拉提",
         "fullName": "Ultherapy Prime",
-        "tagline": "FDA唯一批准的非手術拉提",
+        "tagline": "獲FDA批准的非手術拉提",
         "description": "專利MFU-V（微聚焦超聲可視化）技術將能量精準傳遞至深層SMAS，促進膠原蛋白再生。",
         "detail": {
           "skinLayers": {
@@ -1969,8 +1969,7 @@
               "title": "Shurink",
               "shotsPerSec": "每秒7發以上",
               "duration": "治療時間30分鐘左右"
-            },
-            "speedBadge": "快3倍"
+            }
           },
           "hero": {
             "badge": "HIFU LIFTING",
@@ -2048,8 +2047,7 @@
             "stats": {
               "duration": {
                 "value": "30分鐘",
-                "label": "治療時間",
-                "desc": "比以前快50%"
+                "label": "治療時間"
               },
               "shotsPerSec": {
                 "value": "7發/秒",
@@ -2164,7 +2162,6 @@
           "timeLegacy": "60+ 分鐘治療",
           "shotsShurink": "每秒 7 發以上",
           "timeShurink": "約 30 分鐘治療",
-          "threeXFaster": "快 3 倍",
           "diagramAlt": "Shurink HIFU 治療區域圖"
         }
       },
@@ -3496,7 +3493,7 @@
           "stats": [
             {
               "label": "設備",
-              "value": "4種",
+              "value": "3種",
               "desc": "高端激光"
             },
             {
@@ -3545,9 +3542,9 @@
                 "id": "skintone",
                 "name": "膚色均勻化",
                 "nameEn": "Skin Tone Brightening",
-                "description": "通過Ulblanc改善暗沉肌膚，使膚色更加明亮。",
+                "description": "以激光嫩膚護理暗沉膚色，使膚色趨於均勻。",
                 "equipment": [
-                  "Ulblanc"
+                  "激光嫩膚"
                 ],
                 "icon": "✨"
               },
@@ -3566,13 +3563,12 @@
           "matrix": {
             "badge": "設備 × 適應症",
             "title": "解決任何肌膚問題的設備陣容",
-            "subtitle": "LIV激光中心的4種高端設備覆蓋所有肌膚問題",
+            "subtitle": "LIV激光中心的3種高端設備覆蓋所有肌膚問題",
             "chartTitle": "肌膚問題 × 設備矩陣",
             "equipment": [
               "Clarity II",
               "PicoLO",
-              "CO2激光",
-              "Ulblanc"
+              "CO2激光"
             ],
             "concerns": [
               "色斑/色素",
@@ -3631,7 +3627,7 @@
           "synergy": {
             "badge": "LIV EXCLUSIVE",
             "title": "Clarity II + PicoLO 協同效果",
-            "subtitle": "兩款高端設備的組合，比單一治療更快速有效",
+            "subtitle": "根據肌膚問題，搭配使用兩款高端設備",
             "benefits": [
               {
                 "title": "多波長覆蓋",
@@ -3640,10 +3636,6 @@
               {
                 "title": "複合適應症治療",
                 "desc": "色斑+紅血絲、色素+毛孔等<br/>同時解決多種問題"
-              },
-              {
-                "title": "快速見效",
-                "desc": "比單一治療<br/>快1.5-2倍的效果"
               }
             ]
           },
@@ -3685,7 +3677,7 @@
               },
               {
                 "q": "恢復期需要多長時間？",
-                "a": "取決於激光類型。Ulblanc幾乎沒有恢復期，可立即恢復日常生活。皮秒激光可能有3-5天的輕微泛紅。"
+                "a": "取決於激光類型。激光嫩膚幾乎沒有恢復期，可立即恢復日常生活。皮秒激光可能有3-5天的輕微泛紅。"
               },
               {
                 "q": "什麼時候能看到效果？",
@@ -3773,28 +3765,6 @@
               "duration": "5-15分鐘",
               "recovery": "無(可立即恢復日常生活)",
               "sessions": "建議累計10次以上"
-            },
-            "ulblanc": {
-              "name": "Ulblanc",
-              "nameEn": "Ulblanc",
-              "tagline": "標靶黑色素美白 – 整體膚色改善",
-              "benefits": [
-                {
-                  "title": "標靶黑色素",
-                  "desc": "選擇性作用於黑色素，改善更有效"
-                },
-                {
-                  "title": "整體提亮",
-                  "desc": "不只局部，而是均勻提亮整體膚色"
-                },
-                {
-                  "title": "低刺激治療",
-                  "desc": "幾乎無恢復期，可立即恢復日常生活"
-                }
-              ],
-              "duration": "15-20分鐘",
-              "recovery": "無(可立即恢復日常生活)",
-              "sessions": "建議累計5-10次"
             }
           },
           "otherCategories": {
@@ -3825,7 +3795,7 @@
               {
                 "stage": "第3階段",
                 "title": "維持護理",
-                "equipment": "調光 + 美白激光",
+                "equipment": "調光",
                 "description": "低刺激重複治療維持效果預防復發"
               }
             ]
@@ -4068,7 +4038,7 @@
             },
             {
               "q": "紅血絲能完全消除嗎？",
-              "a": "取決於發紅的原因和嚴重程度。大多數情況下可期待50-80%的改善，目標是大幅緩解症狀而非完全消除。通過維護治療可以保持效果。"
+              "a": "取決於發紅的原因和嚴重程度。目標是緩解症狀而非完全消除。通過維護治療可以保持效果。"
             },
             {
               "q": "酒糟鼻也能用激光治療嗎？",
@@ -4094,7 +4064,7 @@
           "hero": {
             "title": "膚色均勻化",
             "subtitle": "Skin Tone Brightening & Whitening",
-            "description": "激光嫩膚與Ulblanc協同作用<br/>讓暗沉肌膚恢復明亮透徹"
+            "description": "以固定間隔重複激光嫩膚，<br/>讓暗沉的膚色趨於均勻"
           },
           "concernsSection": {
             "title": "您有這些肌膚困擾嗎？",
@@ -4106,8 +4076,7 @@
                 "description": "因日曬、壓力、疲勞等導致膚色整體暗淡無光",
                 "solution": "激光嫩膚整體提亮膚色",
                 "equipment": [
-                  "激光嫩膚",
-                  "Ulblanc"
+                  "激光嫩膚"
                 ]
               },
               {
@@ -4130,9 +4099,8 @@
               {
                 "title": "肌膚透明度下降",
                 "description": "肌膚暗淡無透明感，看起來不健康",
-                "solution": "Ulblanc恢復肌膚透明度和光澤",
+                "solution": "重複激光嫩膚，使膚色趨於均勻",
                 "equipment": [
-                  "Ulblanc",
                   "激光嫩膚"
                 ]
               }
@@ -4161,11 +4129,11 @@
           },
           "beforeAfterSection": {
             "title": "膚色變化過程",
-            "subtitle": "激光嫩膚與Ulblanc組合帶來的膚色改變"
+            "subtitle": "隨著激光嫩膚的重複進行而變化的膚色"
           },
           "equipmentSection": {
             "badge": "LIV 設備",
-            "title": "膚色改善專用設備",
+            "title": "激光嫩膚設備",
             "subtitle": "不影響日常生活，逐漸提亮膚色的專業設備",
             "labels": {
               "wavelength": "波長",
@@ -4187,27 +4155,11 @@
                 "膚質",
                 "提亮"
               ]
-            },
-            "ulblanc": {
-              "name": "Ulblanc",
-              "nameEn": "Ulblanc Whitening Laser",
-              "wavelength": "專用美白波長",
-              "feature": "選擇性靶向黑色素",
-              "advantage": "無刺激改善膚色",
-              "targets": [
-                "美白",
-                "均勻膚色",
-                "透明感",
-                "光澤",
-                "暗沉"
-              ]
-            },
-            "synergyTitle": "激光嫩膚 + Ulblanc 協同效果",
-            "synergyDesc": "激光嫩膚改善整體膚質，Ulblanc直接靶向黑色素，與單獨治療相比可期待<strong>1.5-2倍更快的效果</strong>。兩種設備都無恢復期，可輕鬆進行聯合治療。"
+            }
           },
           "protocolSection": {
             "badge": "治療流程",
-            "title": "3步膚色改善計劃",
+            "title": "2步膚色改善計劃",
             "subtitle": "系統性分階段治療，實現自然持久的膚色改善",
             "steps": [
               {
@@ -4219,15 +4171,8 @@
               },
               {
                 "step": 2,
-                "title": "黑色素靶向",
-                "equipment": "Ulblanc",
-                "description": "使用選擇性作用於黑色素的專用波長，逐步分解色素，促進皮膚美白。",
-                "sessions": "每2周，3-4次"
-              },
-              {
-                "step": 3,
                 "title": "維護管理",
-                "equipment": "激光嫩膚 + Ulblanc",
+                "equipment": "激光嫩膚",
                 "description": "每月定期護理維持提亮後的膚色，預防新的色素沉著。",
                 "sessions": "每月1次維護"
               }
@@ -4267,8 +4212,8 @@
                 "a": "激光嫩膚最大的優點是「零恢復期」。治療後可能出現輕微泛紅，但30分鐘至1小時內會消退，可以立即洗臉、化妝、外出。但治療當天請避免桑拿和劇烈運動，並注意防曬。"
               },
               {
-                "q": "Ulblanc和激光嫩膚有什麼區別？",
-                "a": "激光嫩膚使用1064nm Nd:YAG激光逐步改善整體皮膚色素沉著並促進膠原蛋白生成。Ulblanc使用專門針對黑色素的專用波長，提供更直接的美白效果。兩種治療聯合使用可產生協同效果，獲得更快更有效的結果。"
+                "q": "激光嫩膚使用什麼設備？",
+                "a": "使用PicoLO和Clarity II。兩台設備都具備1064nm波長，具體使用哪一台會在諮詢時查看皮膚狀態後決定。"
               },
               {
                 "q": "敏感肌膚可以做激光嫩膚嗎？",
@@ -4276,7 +4221,7 @@
               },
               {
                 "q": "黃褐斑治療與膚色改善治療有何不同？",
-                "a": "黃褐斑治療針對邊界清晰的色素病變，使用皮秒激光等高能量設備進行集中治療。而膚色改善針對整體暗沉、細微色素沉著、膚質改善，使用激光嫩膚和Ulblanc。如果有黃褐斑同時想改善整體膚色，聯合兩種治療效果最佳。"
+                "a": "黃褐斑治療針對邊界清晰的色素病變，使用皮秒激光等高能量設備進行集中治療。而膚色改善針對整體暗沉、細微色素沉著、膚質改善，使用激光嫩膚。如果有黃褐斑同時想改善整體膚色，聯合兩種治療效果最佳。"
               }
             ]
           },
@@ -4290,12 +4235,11 @@
             "after": "After",
             "beforeDesc": "不均勻膚色",
             "afterDesc": "明亮均勻膚色",
-            "laserToning": "激光嫩膚",
-            "ulblanc": "+ Ulblanc"
+            "laserToning": "激光嫩膚"
           },
           "cta": {
             "title": "找回明亮透徹的膚色",
-            "description": "開始無恢復期、融入日常的<br/>激光嫩膚 & Ulblanc 護膚計劃",
+            "description": "開始無恢復期、融入日常的<br/>激光嫩膚護膚計劃",
             "buttonConsult": "預約諮詢"
           }
         }
@@ -4303,8 +4247,8 @@
       "hairRemoval": {
         "name": "激光脫毛",
         "fullName": "Laser Hair Removal",
-        "tagline": "永久脫毛解決方案",
-        "description": "醫療級激光選擇性破壞毛囊，實現永久脫毛效果。",
+        "tagline": "激光脫毛解決方案",
+        "description": "醫療級激光選擇性作用於毛囊，逐步減少毛髮。",
         "detail": {
           "hero": {
             "title": "高端脫毛",
@@ -4405,7 +4349,7 @@
             "items": [
               {
                 "q": "激光脫毛是永久的嗎？",
-                "a": "激光脫毛被歸類為「永久性減毛（Permanent Hair Reduction）」。由於針對生長期毛囊，完成治療後可期待80-90%的永久減毛效果。部分休止期毛囊可能轉入生長期導致輕微復發，因此建議每年1-2次維護治療。"
+                "a": "不能說是永久的。激光針對生長期毛囊，隨著治療次數增加毛髮會逐漸減少，但部分休止期毛囊轉入生長期後可能再次長出毛髮。因此建議每年1-2次維護治療。"
               },
               {
                 "q": "激光脫毛疼嗎？",
@@ -4960,11 +4904,7 @@
       "title": "為什麼選擇簽名項目？",
       "synergy": {
         "title": "協同效應",
-        "description": "比單一治療效果高2-3倍的\n複合治療協同效應"
-      },
-      "price": {
-        "title": "合理的價格",
-        "description": "與單獨治療相比最高可享30%折扣的\n套餐特惠價格"
+        "description": "將不同治療一併規劃的\n複合治療協同效應"
       },
       "protocol": {
         "title": "經過驗證的方案",
@@ -4983,12 +4923,7 @@
         "effect": {
           "label": "效果",
           "individual": "單一效果",
-          "signature": "2-3倍協同效應"
-        },
-        "price": {
-          "label": "價格",
-          "individual": "原價",
-          "signature": "最高30%折扣"
+          "signature": "複合治療協同效應"
         },
         "time": {
           "label": "時間",
@@ -5053,7 +4988,7 @@
       "ulthera": {
         "name": "音波拉提 Prime",
         "nameEn": "Ultherapy Prime",
-        "description": "唯一獲得美國FDA批准的HIFU拉提設備，能量可傳達至SMAS層，提供自然的拉提效果。",
+        "description": "獲得美國FDA批准的HIFU拉提設備，能量可傳達至SMAS層，提供自然的拉提效果。",
         "duration": "60-90分鐘",
         "recovery": "無恢復期"
       },
@@ -5241,7 +5176,7 @@
       },
       "skintone": {
         "title": "膚色均勻化",
-        "description": "用激光嫩膚和Ulblanc使暗沉肌膚變得明亮透徹。"
+        "description": "用激光嫩膚護理暗沉膚色，使膚色趨於均勻。"
       },
       "hairRemoval": {
         "title": "高端脫毛",
@@ -5251,7 +5186,7 @@
     "matrix": {
       "badge": "設備 × 適應症",
       "title": "解決任何問題的設備陣容",
-      "description": "LIV激光中心的4種高端設備覆蓋所有皮膚問題"
+      "description": "LIV激光中心的3種高端設備覆蓋所有皮膚問題"
     },
     "equipment": {
       "badge": "LIV設備",
@@ -5295,7 +5230,7 @@
     },
     "synergy": {
       "title": "Clarity II + PicoLO 協同效果",
-      "description": "兩種高端設備的組合比單獨治療更快更有效",
+      "description": "根據肌膚問題，搭配使用兩款高端設備",
       "multiWave": {
         "title": "多波長覆蓋",
         "description": "從532nm到1064nm覆蓋所有深度的靶標"
@@ -5303,10 +5238,6 @@
       "combined": {
         "title": "複合適應症治療",
         "description": "同時解決黃褐斑+紅血絲、色素+毛孔等複合問題"
-      },
-      "fast": {
-        "title": "快速見效",
-        "description": "比單獨治療快1.5-2倍的效果"
       }
     },
     "process": {
@@ -5342,7 +5273,7 @@
       },
       "q3": {
         "question": "恢復期多長？",
-        "answer": "根據激光類型而定。激光嫩膚、Ulblanc幾乎沒有恢復期，可立即恢復日常生活。皮秒激光可能有3-5天的輕微發紅。"
+        "answer": "根據激光類型而定。激光嫩膚幾乎沒有恢復期，可立即恢復日常生活。皮秒激光可能有3-5天的輕微發紅。"
       },
       "q4": {
         "question": "什麼時候能看到效果？",
@@ -6388,12 +6319,12 @@
       ]
     },
     "laserHairRemoval": {
-      "title": "激光脫毛 | 亞歷山大激光永久脫毛 | LIV整形外科",
+      "title": "激光脫毛 | 亞歷山大激光755nm | LIV整形外科",
       "description": "首爾江南LIV整形外科激光脫毛。755nm亞歷山大激光安全均勻，冷凍冷卻舒適，實現持久脫毛效果。新沙站步行1分鐘。",
       "keywords": [
         "激光脫毛 首爾",
         "亞歷山大激光 韓國",
-        "永久脫毛 首爾",
+        "755nm激光脫毛 首爾",
         "Clarity脫毛",
         "腋下脫毛 韓國",
         "江南醫美",
@@ -6416,7 +6347,7 @@
     },
     "laserSkintone": {
       "title": "膚質改善 | 毛孔·膚色 激光美白 | LIV整形外科",
-      "description": "首爾江南LIV整形外科膚質改善。UltraWhite與激光美白協同，改善毛孔、疤痕、膚質與膚色，幾乎無恢復期。新沙站步行1分鐘。",
+      "description": "首爾江南LIV整形外科膚質改善。以PicoLO和Clarity II進行激光嫩膚，改善毛孔、疤痕、膚質與膚色，幾乎無恢復期。新沙站步行1分鐘。",
       "keywords": [
         "激光美白 首爾",
         "膚質改善 韓國",

@@ -722,7 +722,7 @@ export const TREATMENTS = {
         { q: '755nm와 1064nm 중 어떤 파장이 좋은가요?', a: '피부 타입과 치료 목적에 따라 다릅니다. 밝은 피부(I-III)의 색소나 제모는 755nm, 어두운 피부(IV-VI)나 혈관 치료는 1064nm가 적합합니다. 상담을 통해 최적의 파장을 선택합니다.' },
         { q: '몇 회 시술이 필요한가요?', a: '색소 깊이와 종류에 따라 다르지만, 보통 2-4주 간격으로 3-5회 시술을 권장합니다. 제모의 경우 6-8회 시술이 필요합니다.' },
       ],
-      relatedTreatments: ['lucas', 'toning', 'ulblanc'],
+      relatedTreatments: ['lucas', 'toning'],
     },
     lucas: {
       id: 'lucas',
@@ -788,7 +788,7 @@ export const TREATMENTS = {
         { q: '기존 토닝과 어떤 차이가 있나요?', a: '토닝은 저출력으로 점진적 개선을 유도하고, 피코 레이저는 고에너지 초단펄스로 색소를 직접 분해합니다. 난치성 기미나 깊은 색소에는 피코 레이저가 더 효과적입니다.' },
         { q: '반영구 눈썹·아이라인 제거는 몇 회가 필요한가요?', a: '일반 문신보다 얕게 시술되어 있어 보통 3-6회, 4-6주 간격으로 진행합니다. 눈가 시술 시에는 특수 보호 장비를 사용하며, 바디 타투 제거는 하지 않습니다.' },
       ],
-      relatedTreatments: ['clarity', 'toning', 'ulblanc'],
+      relatedTreatments: ['clarity', 'toning'],
     },
     toning: {
       id: 'toning',
@@ -838,7 +838,7 @@ export const TREATMENTS = {
         { q: '피코 레이저와 토닝 중 뭐가 좋나요?', a: '목적에 따라 다릅니다. 난치성 기미나 진한 색소는 피코 레이저로 집중 치료 후, 토닝으로 유지 관리하는 것이 효과적입니다. 경미한 색소나 유지 관리 목적이라면 토닝만으로도 충분합니다.' },
         { q: '시술 후 바로 화장해도 되나요?', a: '네, 토닝은 다운타임이 거의 없어 시술 직후 가벼운 화장이 가능합니다. 단, 자외선 차단제는 필수입니다.' },
       ],
-      relatedTreatments: ['lucas', 'clarity', 'ulblanc'],
+      relatedTreatments: ['lucas', 'clarity'],
     },
     // 초음파 장비다(2026-12-26 병원 확인). 레이저 갈래에 남긴 것은 /medical 링크와 번역 키 때문이다
     ulblanc: {
@@ -1298,7 +1298,7 @@ export const LASER_CATEGORIES = [
     color: '#F59E0B',
     description: '난치성 기미도 리브의 3단계 시스템으로 효과적 개선',
     shortDesc: '기미, 잡티, 주근깨, 검버섯 등 색소 병변 치료',
-    recommendedEquipment: ['lucas', 'clarity', 'toning', 'ulblanc'],
+    recommendedEquipment: ['lucas', 'clarity', 'toning'],
     featuredEquipment: 'lucas',
     treatmentProtocol: {
       mild: { treatment: '레이저 토닝', sessions: '5-10회', interval: '2주' },
@@ -1330,13 +1330,13 @@ export const LASER_CATEGORIES = [
     href: '/laser/skintone',
     icon: 'sparkles',
     color: '#EC4899',
-    description: '울블랑과 토닝의 시너지로 맑고 투명한 피부톤',
+    description: '레이저 토닝을 반복해 칙칙한 피부톤을 고르게 관리',
     shortDesc: '칙칙한 피부톤, 피부 투명감, 전체 화이트닝',
-    recommendedEquipment: ['ulblanc', 'toning', 'clarity'],
-    featuredEquipment: 'ulblanc',
+    recommendedEquipment: ['toning', 'lucas', 'clarity'],
+    featuredEquipment: 'toning',
     treatmentProtocol: {
-      mild: { treatment: '울블랑 + 토닝', sessions: '5회', interval: '2주' },
-      moderate: { treatment: '울블랑 + 토닝 + 클라리티', sessions: '10회', interval: '2주' },
+      mild: { treatment: '레이저 토닝', sessions: '5회', interval: '2주' },
+      moderate: { treatment: '레이저 토닝 + 클라리티 II', sessions: '10회', interval: '2주' },
       severe: { treatment: '집중 복합 관리', sessions: '15회+', interval: '1-2주' },
     },
   },
@@ -1348,7 +1348,7 @@ export const LASER_CATEGORIES = [
     icon: 'zap',
     color: '#10B981',
     description: '755nm 알렉산드라이트 - 제모의 골드 스탠다드',
-    shortDesc: '얼굴, 겨드랑이, 팔다리, 비키니라인 영구 제모',
+    shortDesc: '얼굴, 겨드랑이, 팔다리, 비키니라인 레이저 제모',
     recommendedEquipment: ['clarity'],
     featuredEquipment: 'clarity',
     treatmentProtocol: {

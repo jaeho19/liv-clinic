@@ -17,7 +17,7 @@ const DEVICES = [
   { key: 'clarity', wavelength: '755nm + 1064nm' },
 ] as const;
 // 장비가 아니라 유지 관리에 쓰는 시술
-const CARE = ['toning', 'ulblanc'] as const;
+const CARE = ['toning'] as const;
 const PROTOCOLS = ['mild', 'moderate', 'severe', 'cosmetic'] as const;
 
 type Card = {
@@ -55,7 +55,7 @@ export default function PigmentationDetail() {
   const tCommon = useTranslations('common');
   const d = (key: string) => t(`laser.pigmentation.detail.${key}`);
 
-  const cards = t.raw('laser.pigmentation.detail.equipmentCards') as Record<'lucas' | 'clarity' | 'toning' | 'ulblanc', Card>;
+  const cards = t.raw('laser.pigmentation.detail.equipmentCards') as Record<'lucas' | 'clarity' | 'toning', Card>;
   const stages = t.raw('laser.pigmentation.detail.threeStageSystem.stages') as Stage[];
   const idealFor = t.raw('laser.pigmentation.detail.idealFor') as string[];
   const faq = t.raw('laser.pigmentation.detail.faq') as { q: string; a: string }[];

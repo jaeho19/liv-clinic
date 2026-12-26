@@ -11,7 +11,7 @@ keywords:
   - pigmentation treatment korea foreigner
 category: treatment
 status: published
-updated: 2026-12-15
+updated: 2026-12-26
 reviewer: clinic
 treatment: /laser
 ---
@@ -39,7 +39,7 @@ LIV describes its approach as a three-stage pigmentation system, moving from int
 |---|---|---|---|
 | Stage 1 | Intensive treatment | PicoLO | Deep pigment breakdown with a picosecond pulse |
 | Stage 2 | Precision targeting | Clarity II 755nm | Precise treatment of shallow pigment with the alexandrite wavelength |
-| Stage 3 | Maintenance | Toning + Ulblanc | Gentle repeated treatment to maintain the effect and help prevent recurrence |
+| Stage 3 | Maintenance | Laser Toning | Gentle repeated treatment to maintain the effect and help prevent recurrence |
 
 On the question many people ask — pico laser or toning? — the clinic's answer is that it depends on the goal. Stubborn melasma or deep pigmentation calls for intensive pico laser treatment, while mild pigmentation or maintenance suits toning; often a combination of pico treatment followed by toning maintenance is used. The page explains the picosecond pulse as 1,000 times faster than a nanosecond laser, breaking pigment into finer particles.
 
@@ -60,7 +60,6 @@ For laser toning specifically, the clinic recommends ten or more cumulative sess
 | Device | Treatment time | Anesthesia | Downtime |
 |---|---|---|---|
 | Laser Toning | 5–15 minutes | None | None; back to daily life immediately |
-| Ulblanc | 15–20 minutes | None | None; back to daily life immediately |
 | Clarity II | 15–30 minutes | None (cryogen cooling to minimise discomfort) | 3–5 days; fine scabs possible on pigmented areas |
 | PicoLO | 20–40 minutes | Topical anesthetic cream (optional) | 3–7 days; fine scabs possible |
 

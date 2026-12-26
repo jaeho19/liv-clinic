@@ -901,7 +901,7 @@
       "ulthera": {
         "name": "Ultherapy Prime",
         "fullName": "Ultherapy Prime",
-        "tagline": "Phương pháp nâng cơ không phẫu thuật duy nhất được FDA phê chuẩn",
+        "tagline": "Phương pháp nâng cơ không phẫu thuật được FDA phê chuẩn",
         "description": "Công nghệ MFU-V (Siêu âm tập trung vi mô với hình ảnh) đã được cấp bằng sáng chế của nó cung cấp năng lượng chính xác đến lớp SMAS sâu để kích thích tái tạo collagen.",
         "detail": {
           "skinLayers": {
@@ -1969,8 +1969,7 @@
               "title": "Shurink",
               "shotsPerSec": "7+ ảnh/giây",
               "duration": "Điều trị 30 phút"
-            },
-            "speedBadge": "Nhanh hơn gấp 3 lần"
+            }
           },
           "hero": {
             "badge": "NÂNG HIFU",
@@ -2048,8 +2047,7 @@
             "stats": {
               "duration": {
                 "value": "30 phút",
-                "label": "Thời gian điều trị",
-                "desc": "Nhanh hơn 50% so với trước đây"
+                "label": "Thời gian điều trị"
               },
               "shotsPerSec": {
                 "value": "7/giây",
@@ -2164,7 +2162,6 @@
           "timeLegacy": "Điều trị hơn 60 phút",
           "shotsShurink": "7+ ảnh/giây",
           "timeShurink": "~30 phút điều trị",
-          "threeXFaster": "nhanh hơn gấp 3 lần",
           "diagramAlt": "Sơ đồ khu vực điều trị Shurink HIFU"
         }
       },
@@ -3496,7 +3493,7 @@
           "stats": [
             {
               "label": "Thiết bị",
-              "value": "4 loại",
+              "value": "3 loại",
               "desc": "Laser cao cấp"
             },
             {
@@ -3545,9 +3542,9 @@
                 "id": "màu da",
                 "name": "Tông Màu Da Buổi Tối",
                 "nameEn": "Làm sáng tông màu da",
-                "description": "Làm sáng làn da xỉn màu bằng Ulblanc để có làn da sáng hơn.",
+                "description": "Chăm sóc tông da xỉn màu, không đều bằng laser toning.",
                 "equipment": [
-                  "Ulblanc"
+                  "Làm săn chắc da bằng laser"
                 ],
                 "icon": "✨"
               },
@@ -3566,13 +3563,12 @@
           "matrix": {
             "badge": "Thiết bị × Chỉ định",
             "title": "Dòng thiết bị dành cho mọi vấn đề về da",
-            "subtitle": "4 thiết bị cao cấp của LIV Laser Center giải quyết mọi vấn đề về da",
+            "subtitle": "3 thiết bị cao cấp của LIV Laser Center giải quyết mọi vấn đề về da",
             "chartTitle": "Mối quan tâm về da × Ma trận thiết bị",
             "equipment": [
               "Clarity II",
               "PicoLO",
-              "Laser CO2",
-              "Ulblanc"
+              "Laser CO2"
             ],
             "concerns": [
               "Sắc tố",
@@ -3631,7 +3627,7 @@
           "synergy": {
             "badge": "SỐNG ĐỘC QUYỀN",
             "title": "Hiệu ứng cộng hưởng Clarity II + PicoLO",
-            "subtitle": "Mong đợi kết quả nhanh hơn và hiệu quả hơn so với điều trị đơn lẻ với sự kết hợp thiết bị cao cấp này",
+            "subtitle": "Kết hợp hai thiết bị cao cấp theo từng vấn đề về da",
             "benefits": [
               {
                 "title": "Vùng phủ sóng đa bước sóng",
@@ -3640,10 +3636,6 @@
               {
                 "title": "Điều trị chỉ định kết hợp",
                 "desc": "Nám+mẩn đỏ, nám+lỗ chân lông<br/>Điều trị đồng thời nhiều vấn đề"
-              },
-              {
-                "title": "Kết quả nhanh hơn",
-                "desc": "Kết quả nhanh hơn 1,5-2 lần<br/>so với điều trị đơn lẻ"
               }
             ]
           },
@@ -3685,7 +3677,7 @@
               },
               {
                 "q": "Thời gian ngừng hoạt động là bao lâu?",
-                "a": "Nó phụ thuộc vào loại laser. Ulblanc hầu như không có thời gian nghỉ dưỡng, cho phép quay trở lại hoạt động hàng ngày ngay lập tức. Laser Pico có thể bị đỏ nhẹ trong 3-5 ngày."
+                "a": "Nó phụ thuộc vào loại laser. Laser toning hầu như không có thời gian nghỉ dưỡng, cho phép quay trở lại hoạt động hàng ngày ngay lập tức. Laser Pico có thể bị đỏ nhẹ trong 3-5 ngày."
               },
               {
                 "q": "Khi nào tôi sẽ thấy kết quả?",
@@ -3773,28 +3765,6 @@
               "duration": "5-15 phút",
               "recovery": "Không (trở lại sinh hoạt ngay)",
               "sessions": "Khuyến nghị tích lũy từ 10 buổi trở lên"
-            },
-            "ulblanc": {
-              "name": "Ulblanc",
-              "nameEn": "Ulblanc",
-              "tagline": "Làm sáng nhắm đích melanin – cải thiện tông da tổng thể",
-              "benefits": [
-                {
-                  "title": "Nhắm đích melanin",
-                  "desc": "Tác động chọn lọc lên sắc tố melanin để cải thiện hiệu quả"
-                },
-                {
-                  "title": "Nâng tông toàn diện",
-                  "desc": "Làm sáng đều toàn bộ tông da, không chỉ từng vùng"
-                },
-                {
-                  "title": "Liệu trình nhẹ nhàng",
-                  "desc": "Hầu như không có thời gian nghỉ, trở lại sinh hoạt ngay"
-                }
-              ],
-              "duration": "15-20 phút",
-              "recovery": "Không (trở lại sinh hoạt ngay)",
-              "sessions": "Khuyến nghị tích lũy 5-10 buổi"
             }
           },
           "otherCategories": {
@@ -3825,7 +3795,7 @@
               {
                 "stage": "Giai đoạn 3",
                 "title": "BẢO TRÌ",
-                "equipment": "Toning + Ulblanc",
+                "equipment": "Làm săn chắc da bằng laser",
                 "description": "Điều trị lặp đi lặp lại nhẹ nhàng để duy trì hiệu quả và ngăn ngừa tái phát"
               }
             ]
@@ -4068,7 +4038,7 @@
             },
             {
               "q": "Có thể loại bỏ hoàn toàn vết đỏ?",
-              "a": "Kết quả khác nhau tùy thuộc vào nguyên nhân và mức độ nghiêm trọng của vết đỏ. Hầu hết các trường hợp có thể cải thiện được 50-80%, với mục tiêu giảm đáng kể các triệu chứng thay vì loại bỏ hoàn toàn. Phương pháp điều trị duy trì giúp duy trì kết quả."
+              "a": "Kết quả khác nhau tùy thuộc vào nguyên nhân và mức độ nghiêm trọng của vết đỏ. Mục tiêu là làm dịu các triệu chứng thay vì loại bỏ hoàn toàn. Các buổi điều trị duy trì giúp giữ kết quả."
             },
             {
               "q": "Bệnh rosacea có thể được điều trị bằng laser?",
@@ -4094,7 +4064,7 @@
           "hero": {
             "title": "Làm đều màu da",
             "subtitle": "Tông Màu Da Sáng & Làm Trắng Da",
-            "description": "Với sự kết hợp giữa laser toning và Ulblanc,<br/>khôi phục làn da xỉn màu thành làn da sáng mịn"
+            "description": "Laser toning lặp lại theo khoảng cách đều đặn,<br/>giúp chăm sóc và làm đều tông da xỉn màu"
           },
           "concernsSection": {
             "title": "Bạn có đang gặp phải những vấn đề về da này không?",
@@ -4106,8 +4076,7 @@
                 "description": "Da xuất hiện sạm màu và thiếu sức sống do tiếp xúc với ánh nắng mặt trời, căng thẳng hoặc mệt mỏi",
                 "solution": "Laser toning để cải thiện độ sáng tổng thể của da",
                 "equipment": [
-                  "Làm săn chắc da bằng laser",
-                  "Ulblanc"
+                  "Làm săn chắc da bằng laser"
                 ]
               },
               {
@@ -4130,9 +4099,8 @@
               {
                 "title": "Giảm độ trong suốt của da",
                 "description": "Da trông xỉn màu và thiếu độ trong suốt, có vẻ không khỏe mạnh",
-                "solution": "Ulblanc cho làn da trong suốt và phục hồi rạng rỡ",
+                "solution": "Lặp lại laser toning để chăm sóc tông da đều màu",
                 "equipment": [
-                  "Ulblanc",
                   "Làm săn chắc da bằng laser"
                 ]
               }
@@ -4161,11 +4129,11 @@
           },
           "beforeAfterSection": {
             "title": "Chuyển đổi tông màu da",
-            "subtitle": "Thay đổi tone da với sự kết hợp giữa laser toning và Ulblanc"
+            "subtitle": "Tông da thay đổi qua các buổi laser toning lặp lại"
           },
           "equipmentSection": {
             "badge": "Thiết bị LIV",
-            "title": "Thiết bị cải thiện tông màu da chuyên dụng",
+            "title": "Thiết bị laser toning",
             "subtitle": "Thiết bị chuyên nghiệp giúp làm sáng da dần dần mà không làm gián đoạn cuộc sống hàng ngày",
             "labels": {
               "wavelength": "Bước sóng",
@@ -4187,27 +4155,11 @@
                 "Kết cấu",
                 "Độ sáng"
               ]
-            },
-            "ulblanc": {
-              "name": "Ulblanc",
-              "nameEn": "Laser làm trắng da Ulblanc",
-              "wavelength": "Bước sóng làm trắng chuyên dụng",
-              "feature": "Nhắm mục tiêu melanin có chọn lọc",
-              "advantage": "Cải thiện tông màu da mà không gây kích ứng",
-              "targets": [
-                "Làm trắng da",
-                "Tông màu đồng đều",
-                "Minh bạch",
-                "sự rạng rỡ",
-                "Sự xỉn màu"
-              ]
-            },
-            "synergyTitle": "Laser Toning + Hiệu ứng sức mạnh tổng hợp Ulblanc",
-            "synergyDesc": "Bằng cách cải thiện tình trạng da tổng thể bằng phương pháp làm săn chắc da bằng laser và nhắm trực tiếp vào hắc tố melanin bằng Ulblanc, bạn có thể mong đợi <strong>kết quả nhanh hơn 1,5-2 lần</strong> so với các phương pháp điều trị đơn lẻ. Cả hai thiết bị đều không có thời gian nghỉ dưỡng, giúp việc điều trị kết hợp trở nên dễ dàng."
+            }
           },
           "protocolSection": {
             "badge": "Quy trình xử lý",
-            "title": "Chương trình cải thiện tông màu da 3 bước",
+            "title": "Chương trình cải thiện tông màu da 2 bước",
             "subtitle": "Điều trị từng bước một cách có hệ thống để cải thiện tông màu da một cách tự nhiên và lâu dài",
             "steps": [
               {
@@ -4219,15 +4171,8 @@
               },
               {
                 "step": 2,
-                "title": "Nhắm mục tiêu Melanin",
-                "equipment": "Ulblanc",
-                "description": "Sử dụng bước sóng chuyên dụng tác động có chọn lọc lên melanin để phá vỡ dần các sắc tố và mang lại hiệu quả làm trắng da.",
-                "sessions": "Mỗi 2 tuần, 3-4 buổi"
-              },
-              {
-                "step": 3,
                 "title": "BẢO TRÌ",
-                "equipment": "Laser săn chắc + Ulblanc",
+                "equipment": "Làm săn chắc da bằng laser",
                 "description": "Bảo trì hàng tháng để duy trì tông màu da sáng và ngăn ngừa sắc tố mới.",
                 "sessions": "Bảo trì hàng tháng"
               }
@@ -4267,8 +4212,8 @@
                 "a": "Ưu điểm lớn nhất của việc toning bằng laser là 'không có thời gian chết'. Vết đỏ nhẹ có thể xuất hiện ngay sau khi điều trị nhưng sẽ giảm dần trong vòng 30 phút đến 1 giờ. Bạn có thể rửa mặt, trang điểm và ra ngoài ngay. Tuy nhiên, tránh xông hơi và tập thể dục cường độ cao vào ngày điều trị và chú ý chống nắng."
               },
               {
-                "q": "Sự khác biệt giữa Ulblanc và laser toning là gì?",
-                "a": "Laser toning sử dụng laser Nd: YAG 1064nm để dần dần cải thiện sắc tố da tổng thể và thúc đẩy sản xuất collagen. Ulblanc sử dụng bước sóng chuyên dụng nhắm vào melanin để có tác dụng làm trắng trực tiếp hơn. Kết hợp cả hai phương pháp điều trị sẽ tạo ra sức mạnh tổng hợp để mang lại kết quả nhanh hơn, hiệu quả hơn."
+                "q": "Laser toning được thực hiện bằng thiết bị nào?",
+                "a": "Chúng tôi sử dụng PicoLO và Clarity II. Cả hai thiết bị đều có bước sóng 1064nm, và việc dùng thiết bị nào sẽ được quyết định khi tư vấn, sau khi xem tình trạng da của bạn."
               },
               {
                 "q": "Da nhạy cảm có thể điều trị bằng laser toning không?",
@@ -4276,7 +4221,7 @@
               },
               {
                 "q": "Điều trị nám khác với cải thiện tông màu da như thế nào?",
-                "a": "Điều trị nám tập trung vào các tổn thương sắc tố có ranh giới rõ ràng bằng cách sử dụng thiết bị công suất cao như laser pico. Cải thiện tông màu da nhằm mục đích làm mờ vết xỉn màu tổng thể, sắc tố mịn và kết cấu bằng cách sử dụng laser toning và Ulblanc. Nếu bạn bị nám và muốn cải thiện tông màu da tổng thể, kết hợp cả hai phương pháp điều trị sẽ có hiệu quả."
+                "a": "Điều trị nám tập trung vào các tổn thương sắc tố có ranh giới rõ ràng bằng cách sử dụng thiết bị công suất cao như laser pico. Cải thiện tông màu da nhằm mục đích làm mờ vết xỉn màu tổng thể, sắc tố mịn và kết cấu bằng cách sử dụng laser toning. Nếu bạn bị nám và muốn cải thiện tông màu da tổng thể, kết hợp cả hai phương pháp điều trị sẽ có hiệu quả."
               }
             ]
           },
@@ -4290,12 +4235,11 @@
             "after": "Sau đó",
             "beforeDesc": "Màu da không đều",
             "afterDesc": "Da rõ ràng, đều màu",
-            "laserToning": "Làm săn chắc da bằng laser",
-            "ulblanc": "+ Ulblanc"
+            "laserToning": "Làm săn chắc da bằng laser"
           },
           "cta": {
             "title": "Phục hồi làn da trong trẻo, tươi sáng của bạn",
-            "description": "Bắt đầu chương trình săn chắc da bằng laser & Ulblanc<br/>không có thời gian nghỉ dưỡng, được quản lý trong thói quen hàng ngày của bạn",
+            "description": "Bắt đầu chương trình laser toning<br/>không có thời gian nghỉ dưỡng, được quản lý trong thói quen hàng ngày của bạn",
             "buttonConsult": "Đặt lịch tư vấn"
           }
         }
@@ -4303,8 +4247,8 @@
       "hairRemoval": {
         "name": "Triệt lông bằng laze",
         "fullName": "Triệt lông bằng laze",
-        "tagline": "Giải Pháp Triệt Lông Vĩnh Viễn",
-        "description": "Laser cấp y tế phá hủy có chọn lọc các nang lông để mang lại kết quả triệt lông vĩnh viễn.",
+        "tagline": "Giải Pháp Triệt Lông Bằng Laser",
+        "description": "Laser cấp y tế tác động có chọn lọc lên nang lông để giảm dần lông.",
         "detail": {
           "hero": {
             "title": "Triệt lông cao cấp",
@@ -4405,7 +4349,7 @@
             "items": [
               {
                 "q": "Triệt lông bằng laser có vĩnh viễn không?",
-                "a": "Triệt lông bằng laser được phân loại là \"Giảm lông vĩnh viễn\". Vì nó nhắm vào các nang lông đang trong giai đoạn tăng trưởng nên bạn có thể giảm vĩnh viễn 80-90% sau khi hoàn tất điều trị. Một số nang trứng không hoạt động có thể chuyển sang giai đoạn tăng trưởng, gây ra tình trạng mọc lại nhẹ, vì vậy nên điều trị duy trì 1-2 lần mỗi năm."
+                "a": "Chúng tôi không thể nói là vĩnh viễn. Laser nhắm vào các nang lông đang trong giai đoạn tăng trưởng nên lông giảm dần qua các buổi điều trị, nhưng một số nang lông đang nghỉ có thể chuyển sang giai đoạn tăng trưởng và mọc lại. Vì vậy, nên điều trị duy trì 1-2 lần mỗi năm."
               },
               {
                 "q": "Triệt lông bằng laser có đau không?",
@@ -4960,11 +4904,7 @@
       "title": "Tại sao chọn chữ ký?",
       "synergy": {
         "title": "Hiệu ứng tổng hợp",
-        "description": "Hiệu quả gấp 2-3 lần\nphương pháp điều trị duy nhất với tác dụng hiệp đồng"
-      },
-      "price": {
-        "title": "Giá cả hợp lý",
-        "description": "Giảm tới 30% so với\nđiều trị riêng lẻ với giá trọn gói đặc biệt"
+        "description": "Tác dụng hiệp đồng của các liệu trình khác nhau\nđược lên kế hoạch cùng nhau"
       },
       "protocol": {
         "title": "Giao thức đã được xác minh",
@@ -4983,12 +4923,7 @@
         "effect": {
           "label": "Tác dụng",
           "individual": "Hiệu ứng đơn",
-          "signature": "Sức mạnh tổng hợp 2-3x"
-        },
-        "price": {
-          "label": "Giá",
-          "individual": "Giá thông thường",
-          "signature": "Giảm giá tới 30%"
+          "signature": "Hiệp đồng nhiều liệu trình"
         },
         "time": {
           "label": "Thời gian",
@@ -5053,7 +4988,7 @@
       "ulthera": {
         "name": "Ultherapy Prime",
         "nameEn": "Ultherapy Prime",
-        "description": "Thiết bị nâng HIFU duy nhất được FDA phê chuẩn cung cấp năng lượng sâu vào lớp SMAS để mang lại hiệu quả nâng cơ tự nhiên.",
+        "description": "Thiết bị nâng HIFU được FDA phê chuẩn cung cấp năng lượng sâu vào lớp SMAS để mang lại hiệu quả nâng cơ tự nhiên.",
         "duration": "60-90 phút",
         "recovery": "Không có thời gian chết"
       },
@@ -5241,7 +5176,7 @@
       },
       "skintone": {
         "title": "Làm đều màu da",
-        "description": "Làm sáng làn da xỉn màu bằng laser toning và Ulblanc để có làn da sáng mịn."
+        "description": "Chăm sóc tông da xỉn màu, không đều bằng laser toning."
       },
       "hairRemoval": {
         "title": "Triệt lông cao cấp",
@@ -5251,7 +5186,7 @@
     "matrix": {
       "badge": "Thiết bị × Chỉ định",
       "title": "Đội hình thiết bị để giải quyết mọi mối quan tâm",
-      "description": "4 thiết bị cao cấp của LIV Laser Center giải quyết mọi vấn đề về da"
+      "description": "3 thiết bị cao cấp của LIV Laser Center giải quyết mọi vấn đề về da"
     },
     "equipment": {
       "badge": "Thiết bị LIV",
@@ -5295,7 +5230,7 @@
     },
     "synergy": {
       "title": "Hiệu ứng cộng hưởng Clarity II + PicoLO",
-      "description": "Sự kết hợp của hai thiết bị cao cấp mang lại kết quả nhanh hơn và hiệu quả hơn so với các phương pháp điều trị độc lập",
+      "description": "Kết hợp hai thiết bị cao cấp theo từng vấn đề về da",
       "multiWave": {
         "title": "Vùng phủ sóng đa bước sóng",
         "description": "Truy cập mục tiêu ở mọi độ sâu từ 532nm đến 1064nm"
@@ -5303,10 +5238,6 @@
       "combined": {
         "title": "Điều trị chỉ định kết hợp",
         "description": "Đồng thời giải quyết các vấn đề phức tạp như nám+mẩn đỏ, nám+lỗ chân lông"
-      },
-      "fast": {
-        "title": "Kết quả nhanh",
-        "description": "Kết quả nhanh hơn 1,5-2 lần so với phương pháp điều trị độc lập"
       }
     },
     "process": {
@@ -5342,7 +5273,7 @@
       },
       "q3": {
         "question": "Thời gian ngừng hoạt động là bao lâu?",
-        "answer": "Nó phụ thuộc vào loại laser. Laser toning và Ulblanc hầu như không có thời gian nghỉ dưỡng, cho phép quay trở lại hoạt động hàng ngày ngay lập tức. Laser Pico có thể gây đỏ nhẹ trong 3-5 ngày."
+        "answer": "Nó phụ thuộc vào loại laser. Laser toning hầu như không có thời gian nghỉ dưỡng, cho phép quay trở lại hoạt động hàng ngày ngay lập tức. Laser Pico có thể gây đỏ nhẹ trong 3-5 ngày."
       },
       "q4": {
         "question": "Khi nào tôi sẽ thấy kết quả?",
@@ -6385,7 +6316,7 @@
       "keywords": [
         "triệt lông laser Seoul",
         "laser Alexandrite Hàn Quốc",
-        "triệt lông vĩnh viễn Seoul",
+        "triệt lông laser 755nm Seoul",
         "laser Clarity Hàn Quốc",
         "triệt lông Gangnam",
         "phòng khám ga Sinsa",
@@ -6408,7 +6339,7 @@
     },
     "laserSkintone": {
       "title": "Laser cải thiện kết cấu & tông da Seoul | Phẫu thuật Thẩm mỹ LIV",
-      "description": "Cải thiện kết cấu da tại Phẫu thuật Thẩm mỹ LIV, Gangnam, Seoul — laser toning kết hợp làm sáng giúp se lỗ chân lông, mờ sẹo và đều màu da, gần như không downtime.",
+      "description": "Cải thiện kết cấu da tại Phẫu thuật Thẩm mỹ LIV, Gangnam, Seoul — laser toning bằng PicoLO và Clarity II giúp se lỗ chân lông, mờ sẹo và đều màu da, gần như không downtime.",
       "keywords": [
         "laser toning Seoul",
         "cải thiện kết cấu da Hàn Quốc",
