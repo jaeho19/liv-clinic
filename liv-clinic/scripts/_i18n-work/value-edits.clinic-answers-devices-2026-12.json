@@ -1,0 +1,729 @@
+[
+  {
+    "file": "ko.json",
+    "find": "\"Laser Toning (Spectra XT)\"",
+    "replace": "\"Laser Toning (PicoLO · Clarity II)\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"저자극 화이트닝 레이저\"",
+    "replace": "\"재생과 리프팅을 돕는 초음파 장비\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "ko.json",
+    "find": "          \"멜라닌 타겟팅\"",
+    "replace": "          \"초음파 방식\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"피부 톤 균일화\"",
+    "replace": "\"피부 재생\""
+  },
+  {
+    "file": "ko.json",
+    "find": "          \"저자극 시술\"",
+    "replace": "          \"리프팅\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"멜라닌 선택적 타겟\"",
+    "replace": "\"초음파 방식\""
+  },
+  {
+    "file": "ko.json",
+    "find": "                \"피부 미백\"",
+    "replace": "                \"@@피부 미백\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "ko.json",
+    "find": "          \"피부 미백\"",
+    "replace": "          \"피부 재생\""
+  },
+  {
+    "file": "ko.json",
+    "find": "                \"@@피부 미백\"",
+    "replace": "                \"피부 미백\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "ko.json",
+    "find": "                \"톤 균일화\"",
+    "replace": "                \"@@톤 균일화\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "ko.json",
+    "find": "          \"톤 균일화\"",
+    "replace": "          \"리프팅\""
+  },
+  {
+    "file": "ko.json",
+    "find": "                \"@@톤 균일화\"",
+    "replace": "                \"톤 균일화\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "en.json",
+    "find": "\"Laser Toning (Spectra XT)\"",
+    "replace": "\"Laser Toning (PicoLO · Clarity II)\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"Gentle whitening laser\"",
+    "replace": "\"Ultrasound device for skin regeneration and lifting\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"Low-irritation whitening laser\"",
+    "replace": "\"Ultrasound device for skin regeneration and lifting\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"Melanin targeting\"",
+    "replace": "\"Ultrasound\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"Skin tone evening\"",
+    "replace": "\"Skin regeneration\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"Low-irritation treatment\"",
+    "replace": "\"Lifting\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"Melanin Selective Targeting\"",
+    "replace": "\"Ultrasound\""
+  },
+  {
+    "file": "en.json",
+    "find": "                \"Skin Whitening\"",
+    "replace": "                \"@@Skin Whitening\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "en.json",
+    "find": "          \"Skin Whitening\"",
+    "replace": "          \"Skin regeneration\""
+  },
+  {
+    "file": "en.json",
+    "find": "                \"@@Skin Whitening\"",
+    "replace": "                \"Skin Whitening\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "en.json",
+    "find": "                \"Tone Evenness\"",
+    "replace": "                \"@@Tone Evenness\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "en.json",
+    "find": "          \"Tone Evenness\"",
+    "replace": "          \"Lifting\""
+  },
+  {
+    "file": "en.json",
+    "find": "                \"@@Tone Evenness\"",
+    "replace": "                \"Tone Evenness\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "ja.json",
+    "find": "\"Laser Toning (Spectra XT)\"",
+    "replace": "\"Laser Toning (PicoLO · Clarity II)\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"低刺激ホワイトニングレーザー\"",
+    "replace": "\"再生とリフティングをサポートする超音波機器\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "ja.json",
+    "find": "          \"メラニンターゲティング\"",
+    "replace": "          \"超音波方式\""
+  },
+  {
+    "file": "ja.json",
+    "find": "          \"肌トーン均一化\"",
+    "replace": "          \"肌の再生\""
+  },
+  {
+    "file": "ja.json",
+    "find": "          \"低刺激施術\"",
+    "replace": "          \"リフティング\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"メラニン選択的ターゲット\"",
+    "replace": "\"超音波方式\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"美白\"",
+    "replace": "\"肌の再生\""
+  },
+  {
+    "file": "ja.json",
+    "find": "                \"トーン均一化\"",
+    "replace": "                \"@@トーン均一化\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "ja.json",
+    "find": "          \"トーン均一化\"",
+    "replace": "          \"リフティング\""
+  },
+  {
+    "file": "ja.json",
+    "find": "                \"@@トーン均一化\"",
+    "replace": "                \"トーン均一化\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "zh.json",
+    "find": "\"Laser Toning (Spectra XT)\"",
+    "replace": "\"Laser Toning (PicoLO · Clarity II)\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"温和美白激光\"",
+    "replace": "\"帮助肌肤再生与提升的超声波设备\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"低刺激美白激光\"",
+    "replace": "\"帮助肌肤再生与提升的超声波设备\""
+  },
+  {
+    "file": "zh.json",
+    "find": "          \"黑色素靶向\"",
+    "replace": "          \"超声波方式\""
+  },
+  {
+    "file": "zh.json",
+    "find": "          \"肤色均匀化\"",
+    "replace": "          \"肌肤再生\""
+  },
+  {
+    "file": "zh.json",
+    "find": "          \"低刺激治疗\"",
+    "replace": "          \"提升\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"黑色素选择性靶向\"",
+    "replace": "\"超声波方式\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"皮肤美白\"",
+    "replace": "\"肌肤再生\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"肤色均匀\"",
+    "replace": "\"提升\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"Laser Toning (Spectra XT)\"",
+    "replace": "\"Laser Toning (PicoLO · Clarity II)\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"溫和美白激光\"",
+    "replace": "\"幫助肌膚再生與拉提的超聲波設備\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"低刺激美白激光\"",
+    "replace": "\"幫助肌膚再生與拉提的超聲波設備\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "          \"黑色素靶向\"",
+    "replace": "          \"超聲波方式\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "          \"膚色均勻化\"",
+    "replace": "          \"肌膚再生\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "          \"低刺激治療\"",
+    "replace": "          \"拉提\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"黑色素選擇性靶向\"",
+    "replace": "\"超聲波方式\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"皮膚美白\"",
+    "replace": "\"肌膚再生\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"膚色均勻\"",
+    "replace": "\"拉提\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Toning bằng laser (Spectra XT)\"",
+    "replace": "\"Toning bằng laser (PicoLO · Clarity II)\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Laser làm trắng nhẹ nhàng\"",
+    "replace": "\"Thiết bị siêu âm hỗ trợ tái tạo và nâng cơ\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Laser làm trắng ít kích ứng\"",
+    "replace": "\"Thiết bị siêu âm hỗ trợ tái tạo và nâng cơ\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Nhắm mục tiêu melanin\"",
+    "replace": "\"Công nghệ siêu âm\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Tông màu da buổi tối\"",
+    "replace": "\"Tái tạo da\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Điều trị ít kích ứng\"",
+    "replace": "\"Nâng cơ\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Nhắm mục tiêu có chọn lọc Melanin\"",
+    "replace": "\"Công nghệ siêu âm\""
+  },
+  {
+    "file": "vi.json",
+    "find": "                \"Làm trắng da\"",
+    "replace": "                \"@@Làm trắng da\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "vi.json",
+    "find": "          \"Làm trắng da\"",
+    "replace": "          \"Tái tạo da\""
+  },
+  {
+    "file": "vi.json",
+    "find": "                \"@@Làm trắng da\"",
+    "replace": "                \"Làm trắng da\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "vi.json",
+    "find": "                \"Tông màu đồng đều\"",
+    "replace": "                \"@@Tông màu đồng đều\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "vi.json",
+    "find": "          \"Tông màu đồng đều\"",
+    "replace": "          \"Nâng cơ\""
+  },
+  {
+    "file": "vi.json",
+    "find": "                \"@@Tông màu đồng đều\"",
+    "replace": "                \"Tông màu đồng đều\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "th.json",
+    "find": "\"การปรับสีด้วยเลเซอร์ (Spectra XT)\"",
+    "replace": "\"การปรับสีด้วยเลเซอร์ (PicoLO · Clarity II)\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"เลเซอร์ไวท์เทนนิ่งอ่อนโยน\"",
+    "replace": "\"เครื่องอัลตราซาวด์สำหรับฟื้นฟูและยกกระชับผิว\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"เลเซอร์ไวท์เทนนิ่งที่มีการระคายเคืองต่ำ\"",
+    "replace": "\"เครื่องอัลตราซาวด์สำหรับฟื้นฟูและยกกระชับผิว\""
+  },
+  {
+    "file": "th.json",
+    "find": "          \"การกำหนดเป้าหมายเมลานิน\"",
+    "replace": "          \"ระบบอัลตราซาวด์\""
+  },
+  {
+    "file": "th.json",
+    "find": "          \"สีผิวตอนเย็น\"",
+    "replace": "          \"ฟื้นฟูผิว\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"การบำบัดด้วยการระคายเคืองต่ำ\"",
+    "replace": "\"ยกกระชับ\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"การกำหนดเป้าหมายแบบเลือกเมลานิน\"",
+    "replace": "\"ระบบอัลตราซาวด์\""
+  },
+  {
+    "file": "th.json",
+    "find": "                \"ผิวขาวใส\"",
+    "replace": "                \"@@ผิวขาวใส\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "th.json",
+    "find": "          \"ผิวขาวใส\"",
+    "replace": "          \"ฟื้นฟูผิว\""
+  },
+  {
+    "file": "th.json",
+    "find": "                \"@@ผิวขาวใส\"",
+    "replace": "                \"ผิวขาวใส\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "th.json",
+    "find": "                \"โทนสีที่สม่ำเสมอ\"",
+    "replace": "                \"@@โทนสีที่สม่ำเสมอ\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "th.json",
+    "find": "          \"โทนสีที่สม่ำเสมอ\"",
+    "replace": "          \"ยกกระชับ\""
+  },
+  {
+    "file": "th.json",
+    "find": "                \"@@โทนสีที่สม่ำเสมอ\"",
+    "replace": "                \"โทนสีที่สม่ำเสมอ\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Лазерное тонирование (Spectra XT)\"",
+    "replace": "\"Лазерное тонирование (PicoLO · Clarity II)\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Мягкое отбеливание лазером\"",
+    "replace": "\"Ультразвуковой аппарат для регенерации и лифтинга\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Отбеливающий лазер с низким раздражением\"",
+    "replace": "\"Ультразвуковой аппарат для регенерации и лифтинга\""
+  },
+  {
+    "file": "ru.json",
+    "find": "          \"Нацеливание на меланин\"",
+    "replace": "          \"Ультразвук\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Тон кожи вечерний\"",
+    "replace": "\"Регенерация кожи\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Лечение с низким раздражением\"",
+    "replace": "\"Лифтинг\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Селективное нацеливание на меланин\"",
+    "replace": "\"Ультразвук\""
+  },
+  {
+    "file": "ru.json",
+    "find": "                \"Отбеливание кожи\"",
+    "replace": "                \"@@Отбеливание кожи\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "ru.json",
+    "find": "          \"Отбеливание кожи\"",
+    "replace": "          \"Регенерация кожи\""
+  },
+  {
+    "file": "ru.json",
+    "find": "                \"@@Отбеливание кожи\"",
+    "replace": "                \"Отбеливание кожи\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "ru.json",
+    "find": "                \"Равномерность тона\"",
+    "replace": "                \"@@Равномерность тона\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "ru.json",
+    "find": "          \"Равномерность тона\"",
+    "replace": "          \"Лифтинг\""
+  },
+  {
+    "file": "ru.json",
+    "find": "                \"@@Равномерность тона\"",
+    "replace": "                \"Равномерность тона\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "fr.json",
+    "find": "\"Laser Toning (Spectra XT)\"",
+    "replace": "\"Laser Toning (PicoLO · Clarity II)\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"Laser blanchissant doux\"",
+    "replace": "\"Appareil à ultrasons pour la régénération et le lifting\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"Laser blanchissant à faible irritation\"",
+    "replace": "\"Appareil à ultrasons pour la régénération et le lifting\""
+  },
+  {
+    "file": "fr.json",
+    "find": "          \"Ciblage de la mélanine\"",
+    "replace": "          \"Ultrasons\""
+  },
+  {
+    "file": "fr.json",
+    "find": "          \"Uniformisation du teint\"",
+    "replace": "          \"Régénération de la peau\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"Traitement à faible irritation\"",
+    "replace": "\"Lifting\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"spec\": \"Ciblage sélectif de la mélanine\"",
+    "replace": "\"spec\": \"Ultrasons\""
+  },
+  {
+    "file": "fr.json",
+    "find": "                \"Skin Whitening\"",
+    "replace": "                \"@@Skin Whitening\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "fr.json",
+    "find": "          \"Skin Whitening\"",
+    "replace": "          \"Régénération de la peau\""
+  },
+  {
+    "file": "fr.json",
+    "find": "                \"@@Skin Whitening\"",
+    "replace": "                \"Skin Whitening\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "fr.json",
+    "find": "                \"Tone Evenness\"",
+    "replace": "                \"@@Tone Evenness\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "fr.json",
+    "find": "          \"Tone Evenness\"",
+    "replace": "          \"Lifting\""
+  },
+  {
+    "file": "fr.json",
+    "find": "                \"@@Tone Evenness\"",
+    "replace": "                \"Tone Evenness\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "mn.json",
+    "find": "\"Laser Toning (Spectra XT)\"",
+    "replace": "\"Laser Toning (PicoLO · Clarity II)\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"Зөөлөн цайруулагч лазер\"",
+    "replace": "\"Арьсыг сэргээх, өргөхөд туслах хэт авианы төхөөрөмж\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"Бага цочроох цайруулагч лазер\"",
+    "replace": "\"Арьсыг сэргээх, өргөхөд туслах хэт авианы төхөөрөмж\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"Меланиныг онилох\"",
+    "replace": "\"Хэт авиа\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"Арьсны өнгийг жигдрүүлэх\"",
+    "replace": "\"Арьс сэргээх\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"Бага цочроох эмчилгээ\"",
+    "replace": "\"Лифтинг\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"spec\": \"Меланиныг сонгомлоор онилох\"",
+    "replace": "\"spec\": \"Хэт авиа\""
+  },
+  {
+    "file": "mn.json",
+    "find": "                \"Skin Whitening\"",
+    "replace": "                \"@@Skin Whitening\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "mn.json",
+    "find": "          \"Skin Whitening\"",
+    "replace": "          \"Арьс сэргээх\""
+  },
+  {
+    "file": "mn.json",
+    "find": "                \"@@Skin Whitening\"",
+    "replace": "                \"Skin Whitening\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "mn.json",
+    "find": "                \"Tone Evenness\"",
+    "replace": "                \"@@Tone Evenness\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "mn.json",
+    "find": "          \"Tone Evenness\"",
+    "replace": "          \"Лифтинг\""
+  },
+  {
+    "file": "mn.json",
+    "find": "                \"@@Tone Evenness\"",
+    "replace": "                \"Tone Evenness\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "ar.json",
+    "find": "\"Laser Toning (Spectra XT)\"",
+    "replace": "\"Laser Toning (PicoLO · Clarity II)\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"ليزر تبييض لطيف\"",
+    "replace": "\"جهاز بالموجات فوق الصوتية لتجديد البشرة وشدّها\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"ليزر تبييض منخفض التهيج\"",
+    "replace": "\"جهاز بالموجات فوق الصوتية لتجديد البشرة وشدّها\""
+  },
+  {
+    "file": "ar.json",
+    "find": "          \"استهداف الميلانين\"",
+    "replace": "          \"موجات فوق صوتية\""
+  },
+  {
+    "file": "ar.json",
+    "find": "          \"توحيد لون البشرة\"",
+    "replace": "          \"تجديد البشرة\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"علاج منخفض التهيج\"",
+    "replace": "\"شد البشرة\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"spec\": \"استهداف انتقائي للميلانين\"",
+    "replace": "\"spec\": \"موجات فوق صوتية\""
+  },
+  {
+    "file": "ar.json",
+    "find": "                \"Skin Whitening\"",
+    "replace": "                \"@@Skin Whitening\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "ar.json",
+    "find": "          \"Skin Whitening\"",
+    "replace": "          \"تجديد البشرة\""
+  },
+  {
+    "file": "ar.json",
+    "find": "                \"@@Skin Whitening\"",
+    "replace": "                \"Skin Whitening\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "ar.json",
+    "find": "                \"Tone Evenness\"",
+    "replace": "                \"@@Tone Evenness\"",
+    "all": true,
+    "expect": 1
+  },
+  {
+    "file": "ar.json",
+    "find": "          \"Tone Evenness\"",
+    "replace": "          \"شد البشرة\""
+  },
+  {
+    "file": "ar.json",
+    "find": "                \"@@Tone Evenness\"",
+    "replace": "                \"Tone Evenness\"",
+    "all": true,
+    "expect": 1
+  }
+]

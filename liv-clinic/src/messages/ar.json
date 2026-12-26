@@ -496,7 +496,7 @@
         },
         "ulblanc": {
           "subTitle": "Ulblanc",
-          "desc": "ليزر تبييض لطيف"
+          "desc": "جهاز بالموجات فوق الصوتية لتجديد البشرة وشدّها"
         }
       },
       "ui": {
@@ -4176,7 +4176,7 @@
             },
             "toning": {
               "name": "Laser Toning",
-              "nameEn": "Laser Toning (Spectra XT)",
+              "nameEn": "Laser Toning (PicoLO · Clarity II)",
               "wavelength": "Nd:YAG 1064 نانومتر",
               "feature": "إشعاع متكرر منخفض الطاقة (وضع MLA)",
               "advantage": "بدون فترة توقف، عودة فورية إلى النشاطات اليومية",
@@ -5286,10 +5286,10 @@
       },
       "ulblanc": {
         "name": "Ulblanc",
-        "spec": "استهداف انتقائي للميلانين",
+        "spec": "موجات فوق صوتية",
         "tags": [
-          "Skin Whitening",
-          "Tone Evenness"
+          "تجديد البشرة",
+          "شد البشرة"
         ]
       }
     },
@@ -5605,11 +5605,11 @@
       "ulblanc": {
         "name": "Ulblanc",
         "nameKo": "Ulblanc",
-        "description": "ليزر تبييض منخفض التهيج",
+        "description": "جهاز بالموجات فوق الصوتية لتجديد البشرة وشدّها",
         "features": [
-          "استهداف الميلانين",
-          "توحيد لون البشرة",
-          "علاج منخفض التهيج"
+          "موجات فوق صوتية",
+          "تجديد البشرة",
+          "شد البشرة"
         ],
         "certification": "معتمد من KFDA"
       },

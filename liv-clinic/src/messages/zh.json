@@ -496,7 +496,7 @@
         },
         "ulblanc": {
           "subTitle": "Ulblanc",
-          "desc": "温和美白激光"
+          "desc": "帮助肌肤再生与提升的超声波设备"
         }
       },
       "ui": {
@@ -4176,7 +4176,7 @@
             },
             "toning": {
               "name": "激光嫩肤",
-              "nameEn": "Laser Toning (Spectra XT)",
+              "nameEn": "Laser Toning (PicoLO · Clarity II)",
               "wavelength": "1064nm Nd:YAG",
               "feature": "低能量重复照射（MLA模式）",
               "advantage": "零恢复期，立即恢复日常生活",
@@ -5286,10 +5286,10 @@
       },
       "ulblanc": {
         "name": "Ulblanc",
-        "spec": "黑色素选择性靶向",
+        "spec": "超声波方式",
         "tags": [
-          "皮肤美白",
-          "肤色均匀"
+          "肌肤再生",
+          "提升"
         ]
       }
     },
@@ -5605,11 +5605,11 @@
       "ulblanc": {
         "name": "Ulblanc",
         "nameKo": "Ulblanc",
-        "description": "低刺激美白激光",
+        "description": "帮助肌肤再生与提升的超声波设备",
         "features": [
-          "黑色素靶向",
-          "肤色均匀化",
-          "低刺激治疗"
+          "超声波方式",
+          "肌肤再生",
+          "提升"
         ],
         "certification": "KFDA认证"
       },

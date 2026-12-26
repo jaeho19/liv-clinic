@@ -64,7 +64,7 @@ const devicesConfig = [
   { id: '07', title: 'Clarity II', translationKey: 'clarity', image: '/images/equipment/clarity-ii.png', link: '/laser' },
   { id: '08', title: 'PicoLO', translationKey: 'lucas', nanometers: [532, 1064], link: '/laser' },
   { id: '09', title: 'CO2 Laser', translationKey: 'co2', image: '/images/equipment/processed/equipment_co2.png', link: '/laser' },
-  { id: '10', title: 'Ulblanc', translationKey: 'ulblanc', image: '/images/equipment/ulblanc.png', link: '/laser' },
+  { id: '10', title: 'Ulblanc', translationKey: 'ulblanc', image: '/images/equipment/ulblanc.png', link: '/antiaging/skincare' },
 ];
 
 export default function Equipment() {

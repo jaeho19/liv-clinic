@@ -496,7 +496,7 @@
         },
         "ulblanc": {
           "subTitle": "Ulblanc",
-          "desc": "Gentle whitening laser"
+          "desc": "Ultrasound device for skin regeneration and lifting"
         }
       },
       "ui": {
@@ -4176,7 +4176,7 @@
             },
             "toning": {
               "name": "Laser Toning",
-              "nameEn": "Laser Toning (Spectra XT)",
+              "nameEn": "Laser Toning (PicoLO · Clarity II)",
               "wavelength": "1064nm Nd:YAG",
               "feature": "Low-power repeated irradiation (MLA mode)",
               "advantage": "Zero downtime, immediate return to daily activities",
@@ -5286,10 +5286,10 @@
       },
       "ulblanc": {
         "name": "Ulblanc",
-        "spec": "Melanin Selective Targeting",
+        "spec": "Ultrasound",
         "tags": [
-          "Skin Whitening",
-          "Tone Evenness"
+          "Skin regeneration",
+          "Lifting"
         ]
       }
     },
@@ -5605,11 +5605,11 @@
       "ulblanc": {
         "name": "Ulblanc",
         "nameKo": "Ulblanc",
-        "description": "Low-irritation whitening laser",
+        "description": "Ultrasound device for skin regeneration and lifting",
         "features": [
-          "Melanin targeting",
-          "Skin tone evening",
-          "Low-irritation treatment"
+          "Ultrasound",
+          "Skin regeneration",
+          "Lifting"
         ],
         "certification": "KFDA Approved"
       },

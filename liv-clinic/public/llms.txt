@@ -258,7 +258,7 @@ General information only. Whether a treatment is suitable is decided at an in-pe
 - [Bảng giá](https://liv-clinic.net/vi/pricing)
 - [Liên hệ](https://liv-clinic.net/vi/contact)
 - [Ultherapy Prime](https://liv-clinic.net/vi/lifting/ulthera)
-- [Nhiệt FLX (Thermage FLX)](https://liv-clinic.net/vi/lifting/thermage)
+- [Thermage FLX](https://liv-clinic.net/vi/lifting/thermage)
 - [Density](https://liv-clinic.net/vi/lifting/density)
 - [ONDA](https://liv-clinic.net/vi/lifting/onda)
 - [Shurink](https://liv-clinic.net/vi/lifting/shurink)

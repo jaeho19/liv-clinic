@@ -10,7 +10,7 @@ keywords:
   - korea skin clinic laser foreigner
 category: treatment
 status: published
-updated: 2026-12-15
+updated: 2026-12-26
 reviewer: clinic
 treatment: /laser
 ---
@@ -38,7 +38,7 @@ Which type you are, and whether a second device is added, is decided at your con
 
 ## The devices at a glance
 
-| | Laser Toning (Spectra XT) | Ulblanc |
+| | Laser Toning (PicoLO · Clarity II) | Ulblanc |
 |---|---|---|
 | What the page says | 1064nm Nd:YAG, low-power repeated irradiation (MLA mode) | Dedicated whitening wavelength that selectively targets melanin |
 | Used for | Dull skin, fine lines, pores, texture, brightness | Tone evenness, transparency, radiance, dullness |
@@ -49,7 +49,7 @@ Which type you are, and whether a second device is added, is decided at your con
 
 > The skin-tone page gives 30–45 minutes for a session overall, and describes laser toning itself as a "lunchtime treatment" of 15–20 minutes. Times are general guidance; how long your visit takes depends on what is combined.
 
-Two other devices appear when pigment is the main issue. PicoLO is the clinic's pico laser (20–40 minutes, topical anesthetic cream optional, 3–7 days of recovery with possible fine scabs). Clarity II is used in the moderate skin-tone protocol (15–30 minutes, no anesthesia thanks to cryogen cooling, 3–5 days during which pigment may darken or thin scabs may form before falling off naturally). If either is part of your plan, your downtime is no longer "none", which matters for a trip.
+When pigment is the main issue, pigment treatment with PicoLO or Clarity II may be added. PicoLO is the clinic's pico laser (20–40 minutes, topical anesthetic cream optional, 3–7 days of recovery with possible fine scabs). Clarity II is used in the moderate skin-tone protocol (15–30 minutes, no anesthesia thanks to cryogen cooling, 3–5 days during which pigment may darken or thin scabs may form before falling off naturally). If either is part of your plan, your downtime is no longer "none", which matters for a trip.
 
 ## Sessions and intervals
 

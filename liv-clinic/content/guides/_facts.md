@@ -1,6 +1,6 @@
 # 가이드 근거 시트 (자동 생성 — 수정하지 말고 `npx tsx scripts/dump-guide-facts.mjs`로 재생성)
 
-생성: 2026-12-15. 출처는 각 표의 머리말에 있다. **여기에 없는 가격·시간·자격·비행 시점은 가이드에 쓰지 않는다.**
+생성: 2026-12-26. 출처는 각 표의 머리말에 있다. **여기에 없는 가격·시간·자격·비행 시점은 가이드에 쓰지 않는다.**
 
 ## 1. 병원 기본 정보 (src/lib/constants.ts SITE_INFO·BUSINESS_HOURS)
 
@@ -186,7 +186,7 @@
 - FAQ(ko): Q 울쎄라피 프라임, 써마지와 어떤 차이가 있나요? → 덴서티는 합리적 비용의 고주파 리프팅 입문 장비입니다. | Q 시술 간격은 어느 정도가 좋은가요? → 3~6개월 간격 시술을 권장합니다.
 - FAQ(en): Q How is Density different from Ultherapy Prime and Thermage? → Density is an entry-level RF lifting device at a reasonable cost. | Q How far apart should the sessions be? → We recommend an interval of 3-6 months.
 - FAQ(ja): Q ウルセラプライム、サーマジとの違いは？ → デンシティは費用を抑えられる高周波リフティングの入門機器です。 | Q 施術間隔はどのくらいが良いですか？ → 3~6ヶ月間隔の施術を推奨します。
-- FAQ(zh): Q Densiti和超声刀Prime、热玛吉有什么区别？ → Densiti是性价比高的入门级射频提升设备。 | Q 治疗间隔多久比较好？ → 建议3~6个月间隔。
+- FAQ(zh): Q Density和超声刀Prime、热玛吉有什么区别？ → Density是性价比高的入门级射频提升设备。 | Q 治疗间隔多久比较好？ → 建议3~6个月间隔。
 - FAQ(zh-TW): Q Density和音波拉提Prime、鳳凰電波有什麼差異？ → Density是價格合理的射頻拉提入門儀器。 | Q 治療間隔多久比較好？ → 建議間隔3~6個月。
 
 ### lifting/shurink
@@ -205,7 +205,7 @@
 - FAQ(ko): Q 울쎄라피 프라임과 슈링크의 차이는? → 둘 다 HIFU지만 슈링크는 합리적 비용의 정기 관리용. | Q 시술 주기는 어떻게 되나요? → 3~6개월 간격 시술, 유지 관리용으로 적합.
 - FAQ(en): Q What is the difference between Ultherapy Prime and Shurink? → Both are HIFU, but Shurink suits regular care at a reasonable cost. | Q How often is the treatment repeated? → Every 3-6 months, and it also suits maintenance care.
 - FAQ(ja): Q ウルセラプライムとシュリンクの違いは？ → どちらもHIFUですが、シュリンクは費用を抑えた定期ケア向きです。 | Q 施術周期はどのくらいですか？ → 3~6ヶ月間隔の施術で、維持ケアにも適しています。
-- FAQ(zh): Q 超声刀Prime和舒颜萃的区别？ → 同为HIFU，但舒颜萃更适合性价比的日常维护。 | Q 治疗周期如何安排？ → 3~6个月间隔，适合维护性治疗。
+- FAQ(zh): Q 超声刀Prime和Shurink的区别？ → 同为HIFU，但Shurink更适合性价比的日常维护。 | Q 治疗周期如何安排？ → 3~6个月间隔，适合维护性治疗。
 - FAQ(zh-TW): Q 音波拉提Prime和Shurink的差異是什麼？ → 兩者都是HIFU，但Shurink適合以合理費用定期管理。 | Q 治療週期是如何安排的？ → 間隔3~6個月，適合作為維持管理。
 
 ### lifting/thread
@@ -665,7 +665,7 @@
 - picoVsNano.comparison.many: Many
 - picoVsNano.comparison.few: Few
 - equipment.title: Recommended Pigmentation Treatment Devices
-- equipment.subtitle: Optimal pigmentation treatment with 4 premium lasers at LIV Plastic Surgery
+- equipment.subtitle: Optimal pigmentation treatment with 2 pigment lasers at LIV Plastic Surgery
 - equipment.featured: FEATURED
 - protocol.title: Treatment Protocol by Severity
 - protocol.mild.level: Mild
@@ -740,7 +740,7 @@
 - picoVsNano.comparison.many: 多い
 - picoVsNano.comparison.few: 少ない
 - equipment.title: 色素治療推奨機器
-- equipment.subtitle: LIV美容クリニックが保有する4つのプレミアムレーザーで最適な色素治療
+- equipment.subtitle: LIV美容クリニックが保有する2種類の色素レーザーで最適な色素治療
 - equipment.featured: FEATURED
 - protocol.title: 症状別推奨プロトコル
 - protocol.mild.level: 軽度
@@ -815,7 +815,7 @@
 - picoVsNano.comparison.many: 多
 - picoVsNano.comparison.few: 少
 - equipment.title: 色素治疗推荐设备
-- equipment.subtitle: LIV整形外科拥有的4种高端激光实现最佳色素治疗
+- equipment.subtitle: LIV整形外科拥有的2种色素激光实现最佳色素治疗
 - equipment.featured: FEATURED
 - protocol.title: 症状推荐方案
 - protocol.mild.level: 轻度
@@ -890,7 +890,7 @@
 - picoVsNano.comparison.many: 多
 - picoVsNano.comparison.few: 少
 - equipment.title: 色素治療推薦設備
-- equipment.subtitle: LIV 整形外科擁有的4種高端激光實現最佳色素治療
+- equipment.subtitle: LIV 整形外科擁有的2種色素激光實現最佳色素治療
 - equipment.featured: FEATURED
 - protocol.title: 症狀推薦方案
 - protocol.mild.level: 輕度
@@ -1249,7 +1249,7 @@
 - equipmentSection.labels.indications: Indications
 - equipmentSection.labels.recommendedSessions: Recommended Sessions
 - equipmentSection.toning.name: Laser Toning
-- equipmentSection.toning.nameEn: Laser Toning (Spectra XT)
+- equipmentSection.toning.nameEn: Laser Toning (PicoLO · Clarity II)
 - equipmentSection.toning.wavelength: 1064nm Nd:YAG
 - equipmentSection.toning.feature: Low-power repeated irradiation (MLA mode)
 - equipmentSection.toning.advantage: Zero downtime, immediate return to daily activities
@@ -1340,7 +1340,7 @@
 - equipmentSection.labels.indications: 適応症
 - equipmentSection.labels.recommendedSessions: 推奨回数
 - equipmentSection.toning.name: レーザートーニング
-- equipmentSection.toning.nameEn: Laser Toning (Spectra XT)
+- equipmentSection.toning.nameEn: Laser Toning (PicoLO · Clarity II)
 - equipmentSection.toning.wavelength: 1064nm Nd:YAG
 - equipmentSection.toning.feature: 低出力繰り返し照射（MLAモード）
 - equipmentSection.toning.advantage: ダウンタイムゼロ、すぐに日常生活可能
@@ -1431,7 +1431,7 @@
 - equipmentSection.labels.indications: 适应症
 - equipmentSection.labels.recommendedSessions: 建议次数
 - equipmentSection.toning.name: 激光嫩肤
-- equipmentSection.toning.nameEn: Laser Toning (Spectra XT)
+- equipmentSection.toning.nameEn: Laser Toning (PicoLO · Clarity II)
 - equipmentSection.toning.wavelength: 1064nm Nd:YAG
 - equipmentSection.toning.feature: 低能量重复照射（MLA模式）
 - equipmentSection.toning.advantage: 零恢复期，立即恢复日常生活
@@ -1522,7 +1522,7 @@
 - equipmentSection.labels.indications: 適應症
 - equipmentSection.labels.recommendedSessions: 建議次數
 - equipmentSection.toning.name: 激光嫩膚
-- equipmentSection.toning.nameEn: Laser Toning (Spectra XT)
+- equipmentSection.toning.nameEn: Laser Toning (PicoLO · Clarity II)
 - equipmentSection.toning.wavelength: 1064nm Nd:YAG
 - equipmentSection.toning.feature: 低能量重複照射（MLA模式）
 - equipmentSection.toning.advantage: 零恢復期，立即恢復日常生活

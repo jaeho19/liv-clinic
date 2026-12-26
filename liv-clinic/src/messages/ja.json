@@ -496,7 +496,7 @@
         },
         "ulblanc": {
           "subTitle": "ウルブラン",
-          "desc": "低刺激ホワイトニングレーザー"
+          "desc": "再生とリフティングをサポートする超音波機器"
         }
       },
       "ui": {
@@ -4176,7 +4176,7 @@
             },
             "toning": {
               "name": "レーザートーニング",
-              "nameEn": "Laser Toning (Spectra XT)",
+              "nameEn": "Laser Toning (PicoLO · Clarity II)",
               "wavelength": "1064nm Nd:YAG",
               "feature": "低出力繰り返し照射（MLAモード）",
               "advantage": "ダウンタイムゼロ、すぐに日常生活可能",
@@ -5287,10 +5287,10 @@
       },
       "ulblanc": {
         "name": "ウルブラン",
-        "spec": "メラニン選択的ターゲット",
+        "spec": "超音波方式",
         "tags": [
-          "美白",
-          "トーン均一化"
+          "肌の再生",
+          "リフティング"
         ]
       }
     },
@@ -5606,11 +5606,11 @@
       "ulblanc": {
         "name": "Ulblanc",
         "nameKo": "ウルブラン",
-        "description": "低刺激ホワイトニングレーザー",
+        "description": "再生とリフティングをサポートする超音波機器",
         "features": [
-          "メラニンターゲティング",
-          "肌トーン均一化",
-          "低刺激施術"
+          "超音波方式",
+          "肌の再生",
+          "リフティング"
         ],
         "certification": "KFDA承認"
       },

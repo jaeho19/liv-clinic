@@ -15,11 +15,11 @@ const PROCESSED_IMAGE_PATH = '/images/equipment/processed';
 const EQUIPMENT_CATEGORIES = [
   {
     id: 'lifting',
-    equipmentIds: ['ultherapy', 'thermage', 'density', 'shurink', 'onda'],
+    equipmentIds: ['ultherapy', 'thermage', 'density', 'shurink', 'onda', 'ulblanc'],
   },
   {
     id: 'laser',
-    equipmentIds: ['potenza', 'clarity', 'lucas', 'co2', 'ulblanc'],
+    equipmentIds: ['potenza', 'clarity', 'lucas', 'co2'],
   },
   {
     id: 'diagnostic',

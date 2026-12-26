@@ -1,0 +1,315 @@
+[
+  {
+    "file": "ru.json",
+    "find": "\"Ясность II\"",
+    "replace": "\"Clarity II\"",
+    "all": true,
+    "expect": 6
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Ясность II 755 нм\"",
+    "replace": "\"Clarity II 755 нм\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Ясность II 1064 нм\"",
+    "replace": "\"Clarity II 1064 нм\"",
+    "all": true,
+    "expect": 3
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Официальный партнер плотности\"",
+    "replace": "\"Официальный партнер Density\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "ru.json",
+    "find": "\"О плотности\"",
+    "replace": "\"О Density\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Что такое плотность?\"",
+    "replace": "\"Что такое Density?\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Почему плотность?\"",
+    "replace": "\"Почему Density?\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Почему стоит выбрать плотность?\"",
+    "replace": "\"Почему стоит выбрать Density?\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Плотность по сравнению с другими устройствами\"",
+    "replace": "\"Density по сравнению с другими устройствами\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Плотность при LIV\"",
+    "replace": "\"Density в LIV\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Шуринк Вселенная\"",
+    "replace": "\"Shurink Universe\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Nhiệt FLX\"",
+    "replace": "\"Thermage FLX\"",
+    "all": true,
+    "expect": 9
+  },
+  {
+    "file": "vi.json",
+    "find": "\"So sánh thế hệ nhiệt\"",
+    "replace": "\"So sánh các thế hệ Thermage\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Nhiệt mắt\"",
+    "replace": "\"Thermage Eye\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Sự khác biệt nhiệt độ của LIV\"",
+    "replace": "\"Sự khác biệt của Thermage tại LIV\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Đối tác chính thức của mật độ\"",
+    "replace": "\"Đối tác chính thức của Density\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Chứng nhận điêu khắc\"",
+    "replace": "\"Chứng nhận chính hãng Sculptra\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Tôi có thể thấy kết quả chỉ với một lần điều trị Mật độ không?\"",
+    "replace": "\"Tôi có thể thấy kết quả chỉ với một lần điều trị Density không?\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Có thời gian nghỉ dưỡng sau khi điều trị Mật độ không?\"",
+    "replace": "\"Có thời gian nghỉ dưỡng sau khi điều trị Density không?\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Về mật độ\"",
+    "replace": "\"Về Density\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Mật độ là gì?\"",
+    "replace": "\"Density là gì?\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Tại sao mật độ?\"",
+    "replace": "\"Tại sao là Density?\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Tại sao chọn mật độ?\"",
+    "replace": "\"Tại sao chọn Density?\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Mật độ so với các thiết bị khác\"",
+    "replace": "\"Density so với các thiết bị khác\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Mật độ tại LIV\"",
+    "replace": "\"Density tại LIV\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Mật độ (RF) có thể được kết hợp với các phương pháp điều trị HIFU như Ultherapy Prime và Shurink để điều trị đàn hồi đa lớp toàn diện. Lý tưởng cho những người muốn bảo trì thang máy ổn định với chi phí hợp lý.\"",
+    "replace": "\"Density (RF) có thể được kết hợp với các phương pháp điều trị HIFU như Ultherapy Prime và Shurink để điều trị đàn hồi đa lớp toàn diện. Lý tưởng cho những người muốn duy trì hiệu quả nâng cơ đều đặn với chi phí hợp lý.\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Trải nghiệm cả tác dụng ngay lập tức và sự cải thiện dần dần sau khi điều trị bằng mật độ\"",
+    "replace": "\"Trải nghiệm cả tác dụng ngay lập tức và sự cải thiện dần dần sau khi điều trị bằng Density\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Thu nhỏ/Doublo\"",
+    "replace": "\"Shurink/Doublo\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"vũ trụ thu nhỏ\"",
+    "replace": "\"Shurink Universe\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Thu gọn <span class=\\\"text-[#00D4FF]\\\">Ưu điểm</span>\"",
+    "replace": "\"Shurink <span class=\\\"text-[#00D4FF]\\\">Ưu điểm</span>\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Rõ ràng II\"",
+    "replace": "\"Clarity II\"",
+    "all": true,
+    "expect": 6
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Độ trong II 755nm\"",
+    "replace": "\"Clarity II 755nm\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Độ trong II 1064nm\"",
+    "replace": "\"Clarity II 1064nm\"",
+    "all": true,
+    "expect": 3
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Tại sao phải rõ ràng II?\"",
+    "replace": "\"Tại sao chọn Clarity II?\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Rõ ràng II Ưu điểm\"",
+    "replace": "\"Ưu điểm của Clarity II\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Mark Vũ\"",
+    "replace": "\"Mark VU\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "th.json",
+    "find": "\"พันธมิตรอย่างเป็นทางการของความหนาแน่น\"",
+    "replace": "\"พันธมิตรอย่างเป็นทางการของ Density\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "th.json",
+    "find": "\"ได้รับการรับรองจากประติมากร\"",
+    "replace": "\"ได้รับการรับรองผลิตภัณฑ์แท้ Sculptra\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "th.json",
+    "find": "\"การเปรียบเทียบการสร้างความร้อน\"",
+    "replace": "\"เปรียบเทียบเทอร์มาจแต่ละรุ่น\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "th.json",
+    "find": "\"ฉันสามารถเห็นผลลัพธ์ด้วยการรักษาความหนาแน่นเพียงครั้งเดียวได้หรือไม่\"",
+    "replace": "\"ฉันสามารถเห็นผลลัพธ์ด้วยการรักษา Density เพียงครั้งเดียวได้หรือไม่\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"มีการหยุดทำงานหลังการรักษาความหนาแน่นหรือไม่?\"",
+    "replace": "\"มีระยะพักฟื้นหลังการรักษาด้วย Density หรือไม่?\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"เกี่ยวกับความหนาแน่น\"",
+    "replace": "\"เกี่ยวกับ Density\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"ความหนาแน่นคืออะไร?\"",
+    "replace": "\"Density คืออะไร?\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"ความหนาแน่นเป็นอุปกรณ์ยกระดับพรีเมียมที่ช่วยกระตุ้นชั้นผิวหนังอย่างแม่นยำโดยใช้พลังงาน <strong>RF (ความถี่วิทยุ)</strong> เป็นส่วนหนึ่งของกลุ่มความถี่วิทยุเดียวกันกับ Thermage ซึ่งส่งเสริมการสร้างคอลลาเจนใหม่และช่วยเพิ่มความยืดหยุ่นของผิวผ่านการกระจายพลังงานที่แม่นยำและสม่ำเสมอ\"",
+    "replace": "\"Density เป็นอุปกรณ์ยกกระชับระดับพรีเมียมที่ช่วยกระตุ้นชั้นผิวหนังอย่างแม่นยำโดยใช้พลังงาน <strong>RF (ความถี่วิทยุ)</strong> เป็นส่วนหนึ่งของกลุ่มความถี่วิทยุเดียวกันกับ Thermage ซึ่งส่งเสริมการสร้างคอลลาเจนใหม่และช่วยเพิ่มความยืดหยุ่นของผิวผ่านการกระจายพลังงานที่แม่นยำและสม่ำเสมอ\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"ทำไมต้องมีความหนาแน่น?\"",
+    "replace": "\"ทำไมต้อง Density?\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"เหตุใดจึงเลือกความหนาแน่น\"",
+    "replace": "\"เหตุใดจึงเลือก Density\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"ความหนาแน่นเทียบกับอุปกรณ์อื่นๆ\"",
+    "replace": "\"Density เทียบกับอุปกรณ์อื่นๆ\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"ความหนาแน่นที่ LIV\"",
+    "replace": "\"Density ที่ LIV\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"ความหนาแน่น (RF) สามารถใช้ร่วมกับการรักษาด้วย HIFU เช่น Ultherapy Prime และ Shurink เพื่อการรักษาความยืดหยุ่นหลายชั้นที่ครอบคลุม เหมาะสำหรับผู้ที่ต้องการการบำรุงรักษาการยกอย่างสม่ำเสมอในราคาที่สมเหตุสมผล\"",
+    "replace": "\"Density (RF) สามารถใช้ร่วมกับการรักษาด้วย HIFU เช่น Ultherapy Prime และ Shurink เพื่อการรักษาความยืดหยุ่นหลายชั้นที่ครอบคลุม เหมาะสำหรับผู้ที่ต้องการดูแลการยกกระชับอย่างสม่ำเสมอในราคาที่สมเหตุสมผล\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"สัมผัสประสบการณ์ทั้งผลกระทบที่เกิดขึ้นทันทีและการปรับปรุงอย่างค่อยเป็นค่อยไปหลังการรักษาความหนาแน่น\"",
+    "replace": "\"สัมผัสประสบการณ์ทั้งผลกระทบที่เกิดขึ้นทันทีและการปรับปรุงอย่างค่อยเป็นค่อยไปหลังการรักษาด้วย Density\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"จักรวาลชูริงค์\"",
+    "replace": "\"Shurink Universe\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"ความชัดเจน II\"",
+    "replace": "\"Clarity II\"",
+    "all": true,
+    "expect": 6
+  },
+  {
+    "file": "th.json",
+    "find": "\"ความชัดเจน II 755nm\"",
+    "replace": "\"Clarity II 755nm\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "th.json",
+    "find": "\"ความคมชัด II 1,064 นาโนเมตร\"",
+    "replace": "\"Clarity II 1064nm\"",
+    "all": true,
+    "expect": 3
+  },
+  {
+    "file": "th.json",
+    "find": "\"ข้อดี ของความชัดเจน II\"",
+    "replace": "\"ข้อดีของ Clarity II\""
+  }
+]

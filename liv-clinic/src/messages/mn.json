@@ -496,7 +496,7 @@
         },
         "ulblanc": {
           "subTitle": "Ulblanc",
-          "desc": "Зөөлөн цайруулагч лазер"
+          "desc": "Арьсыг сэргээх, өргөхөд туслах хэт авианы төхөөрөмж"
         }
       },
       "ui": {
@@ -4176,7 +4176,7 @@
             },
             "toning": {
               "name": "Laser Toning",
-              "nameEn": "Laser Toning (Spectra XT)",
+              "nameEn": "Laser Toning (PicoLO · Clarity II)",
               "wavelength": "1064 нм Nd:YAG",
               "feature": "Бага хүчтэй давтан цацаргалт (MLA mode)",
               "advantage": "Сэргэлтийн хугацаагүй, шууд өдөр тутмын үйл ажиллагаагаа үргэлжлүүлэх",
@@ -5286,10 +5286,10 @@
       },
       "ulblanc": {
         "name": "Ulblanc",
-        "spec": "Меланиныг сонгомлоор онилох",
+        "spec": "Хэт авиа",
         "tags": [
-          "Skin Whitening",
-          "Tone Evenness"
+          "Арьс сэргээх",
+          "Лифтинг"
         ]
       }
     },
@@ -5605,11 +5605,11 @@
       "ulblanc": {
         "name": "Ulblanc",
         "nameKo": "Ulblanc",
-        "description": "Бага цочроох цайруулагч лазер",
+        "description": "Арьсыг сэргээх, өргөхөд туслах хэт авианы төхөөрөмж",
         "features": [
-          "Меланиныг онилох",
-          "Арьсны өнгийг жигдрүүлэх",
-          "Бага цочроох эмчилгээ"
+          "Хэт авиа",
+          "Арьс сэргээх",
+          "Лифтинг"
         ],
         "certification": "KFDA баталгаажсан"
       },

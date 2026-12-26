@@ -10,7 +10,7 @@ keywords:
   - 韩国 超声刀 价格
 category: comparison
 status: published
-updated: 2026-12-15
+updated: 2026-12-26
 reviewer: clinic
 treatment: /lifting
 ---
@@ -19,7 +19,7 @@ treatment: /lifting
 
 ## 一段话说清区别
 
-三个项目最根本的差别在于能量类型和作用的皮肤层次。超声刀(Ultherapy Prime)使用HIFU（高强度聚焦超声波）技术，把能量传递到皮肤深层的SMAS层。热玛吉(Thermage FLX)使用RF（射频）能量，收缩真皮层的胶原蛋白并促进其再生。Shurink（LIV 中文页面也写作“舒颜萃”）同样是HIFU，按LIV的说法，适合以合理费用做定期维护。
+三个项目最根本的差别在于能量类型和作用的皮肤层次。超声刀(Ultherapy Prime)使用HIFU（高强度聚焦超声波）技术，把能量传递到皮肤深层的SMAS层。热玛吉(Thermage FLX)使用RF（射频）能量，收缩真皮层的胶原蛋白并促进其再生。Shurink同样是HIFU，按LIV的说法，适合以合理费用做定期维护。
 
 按LIV[提升项目页](/lifting)的描述：超声刀用于提升下垂的皮肤，热玛吉用于改善整体皮肤弹性，Shurink 面向第一次做提升、想要快速完成或定期维护的人。超声刀和热玛吉还可以结合使用，诊所说明两者结合可产生协同效果。这不是排名。哪一个适合你，或者是否需要两个一起做，要在面诊时根据你的皮肤状态和想改善的目标来决定。
 

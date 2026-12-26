@@ -4508,7 +4508,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-12-15",
+    "updated": "2026-12-26",
     "reviewer": "clinic",
     "treatment": "/laser",
     "locale": "en",
@@ -4588,7 +4588,7 @@ export const GUIDES: readonly GuideDoc[] = [
         "type": "table",
         "header": [
           "",
-          "Laser Toning (Spectra XT)",
+          "Laser Toning (PicoLO · Clarity II)",
           "Ulblanc"
         ],
         "rows": [
@@ -4630,7 +4630,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "p",
-        "text": "Two other devices appear when pigment is the main issue. PicoLO is the clinic's pico laser (20–40 minutes, topical anesthetic cream optional, 3–7 days of recovery with possible fine scabs). Clarity II is used in the moderate skin-tone protocol (15–30 minutes, no anesthesia thanks to cryogen cooling, 3–5 days during which pigment may darken or thin scabs may form before falling off naturally). If either is part of your plan, your downtime is no longer \"none\", which matters for a trip."
+        "text": "When pigment is the main issue, pigment treatment with PicoLO or Clarity II may be added. PicoLO is the clinic's pico laser (20–40 minutes, topical anesthetic cream optional, 3–7 days of recovery with possible fine scabs). Clarity II is used in the moderate skin-tone protocol (15–30 minutes, no anesthesia thanks to cryogen cooling, 3–5 days during which pigment may darken or thin scabs may form before falling off naturally). If either is part of your plan, your downtime is no longer \"none\", which matters for a trip."
       },
       {
         "type": "h2",
@@ -9169,7 +9169,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-12-15",
+    "updated": "2026-12-26",
     "reviewer": "clinic",
     "treatment": "/laser",
     "locale": "ja",
@@ -9249,7 +9249,7 @@ export const GUIDES: readonly GuideDoc[] = [
         "type": "table",
         "header": [
           "項目",
-          "レーザートーニング（Spectra XT）",
+          "レーザートーニング（PicoLO・クラリティII）",
           "ウルブラン（Ulblanc）"
         ],
         "rows": [
@@ -9291,7 +9291,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "p",
-        "text": "色素が主なお悩みの場合は、別の機器が加わることがあります。PicoLO はピコレーザーで、施術時間20〜40分、麻酔クリームは選択制、回復期間は3〜7日（細かいかさぶたができることがあります）。クラリティII（Clarity II）は中等度のプロトコルで使われ、施術時間15〜30分、冷却ガスで痛みを抑えるため無麻酔、3〜5日ほど色素が濃くなったり薄いかさぶたができたりしてから自然に剥がれます。これらが入る場合は「ダウンタイムなし」ではなくなるので、旅行日程に影響します。"
+        "text": "色素が主なお悩みの場合は、PicoLO やクラリティIIによる色素治療が加わることがあります。PicoLO はピコレーザーで、施術時間20〜40分、麻酔クリームは選択制、回復期間は3〜7日（細かいかさぶたができることがあります）。クラリティII（Clarity II）は中等度のプロトコルで使われ、施術時間15〜30分、冷却ガスで痛みを抑えるため無麻酔、3〜5日ほど色素が濃くなったり薄いかさぶたができたりしてから自然に剥がれます。これらが入る場合は「ダウンタイムなし」ではなくなるので、旅行日程に影響します。"
       },
       {
         "type": "h2",
@@ -11920,7 +11920,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "comparison",
     "status": "published",
-    "updated": "2026-12-15",
+    "updated": "2026-12-26",
     "reviewer": "clinic",
     "treatment": "/lifting",
     "locale": "zh",
@@ -11937,7 +11937,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "p",
-        "text": "三个项目最根本的差别在于能量类型和作用的皮肤层次。超声刀(Ultherapy Prime)使用HIFU（高强度聚焦超声波）技术，把能量传递到皮肤深层的SMAS层。热玛吉(Thermage FLX)使用RF（射频）能量，收缩真皮层的胶原蛋白并促进其再生。Shurink（LIV 中文页面也写作“舒颜萃”）同样是HIFU，按LIV的说法，适合以合理费用做定期维护。"
+        "text": "三个项目最根本的差别在于能量类型和作用的皮肤层次。超声刀(Ultherapy Prime)使用HIFU（高强度聚焦超声波）技术，把能量传递到皮肤深层的SMAS层。热玛吉(Thermage FLX)使用RF（射频）能量，收缩真皮层的胶原蛋白并促进其再生。Shurink同样是HIFU，按LIV的说法，适合以合理费用做定期维护。"
       },
       {
         "type": "p",
@@ -15617,7 +15617,7 @@ export const GUIDES: readonly GuideDoc[] = [
     ],
     "category": "treatment",
     "status": "published",
-    "updated": "2026-12-15",
+    "updated": "2026-12-26",
     "reviewer": "clinic",
     "treatment": "/laser",
     "locale": "zh-TW",
@@ -15639,7 +15639,7 @@ export const GUIDES: readonly GuideDoc[] = [
       {
         "type": "ul",
         "items": [
-          "淨膚雷射（Laser Toning，設備為 Spectra XT）與 Ulblanc 都不需麻醉、沒有恢復期，療程後可立即恢復日常生活。",
+          "淨膚雷射（Laser Toning，設備為 PicoLO 與 Clarity II）與 Ulblanc 都不需麻醉、沒有恢復期，療程後可立即恢復日常生活。",
           "這是靠次數累積的療程：淨膚雷射建議累計10次以上，通常第3–4次開始有感；Ulblanc建議累計5–10次。",
           "公開價格：膚色改善調理單次150,000韓元起，未含加值稅(VAT)。",
           "旅行中做一次很容易安排，但一次只是療程中的一次；術後至少2–4週要認真防曬。"
@@ -15715,7 +15715,7 @@ export const GUIDES: readonly GuideDoc[] = [
         "type": "table",
         "header": [
           "項目",
-          "淨膚雷射（Laser Toning／Spectra XT）",
+          "淨膚雷射（Laser Toning／PicoLO・Clarity II）",
           "Ulblanc"
         ],
         "rows": [
@@ -15757,7 +15757,7 @@ export const GUIDES: readonly GuideDoc[] = [
       },
       {
         "type": "p",
-        "text": "以色素為主要困擾時，可能會加入其他設備。PicoLO 是皮秒雷射，療程20–40分鐘，可選擇使用麻醉藥膏，恢復期3–7天（可能出現細小結痂）。Clarity II 用於中度方案，療程15–30分鐘，以冷卻氣體減輕疼痛、不需麻醉，3–5天內色素可能變深或形成薄痂，之後自然脫落。只要方案中有這兩種設備，就不再是「零恢復期」，安排行程時要算進去。"
+        "text": "以色素為主要困擾時，可能會加上以 PicoLO 或 Clarity II 進行的色素治療。PicoLO 是皮秒雷射，療程20–40分鐘，可選擇使用麻醉藥膏，恢復期3–7天（可能出現細小結痂）。Clarity II 用於中度方案，療程15–30分鐘，以冷卻氣體減輕疼痛、不需麻醉，3–5天內色素可能變深或形成薄痂，之後自然脫落。只要方案中有這兩種設備，就不再是「零恢復期」，安排行程時要算進去。"
       },
       {
         "type": "h2",

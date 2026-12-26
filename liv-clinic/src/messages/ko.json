@@ -496,7 +496,7 @@
         },
         "ulblanc": {
           "subTitle": "울블랑",
-          "desc": "저자극 화이트닝 레이저"
+          "desc": "재생과 리프팅을 돕는 초음파 장비"
         }
       },
       "ui": {
@@ -4178,7 +4178,7 @@
             },
             "toning": {
               "name": "레이저 토닝",
-              "nameEn": "Laser Toning (Spectra XT)",
+              "nameEn": "Laser Toning (PicoLO · Clarity II)",
               "wavelength": "1064nm Nd:YAG",
               "feature": "저출력 반복 조사 (MLA 모드)",
               "advantage": "다운타임 제로, 일상생활 즉시 가능",
@@ -5289,10 +5289,10 @@
       },
       "ulblanc": {
         "name": "울블랑",
-        "spec": "멜라닌 선택적 타겟",
+        "spec": "초음파 방식",
         "tags": [
-          "피부 미백",
-          "톤 균일화"
+          "피부 재생",
+          "리프팅"
         ]
       }
     },
@@ -5608,11 +5608,11 @@
       "ulblanc": {
         "name": "Ulblanc",
         "nameKo": "울블랑",
-        "description": "저자극 화이트닝 레이저",
+        "description": "재생과 리프팅을 돕는 초음파 장비",
         "features": [
-          "멜라닌 타겟팅",
-          "피부 톤 균일화",
-          "저자극 시술"
+          "초음파 방식",
+          "피부 재생",
+          "리프팅"
         ],
         "certification": "KFDA 승인"
       },

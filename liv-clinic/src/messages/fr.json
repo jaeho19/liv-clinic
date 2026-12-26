@@ -496,7 +496,7 @@
         },
         "ulblanc": {
           "subTitle": "Ulblanc",
-          "desc": "Laser blanchissant doux"
+          "desc": "Appareil à ultrasons pour la régénération et le lifting"
         }
       },
       "ui": {
@@ -4176,7 +4176,7 @@
             },
             "toning": {
               "name": "Laser Toning",
-              "nameEn": "Laser Toning (Spectra XT)",
+              "nameEn": "Laser Toning (PicoLO · Clarity II)",
               "wavelength": "Nd:YAG 1064 nm",
               "feature": "Irradiation répétée à faible puissance (mode MLA)",
               "advantage": "Zéro temps d'arrêt, retour immédiat aux activités quotidiennes",
@@ -5286,10 +5286,10 @@
       },
       "ulblanc": {
         "name": "Ulblanc",
-        "spec": "Ciblage sélectif de la mélanine",
+        "spec": "Ultrasons",
         "tags": [
-          "Skin Whitening",
-          "Tone Evenness"
+          "Régénération de la peau",
+          "Lifting"
         ]
       }
     },
@@ -5605,11 +5605,11 @@
       "ulblanc": {
         "name": "Ulblanc",
         "nameKo": "Ulblanc",
-        "description": "Laser blanchissant à faible irritation",
+        "description": "Appareil à ultrasons pour la régénération et le lifting",
         "features": [
-          "Ciblage de la mélanine",
-          "Uniformisation du teint",
-          "Traitement à faible irritation"
+          "Ultrasons",
+          "Régénération de la peau",
+          "Lifting"
         ],
         "certification": "Approuvé KFDA"
       },

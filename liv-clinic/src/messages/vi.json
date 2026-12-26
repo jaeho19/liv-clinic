@@ -373,7 +373,7 @@
     "signature": "Chữ ký",
     "lifting": "Nâng",
     "ulthera": "Ultherapy Prime",
-    "thermage": "Nhiệt FLX",
+    "thermage": "Thermage FLX",
     "density": "Density",
     "onda": "ONDA",
     "shurink": "Shurink",
@@ -436,14 +436,14 @@
       "thermage": "Đối tác Thermage FLX",
       "thermageEn": "Đối tác Thermage FLX",
       "thermageDesc": "Đối tác chính thức của Solta Medical",
-      "density": "Đối tác chính thức của mật độ",
-      "densityEn": "Đối tác chính thức của mật độ",
+      "density": "Đối tác chính thức của Density",
+      "densityEn": "Đối tác chính thức của Density",
       "densityDesc": "Nâng cơ kép HIFU+RF",
       "potenza": "Đối tác chính thức của Potenza",
       "potenzaEn": "Đối tác chính thức của Potenza",
       "potenzaDesc": "Điều trị bằng microneedle RF",
-      "sculptra": "Chứng nhận điêu khắc",
-      "sculptraEn": "Chứng nhận điêu khắc",
+      "sculptra": "Chứng nhận chính hãng Sculptra",
+      "sculptraEn": "Chứng nhận chính hãng Sculptra",
       "sculptraDesc": "Chất làm đầy kích thích collagen",
       "juvelook": "Đối tác chính thức của Juvelook",
       "juvelookEn": "Đối tác chính thức của Juvelook",
@@ -463,7 +463,7 @@
           "desc": "Tiêu chuẩn toàn cầu về nâng HIFU được FDA phê chuẩn"
         },
         "thermage": {
-          "subTitle": "Nhiệt FLX",
+          "subTitle": "Thermage FLX",
           "desc": "Đỉnh cao của công nghệ nâng RF thế hệ thứ 4"
         },
         "onda": {
@@ -483,7 +483,7 @@
           "desc": "Lăn kim RF để cải thiện độ đàn hồi và lỗ chân lông"
         },
         "clarity": {
-          "subTitle": "Rõ ràng II",
+          "subTitle": "Clarity II",
           "desc": "Laser bước sóng kép để điều trị sắc tố và mạch máu"
         },
         "lucas": {
@@ -496,7 +496,7 @@
         },
         "ulblanc": {
           "subTitle": "Ulblanc",
-          "desc": "Laser làm trắng nhẹ nhàng"
+          "desc": "Thiết bị siêu âm hỗ trợ tái tạo và nâng cơ"
         }
       },
       "ui": {
@@ -946,7 +946,7 @@
             "headers": {
               "feature": "Tính năng",
               "ulthera": "Ultherapy Prime",
-              "shurink": "Thu nhỏ/Doublo",
+              "shurink": "Shurink/Doublo",
               "thermage": "Thermage"
             },
             "rows": [
@@ -1171,8 +1171,8 @@
         }
       },
       "thermage": {
-        "name": "Nhiệt FLX",
-        "fullName": "Nhiệt FLX",
+        "name": "Thermage FLX",
+        "fullName": "Thermage FLX",
         "tagline": "Giải pháp làm săn chắc da RF",
         "description": "Thermage FLX thế hệ thứ 4 mang lại khả năng điều trị nhanh hơn 25% đồng thời thúc đẩy quá trình tái tạo collagen toàn diện.",
         "detail": {
@@ -1224,7 +1224,7 @@
             ]
           },
           "comparison": {
-            "title": "So sánh thế hệ nhiệt",
+            "title": "So sánh các thế hệ Thermage",
             "subtitle": "FLX thế hệ thứ 4 có công nghệ cải tiến vượt bậc so với các thế hệ trước",
             "headers": {
               "feature": "Tính năng",
@@ -1289,7 +1289,7 @@
           },
           "hero": {
             "badge": "RF cao cấp thế hệ thứ 4",
-            "title": "Nhiệt FLX",
+            "title": "Thermage FLX",
             "description": "Công nghệ AccuREP tự động điều chỉnh năng lượng tối ưu cho tình trạng da của bạn.<br />Công nghệ rung giúp giảm đau đồng thời nâng cao kết quả."
           },
           "about": {
@@ -1342,8 +1342,8 @@
             "title": "Mẹo tùy chỉnh theo khu vực",
             "subtitle": "Kích thước đầu tip khác nhau cho phép điều trị tối ưu cho từng vùng",
             "eye": {
-              "sectionLabel": "Nhiệt mắt",
-              "title": "Nhiệt mắt",
+              "sectionLabel": "Thermage Eye",
+              "title": "Thermage Eye",
               "desc": "Total Tip chuyên dụng dành cho mắt giúp cải thiện hiệu quả tình trạng chảy xệ mí mắt, nếp nhăn dưới mắt và vết chân chim. Da mắt mỏng và nhạy cảm nên cần được điều trị tinh tế bằng đầu chuyên dụng.",
               "benefits": [
                 "Cải thiện độ đàn hồi của mí mắt",
@@ -1354,12 +1354,12 @@
           },
           "generationCompare": {
             "sectionLabel": "So sánh thế hệ",
-            "title": "So sánh thế hệ nhiệt",
+            "title": "So sánh các thế hệ Thermage",
             "subtitle": "FLX thế hệ thứ 4 có công nghệ cải tiến vượt bậc so với các thế hệ trước"
           },
           "livDifference": {
             "sectionLabel": "LIV Sự khác biệt",
-            "title": "Sự khác biệt nhiệt độ của LIV",
+            "title": "Sự khác biệt của Thermage tại LIV",
             "cards": {
               "genuine": {
                 "title": "Phòng khám chính hãng được chứng nhận",
@@ -1755,11 +1755,11 @@
           },
           "extendedFaqs": [
             {
-              "q": "Tôi có thể thấy kết quả chỉ với một lần điều trị Mật độ không?",
+              "q": "Tôi có thể thấy kết quả chỉ với một lần điều trị Density không?",
               "a": "Có, bạn có thể trải nghiệm tác dụng nâng cơ ngay lập tức chỉ sau một lần điều trị. Tuy nhiên, để có kết quả tối ưu, nên thực hiện 2-3 lần điều trị cách nhau 3-6 tháng tùy thuộc vào tình trạng da của bạn."
             },
             {
-              "q": "Có thời gian nghỉ dưỡng sau khi điều trị Mật độ không?",
+              "q": "Có thời gian nghỉ dưỡng sau khi điều trị Density không?",
               "a": "Nói chung, có rất ít hoặc không có thời gian chết. Bạn có thể bị đỏ hoặc sưng nhẹ ngay sau khi điều trị, nhưng tình trạng này thường giảm dần trong cùng ngày. Bạn có thể tiếp tục các hoạt động hàng ngày và trang điểm ngay lập tức."
             },
             {
@@ -1797,8 +1797,8 @@
             }
           },
           "about": {
-            "sectionLabel": "Về mật độ",
-            "title": "Mật độ là gì?",
+            "sectionLabel": "Về Density",
+            "title": "Density là gì?",
             "description": "Density là một thiết bị nâng cơ cao cấp có khả năng kích thích chính xác lớp da bằng cách sử dụng năng lượng <strong>RF (tần số vô tuyến)</strong>. Thuộc cùng dòng tần số vô tuyến với Thermage, nó thúc đẩy quá trình tái tạo collagen và cải thiện độ đàn hồi của da thông qua việc phân phối năng lượng đồng đều và chính xác.",
             "rfPrinciple": {
               "title": "RF hoạt động như thế nào",
@@ -1822,8 +1822,8 @@
             }
           },
           "whyDensity": {
-            "sectionLabel": "Tại sao mật độ?",
-            "title": "Tại sao chọn mật độ?",
+            "sectionLabel": "Tại sao là Density?",
+            "title": "Tại sao chọn Density?",
             "cards": {
               "rf": {
                 "title": "Tần số vô tuyến RF",
@@ -1862,16 +1862,16 @@
           },
           "compare": {
             "sectionLabel": "So sánh",
-            "title": "Mật độ so với các thiết bị khác",
+            "title": "Density so với các thiết bị khác",
             "subtitle": "Năng lượng RF chính xác cho độ đàn hồi và chăm sóc lỗ chân lông đồng thời",
             "combinationNote": {
               "title": "Kết hợp với HIFU",
-              "desc": "Mật độ (RF) có thể được kết hợp với các phương pháp điều trị HIFU như Ultherapy Prime và Shurink để điều trị đàn hồi đa lớp toàn diện. Lý tưởng cho những người muốn bảo trì thang máy ổn định với chi phí hợp lý."
+              "desc": "Density (RF) có thể được kết hợp với các phương pháp điều trị HIFU như Ultherapy Prime và Shurink để điều trị đàn hồi đa lớp toàn diện. Lý tưởng cho những người muốn duy trì hiệu quả nâng cơ đều đặn với chi phí hợp lý."
             }
           },
           "livDifference": {
             "sectionLabel": "LIV Sự khác biệt",
-            "title": "Mật độ tại LIV",
+            "title": "Density tại LIV",
             "cards": {
               "custom": {
                 "title": "Cài đặt năng lượng tùy chỉnh",
@@ -1889,7 +1889,7 @@
           },
           "timelineSection": {
             "sectionLabel": "Dòng thời gian kết quả",
-            "subtitle": "Trải nghiệm cả tác dụng ngay lập tức và sự cải thiện dần dần sau khi điều trị bằng mật độ"
+            "subtitle": "Trải nghiệm cả tác dụng ngay lập tức và sự cải thiện dần dần sau khi điều trị bằng Density"
           },
           "processSection": {
             "sectionLabel": "Quy trình xử lý"
@@ -1926,7 +1926,7 @@
       },
       "shurink": {
         "name": "Shurink",
-        "fullName": "vũ trụ thu nhỏ",
+        "fullName": "Shurink Universe",
         "tagline": "Nâng HIFU",
         "description": "Phương pháp điều trị nâng cơ bằng sóng siêu âm tập trung cường độ cao để nâng vùng da chảy xệ.",
         "detail": {
@@ -2037,7 +2037,7 @@
           },
           "advantages": {
             "sectionLabel": "HIFU cao cấp",
-            "title": "Thu gọn <span class=\"text-[#00D4FF]\">Ưu điểm</span>",
+            "title": "Shurink <span class=\"text-[#00D4FF]\">Ưu điểm</span>",
             "titlePlain": "Ưu điểm của Shurink",
             "subtitle": "Được phát triển bằng công nghệ Hàn Quốc, Shurink cung cấp khả năng điều trị nhanh chóng và nâng cơ tùy chỉnh bằng nhiều loại đầu đạn khác nhau"
           },
@@ -3819,7 +3819,7 @@
               {
                 "stage": "Giai đoạn 2",
                 "title": "Nhắm mục tiêu chính xác",
-                "equipment": "Độ trong II 755nm",
+                "equipment": "Clarity II 755nm",
                 "description": "Xử lý chính xác sắc tố nông bằng bước sóng alexandrite"
               },
               {
@@ -3878,7 +3878,7 @@
             "moderate": {
               "level": "Vừa phải",
               "description": "Sắc tố có độ sâu trung bình",
-              "treatment": "Độ trong II 755nm",
+              "treatment": "Clarity II 755nm",
               "sessions": "3-5 buổi",
               "interval": "khoảng thời gian 3-4 tuần"
             },
@@ -4001,10 +4001,10 @@
             }
           },
           "clarity": {
-            "title": "Rõ ràng II",
+            "title": "Clarity II",
             "subtitle": "Laser bước sóng kép cao cấp được tối ưu hóa để điều trị mạch máu",
             "badge": "CHỈ LỰA CHỌN",
-            "why": "Tại sao phải rõ ràng II?",
+            "why": "Tại sao chọn Clarity II?",
             "whyDesc": "Thiết bị điều trị mạch máu phù hợp nhất trong số các thiết bị của LIV. Bước sóng 1064nm Nd:YAG được hấp thụ có chọn lọc bởi huyết sắc tố trong mạch máu, chỉ điều trị các mạch máu mà không gây tổn thương mô xung quanh.",
             "recommendedSessions": "3-8 buổi (tùy mức độ)",
             "benefits": [
@@ -4036,21 +4036,21 @@
               "description": "Đỏ bừng nhẹ, mao mạch sớm",
               "sessions": "3-5 buổi",
               "interval": "khoảng thời gian 3-4 tuần",
-              "treatment": "Độ trong II 1064nm"
+              "treatment": "Clarity II 1064nm"
             },
             "moderate": {
               "level": "Vừa phải",
               "description": "Mẩn đỏ mãn tính, mao mạch giãn nở",
               "sessions": "5-8 buổi",
               "interval": "khoảng thời gian 3-4 tuần",
-              "treatment": "Độ trong II 1064nm"
+              "treatment": "Clarity II 1064nm"
             },
             "severe": {
               "level": "Nghiêm trọng",
               "description": "Rosacea, giãn mạch máu nghiêm trọng",
               "sessions": "8-10+ buổi",
               "interval": "khoảng thời gian 2-3 tuần",
-              "treatment": "Độ trong II 1064nm"
+              "treatment": "Clarity II 1064nm"
             }
           },
           "idealFor": [
@@ -4176,7 +4176,7 @@
             },
             "toning": {
               "name": "Làm săn chắc da bằng laser",
-              "nameEn": "Toning bằng laser (Spectra XT)",
+              "nameEn": "Toning bằng laser (PicoLO · Clarity II)",
               "wavelength": "1064nm Nd:YAG",
               "feature": "Chiếu xạ lặp lại công suất thấp (chế độ MLA)",
               "advantage": "Không có thời gian chết, quay trở lại hoạt động hàng ngày ngay lập tức",
@@ -4313,7 +4313,7 @@
           },
           "claritySection": {
             "badge": "Thiết bị cao cấp LIV",
-            "title": "Rõ ràng II",
+            "title": "Clarity II",
             "subtitle": "Tiêu chuẩn mới trong tẩy lông",
             "description1": "Clarity II là hệ thống laser cao cấp cung cấp hai bước sóng—<strong>Alexandrite 755nm</strong> và <strong>1064nm Nd:YAG</strong>—trên một nền tảng duy nhất.",
             "description2": "Công nghệ <strong>IntelliTrak™</strong> theo dõi làn da theo thời gian thực, cung cấp năng lượng đồng đều mà không bị chồng chéo hoặc bỏ sót, giảm thiểu nguy cơ bỏng và tối đa hóa hiệu quả.",
@@ -4379,7 +4379,7 @@
             ]
           },
           "advantages": {
-            "title": "Rõ ràng II Ưu điểm",
+            "title": "Ưu điểm của Clarity II",
             "subtitle": "Tại sao chọn Clarity II để tẩy lông?",
             "items": [
               {
@@ -5058,8 +5058,8 @@
         "recovery": "Không có thời gian chết"
       },
       "thermage": {
-        "name": "Nhiệt FLX",
-        "nameEn": "Nhiệt FLX",
+        "name": "Thermage FLX",
+        "nameEn": "Thermage FLX",
         "description": "Nâng cơ RF cao cấp thế hệ thứ 4 với công nghệ AccuREP để cung cấp năng lượng tối ưu và làm săn chắc da.",
         "duration": "45-60 phút",
         "recovery": "Không có thời gian chết"
@@ -5258,7 +5258,7 @@
       "title": "Đội hình Laser cao cấp",
       "description": "Điều trị an toàn và hiệu quả với thiết bị mới nhất được FDA chứng nhận",
       "clarity": {
-        "name": "Rõ ràng II",
+        "name": "Clarity II",
         "spec": "Bước sóng kép + Công nghệ IntelliTrak",
         "tags": [
           "Sắc tố",
@@ -5286,10 +5286,10 @@
       },
       "ulblanc": {
         "name": "Ulblanc",
-        "spec": "Nhắm mục tiêu có chọn lọc Melanin",
+        "spec": "Công nghệ siêu âm",
         "tags": [
-          "Làm trắng da",
-          "Tông màu đồng đều"
+          "Tái tạo da",
+          "Nâng cơ"
         ]
       }
     },
@@ -5516,8 +5516,8 @@
         "certification": "FDA, KFDA được phê duyệt"
       },
       "thermage": {
-        "name": "Nhiệt FLX",
-        "nameKo": "Nhiệt FLX",
+        "name": "Thermage FLX",
+        "nameKo": "Thermage FLX",
         "description": "Bản chất của nâng cơ – săn chắc RF từ bên trong",
         "features": [
           "Công nghệ AccuREP",
@@ -5571,8 +5571,8 @@
         "certification": "FDA, KFDA được phê duyệt"
       },
       "clarity": {
-        "name": "Rõ ràng II",
-        "nameKo": "Rõ ràng II",
+        "name": "Clarity II",
+        "nameKo": "Clarity II",
         "description": "Nhanh hơn, chính xác hơn – laser bước sóng kép",
         "features": [
           "Bước sóng kép 755nm/1064nm",
@@ -5605,17 +5605,17 @@
       "ulblanc": {
         "name": "Ulblanc",
         "nameKo": "Ulblanc",
-        "description": "Laser làm trắng ít kích ứng",
+        "description": "Thiết bị siêu âm hỗ trợ tái tạo và nâng cơ",
         "features": [
-          "Nhắm mục tiêu melanin",
-          "Tông màu da buổi tối",
-          "Điều trị ít kích ứng"
+          "Công nghệ siêu âm",
+          "Tái tạo da",
+          "Nâng cơ"
         ],
         "certification": "KFDA phê duyệt"
       },
       "markvu": {
-        "name": "Mark Vũ",
-        "nameKo": "Mark Vũ",
+        "name": "Mark VU",
+        "nameKo": "Mark VU",
         "description": "Thiết bị chẩn đoán da tiên tiến với camera độ phân giải cực cao 18 megapixel phân tích chính xác 12 tình trạng da mà mắt thường không nhìn thấy được.",
         "features": [
           "Độ phân giải 18MP",

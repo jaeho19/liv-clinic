@@ -195,9 +195,9 @@ const ZH: LocaleMap = {
     ],
     faqs: [
       {
-        q: 'Densiti和超声刀Prime、热玛吉有什么区别？',
-        shortA: 'Densiti是性价比高的入门级射频提升设备。',
-        a: 'Densiti与热玛吉同属射频(RF)提升类，但具有更合理的价格和更低疼痛，适合开始进行提升管理。与超声刀Prime、舒颜萃等HIFU类设备联合使用可实现跨层复合弹力治疗。',
+        q: 'Density和超声刀Prime、热玛吉有什么区别？',
+        shortA: 'Density是性价比高的入门级射频提升设备。',
+        a: 'Density与热玛吉同属射频(RF)提升类，但具有更合理的价格和更低疼痛，适合开始进行提升管理。与超声刀Prime、Shurink等HIFU类设备联合使用可实现跨层复合弹力治疗。',
       },
       {
         q: '治疗间隔多久比较好？',
@@ -239,9 +239,9 @@ const ZH: LocaleMap = {
     ],
     faqs: [
       {
-        q: '超声刀Prime和舒颜萃的区别？',
-        shortA: '同为HIFU，但舒颜萃更适合性价比的日常维护。',
-        a: '两者都基于HIFU原理。超声刀Prime具备DeepSEE可视化技术，可到达更深层；舒颜萃治疗快速、价格合理，适合定期管理。',
+        q: '超声刀Prime和Shurink的区别？',
+        shortA: '同为HIFU，但Shurink更适合性价比的日常维护。',
+        a: '两者都基于HIFU原理。超声刀Prime具备DeepSEE可视化技术，可到达更深层；Shurink治疗快速、价格合理，适合定期管理。',
       },
       {
         q: '治疗周期如何安排？',
@@ -1378,9 +1378,9 @@ const FR: LocaleMap = {
     ],
     faqs: [
       {
-        q: 'En quoi Densiti diffère-t-il d\'Ultherapy Prime et de Thermage ?',
-        shortA: 'Densiti est un appareil RF d\'entrée de gamme avec un excellent rapport qualité-prix.',
-        a: 'Densiti appartient à la catégorie du lifting par radiofréquence (RF) comme Thermage, mais offre un prix plus accessible et moins d\'inconfort, idéal pour débuter une gestion du lifting. Combiné aux appareils HIFU comme Ultherapy Prime ou Shurink, il permet un traitement d\'élasticité multi-couches.',
+        q: 'En quoi Density diffère-t-il d\'Ultherapy Prime et de Thermage ?',
+        shortA: 'Density est un appareil RF d\'entrée de gamme avec un excellent rapport qualité-prix.',
+        a: 'Density appartient à la catégorie du lifting par radiofréquence (RF) comme Thermage, mais offre un prix plus accessible et moins d\'inconfort, idéal pour débuter une gestion du lifting. Combiné aux appareils HIFU comme Ultherapy Prime ou Shurink, il permet un traitement d\'élasticité multi-couches.',
       },
       {
         q: 'Quel intervalle entre les traitements est recommandé ?',
@@ -1769,9 +1769,9 @@ const MN: LocaleMap = {
     ],
     faqs: [
       {
-        q: 'Densiti (Денсити) нь Ultherapy Prime, Thermage-ээс юугаараа ялгаатай вэ?',
-        shortA: 'Densiti нь зардал багатай эхлэл RF лифтинг төхөөрөмж.',
-        a: 'Densiti нь Thermage-тай адил RF (радио давтамжийн) лифтинг ангилалд багтдаг боловч илүү боломжийн үнэ, бага өвдөлттэй тул лифтинг эмчилгээг эхлүүлэхэд тохиромжтой. Ultherapy Prime, Shurink зэрэг HIFU төхөөрөмжтэй хослуулан давхар уян хатан эмчилгээ хийж болно.',
+        q: 'Density (Денсити) нь Ultherapy Prime, Thermage-ээс юугаараа ялгаатай вэ?',
+        shortA: 'Density нь зардал багатай эхлэл RF лифтинг төхөөрөмж.',
+        a: 'Density нь Thermage-тай адил RF (радио давтамжийн) лифтинг ангилалд багтдаг боловч илүү боломжийн үнэ, бага өвдөлттэй тул лифтинг эмчилгээг эхлүүлэхэд тохиромжтой. Ultherapy Prime, Shurink зэрэг HIFU төхөөрөмжтэй хослуулан давхар уян хатан эмчилгээ хийж болно.',
       },
       {
         q: 'Эмчилгээний хоорондох завсар хэр байх вэ?',
@@ -2160,7 +2160,7 @@ const AR: LocaleMap = {
     ],
     faqs: [
       {
-        q: 'ما الفرق بين دنسيتي (Densiti) وألثرابي برايم وثيرماج؟',
+        q: 'ما الفرق بين دنسيتي (Density) وألثرابي برايم وثيرماج؟',
         shortA: 'دنسيتي جهاز RF اقتصادي للبدء بإدارة الشد.',
         a: 'ينتمي دنسيتي إلى فئة الشد بالترددات الراديوية (RF) مثل ثيرماج، لكنه يُقدّم سعراً أكثر معقولية وألماً أقل، مما يجعله مناسباً للبدء بإدارة الشد. وعند دمجه مع أجهزة HIFU مثل ألثرابي برايم أو شورينك، يُحقق علاجاً مُركباً للمرونة عبر طبقات متعددة.',
       },
@@ -4034,14 +4034,14 @@ export const RELATED_TREATMENTS_L10N: Partial<Record<Locale, Record<string, { na
     clarity: { name: 'Clarity II', desc: '755nm + 1064nm dual wavelengths — a multi-solution for pigment, vessels and hair removal' },
     lucas: { name: 'PicoLO', desc: 'Picosecond ultra-short pulses break pigment down finely' },
     toning: { name: 'Laser Toning', desc: '1064nm low-power repeated irradiation evens out skin tone with almost no downtime' },
-    ulblanc: { name: 'Ulblanc', desc: 'A gentle whitening laser acting selectively on melanin for clearer, more radiant skin' },
+    ulblanc: { name: 'Ulblanc', desc: 'Ultrasound device for skin regeneration and lifting' },
   },
   zh: {
     ulthera: { name: '超声刀Prime', desc: '获美国FDA和韩国食药处批准，HIFU提升的全球标准' },
     thermage: { name: '热玛吉FLX', desc: '全球公认的高频提升精品' },
-    shurink: { name: '舒颜萃', desc: '合理的超声弹力疗程' },
+    shurink: { name: 'Shurink', desc: '合理的超声弹力疗程' },
     thread: { name: '线雕提升', desc: '用可吸收线完成V脸提升' },
-    density: { name: 'Densiti', desc: '利用高频(RF)能量实现均匀光滑的提升' },
+    density: { name: 'Density', desc: '利用高频(RF)能量实现均匀光滑的提升' },
     botox: { name: '肉毒素', desc: '自然的皱纹改善与轮廓整理' },
     filler: { name: '玻尿酸', desc: '用透明质酸填充的自然体积' },
     skinbooster: { name: '皮肤助推剂', desc: '真皮层注射改善水分、再生与弹力' },
@@ -4049,7 +4049,7 @@ export const RELATED_TREATMENTS_L10N: Partial<Record<Locale, Record<string, { na
     clarity: { name: 'Clarity II', desc: '755nm + 1064nm双波长，覆盖色素、血管、脱毛的多重解决方案' },
     lucas: { name: 'PicoLO', desc: '皮秒超短脉冲精细分解色素' },
     toning: { name: '激光嫩肤', desc: '1064nm低功率反复照射均匀肤色，几乎无恢复期' },
-    ulblanc: { name: 'Ulblanc', desc: '温和美白激光选择性作用于黑色素，赋予肌肤通透感' },
+    ulblanc: { name: 'Ulblanc', desc: '帮助肌肤再生与提升的超声波设备' },
   },
   ja: {
     ulthera: { name: 'ウルセラプライム', desc: '米国FDAと韓国MFDS（食品医薬品安全処）の承認、HIFUリフティングのグローバルスタンダード' },
@@ -4064,7 +4064,7 @@ export const RELATED_TREATMENTS_L10N: Partial<Record<Locale, Record<string, { na
     clarity: { name: 'クラリティII', desc: '755nm + 1064nmのデュアル波長で色素・血管・脱毛までマルチソリューション' },
     lucas: { name: 'PicoLO', desc: 'ピコ秒の超短パルスで色素を微細に分解します' },
     toning: { name: 'レーザートーニング', desc: '1064nm低出力の反復照射で肌トーンを均一化、ダウンタイムはほとんどありません' },
-    ulblanc: { name: 'ウルブラン', desc: '低刺激ホワイトニングレーザーがメラニンに選択的に作用し、肌に透明感を与えます' },
+    ulblanc: { name: 'ウルブラン', desc: '再生とリフティングをサポートする超音波機器' },
   },
   'zh-TW': {
     ulthera: { name: '音波拉提 Prime', desc: '美國FDA與韓國食藥處（MFDS）核准，HIFU拉提的全球標準' },
@@ -4079,7 +4079,7 @@ export const RELATED_TREATMENTS_L10N: Partial<Record<Locale, Record<string, { na
     clarity: { name: 'Clarity II', desc: '755nm + 1064nm雙波長，涵蓋色素、血管到除毛的多重解決方案' },
     lucas: { name: 'PicoLO', desc: '皮秒超短脈衝細緻分解色素' },
     toning: { name: '激光淨膚', desc: '1064nm低能量反覆照射使膚色均勻，幾乎沒有恢復期' },
-    ulblanc: { name: 'Ulblanc', desc: '低刺激的美白雷射選擇性作用於黑色素，賦予肌膚透明感' },
+    ulblanc: { name: 'Ulblanc', desc: '幫助肌膚再生與拉提的超聲波設備' },
   },
   vi: {
     ulthera: { name: 'Ultherapy Prime', desc: 'Được FDA Hoa Kỳ và MFDS Hàn Quốc phê duyệt, tiêu chuẩn toàn cầu của nâng cơ HIFU' },
@@ -4094,7 +4094,7 @@ export const RELATED_TREATMENTS_L10N: Partial<Record<Locale, Record<string, { na
     clarity: { name: 'Clarity II', desc: 'Bước sóng kép 755nm + 1064nm, giải pháp đa năng cho sắc tố, mạch máu và triệt lông' },
     lucas: { name: 'PicoLO', desc: 'Xung siêu ngắn cỡ pico giây phân giải sắc tố tinh vi' },
     toning: { name: 'Laser Toning', desc: 'Chiếu lặp lại công suất thấp bước sóng 1064nm giúp đều màu da, gần như không cần nghỉ dưỡng' },
-    ulblanc: { name: 'Ulblanc', desc: 'Laser làm sáng dịu nhẹ, tác động chọn lọc lên melanin, mang lại làn da trong trẻo' },
+    ulblanc: { name: 'Ulblanc', desc: 'Thiết bị siêu âm hỗ trợ tái tạo và nâng cơ' },
   },
   th: {
     ulthera: { name: 'Ultherapy Prime', desc: 'ได้รับการรับรองจาก FDA สหรัฐฯ และ MFDS เกาหลี มาตรฐานระดับโลกของการยกกระชับด้วย HIFU' },
@@ -4109,7 +4109,7 @@ export const RELATED_TREATMENTS_L10N: Partial<Record<Locale, Record<string, { na
     clarity: { name: 'Clarity II', desc: 'สองความยาวคลื่น 755nm + 1064nm ตอบโจทย์ทั้งเม็ดสี เส้นเลือด และการกำจัดขน' },
     lucas: { name: 'PicoLO', desc: 'พัลส์สั้นระดับพิโควินาทีสลายเม็ดสีอย่างละเอียด' },
     toning: { name: 'เลเซอร์โทนนิ่ง', desc: 'ยิงซ้ำด้วยพลังงานต่ำที่ 1064nm ช่วยปรับสีผิวให้สม่ำเสมอ แทบไม่ต้องพักฟื้น' },
-    ulblanc: { name: 'Ulblanc', desc: 'เลเซอร์ผิวกระจ่างใสที่อ่อนโยน ออกฤทธิ์เฉพาะกับเมลานิน มอบความกระจ่างใสให้ผิว' },
+    ulblanc: { name: 'Ulblanc', desc: 'เครื่องอัลตราซาวด์สำหรับฟื้นฟูและยกกระชับผิว' },
   },
   ru: {
     ulthera: { name: 'Ultherapy Prime (Ультерапи Прайм)', desc: 'Одобрено FDA США и MFDS Кореи — мировой стандарт HIFU-лифтинга' },
@@ -4124,14 +4124,14 @@ export const RELATED_TREATMENTS_L10N: Partial<Record<Locale, Record<string, { na
     clarity: { name: 'Clarity II (Кларити II)', desc: 'Две длины волны 755 нм + 1064 нм — комплексное решение для пигмента, сосудов и эпиляции' },
     lucas: { name: 'PicoLO', desc: 'Сверхкороткие пикосекундные импульсы тонко расщепляют пигмент' },
     toning: { name: 'Лазерный тонинг', desc: 'Повторные импульсы низкой мощности 1064 нм выравнивают тон кожи практически без периода восстановления' },
-    ulblanc: { name: 'Ulblanc (Улблан)', desc: 'Мягкий осветляющий лазер избирательно воздействует на меланин и придаёт коже прозрачность' },
+    ulblanc: { name: 'Ulblanc (Улблан)', desc: 'Ультразвуковой аппарат для регенерации и лифтинга' },
   },
   fr: {
     ulthera: { name: 'Ultherapy Prime', desc: 'Standard mondial du lifting HIFU, approuvé par la FDA américaine et la MFDS' },
     thermage: { name: 'Thermage FLX', desc: 'Le summum reconnu mondialement du lifting par radiofréquence' },
     shurink: { name: 'Shurink Universe', desc: 'Soin d\'élasticité ultrasonique au rapport qualité-prix raisonnable' },
     thread: { name: 'Lifting par fils', desc: 'Lifting en V avec fils résorbables' },
-    density: { name: 'Densiti', desc: 'Lifting uniforme et lisse grâce à l\'énergie RF haute fréquence' },
+    density: { name: 'Density', desc: 'Lifting uniforme et lisse grâce à l\'énergie RF haute fréquence' },
     botox: { name: 'Botox', desc: 'Amélioration naturelle des rides et affinage du contour' },
     filler: { name: 'Acide hyaluronique', desc: 'Volume naturel par injection d\'acide hyaluronique' },
     skinbooster: { name: 'Skinbooster', desc: 'Injection dermique pour hydratation, régénération et élasticité' },
@@ -4139,14 +4139,14 @@ export const RELATED_TREATMENTS_L10N: Partial<Record<Locale, Record<string, { na
     clarity: { name: 'Clarity II', desc: 'Double longueur d\'onde 755 nm + 1064 nm : solution complète pour pigment, vaisseaux et épilation' },
     lucas: { name: 'PicoLO', desc: 'Impulsions picosecondes ultracourtes qui fragmentent finement les pigments' },
     toning: { name: 'Laser Toning', desc: 'Irradiations répétées de faible puissance à 1064 nm pour unifier le teint, quasiment sans éviction sociale' },
-    ulblanc: { name: 'Ulblanc', desc: 'Laser blanchissant doux agissant sélectivement sur la mélanine pour une peau plus lumineuse' },
+    ulblanc: { name: 'Ulblanc', desc: 'Appareil à ultrasons pour la régénération et le lifting' },
   },
   mn: {
     ulthera: { name: 'Ultherapy Prime (Ультерапи Прайм)', desc: 'АНУ-ын FDA болон Солонгосын MFDS-ээс зөвшөөрөгдсөн HIFU лифтингийн дэлхийн стандарт' },
     thermage: { name: 'Thermage FLX (Термаж FLX)', desc: 'Радио давтамжийн лифтингийн дэлхийн нэр хүндтэй шилдэг бүтээгдэхүүн' },
     shurink: { name: 'Shurink Universe (Шүрэнк Юниверс)', desc: 'Хүртээмжтэй үнэтэй ультра-авианы уян хатан эмчилгээ' },
     thread: { name: 'Утсан лифтинг (Thread lifting)', desc: 'Шингээгдэх утсаар V-хэлбэрийн лифтинг' },
-    density: { name: 'Densiti (Денсити)', desc: 'Өндөр давтамжийн (RF) энергийг ашиглан тэгш гөлгөр лифтинг' },
+    density: { name: 'Density (Денсити)', desc: 'Өндөр давтамжийн (RF) энергийг ашиглан тэгш гөлгөр лифтинг' },
     botox: { name: 'Ботокс (Botox)', desc: 'Үрчлээний байгалийн сайжралт ба контур засвар' },
     filler: { name: 'Филлер (Filler)', desc: 'Гиалуроны хүчилээр байгалийн эзлэхүүн' },
     skinbooster: { name: 'Скинбүүстер (Skinbooster)', desc: 'Чийгшил, сэргэлт, уян хатан байдлыг сайжруулах дермисийн тарилга' },
@@ -4154,14 +4154,14 @@ export const RELATED_TREATMENTS_L10N: Partial<Record<Locale, Record<string, { na
     clarity: { name: 'Clarity II (Кларити II)', desc: '755nm + 1064nm хос долгионоор пигмент, судас, үс арилгалтыг хамарсан цогц шийдэл' },
     lucas: { name: 'PicoLO', desc: 'Пикосекундын хэт богино импульсээр пигментийг нарийн задална' },
     toning: { name: 'Лазер тонинг (Laser Toning)', desc: '1064nm бага чадлын давтан цацралтаар арьсны өнгийг жигдрүүлж, сэргэх хугацаа бараг шаардахгүй' },
-    ulblanc: { name: 'Ulblanc (Улблан)', desc: 'Зөөлөн цайруулагч лазер меланинд сонгомлоор нөлөөлж, арьсанд тунгалаг байдал өгнө' },
+    ulblanc: { name: 'Ulblanc (Улблан)', desc: 'Арьсыг сэргээх, өргөхөд туслах хэт авианы төхөөрөмж' },
   },
   ar: {
     ulthera: { name: 'ألثرابي برايم (Ultherapy Prime)', desc: 'المعيار العالمي للشد بتقنية HIFU، معتمد من إدارة الغذاء والدواء الأمريكية والكورية' },
     thermage: { name: 'ثيرماج FLX (Thermage FLX)', desc: 'الجوهرة المعترف بها عالمياً لشد البشرة بالترددات الراديوية' },
     shurink: { name: 'شورينك يونيفرس (Shurink Universe)', desc: 'علاج مرونة بالموجات فوق الصوتية بسعر معقول' },
     thread: { name: 'شد الخيوط', desc: 'شد على شكل V بخيوط قابلة للذوبان' },
-    density: { name: 'دنسيتي (Densiti)', desc: 'شد متجانس وناعم بطاقة الترددات الراديوية العالية' },
+    density: { name: 'دنسيتي (Density)', desc: 'شد متجانس وناعم بطاقة الترددات الراديوية العالية' },
     botox: { name: 'البوتوكس', desc: 'تحسين طبيعي للتجاعيد وتنسيق الكنتور' },
     filler: { name: 'الفيلر / حمض الهيالورونيك', desc: 'حجم طبيعي بحقن حمض الهيالورونيك' },
     skinbooster: { name: 'سكين بوستر', desc: 'حقن في الأدمة لتحسين الترطيب والتجديد والمرونة' },
@@ -4169,7 +4169,7 @@ export const RELATED_TREATMENTS_L10N: Partial<Record<Locale, Record<string, { na
     clarity: { name: 'كلاريتي II (Clarity II)', desc: 'موجتان 755 نانومتر و1064 نانومتر لحل متعدد للتصبغات والأوعية وإزالة الشعر' },
     lucas: { name: 'PicoLO', desc: 'نبضات بيكوثانية فائقة القصر تفتّت التصبغات بدقة' },
     toning: { name: 'ليزر تونينغ (Laser Toning)', desc: 'تشعيع متكرر منخفض الطاقة بموجة 1064 نانومتر لتوحيد لون البشرة دون فترة نقاهة تقريباً' },
-    ulblanc: { name: 'أولبلان (Ulblanc)', desc: 'ليزر تبييض لطيف يعمل بشكل انتقائي على الميلانين ويمنح البشرة صفاءً' },
+    ulblanc: { name: 'أولبلان (Ulblanc)', desc: 'جهاز بالموجات فوق الصوتية لتجديد البشرة وشدّها' },
   },
 };
 
