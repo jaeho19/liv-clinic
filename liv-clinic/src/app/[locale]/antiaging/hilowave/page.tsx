@@ -36,16 +36,17 @@ const KAKAO_CHANNEL = 'https://pf.kakao.com/_hgFwn';
 const IMAGES: StackImage[] = [
   { src: `${IMG_DIR}/hilowave-2.jpg`, width: 1920, height: 1071, alt: '지금 이런 변화가 느껴지시나요' },
   {
-    src: `${IMG_DIR}/hilowave-3.jpg`,
+    src: `${IMG_DIR}/hilowave-3b.jpg`,
     width: 1920,
     height: 988,
     alt: '힐로웨이브란 — 피부 단면 다이어그램',
-    // 우측 피부 단면 다이어그램 자리를 동일 디자인의 애니메이션 영상으로 대체
+    // 우측 피부 단면 다이어그램 자리를 동일 디자인의 애니메이션 영상으로 대체.
+    // 왼쪽 글("퍼져", "만들어냅니다")이 803px 에서 끝난다 — 영상은 800px 에서 시작하고 가장자리를 풀어 글을 가리지 않는다
     videoOverlay: {
       src: '/videos/hilowave-skin.mp4',
       poster: '/videos/hilowave-skin-poster.jpg',
       topPct: 28.34,
-      leftPct: 40.94,
+      leftPct: 41.67,
       widthPct: 57.29,
       heightPct: 58.81,
     },
@@ -57,6 +58,10 @@ const IMAGES: StackImage[] = [
   { src: `${IMG_DIR}/hilowave-8-doctor.jpg`, width: 1920, height: 1355, alt: '의료진 소개 — 김수영 대표원장' },
   { src: `${IMG_DIR}/hilowave-9.jpg`, width: 1920, height: 2189, alt: 'LIV EXPERIENCE 공간' },
 ];
+
+// 영상 네 변을 투명하게 풀어 준다 — 네모난 경계가 보이거나 옆의 글을 덮지 않게
+const OVERLAY_MASK =
+  'linear-gradient(to right, transparent 0.4%, #000 2.2%, #000 98.8%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent)';
 
 // 스크롤 진입 시 fade-up + 미세 hover 효과 블록
 // Plan SC7 — fade-up / Design Ref: §5.1 D4 — 미세 hover
@@ -95,6 +100,10 @@ function FadeUpImage({ img }: { img: StackImage }) {
             left: `${v.leftPct}%`,
             width: `${v.widthPct}%`,
             height: `${v.heightPct}%`,
+            maskImage: OVERLAY_MASK,
+            WebkitMaskImage: OVERLAY_MASK,
+            maskComposite: 'intersect',
+            WebkitMaskComposite: 'source-in',
           }}
         />
       )}
