@@ -272,7 +272,7 @@
     "expandAll": "전체 펼치기",
     "collapseAll": "전체 접기",
     "all": "전체",
-    "freeConsultation": "무료 상담 예약",
+    "freeConsultation": "상담 예약",
     "faq": "자주 묻는 질문",
     "duration": "소요 시간",
     "recommendedFor": "추천 대상",
@@ -877,7 +877,7 @@
       "genuine": "정품 인증",
       "certified": "공식 인증 병원",
       "laserCenter": "레이저 센터",
-      "freeConsultation": "무료 상담 예약",
+      "freeConsultation": "상담 예약",
       "onlineConsultation": "온라인 상담 예약",
       "phoneConsultation": "전화 상담",
       "treatmentInfo": "시술 정보",
@@ -1159,7 +1159,7 @@
             "labelEn": "Ready for Transformation?",
             "title": "울쎄라피 프라임 상담 예약",
             "description": "전문 의료진과 1:1 맞춤 상담을 통해\n나에게 맞는 최적의 시술 계획을 수립해보세요.",
-            "bookButton": "무료 상담 예약하기",
+            "bookButton": "상담 예약하기",
             "hours": "평일 10:00-19:00"
           },
           "related": {
@@ -1425,7 +1425,7 @@
             "sectionLabel": "Ready for Transformation?",
             "title": "써마지 상담 예약",
             "description": "전문 의료진과 1:1 맞춤 상담을 통해<br />나에게 맞는 최적의 시술 계획을 수립해보세요.",
-            "bookConsultation": "무료 상담 예약하기",
+            "bookConsultation": "상담 예약하기",
             "businessHours": "평일 10:00-19:00"
           },
           "related": {
@@ -1631,7 +1631,7 @@
             "sectionLabel": "Ready for Contouring?",
             "title": "온다 상담 예약",
             "description": "전문 의료진과 1:1 맞춤 상담을 통해<br />나에게 맞는 시술 부위와 횟수를 확인해보세요.",
-            "bookConsultation": "무료 상담 예약하기",
+            "bookConsultation": "상담 예약하기",
             "businessHours": "평일 10:00-19:00",
             "location": "신사역 4번 출구 도보 1분"
           },
@@ -1916,7 +1916,7 @@
             "sectionLabel": "Ready for Transformation?",
             "title": "덴서티 상담 예약",
             "description": "전문 의료진과 1:1 맞춤 상담을 통해<br />나에게 맞는 최적의 시술 계획을 수립해보세요.",
-            "bookConsultation": "무료 상담 예약하기",
+            "bookConsultation": "상담 예약하기",
             "businessHours": "평일 10:00-19:00",
             "location": "신사역 4번 출구 도보 1분"
           },
@@ -3697,8 +3697,8 @@
           },
           "cta": {
             "title": "맑고 건강한 피부를 위한 첫걸음",
-            "description": "피부 고민에 맞는 최적의 레이저를 찾아드립니다<br/>무료 상담으로 맞춤 치료 계획을 확인하세요",
-            "buttonConsult": "무료 상담 예약"
+            "description": "피부 고민에 맞는 최적의 레이저를 찾아드립니다<br/>상담에서 맞춤 치료 계획을 확인하세요",
+            "buttonConsult": "상담 예약"
           }
         }
       },
@@ -3931,7 +3931,7 @@
             }
           ],
           "cta": {
-            "title": "기미/색소 무료 상담",
+            "title": "기미/색소 상담 예약",
             "description": "피부 상태에 맞는 맞춤 색소 치료 계획을 상담해드립니다. 전문의 상담으로 최적의 치료를 시작하세요."
           }
         },
@@ -4082,7 +4082,7 @@
             }
           ],
           "cta": {
-            "title": "홍조/혈관 무료 상담",
+            "title": "홍조/혈관 상담 예약",
             "description": "홍조 유형에 맞는 맞춤 치료 계획을 상담해드립니다. 전문의 상담으로 건강하고 맑은 피부를 되찾으세요."
           }
         }
@@ -4298,7 +4298,7 @@
           "cta": {
             "title": "맑고 환한 피부톤을 되찾으세요",
             "description": "다운타임 없이 일상 속에서 관리하는<br/>레이저 토닝 & 울블랑 프로그램을 시작해보세요",
-            "buttonConsult": "무료 상담 예약"
+            "buttonConsult": "상담 예약"
           }
         }
       },
@@ -4433,8 +4433,8 @@
           },
           "cta": {
             "title": "매끄러운 피부의 시작",
-            "description": "부위별 맞춤 제모 상담을 받아보세요<br/>무료 상담으로 최적의 제모 계획을 확인하세요",
-            "buttonConsult": "무료 상담 예약"
+            "description": "부위별 맞춤 제모 상담을 받아보세요<br/>상담에서 최적의 제모 계획을 확인하세요",
+            "buttonConsult": "상담 예약"
           },
           "wavelengthIllustration": {
             "title": "파장별 모낭 타겟팅 깊이",
@@ -5042,7 +5042,7 @@
     "cta": {
       "title": "나에게 맞는 리프팅이 궁금하신가요?",
       "description": "전문 상담을 통해 최적의 시술을 찾아보세요.",
-      "button": "무료 상담 신청"
+      "button": "상담 예약"
     },
     "treatments": {
       "aptos": {
@@ -5181,7 +5181,7 @@
       },
       "cta": {
         "question": "어떤 시술이 적합한지 궁금하신가요?",
-        "button": "무료 상담 받기"
+        "button": "상담 예약"
       }
     }
   },
@@ -5215,7 +5215,7 @@
     "cta": {
       "title": "젊음을 되찾고 싶으신가요?",
       "description": "전문 상담을 통해 나에게 맞는 시술을 찾아보세요.",
-      "button": "무료 상담 신청"
+      "button": "상담 예약"
     }
   },
   "laserPage": {
@@ -5355,8 +5355,8 @@
     "cta": {
       "title": "맑고 건강한 피부를 위한 첫걸음",
       "description1": "피부 고민에 맞는 최적의 레이저를 찾아드립니다",
-      "description2": "무료 상담으로 맞춤 치료 계획을 확인하세요",
-      "button": "무료 상담 예약"
+      "description2": "상담에서 맞춤 치료 계획을 확인하세요",
+      "button": "상담 예약"
     },
     "viewMore": "자세히 보기"
   },
@@ -5374,7 +5374,7 @@
       "subtitle": "도보 1분"
     },
     "cta": {
-      "consultation": "무료 상담 예약하기",
+      "consultation": "상담 예약하기",
       "kakao": "카카오톡 상담"
     }
   },

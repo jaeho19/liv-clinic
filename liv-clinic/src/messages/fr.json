@@ -272,7 +272,7 @@
     "expandAll": "Tout développer",
     "collapseAll": "Tout réduire",
     "all": "Tout",
-    "freeConsultation": "Consultation gratuite",
+    "freeConsultation": "Réserver une consultation",
     "faq": "Questions fréquentes",
     "duration": "Durée",
     "recommendedFor": "Recommandé pour",
@@ -875,7 +875,7 @@
       "genuine": "Authentique certifié",
       "certified": "Clinique certifiée",
       "laserCenter": "Centre laser",
-      "freeConsultation": "Consultation gratuite",
+      "freeConsultation": "Réserver une consultation",
       "onlineConsultation": "Consultation en ligne",
       "phoneConsultation": "Consultation téléphonique",
       "treatmentInfo": "Infos sur le traitement",
@@ -1157,7 +1157,7 @@
             "labelEn": "Ready for Transformation?",
             "title": "Réserver une consultation Ultherapy Prime",
             "description": "Grâce à une consultation personnalisée en tête-à-tête avec nos spécialistes,\nétablissez le plan de traitement optimal adapté à vous.",
-            "bookButton": "Réserver une consultation gratuite",
+            "bookButton": "Réserver une consultation",
             "hours": "Lun-Ven 10:00-19:00"
           },
           "related": {
@@ -1423,7 +1423,7 @@
             "sectionLabel": "Prêt pour la transformation ?",
             "title": "Réserver une consultation Thermage",
             "description": "Grâce à une consultation personnalisée en tête-à-tête avec notre équipe médicale,<br />établissez le plan de traitement optimal pour vous.",
-            "bookConsultation": "Réserver une consultation gratuite",
+            "bookConsultation": "Réserver une consultation",
             "businessHours": "Lun-Ven 10:00-19:00"
           },
           "related": {
@@ -1629,7 +1629,7 @@
             "sectionLabel": "Prêt pour le contouring ?",
             "title": "Réserver une consultation ONDA",
             "description": "Grâce à une consultation personnalisée en tête-à-tête avec notre équipe médicale,<br />identifiez les zones à traiter et le nombre de séances qui vous conviennent.",
-            "bookConsultation": "Réserver une consultation gratuite",
+            "bookConsultation": "Réserver une consultation",
             "businessHours": "Lun-Ven 10:00-19:00",
             "location": "1 min à pied de la sortie 4 de la station Sinsa"
           },
@@ -1914,7 +1914,7 @@
             "sectionLabel": "Prêt pour la transformation ?",
             "title": "Réserver une consultation Density",
             "description": "Grâce à une consultation personnalisée en tête-à-tête avec notre équipe médicale,<br />établissez le plan de traitement optimal pour vous.",
-            "bookConsultation": "Réserver une consultation gratuite",
+            "bookConsultation": "Réserver une consultation",
             "businessHours": "Lun-Ven 10:00-19:00",
             "location": "1 min à pied de la sortie 4 de la station Sinsa"
           },
@@ -3695,8 +3695,8 @@
           },
           "cta": {
             "title": "Votre premier pas vers une peau claire et saine",
-            "description": "Nous vous aidons à trouver le laser optimal pour vos préoccupations cutanées<br/>Confirmez votre plan de traitement personnalisé lors d'une consultation gratuite",
-            "buttonConsult": "Réserver une consultation gratuite"
+            "description": "Nous vous aidons à trouver le laser optimal pour vos préoccupations cutanées<br/>Confirmez votre plan de traitement personnalisé lors d'une consultation",
+            "buttonConsult": "Réserver une consultation"
           }
         }
       },
@@ -3929,7 +3929,7 @@
             }
           ],
           "cta": {
-            "title": "Consultation gratuite mélasma / pigmentation",
+            "title": "Consultation mélasma / pigmentation",
             "description": "Bénéficiez d'un plan de traitement de la pigmentation personnalisé selon l'état de votre peau. Commencez un traitement optimal grâce à une consultation spécialisée."
           }
         },
@@ -4080,7 +4080,7 @@
             }
           ],
           "cta": {
-            "title": "Consultation gratuite rougeurs / vasculaire",
+            "title": "Consultation rougeurs / vasculaire",
             "description": "Bénéficiez d'un plan de traitement personnalisé selon votre type de rougeur. Retrouvez une peau saine et claire grâce à une consultation spécialisée."
           }
         }
@@ -4296,7 +4296,7 @@
           "cta": {
             "title": "Retrouvez un teint clair et lumineux",
             "description": "Démarrez votre programme Laser Toning & Ulblanc<br/>sans temps d'arrêt, intégré à votre routine quotidienne",
-            "buttonConsult": "Réserver une consultation gratuite"
+            "buttonConsult": "Réserver une consultation"
           }
         }
       },
@@ -4431,8 +4431,8 @@
           },
           "cta": {
             "title": "Commencez votre parcours vers une peau lisse",
-            "description": "Bénéficiez d'une consultation d'épilation personnalisée<br/>Découvrez votre plan d'épilation optimal grâce à une consultation gratuite",
-            "buttonConsult": "Réserver une consultation gratuite"
+            "description": "Bénéficiez d'une consultation d'épilation personnalisée<br/>Découvrez votre plan d'épilation optimal grâce à une consultation",
+            "buttonConsult": "Réserver une consultation"
           },
           "wavelengthIllustration": {
             "title": "Profondeur de ciblage des follicules selon la longueur d'onde",
@@ -5039,7 +5039,7 @@
     "cta": {
       "title": "Vous vous demandez quel lifting vous convient ?",
       "description": "Trouvez le traitement optimal grâce à une consultation spécialisée.",
-      "button": "Réserver une consultation gratuite"
+      "button": "Réserver une consultation"
     },
     "treatments": {
       "aptos": {
@@ -5178,7 +5178,7 @@
       },
       "cta": {
         "question": "Vous ne savez pas quel traitement vous convient ?",
-        "button": "Obtenir une consultation gratuite"
+        "button": "Réserver une consultation"
       }
     }
   },
@@ -5212,7 +5212,7 @@
     "cta": {
       "title": "Envie de retrouver votre jeunesse ?",
       "description": "Trouvez le traitement qui vous convient grâce à une consultation spécialisée.",
-      "button": "Réserver une consultation gratuite"
+      "button": "Réserver une consultation"
     }
   },
   "laserPage": {
@@ -5334,7 +5334,7 @@
       "title": "Questions fréquentes",
       "q1": {
         "question": "Quel laser me convient ?",
-        "answer": "Le laser optimal varie selon l'état de la peau et les préoccupations. Lors d'une consultation gratuite, nos spécialistes analyseront directement votre peau et vous proposeront un plan de traitement personnalisé."
+        "answer": "Le laser optimal varie selon l'état de la peau et les préoccupations. Lors d'une consultation, nos spécialistes analyseront directement votre peau et vous proposeront un plan de traitement personnalisé."
       },
       "q2": {
         "question": "Le traitement laser est-il douloureux ?",
@@ -5352,8 +5352,8 @@
     "cta": {
       "title": "Le premier pas vers une peau claire et saine",
       "description1": "Nous trouverons le laser optimal pour vos préoccupations cutanées",
-      "description2": "Confirmez votre plan de traitement personnalisé lors d'une consultation gratuite",
-      "button": "Réserver une consultation gratuite"
+      "description2": "Confirmez votre plan de traitement personnalisé lors d'une consultation",
+      "button": "Réserver une consultation"
     },
     "viewMore": "En savoir plus"
   },
@@ -5371,7 +5371,7 @@
       "subtitle": "1 min à pied"
     },
     "cta": {
-      "consultation": "Réserver une consultation gratuite",
+      "consultation": "Réserver une consultation",
       "kakao": "Consultation KakaoTalk"
     }
   },

@@ -272,7 +272,7 @@
     "expandAll": "全部展開",
     "collapseAll": "全部摺疊",
     "all": "全部",
-    "freeConsultation": "免費諮詢預約",
+    "freeConsultation": "預約諮詢",
     "faq": "常見問題",
     "duration": "所需時間",
     "recommendedFor": "適用人群",
@@ -875,7 +875,7 @@
       "genuine": "正品認證",
       "certified": "官方認證醫院",
       "laserCenter": "激光中心",
-      "freeConsultation": "免費諮詢預約",
+      "freeConsultation": "預約諮詢",
       "onlineConsultation": "在線諮詢",
       "phoneConsultation": "電話諮詢",
       "treatmentInfo": "治療資訊",
@@ -1157,7 +1157,7 @@
             "labelEn": "Ready for Transformation?",
             "title": "預約音波拉提諮詢",
             "description": "通過與專業醫療團隊1:1定製諮詢，\n制定最適合您的治療方案。",
-            "bookButton": "預約免費諮詢",
+            "bookButton": "預約諮詢",
             "hours": "工作日 10:00-19:00"
           },
           "related": {
@@ -1423,7 +1423,7 @@
             "sectionLabel": "Ready for Transformation?",
             "title": "預約鳳凰電波諮詢",
             "description": "通過與專業醫療團隊的1對1定製諮詢，<br />制定最適合您的治療方案。",
-            "bookConsultation": "預約免費諮詢",
+            "bookConsultation": "預約諮詢",
             "businessHours": "工作日10:00-19:00"
           },
           "related": {
@@ -1629,7 +1629,7 @@
             "sectionLabel": "Ready for Contouring?",
             "title": "預約ONDA諮詢",
             "description": "通過與專業醫療團隊的1對1定製諮詢，<br />確認適合您的治療部位與次數。",
-            "bookConsultation": "預約免費諮詢",
+            "bookConsultation": "預約諮詢",
             "businessHours": "工作日10:00-19:00",
             "location": "新沙站4號出口步行1分鐘"
           },
@@ -1914,7 +1914,7 @@
             "sectionLabel": "Ready for Transformation?",
             "title": "預約Density諮詢",
             "description": "通過與專業醫療團隊的1對1定製諮詢，<br />制定最適合您的治療方案。",
-            "bookConsultation": "預約免費諮詢",
+            "bookConsultation": "預約諮詢",
             "businessHours": "工作日10:00-19:00",
             "location": "新沙站4號出口步行1分鐘"
           },
@@ -3695,8 +3695,8 @@
           },
           "cta": {
             "title": "邁向清透健康肌膚的第一步",
-            "description": "我們幫您找到針對肌膚問題的最佳激光<br/>通過免費諮詢確認您的定製治療方案",
-            "buttonConsult": "預約免費諮詢"
+            "description": "我們幫您找到針對肌膚問題的最佳激光<br/>通過諮詢確認您的定製治療方案",
+            "buttonConsult": "預約諮詢"
           }
         }
       },
@@ -3929,7 +3929,7 @@
             }
           ],
           "cta": {
-            "title": "黃褐斑/色素 免費諮詢",
+            "title": "黃褐斑/色素 預約諮詢",
             "description": "我們將根據您的膚質提供定製色素治療方案。通過專家諮詢開始最佳治療。"
           }
         },
@@ -4080,7 +4080,7 @@
             }
           ],
           "cta": {
-            "title": "紅血絲/血管 免費諮詢",
+            "title": "紅血絲/血管 預約諮詢",
             "description": "我們將根據您的紅血絲類型提供定製治療方案。通過專家諮詢恢復健康透亮的肌膚。"
           }
         }
@@ -4296,7 +4296,7 @@
           "cta": {
             "title": "找回明亮透徹的膚色",
             "description": "開始無恢復期、融入日常的<br/>激光嫩膚 & Ulblanc 護膚計劃",
-            "buttonConsult": "預約免費諮詢"
+            "buttonConsult": "預約諮詢"
           }
         }
       },
@@ -4431,8 +4431,8 @@
           },
           "cta": {
             "title": "開啟光滑肌膚之旅",
-            "description": "獲取部位定製脫毛諮詢<br/>免費諮詢瞭解最適合您的脫毛方案",
-            "buttonConsult": "預約免費諮詢"
+            "description": "獲取部位定製脫毛諮詢<br/>通過諮詢瞭解最適合您的脫毛方案",
+            "buttonConsult": "預約諮詢"
           },
           "wavelengthIllustration": {
             "title": "各波長毛囊靶向深度",
@@ -5039,7 +5039,7 @@
     "cta": {
       "title": "想知道適合您的拉提方案嗎？",
       "description": "通過專業諮詢找到最優治療。",
-      "button": "免費諮詢預約"
+      "button": "預約諮詢"
     },
     "treatments": {
       "aptos": {
@@ -5178,7 +5178,7 @@
       },
       "cta": {
         "question": "不確定哪種治療適合您？",
-        "button": "獲取免費諮詢"
+        "button": "預約諮詢"
       }
     }
   },
@@ -5212,7 +5212,7 @@
     "cta": {
       "title": "想要恢復青春嗎？",
       "description": "通過專業諮詢找到適合您的治療。",
-      "button": "免費諮詢預約"
+      "button": "預約諮詢"
     }
   },
   "laserPage": {
@@ -5352,8 +5352,8 @@
     "cta": {
       "title": "邁向清透健康肌膚的第一步",
       "description1": "為您找到最適合的激光",
-      "description2": "通過免費諮詢確認您的定製治療方案",
-      "button": "免費諮詢預約"
+      "description2": "通過諮詢確認您的定製治療方案",
+      "button": "預約諮詢"
     },
     "viewMore": "瞭解更多"
   },
@@ -5371,7 +5371,7 @@
       "subtitle": "步行1分鐘"
     },
     "cta": {
-      "consultation": "免費諮詢預約",
+      "consultation": "預約諮詢",
       "kakao": "KakaoTalk諮詢"
     }
   },

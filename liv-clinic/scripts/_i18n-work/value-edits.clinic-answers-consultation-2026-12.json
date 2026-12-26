@@ -1,0 +1,534 @@
+[
+  {
+    "file": "ko.json",
+    "find": "\"무료 상담 예약\"",
+    "replace": "\"상담 예약\"",
+    "all": true,
+    "expect": 6
+  },
+  {
+    "file": "ko.json",
+    "find": "\"무료 상담 신청\"",
+    "replace": "\"상담 예약\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "ko.json",
+    "find": "\"무료 상담 받기\"",
+    "replace": "\"상담 예약\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"무료 상담 예약하기\"",
+    "replace": "\"상담 예약하기\"",
+    "all": true,
+    "expect": 5
+  },
+  {
+    "file": "ko.json",
+    "find": "\"기미/색소 무료 상담\"",
+    "replace": "\"기미/색소 상담 예약\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"홍조/혈관 무료 상담\"",
+    "replace": "\"홍조/혈관 상담 예약\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"피부 고민에 맞는 최적의 레이저를 찾아드립니다<br/>무료 상담으로 맞춤 치료 계획을 확인하세요\"",
+    "replace": "\"피부 고민에 맞는 최적의 레이저를 찾아드립니다<br/>상담에서 맞춤 치료 계획을 확인하세요\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"부위별 맞춤 제모 상담을 받아보세요<br/>무료 상담으로 최적의 제모 계획을 확인하세요\"",
+    "replace": "\"부위별 맞춤 제모 상담을 받아보세요<br/>상담에서 최적의 제모 계획을 확인하세요\""
+  },
+  {
+    "file": "ko.json",
+    "find": "\"무료 상담으로 맞춤 치료 계획을 확인하세요\"",
+    "replace": "\"상담에서 맞춤 치료 계획을 확인하세요\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"Book Free Consultation\"",
+    "replace": "\"Book a Consultation\"",
+    "all": true,
+    "expect": 12
+  },
+  {
+    "file": "en.json",
+    "find": "\"Free Consultation\"",
+    "replace": "\"Book a Consultation\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"Get Free Consultation\"",
+    "replace": "\"Book a Consultation\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"Free Melasma/Pigmentation Consultation\"",
+    "replace": "\"Melasma/Pigmentation Consultation\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"Free Redness/Vascular Consultation\"",
+    "replace": "\"Redness/Vascular Consultation\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"We'll help you find the optimal laser for your skin concerns<br/>Confirm your customized treatment plan with a free consultation\"",
+    "replace": "\"We'll help you find the optimal laser for your skin concerns<br/>Confirm your customized treatment plan in a consultation\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"Get a customized hair removal consultation<br/>Discover your optimal hair removal plan with a free consultation\"",
+    "replace": "\"Get a customized hair removal consultation<br/>Discover your optimal hair removal plan in a consultation\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"Confirm your customized treatment plan with free consultation\"",
+    "replace": "\"Confirm your customized treatment plan in a consultation\""
+  },
+  {
+    "file": "en.json",
+    "find": "\"The optimal laser varies depending on skin condition and concerns. Through free consultation, our specialists will directly analyze your skin and propose a customized treatment plan.\"",
+    "replace": "\"The optimal laser varies depending on skin condition and concerns. Through a consultation, our specialists will directly analyze your skin and propose a customized treatment plan.\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"無料相談予約\"",
+    "replace": "\"相談予約\"",
+    "all": true,
+    "expect": 7
+  },
+  {
+    "file": "ja.json",
+    "find": "\"無料カウンセリング予約\"",
+    "replace": "\"相談予約\"",
+    "all": true,
+    "expect": 3
+  },
+  {
+    "file": "ja.json",
+    "find": "\"無料相談申込\"",
+    "replace": "\"相談予約\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "ja.json",
+    "find": "\"無料相談を受ける\"",
+    "replace": "\"相談予約\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"無料相談予約する\"",
+    "replace": "\"相談予約\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"シミ/色素 無料相談\"",
+    "replace": "\"シミ/色素 相談予約\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"赤ら顔/血管 無料相談\"",
+    "replace": "\"赤ら顔/血管 相談予約\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"肌悩みに合った最適なレーザーをお探しします<br/>無料相談でカスタマイズ治療計画をご確認ください\"",
+    "replace": "\"肌悩みに合った最適なレーザーをお探しします<br/>相談でカスタマイズ治療計画をご確認ください\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"部位別カスタム脱毛カウンセリングを受けてみてください<br/>無料カウンセリングで最適な脱毛プランを確認しましょう\"",
+    "replace": "\"部位別カスタム脱毛カウンセリングを受けてみてください<br/>カウンセリングで最適な脱毛プランを確認しましょう\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"無料カウンセリングでカスタム治療プランをご確認ください\"",
+    "replace": "\"カウンセリングでカスタム治療プランをご確認ください\""
+  },
+  {
+    "file": "ja.json",
+    "find": "\"肌の状態とお悩みによって最適なレーザーが異なります。無料カウンセリングで専門医が直接肌を分析し、カスタム治療プランをご提案します。\"",
+    "replace": "\"肌の状態とお悩みによって最適なレーザーが異なります。カウンセリングで専門医が直接肌を分析し、カスタム治療プランをご提案します。\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"免费咨询预约\"",
+    "replace": "\"预约咨询\"",
+    "all": true,
+    "expect": 6
+  },
+  {
+    "file": "zh.json",
+    "find": "\"预约免费咨询\"",
+    "replace": "\"预约咨询\"",
+    "all": true,
+    "expect": 7
+  },
+  {
+    "file": "zh.json",
+    "find": "\"获取免费咨询\"",
+    "replace": "\"预约咨询\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"黄褐斑/色素 免费咨询\"",
+    "replace": "\"黄褐斑/色素 预约咨询\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"红血丝/血管 免费咨询\"",
+    "replace": "\"红血丝/血管 预约咨询\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"我们帮您找到针对肌肤问题的最佳激光<br/>通过免费咨询确认您的定制治疗方案\"",
+    "replace": "\"我们帮您找到针对肌肤问题的最佳激光<br/>通过咨询确认您的定制治疗方案\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"获取部位定制脱毛咨询<br/>免费咨询了解最适合您的脱毛方案\"",
+    "replace": "\"获取部位定制脱毛咨询<br/>通过咨询了解最适合您的脱毛方案\""
+  },
+  {
+    "file": "zh.json",
+    "find": "\"通过免费咨询确认您的定制治疗方案\"",
+    "replace": "\"通过咨询确认您的定制治疗方案\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"免費諮詢預約\"",
+    "replace": "\"預約諮詢\"",
+    "all": true,
+    "expect": 6
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"預約免費諮詢\"",
+    "replace": "\"預約諮詢\"",
+    "all": true,
+    "expect": 7
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"獲取免費諮詢\"",
+    "replace": "\"預約諮詢\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"黃褐斑/色素 免費諮詢\"",
+    "replace": "\"黃褐斑/色素 預約諮詢\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"紅血絲/血管 免費諮詢\"",
+    "replace": "\"紅血絲/血管 預約諮詢\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"我們幫您找到針對肌膚問題的最佳激光<br/>通過免費諮詢確認您的定製治療方案\"",
+    "replace": "\"我們幫您找到針對肌膚問題的最佳激光<br/>通過諮詢確認您的定製治療方案\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"獲取部位定製脫毛諮詢<br/>免費諮詢瞭解最適合您的脫毛方案\"",
+    "replace": "\"獲取部位定製脫毛諮詢<br/>通過諮詢瞭解最適合您的脫毛方案\""
+  },
+  {
+    "file": "zh-TW.json",
+    "find": "\"通過免費諮詢確認您的定製治療方案\"",
+    "replace": "\"通過諮詢確認您的定製治療方案\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Đặt chỗ tư vấn miễn phí\"",
+    "replace": "\"Đặt lịch tư vấn\"",
+    "all": true,
+    "expect": 12
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Tư vấn miễn phí\"",
+    "replace": "\"Đặt lịch tư vấn\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Nhận tư vấn miễn phí\"",
+    "replace": "\"Đặt lịch tư vấn\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Tư vấn về nám/sắc tố miễn phí\"",
+    "replace": "\"Tư vấn về nám/sắc tố\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Tư vấn về vết đỏ/mạch máu miễn phí\"",
+    "replace": "\"Tư vấn về vết đỏ/mạch máu\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Chúng tôi sẽ giúp bạn tìm ra loại laser tối ưu cho các vấn đề về da của bạn<br/>Xác nhận kế hoạch điều trị tùy chỉnh của bạn với tư vấn miễn phí\"",
+    "replace": "\"Chúng tôi sẽ giúp bạn tìm ra loại laser tối ưu cho các vấn đề về da của bạn<br/>Xác nhận kế hoạch điều trị tùy chỉnh của bạn tại buổi tư vấn\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Nhận tư vấn tẩy lông tùy chỉnh<br/>Khám phá kế hoạch tẩy lông tối ưu của bạn với tư vấn miễn phí\"",
+    "replace": "\"Nhận tư vấn tẩy lông tùy chỉnh<br/>Khám phá kế hoạch tẩy lông tối ưu của bạn tại buổi tư vấn\""
+  },
+  {
+    "file": "vi.json",
+    "find": "\"Xác nhận kế hoạch điều trị tùy chỉnh của bạn với tư vấn miễn phí\"",
+    "replace": "\"Xác nhận kế hoạch điều trị tùy chỉnh của bạn tại buổi tư vấn\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"จองคำปรึกษาฟรี\"",
+    "replace": "\"จองคำปรึกษา\"",
+    "all": true,
+    "expect": 12
+  },
+  {
+    "file": "th.json",
+    "find": "\"ให้คำปรึกษาฟรี\"",
+    "replace": "\"จองคำปรึกษา\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"รับคำปรึกษาฟรี\"",
+    "replace": "\"จองคำปรึกษา\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"ปรึกษาเรื่องฝ้า/ผิวคล้ำฟรี\"",
+    "replace": "\"ปรึกษาเรื่องฝ้า/ผิวคล้ำ\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"ปรึกษาเรื่องรอยแดง/หลอดเลือดฟรี\"",
+    "replace": "\"ปรึกษาเรื่องรอยแดง/หลอดเลือด\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"เราจะช่วยคุณค้นหาเลเซอร์ที่เหมาะสมที่สุดสำหรับปัญหาผิวของคุณ<br/>ยืนยันแผนการรักษาที่คุณกำหนดเองพร้อมรับคำปรึกษาฟรี\"",
+    "replace": "\"เราจะช่วยคุณค้นหาเลเซอร์ที่เหมาะสมที่สุดสำหรับปัญหาผิวของคุณ<br/>ยืนยันแผนการรักษาที่คุณกำหนดเองในการปรึกษา\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"รับคำปรึกษาเรื่องการกำจัดขนตามต้องการ<br/>ค้นพบแผนการกำจัดขนที่เหมาะสมที่สุดพร้อมคำปรึกษาฟรี\"",
+    "replace": "\"รับคำปรึกษาเรื่องการกำจัดขนตามต้องการ<br/>ค้นพบแผนการกำจัดขนที่เหมาะสมที่สุดในการปรึกษา\""
+  },
+  {
+    "file": "th.json",
+    "find": "\"ยืนยันแผนการรักษาที่คุณกำหนดเองพร้อมคำปรึกษาฟรี\"",
+    "replace": "\"ยืนยันแผนการรักษาที่คุณกำหนดเองในการปรึกษา\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Забронировать бесплатную консультацию\"",
+    "replace": "\"Записаться на консультацию\"",
+    "all": true,
+    "expect": 12
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Бесплатная консультация\"",
+    "replace": "\"Записаться на консультацию\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Получить бесплатную консультацию\"",
+    "replace": "\"Записаться на консультацию\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Бесплатная консультация по мелазме/пигментации\"",
+    "replace": "\"Консультация по мелазме/пигментации\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Бесплатная консультация по покраснениям и сосудам\"",
+    "replace": "\"Консультация по покраснениям и сосудам\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Мы поможем вам подобрать оптимальный лазер для решения ваших проблем с кожей.<br/>Подтвердите индивидуальный план лечения на бесплатной консультации.\"",
+    "replace": "\"Мы поможем вам подобрать оптимальный лазер для решения ваших проблем с кожей.<br/>Подтвердите индивидуальный план лечения на консультации.\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Получите индивидуальную консультацию по удалению волос.<br/>На бесплатной консультации узнайте свой оптимальный план удаления волос.\"",
+    "replace": "\"Получите индивидуальную консультацию по удалению волос.<br/>На консультации узнайте свой оптимальный план удаления волос.\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Подтвердите свой индивидуальный план лечения на бесплатной консультации\"",
+    "replace": "\"Подтвердите свой индивидуальный план лечения на консультации\""
+  },
+  {
+    "file": "ru.json",
+    "find": "\"Оптимальный лазер варьируется в зависимости от состояния и проблем кожи. Благодаря бесплатной консультации наши специалисты проведут анализ вашей кожи и предложат индивидуальный план лечения.\"",
+    "replace": "\"Оптимальный лазер варьируется в зависимости от состояния и проблем кожи. На консультации наши специалисты проведут анализ вашей кожи и предложат индивидуальный план лечения.\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"Consultation gratuite\"",
+    "replace": "\"Réserver une consultation\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "fr.json",
+    "find": "\"Réserver une consultation gratuite\"",
+    "replace": "\"Réserver une consultation\"",
+    "all": true,
+    "expect": 11
+  },
+  {
+    "file": "fr.json",
+    "find": "\"Obtenir une consultation gratuite\"",
+    "replace": "\"Réserver une consultation\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"Consultation gratuite mélasma / pigmentation\"",
+    "replace": "\"Consultation mélasma / pigmentation\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"Consultation gratuite rougeurs / vasculaire\"",
+    "replace": "\"Consultation rougeurs / vasculaire\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"Nous vous aidons à trouver le laser optimal pour vos préoccupations cutanées<br/>Confirmez votre plan de traitement personnalisé lors d'une consultation gratuite\"",
+    "replace": "\"Nous vous aidons à trouver le laser optimal pour vos préoccupations cutanées<br/>Confirmez votre plan de traitement personnalisé lors d'une consultation\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"Bénéficiez d'une consultation d'épilation personnalisée<br/>Découvrez votre plan d'épilation optimal grâce à une consultation gratuite\"",
+    "replace": "\"Bénéficiez d'une consultation d'épilation personnalisée<br/>Découvrez votre plan d'épilation optimal grâce à une consultation\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"Confirmez votre plan de traitement personnalisé lors d'une consultation gratuite\"",
+    "replace": "\"Confirmez votre plan de traitement personnalisé lors d'une consultation\""
+  },
+  {
+    "file": "fr.json",
+    "find": "\"Le laser optimal varie selon l'état de la peau et les préoccupations. Lors d'une consultation gratuite, nos spécialistes analyseront directement votre peau et vous proposeront un plan de traitement personnalisé.\"",
+    "replace": "\"Le laser optimal varie selon l'état de la peau et les préoccupations. Lors d'une consultation, nos spécialistes analyseront directement votre peau et vous proposeront un plan de traitement personnalisé.\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"Үнэгүй зөвлөгөө\"",
+    "replace": "\"Зөвлөгөө захиалах\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "mn.json",
+    "find": "\"Үнэгүй зөвлөгөө захиалах\"",
+    "replace": "\"Зөвлөгөө захиалах\"",
+    "all": true,
+    "expect": 11
+  },
+  {
+    "file": "mn.json",
+    "find": "\"Үнэгүй зөвлөгөө авах\"",
+    "replace": "\"Зөвлөгөө захиалах\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"Мелазма/пигментацийн үнэгүй зөвлөгөө\"",
+    "replace": "\"Мелазма/пигментацийн зөвлөгөө\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"Улайлт/судасны үнэгүй зөвлөгөө\"",
+    "replace": "\"Улайлт/судасны зөвлөгөө\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"Бид танай арьсны асуудалд тохирсон оновчтой лазерийг олоход тусална<br/>Үнэгүй зөвлөгөөгөөр өөрийн хувийн эмчилгээний төлөвлөгөөг баталгаажуулаарай\"",
+    "replace": "\"Бид танай арьсны асуудалд тохирсон оновчтой лазерийг олоход тусална<br/>Зөвлөгөөгөөр өөрийн хувийн эмчилгээний төлөвлөгөөг баталгаажуулаарай\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"Танд тохирсон үс арилгах зөвлөгөөг авна уу<br/>Үнэгүй зөвлөгөөгөөр өөрийн оновчтой үс арилгах төлөвлөгөөг олж мэдээрэй\"",
+    "replace": "\"Танд тохирсон үс арилгах зөвлөгөөг авна уу<br/>Зөвлөгөөгөөр өөрийн оновчтой үс арилгах төлөвлөгөөг олж мэдээрэй\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"Үнэгүй зөвлөгөөгөөр өөрийн хувийн эмчилгээний төлөвлөгөөг баталгаажуулаарай\"",
+    "replace": "\"Зөвлөгөөгөөр өөрийн хувийн эмчилгээний төлөвлөгөөг баталгаажуулаарай\""
+  },
+  {
+    "file": "mn.json",
+    "find": "\"Оновчтой лазер нь арьсны нөхцөл болон асуудлаас хамаарч өөр өөр байдаг. Үнэгүй зөвлөгөөгөөр манай мэргэжилтэн таны арьсыг шууд шинжилж танд тохирох хувийн эмчилгээний төлөвлөгөөг санал болгоно.\"",
+    "replace": "\"Оновчтой лазер нь арьсны нөхцөл болон асуудлаас хамаарч өөр өөр байдаг. Зөвлөгөөгөөр манай мэргэжилтэн таны арьсыг шууд шинжилж танд тохирох хувийн эмчилгээний төлөвлөгөөг санал болгоно.\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"استشارة مجانية\"",
+    "replace": "\"احجز استشارة\"",
+    "all": true,
+    "expect": 2
+  },
+  {
+    "file": "ar.json",
+    "find": "\"حجز استشارة مجانية\"",
+    "replace": "\"احجز استشارة\"",
+    "all": true,
+    "expect": 6
+  },
+  {
+    "file": "ar.json",
+    "find": "\"احصل على استشارة مجانية\"",
+    "replace": "\"احجز استشارة\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"احجز استشارة مجانية\"",
+    "replace": "\"احجز استشارة\"",
+    "all": true,
+    "expect": 5
+  },
+  {
+    "file": "ar.json",
+    "find": "\"استشارة مجانية للكلف/التصبغات\"",
+    "replace": "\"استشارة الكلف/التصبغات\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"استشارة مجانية للاحمرار/الأوعية\"",
+    "replace": "\"استشارة الاحمرار/الأوعية\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"سنساعدك على إيجاد الليزر الأمثل لمشكلات بشرتك<br/>أكّد خطة علاجك المخصصة عبر استشارة مجانية\"",
+    "replace": "\"سنساعدك على إيجاد الليزر الأمثل لمشكلات بشرتك<br/>أكّد خطة علاجك المخصصة عبر الاستشارة\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"احصل على استشارة إزالة شعر مخصصة<br/>اكتشف خطّتك المثلى لإزالة الشعر عبر استشارة مجانية\"",
+    "replace": "\"احصل على استشارة إزالة شعر مخصصة<br/>اكتشف خطّتك المثلى لإزالة الشعر عبر الاستشارة\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"أكّد خطة علاجك المخصصة عبر استشارة مجانية\"",
+    "replace": "\"أكّد خطة علاجك المخصصة عبر الاستشارة\""
+  },
+  {
+    "file": "ar.json",
+    "find": "\"يختلف الليزر الأمثل بحسب حالة البشرة والمشكلات. عبر استشارة مجانية، سيُحلّل اختصاصيونا بشرتك مباشرة ويقترحون خطة علاج مخصصة.\"",
+    "replace": "\"يختلف الليزر الأمثل بحسب حالة البشرة والمشكلات. خلال الاستشارة، سيُحلّل اختصاصيونا بشرتك مباشرة ويقترحون خطة علاج مخصصة.\""
+  }
+]

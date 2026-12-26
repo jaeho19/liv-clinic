@@ -272,7 +272,7 @@
     "expandAll": "Mở rộng tất cả",
     "collapseAll": "Thu gọn tất cả",
     "all": "Tất cả",
-    "freeConsultation": "Đặt chỗ tư vấn miễn phí",
+    "freeConsultation": "Đặt lịch tư vấn",
     "faq": "Câu hỏi thường gặp",
     "duration": "Khoảng thời gian",
     "recommendedFor": "Đề xuất cho",
@@ -875,7 +875,7 @@
       "genuine": "Chứng nhận chính hãng",
       "certified": "Phòng khám được chứng nhận",
       "laserCenter": "Trung tâm Laser",
-      "freeConsultation": "Tư vấn miễn phí",
+      "freeConsultation": "Đặt lịch tư vấn",
       "onlineConsultation": "Tư vấn trực tuyến",
       "phoneConsultation": "Tư vấn qua điện thoại",
       "treatmentInfo": "Thông tin điều trị",
@@ -1157,7 +1157,7 @@
             "labelEn": "Sẵn sàng cho sự chuyển đổi?",
             "title": "Đặt lịch tư vấn Ultherapy Prime",
             "description": "Thông qua tư vấn cá nhân 1:1 với các chuyên gia của chúng tôi,\nthiết lập kế hoạch điều trị tối ưu phù hợp với bạn.",
-            "bookButton": "Đặt chỗ tư vấn miễn phí",
+            "bookButton": "Đặt lịch tư vấn",
             "hours": "Các ngày trong tuần 10:00-19:00"
           },
           "related": {
@@ -1423,7 +1423,7 @@
             "sectionLabel": "Sẵn sàng cho sự chuyển đổi?",
             "title": "Đặt lịch tư vấn Thermage",
             "description": "Thông qua tư vấn cá nhân 1:1 với đội ngũ y tế của chúng tôi,<br />thiết lập kế hoạch điều trị tối ưu cho bạn.",
-            "bookConsultation": "Đặt chỗ tư vấn miễn phí",
+            "bookConsultation": "Đặt lịch tư vấn",
             "businessHours": "Các ngày trong tuần 10:00-19:00"
           },
           "related": {
@@ -1629,7 +1629,7 @@
             "sectionLabel": "Sẵn sàng tạo đường nét?",
             "title": "Đặt lịch tư vấn ONDA",
             "description": "Thông qua tư vấn cá nhân 1:1 với đội ngũ y tế của chúng tôi,<br />hãy tìm ra vùng điều trị và số lần phù hợp với bạn.",
-            "bookConsultation": "Đặt chỗ tư vấn miễn phí",
+            "bookConsultation": "Đặt lịch tư vấn",
             "businessHours": "Các ngày trong tuần 10:00-19:00",
             "location": "1 phút đi bộ từ Ga Sinsa Lối ra 4"
           },
@@ -1914,7 +1914,7 @@
             "sectionLabel": "Sẵn sàng cho sự chuyển đổi?",
             "title": "Đặt lịch tư vấn Density",
             "description": "Thông qua tư vấn cá nhân 1:1 với đội ngũ y tế của chúng tôi,<br />thiết lập kế hoạch điều trị tối ưu cho bạn.",
-            "bookConsultation": "Đặt chỗ tư vấn miễn phí",
+            "bookConsultation": "Đặt lịch tư vấn",
             "businessHours": "Các ngày trong tuần 10:00-19:00",
             "location": "1 phút đi bộ từ Ga Sinsa Lối ra 4"
           },
@@ -3695,8 +3695,8 @@
           },
           "cta": {
             "title": "Bước đầu tiên để có làn da sạch và khỏe mạnh",
-            "description": "Chúng tôi sẽ giúp bạn tìm ra loại laser tối ưu cho các vấn đề về da của bạn<br/>Xác nhận kế hoạch điều trị tùy chỉnh của bạn với tư vấn miễn phí",
-            "buttonConsult": "Đặt chỗ tư vấn miễn phí"
+            "description": "Chúng tôi sẽ giúp bạn tìm ra loại laser tối ưu cho các vấn đề về da của bạn<br/>Xác nhận kế hoạch điều trị tùy chỉnh của bạn tại buổi tư vấn",
+            "buttonConsult": "Đặt lịch tư vấn"
           }
         }
       },
@@ -3929,7 +3929,7 @@
             }
           ],
           "cta": {
-            "title": "Tư vấn về nám/sắc tố miễn phí",
+            "title": "Tư vấn về nám/sắc tố",
             "description": "Nhận một kế hoạch điều trị sắc tố tùy chỉnh phù hợp với tình trạng da của bạn. Bắt đầu điều trị tối ưu với sự tư vấn của chuyên gia."
           }
         },
@@ -4080,7 +4080,7 @@
             }
           ],
           "cta": {
-            "title": "Tư vấn về vết đỏ/mạch máu miễn phí",
+            "title": "Tư vấn về vết đỏ/mạch máu",
             "description": "Nhận một kế hoạch điều trị tùy chỉnh phù hợp với loại vết đỏ của bạn. Lấy lại làn da khỏe mạnh, trong trẻo với sự tư vấn của chuyên gia."
           }
         }
@@ -4296,7 +4296,7 @@
           "cta": {
             "title": "Phục hồi làn da trong trẻo, tươi sáng của bạn",
             "description": "Bắt đầu chương trình săn chắc da bằng laser & Ulblanc<br/>không có thời gian nghỉ dưỡng, được quản lý trong thói quen hàng ngày của bạn",
-            "buttonConsult": "Đặt chỗ tư vấn miễn phí"
+            "buttonConsult": "Đặt lịch tư vấn"
           }
         }
       },
@@ -4431,8 +4431,8 @@
           },
           "cta": {
             "title": "Bắt đầu hành trình để có làn da mịn màng",
-            "description": "Nhận tư vấn tẩy lông tùy chỉnh<br/>Khám phá kế hoạch tẩy lông tối ưu của bạn với tư vấn miễn phí",
-            "buttonConsult": "Đặt chỗ tư vấn miễn phí"
+            "description": "Nhận tư vấn tẩy lông tùy chỉnh<br/>Khám phá kế hoạch tẩy lông tối ưu của bạn tại buổi tư vấn",
+            "buttonConsult": "Đặt lịch tư vấn"
           },
           "wavelengthIllustration": {
             "title": "Độ sâu nhắm mục tiêu nang theo bước sóng",
@@ -5039,7 +5039,7 @@
     "cta": {
       "title": "Bạn tò mò về cách nâng phù hợp với mình?",
       "description": "Tìm phương pháp điều trị tối ưu thông qua tư vấn của chuyên gia.",
-      "button": "Đặt chỗ tư vấn miễn phí"
+      "button": "Đặt lịch tư vấn"
     },
     "treatments": {
       "aptos": {
@@ -5178,7 +5178,7 @@
       },
       "cta": {
         "question": "Bạn không chắc chắn phương pháp điều trị nào phù hợp với mình?",
-        "button": "Nhận tư vấn miễn phí"
+        "button": "Đặt lịch tư vấn"
       }
     }
   },
@@ -5212,7 +5212,7 @@
     "cta": {
       "title": "Bạn muốn lấy lại tuổi trẻ?",
       "description": "Tìm phương pháp điều trị phù hợp cho bạn thông qua tư vấn của chuyên gia.",
-      "button": "Đặt chỗ tư vấn miễn phí"
+      "button": "Đặt lịch tư vấn"
     }
   },
   "laserPage": {
@@ -5352,8 +5352,8 @@
     "cta": {
       "title": "Bước đầu tiên để có làn da sạch và khỏe mạnh",
       "description1": "Chúng tôi sẽ tìm ra loại laser tối ưu cho làn da của bạn",
-      "description2": "Xác nhận kế hoạch điều trị tùy chỉnh của bạn với tư vấn miễn phí",
-      "button": "Đặt chỗ tư vấn miễn phí"
+      "description2": "Xác nhận kế hoạch điều trị tùy chỉnh của bạn tại buổi tư vấn",
+      "button": "Đặt lịch tư vấn"
     },
     "viewMore": "Tìm hiểu thêm"
   },
@@ -5371,7 +5371,7 @@
       "subtitle": "1 phút đi bộ"
     },
     "cta": {
-      "consultation": "Đặt chỗ tư vấn miễn phí",
+      "consultation": "Đặt lịch tư vấn",
       "kakao": "Tư vấn KakaoTalk"
     }
   },

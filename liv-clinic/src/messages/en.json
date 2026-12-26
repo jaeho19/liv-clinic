@@ -272,7 +272,7 @@
     "expandAll": "Expand All",
     "collapseAll": "Collapse All",
     "all": "All",
-    "freeConsultation": "Book Free Consultation",
+    "freeConsultation": "Book a Consultation",
     "faq": "Frequently Asked Questions",
     "duration": "Duration",
     "recommendedFor": "Recommended For",
@@ -875,7 +875,7 @@
       "genuine": "Genuine Certified",
       "certified": "Certified Clinic",
       "laserCenter": "Laser Center",
-      "freeConsultation": "Free Consultation",
+      "freeConsultation": "Book a Consultation",
       "onlineConsultation": "Online Consultation",
       "phoneConsultation": "Phone Consultation",
       "treatmentInfo": "Treatment Info",
@@ -1157,7 +1157,7 @@
             "labelEn": "Ready for Transformation?",
             "title": "Book Ultherapy Prime Consultation",
             "description": "Through 1:1 personalized consultation with our specialists,\nestablish the optimal treatment plan tailored to you.",
-            "bookButton": "Book Free Consultation",
+            "bookButton": "Book a Consultation",
             "hours": "Weekdays 10:00-19:00"
           },
           "related": {
@@ -1423,7 +1423,7 @@
             "sectionLabel": "Ready for Transformation?",
             "title": "Book Thermage Consultation",
             "description": "Through 1:1 personalized consultation with our medical team,<br />establish the optimal treatment plan for you.",
-            "bookConsultation": "Book Free Consultation",
+            "bookConsultation": "Book a Consultation",
             "businessHours": "Weekdays 10:00-19:00"
           },
           "related": {
@@ -1629,7 +1629,7 @@
             "sectionLabel": "Ready for Contouring?",
             "title": "Book an ONDA Consultation",
             "description": "Through a 1:1 personalized consultation with our medical team,<br />find the treatment areas and number of sessions that suit you.",
-            "bookConsultation": "Book Free Consultation",
+            "bookConsultation": "Book a Consultation",
             "businessHours": "Weekdays 10:00-19:00",
             "location": "1 min walk from Sinsa Station Exit 4"
           },
@@ -1914,7 +1914,7 @@
             "sectionLabel": "Ready for Transformation?",
             "title": "Book Density Consultation",
             "description": "Through 1:1 personalized consultation with our medical team,<br />establish the optimal treatment plan for you.",
-            "bookConsultation": "Book Free Consultation",
+            "bookConsultation": "Book a Consultation",
             "businessHours": "Weekdays 10:00-19:00",
             "location": "1 min walk from Sinsa Station Exit 4"
           },
@@ -3695,8 +3695,8 @@
           },
           "cta": {
             "title": "Your First Step to Clear, Healthy Skin",
-            "description": "We'll help you find the optimal laser for your skin concerns<br/>Confirm your customized treatment plan with a free consultation",
-            "buttonConsult": "Book Free Consultation"
+            "description": "We'll help you find the optimal laser for your skin concerns<br/>Confirm your customized treatment plan in a consultation",
+            "buttonConsult": "Book a Consultation"
           }
         }
       },
@@ -3929,7 +3929,7 @@
             }
           ],
           "cta": {
-            "title": "Free Melasma/Pigmentation Consultation",
+            "title": "Melasma/Pigmentation Consultation",
             "description": "Get a customized pigmentation treatment plan tailored to your skin condition. Start optimal treatment with specialist consultation."
           }
         },
@@ -4080,7 +4080,7 @@
             }
           ],
           "cta": {
-            "title": "Free Redness/Vascular Consultation",
+            "title": "Redness/Vascular Consultation",
             "description": "Get a customized treatment plan tailored to your redness type. Regain healthy, clear skin with specialist consultation."
           }
         }
@@ -4296,7 +4296,7 @@
           "cta": {
             "title": "Restore Your Clear, Bright Skin Tone",
             "description": "Start your laser toning & Ulblanc program<br/>with no downtime, managed in your daily routine",
-            "buttonConsult": "Book Free Consultation"
+            "buttonConsult": "Book a Consultation"
           }
         }
       },
@@ -4431,8 +4431,8 @@
           },
           "cta": {
             "title": "Start Your Journey to Smooth Skin",
-            "description": "Get a customized hair removal consultation<br/>Discover your optimal hair removal plan with a free consultation",
-            "buttonConsult": "Book Free Consultation"
+            "description": "Get a customized hair removal consultation<br/>Discover your optimal hair removal plan in a consultation",
+            "buttonConsult": "Book a Consultation"
           },
           "wavelengthIllustration": {
             "title": "Follicle Targeting Depth by Wavelength",
@@ -5039,7 +5039,7 @@
     "cta": {
       "title": "Curious about the right lifting for you?",
       "description": "Find the optimal treatment through expert consultation.",
-      "button": "Book Free Consultation"
+      "button": "Book a Consultation"
     },
     "treatments": {
       "aptos": {
@@ -5178,7 +5178,7 @@
       },
       "cta": {
         "question": "Not sure which treatment is right for you?",
-        "button": "Get Free Consultation"
+        "button": "Book a Consultation"
       }
     }
   },
@@ -5212,7 +5212,7 @@
     "cta": {
       "title": "Want to regain your youth?",
       "description": "Find the right treatment for you through expert consultation.",
-      "button": "Book Free Consultation"
+      "button": "Book a Consultation"
     }
   },
   "laserPage": {
@@ -5334,7 +5334,7 @@
       "title": "Frequently Asked Questions",
       "q1": {
         "question": "Which laser is right for me?",
-        "answer": "The optimal laser varies depending on skin condition and concerns. Through free consultation, our specialists will directly analyze your skin and propose a customized treatment plan."
+        "answer": "The optimal laser varies depending on skin condition and concerns. Through a consultation, our specialists will directly analyze your skin and propose a customized treatment plan."
       },
       "q2": {
         "question": "Is laser treatment painful?",
@@ -5352,8 +5352,8 @@
     "cta": {
       "title": "The First Step to Clear, Healthy Skin",
       "description1": "We'll find the optimal laser for your skin concerns",
-      "description2": "Confirm your customized treatment plan with free consultation",
-      "button": "Book Free Consultation"
+      "description2": "Confirm your customized treatment plan in a consultation",
+      "button": "Book a Consultation"
     },
     "viewMore": "Learn More"
   },
@@ -5371,7 +5371,7 @@
       "subtitle": "1 min walk"
     },
     "cta": {
-      "consultation": "Book Free Consultation",
+      "consultation": "Book a Consultation",
       "kakao": "KakaoTalk Consultation"
     }
   },

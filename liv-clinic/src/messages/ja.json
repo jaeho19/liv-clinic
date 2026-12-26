@@ -272,7 +272,7 @@
     "expandAll": "すべて展開",
     "collapseAll": "すべて折りたたむ",
     "all": "すべて",
-    "freeConsultation": "無料相談予約",
+    "freeConsultation": "相談予約",
     "faq": "よくある質問",
     "duration": "所要時間",
     "recommendedFor": "おすすめ対象",
@@ -875,7 +875,7 @@
       "genuine": "正品認証",
       "certified": "公式認証病院",
       "laserCenter": "レーザーセンター",
-      "freeConsultation": "無料相談予約",
+      "freeConsultation": "相談予約",
       "onlineConsultation": "オンライン相談",
       "phoneConsultation": "電話相談",
       "treatmentInfo": "施術情報",
@@ -1157,7 +1157,7 @@
             "labelEn": "Ready for Transformation?",
             "title": "ウルセラ カウンセリング予約",
             "description": "専門医療陣との1:1カスタムカウンセリングを通じて\n自分に合った最適な施術計画を立ててみてください。",
-            "bookButton": "無料カウンセリング予約",
+            "bookButton": "相談予約",
             "hours": "平日 10:00-19:00"
           },
           "related": {
@@ -1423,7 +1423,7 @@
             "sectionLabel": "Ready for Transformation?",
             "title": "サーマジ相談予約",
             "description": "専門医療陣との1:1カスタム相談を通じて<br />自分に合った最適な施術計画を樹立してみてください。",
-            "bookConsultation": "無料相談予約",
+            "bookConsultation": "相談予約",
             "businessHours": "平日10:00-19:00"
           },
           "related": {
@@ -1629,7 +1629,7 @@
             "sectionLabel": "Ready for Contouring?",
             "title": "オンダ相談予約",
             "description": "専門医療陣との1:1カスタム相談を通じて<br />自分に合った施術部位と回数を確認してみてください。",
-            "bookConsultation": "無料相談予約",
+            "bookConsultation": "相談予約",
             "businessHours": "平日10:00-19:00",
             "location": "新沙駅4番出口徒歩1分"
           },
@@ -1914,7 +1914,7 @@
             "sectionLabel": "Ready for Transformation?",
             "title": "デンシティ相談予約",
             "description": "専門医療陣との1:1カスタム相談を通じて<br />自分に合った最適な施術計画を樹立してみてください。",
-            "bookConsultation": "無料相談予約",
+            "bookConsultation": "相談予約",
             "businessHours": "平日10:00-19:00",
             "location": "新沙駅4番出口徒歩1分"
           },
@@ -3695,8 +3695,8 @@
           },
           "cta": {
             "title": "透明で健康な肌への第一歩",
-            "description": "肌悩みに合った最適なレーザーをお探しします<br/>無料相談でカスタマイズ治療計画をご確認ください",
-            "buttonConsult": "無料相談予約"
+            "description": "肌悩みに合った最適なレーザーをお探しします<br/>相談でカスタマイズ治療計画をご確認ください",
+            "buttonConsult": "相談予約"
           }
         }
       },
@@ -3929,7 +3929,7 @@
             }
           ],
           "cta": {
-            "title": "シミ/色素 無料相談",
+            "title": "シミ/色素 相談予約",
             "description": "肌状態に合ったカスタム色素治療計画をご相談いたします。専門医相談で最適な治療を始めてください。"
           }
         },
@@ -4080,7 +4080,7 @@
             }
           ],
           "cta": {
-            "title": "赤ら顔/血管 無料相談",
+            "title": "赤ら顔/血管 相談予約",
             "description": "赤ら顔タイプに合ったカスタム治療計画をご相談いたします。専門医相談で健康で透明感のある肌を取り戻してください。"
           }
         }
@@ -4296,7 +4296,7 @@
           "cta": {
             "title": "クリアで明るい肌トーンを取り戻しましょう",
             "description": "ダウンタイムなく日常の中で管理する<br/>レーザートーニング & ウルブランプログラムを始めましょう",
-            "buttonConsult": "無料カウンセリング予約"
+            "buttonConsult": "相談予約"
           }
         }
       },
@@ -4431,8 +4431,8 @@
           },
           "cta": {
             "title": "滑らかな肌への第一歩",
-            "description": "部位別カスタム脱毛カウンセリングを受けてみてください<br/>無料カウンセリングで最適な脱毛プランを確認しましょう",
-            "buttonConsult": "無料カウンセリング予約"
+            "description": "部位別カスタム脱毛カウンセリングを受けてみてください<br/>カウンセリングで最適な脱毛プランを確認しましょう",
+            "buttonConsult": "相談予約"
           },
           "wavelengthIllustration": {
             "title": "波長別毛包ターゲティング深度",
@@ -5040,7 +5040,7 @@
     "cta": {
       "title": "自分に合ったリフティングが気になりますか？",
       "description": "専門カウンセリングで最適な施術を見つけてください。",
-      "button": "無料相談申込"
+      "button": "相談予約"
     },
     "treatments": {
       "aptos": {
@@ -5179,7 +5179,7 @@
       },
       "cta": {
         "question": "どの施術が適しているか気になりますか？",
-        "button": "無料相談を受ける"
+        "button": "相談予約"
       }
     }
   },
@@ -5213,7 +5213,7 @@
     "cta": {
       "title": "若さを取り戻したいですか？",
       "description": "専門カウンセリングで自分に合った施術を見つけてください。",
-      "button": "無料相談申込"
+      "button": "相談予約"
     }
   },
   "laserPage": {
@@ -5335,7 +5335,7 @@
       "title": "よくある質問",
       "q1": {
         "question": "どのレーザーが私に合いますか？",
-        "answer": "肌の状態とお悩みによって最適なレーザーが異なります。無料カウンセリングで専門医が直接肌を分析し、カスタム治療プランをご提案します。"
+        "answer": "肌の状態とお悩みによって最適なレーザーが異なります。カウンセリングで専門医が直接肌を分析し、カスタム治療プランをご提案します。"
       },
       "q2": {
         "question": "レーザー施術は痛いですか？",
@@ -5353,8 +5353,8 @@
     "cta": {
       "title": "澄んだ健康な肌への第一歩",
       "description1": "肌悩みに合った最適なレーザーを見つけます",
-      "description2": "無料カウンセリングでカスタム治療プランをご確認ください",
-      "button": "無料相談予約"
+      "description2": "カウンセリングでカスタム治療プランをご確認ください",
+      "button": "相談予約"
     },
     "viewMore": "詳しく見る"
   },
@@ -5372,7 +5372,7 @@
       "subtitle": "徒歩1分"
     },
     "cta": {
-      "consultation": "無料相談予約する",
+      "consultation": "相談予約",
       "kakao": "カカオトーク相談"
     }
   },

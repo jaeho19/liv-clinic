@@ -272,7 +272,7 @@
     "expandAll": "全部展开",
     "collapseAll": "全部折叠",
     "all": "全部",
-    "freeConsultation": "免费咨询预约",
+    "freeConsultation": "预约咨询",
     "faq": "常见问题",
     "duration": "所需时间",
     "recommendedFor": "适用人群",
@@ -875,7 +875,7 @@
       "genuine": "正品认证",
       "certified": "官方认证医院",
       "laserCenter": "激光中心",
-      "freeConsultation": "免费咨询预约",
+      "freeConsultation": "预约咨询",
       "onlineConsultation": "在线咨询",
       "phoneConsultation": "电话咨询",
       "treatmentInfo": "治疗信息",
@@ -1157,7 +1157,7 @@
             "labelEn": "Ready for Transformation?",
             "title": "预约超声刀咨询",
             "description": "通过与专业医疗团队1:1定制咨询，\n制定最适合您的治疗方案。",
-            "bookButton": "预约免费咨询",
+            "bookButton": "预约咨询",
             "hours": "工作日 10:00-19:00"
           },
           "related": {
@@ -1423,7 +1423,7 @@
             "sectionLabel": "Ready for Transformation?",
             "title": "预约热玛吉咨询",
             "description": "通过与专业医疗团队的1对1定制咨询，<br />制定最适合您的治疗方案。",
-            "bookConsultation": "预约免费咨询",
+            "bookConsultation": "预约咨询",
             "businessHours": "工作日10:00-19:00"
           },
           "related": {
@@ -1629,7 +1629,7 @@
             "sectionLabel": "Ready for Contouring?",
             "title": "预约ONDA咨询",
             "description": "通过与专业医疗团队的1对1定制咨询，<br />确认适合您的治疗部位与次数。",
-            "bookConsultation": "预约免费咨询",
+            "bookConsultation": "预约咨询",
             "businessHours": "工作日10:00-19:00",
             "location": "新沙站4号出口步行1分钟"
           },
@@ -1914,7 +1914,7 @@
             "sectionLabel": "Ready for Transformation?",
             "title": "预约Density咨询",
             "description": "通过与专业医疗团队的1对1定制咨询，<br />制定最适合您的治疗方案。",
-            "bookConsultation": "预约免费咨询",
+            "bookConsultation": "预约咨询",
             "businessHours": "工作日10:00-19:00",
             "location": "新沙站4号出口步行1分钟"
           },
@@ -3695,8 +3695,8 @@
           },
           "cta": {
             "title": "迈向清透健康肌肤的第一步",
-            "description": "我们帮您找到针对肌肤问题的最佳激光<br/>通过免费咨询确认您的定制治疗方案",
-            "buttonConsult": "预约免费咨询"
+            "description": "我们帮您找到针对肌肤问题的最佳激光<br/>通过咨询确认您的定制治疗方案",
+            "buttonConsult": "预约咨询"
           }
         }
       },
@@ -3929,7 +3929,7 @@
             }
           ],
           "cta": {
-            "title": "黄褐斑/色素 免费咨询",
+            "title": "黄褐斑/色素 预约咨询",
             "description": "我们将根据您的肤质提供定制色素治疗方案。通过专家咨询开始最佳治疗。"
           }
         },
@@ -4080,7 +4080,7 @@
             }
           ],
           "cta": {
-            "title": "红血丝/血管 免费咨询",
+            "title": "红血丝/血管 预约咨询",
             "description": "我们将根据您的红血丝类型提供定制治疗方案。通过专家咨询恢复健康透亮的肌肤。"
           }
         }
@@ -4296,7 +4296,7 @@
           "cta": {
             "title": "找回明亮透彻的肤色",
             "description": "开始无恢复期、融入日常的<br/>激光嫩肤 & Ulblanc 护肤计划",
-            "buttonConsult": "预约免费咨询"
+            "buttonConsult": "预约咨询"
           }
         }
       },
@@ -4431,8 +4431,8 @@
           },
           "cta": {
             "title": "开启光滑肌肤之旅",
-            "description": "获取部位定制脱毛咨询<br/>免费咨询了解最适合您的脱毛方案",
-            "buttonConsult": "预约免费咨询"
+            "description": "获取部位定制脱毛咨询<br/>通过咨询了解最适合您的脱毛方案",
+            "buttonConsult": "预约咨询"
           },
           "wavelengthIllustration": {
             "title": "各波长毛囊靶向深度",
@@ -5039,7 +5039,7 @@
     "cta": {
       "title": "想知道适合您的提升方案吗？",
       "description": "通过专业咨询找到最优治疗。",
-      "button": "免费咨询预约"
+      "button": "预约咨询"
     },
     "treatments": {
       "aptos": {
@@ -5178,7 +5178,7 @@
       },
       "cta": {
         "question": "不确定哪种治疗适合您？",
-        "button": "获取免费咨询"
+        "button": "预约咨询"
       }
     }
   },
@@ -5212,7 +5212,7 @@
     "cta": {
       "title": "想要恢复青春吗？",
       "description": "通过专业咨询找到适合您的治疗。",
-      "button": "免费咨询预约"
+      "button": "预约咨询"
     }
   },
   "laserPage": {
@@ -5352,8 +5352,8 @@
     "cta": {
       "title": "迈向清透健康肌肤的第一步",
       "description1": "为您找到最适合的激光",
-      "description2": "通过免费咨询确认您的定制治疗方案",
-      "button": "免费咨询预约"
+      "description2": "通过咨询确认您的定制治疗方案",
+      "button": "预约咨询"
     },
     "viewMore": "了解更多"
   },
@@ -5371,7 +5371,7 @@
       "subtitle": "步行1分钟"
     },
     "cta": {
-      "consultation": "免费咨询预约",
+      "consultation": "预约咨询",
       "kakao": "KakaoTalk咨询"
     }
   },
