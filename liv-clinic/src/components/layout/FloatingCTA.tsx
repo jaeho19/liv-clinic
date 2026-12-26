@@ -28,7 +28,8 @@ const ctaButtons: Record<ContactMethod, CtaButton> = {
   instagram: {
     id: 'instagram',
     label: { ko: '인스타그램', en: 'Instagram', ja: 'インスタグラム', zh: 'Instagram' },
-    href: 'https://www.instagram.com/livclinic_after/',
+    // 공식 계정(@livps_official). 전후 사진 계정(@livclinic_after)으로 걸지 말 것.
+    href: SOCIAL_LINKS.instagram,
     image: { src: '/images/instagram.png', alt: 'Instagram' },
     color: 'bg-white hover:bg-gray-50',
     textColor: 'text-white',
