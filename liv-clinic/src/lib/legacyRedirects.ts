@@ -46,6 +46,29 @@ export function legacyLangToLocale(lang: string | null | undefined): Locale | nu
 
 const LOCALE_PREFIX_RE = new RegExp(`^/(${LOCALES.join('|')})(?=/|$)`);
 
+/**
+ * vi·th·ru 레이저 센터 카드는 한때 번역 파일의 `id` 로 주소를 만들었다(`/laser/${id}`). 그 id 가 번역돼 있어서
+ * `/ru/laser/сосудистый` 같은 없는 주소가 검색 색인에 남았다(GSC 404, 2026-12). 카드는 이제 LASER_CATEGORIES 의
+ * 주소를 쓰므로 여기에는 그때 나간 주소만 적는다. 값이 빈 문자열이면 2026-10-20 에 없앤 문신 제거 카드 → 레이저 센터.
+ */
+const TRANSLATED_LASER_CARD_IDS: Record<string, string> = {
+  'sắc tố': 'pigmentation',
+  'mạch máu': 'vascular',
+  'màu da': 'skintone',
+  'tẩy lông': 'hair-removal',
+  'hình xăm': '',
+  ผิวคล้ำ: 'pigmentation',
+  เกี่ยวกับหลอดเลือด: 'vascular',
+  สกินโทน: 'skintone',
+  กำจัดขน: 'hair-removal',
+  สัก: '',
+  пигментация: 'pigmentation',
+  сосудистый: 'vascular',
+  'оттенок кожи': 'skintone',
+  эпиляция: 'hair-removal',
+  татуировка: '',
+};
+
 /** 옛 경로(로케일 접두 제거 후) → 새 경로(로케일 접두 없음). 위에서부터 첫 일치. */
 const LEGACY_PATH_RULES: ReadonlyArray<{ test: RegExp; to: string }> = [
   { test: /^\/index\.php$/i, to: '' }, // 옛 진입점 → 로케일 홈 (`?lang=` 존중). Netlify 301은 예비로 남겨 둔다
@@ -56,7 +79,10 @@ const LEGACY_PATH_RULES: ReadonlyArray<{ test: RegExp; to: string }> = [
   { test: /^\/location$/i, to: '/about/location' },
   { test: /^\/promotion$/i, to: '/events' }, // 은퇴한 프로모션 페이지
   { test: /^\/laser\/tattoo$/i, to: '/laser' }, // 2026-10-20 문신 제거 페이지 폐지(바디 타투 제거는 하지 않음) → 레이저 센터
-  { test: /^\/laser\/сосудистый$/i, to: '/laser/vascular' }, // 러시아어 레이저 센터 카드가 번역된 id 로 주소를 만들던 때의 링크(GSC 404, 2026-12). 카드는 이미 LASER_CATEGORIES 주소를 쓴다
+  ...Object.entries(TRANSLATED_LASER_CARD_IDS).map(([id, slug]) => ({
+    test: new RegExp(`^/laser/${id}$`, 'i'),
+    to: slug ? `/laser/${slug}` : '/laser',
+  })),
   { test: /^\/guides\/tattoo-removal-pico-seoul$/i, to: '/guides' }, // 2026-10-20 문신 제거 가이드 삭제(대신할 가이드 없음) → 그 언어의 가이드 목록
   { test: /^\/lifting\/inmode$/i, to: '/lifting' }, // 2026-11-25 인모드 페이지 폐지(병원에 장비 없음) → 리프팅 센터
   { test: /^\/guides\/density-onda-inmode-lifting-seoul$/i, to: '/guides/density-vs-onda-lifting-seoul' }, // 2026-11-25 인모드를 뺀 비교 가이드로 주소 변경
@@ -68,9 +94,11 @@ const LEGACY_PATH_RULES: ReadonlyArray<{ test: RegExp; to: string }> = [
  * 더 이상 존재하지 않는 워드프레스 잔재 — 301 대신 410으로 색인에서 지운다.
  * `notice&…` 는 옛 게시판 주소에서 `?` 자리에 `&` 가 들어가 쿼리가 통째로 경로에 붙은 형태다
  * (`/notice&uid=53&mod=document&pageid=1&lang=cn`). 위의 `/notice` 규칙에 걸리지 않아 307 뒤 404 가 났다.
+ * `/&` 와 `/$` 는 링크가 아니다 — React 가 페이지마다 넣는 인라인 스크립트의 문자열(`"/$"===d||"/&"===d`)을
+ * 구글이 주소로 읽은 것이다. 스크립트는 우리가 바꿀 수 없으니 307 뒤 404 대신 바로 410 을 준다.
  */
 const GONE_PATH_RE =
-  /^\/(?:archive(?:\/.*)?|feed(?:\/.*)?|sample-page|notice&.*|wp-admin(?:\/.*)?|wp-content(?:\/.*)?|wp-includes(?:\/.*)?|wp-json(?:\/.*)?|wp-[a-z0-9-]+\.php|xmlrpc\.php)$/i;
+  /^\/(?:[&$]|archive(?:\/.*)?|feed(?:\/.*)?|sample-page|notice&.*|wp-admin(?:\/.*)?|wp-content(?:\/.*)?|wp-includes(?:\/.*)?|wp-json(?:\/.*)?|wp-[a-z0-9-]+\.php|xmlrpc\.php)$/i;
 const GONE_QUERY_KEYS = ['kboard_content_redirect'] as const;
 
 export type LegacyResolution =

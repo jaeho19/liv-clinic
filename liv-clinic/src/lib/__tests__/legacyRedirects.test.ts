@@ -140,6 +140,37 @@ describe('resolveLegacyRequest — legacy WordPress paths', () => {
     expect(resolveLegacyRequest('/ru/laser/vascular', '')).toBeNull();
   });
 
+  // vi·th·ru 레이저 센터 카드는 `/laser/${번역된 id}` 로 주소를 만들었다. 다섯째(문신 제거)는 2026-10-20 에 없앤 카드.
+  it.each([
+    ['vi', 'sắc tố', '/laser/pigmentation'],
+    ['vi', 'mạch máu', '/laser/vascular'],
+    ['vi', 'màu da', '/laser/skintone'],
+    ['vi', 'tẩy lông', '/laser/hair-removal'],
+    ['vi', 'hình xăm', '/laser'],
+    ['th', 'ผิวคล้ำ', '/laser/pigmentation'],
+    ['th', 'เกี่ยวกับหลอดเลือด', '/laser/vascular'],
+    ['th', 'สกินโทน', '/laser/skintone'],
+    ['th', 'กำจัดขน', '/laser/hair-removal'],
+    ['th', 'สัก', '/laser'],
+    ['ru', 'пигментация', '/laser/pigmentation'],
+    ['ru', 'сосудистый', '/laser/vascular'],
+    ['ru', 'оттенок кожи', '/laser/skintone'],
+    ['ru', 'эпиляция', '/laser/hair-removal'],
+    ['ru', 'татуировка', '/laser'],
+  ])('/%s/laser/%s → %s (translated card id, plain and percent-encoded)', (locale, id, to) => {
+    expect(resolveLegacyRequest(`/${locale}/laser/${id}`, '')).toEqual(redirect(`/${locale}${to}`, 'utm-only'));
+    expect(resolveLegacyRequest(`/${locale}/laser/${encodeURIComponent(id)}`, '')).toEqual(
+      redirect(`/${locale}${to}`, 'utm-only')
+    );
+  });
+
+  it('leaves the real laser pages alone', () => {
+    for (const slug of ['pigmentation', 'vascular', 'skintone', 'hair-removal']) {
+      expect(resolveLegacyRequest(`/vi/laser/${slug}`, '')).toBeNull();
+    }
+    expect(resolveLegacyRequest('/th/laser', '')).toBeNull();
+  });
+
   it('sends the removed tattoo-removal guide (2026-10-20, no replacement) to the guide list in the same locale', () => {
     expect(resolveLegacyRequest('/zh-TW/guides/tattoo-removal-pico-seoul', '')).toEqual(
       redirect('/zh-TW/guides', 'utm-only')
@@ -200,6 +231,12 @@ describe('resolveLegacyRequest — WordPress remnants are gone (410)', () => {
     '/ko/notice&uid=53&mod=document&pageid=1&lang=cn',
     '/NOTICE&uid=1',
   ])('%s → gone (query glued onto the path with "&")', (path) => {
+    expect(resolveLegacyRequest(path, '')).toEqual({ kind: 'gone' });
+  });
+
+  // React 가 페이지마다 넣는 인라인 스크립트의 문자열 "/$"·"/&" 를 구글이 주소로 읽었다(GSC 404, 2026-12).
+  // 실제 링크가 아니므로 next-intl 의 307 → 404 대신 바로 410 을 준다.
+  it.each(['/&', '/$', '/%26', '/%24', '/ko/&', '/ko/$', '/en/$'])('%s → gone (not a real address)', (path) => {
     expect(resolveLegacyRequest(path, '')).toEqual({ kind: 'gone' });
   });
 
