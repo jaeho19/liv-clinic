@@ -132,6 +132,26 @@ describe('resolveLegacyRequest — legacy WordPress paths', () => {
     expect(resolveLegacyRequest('/en/guides/density-vs-onda-lifting-seoul', '')).toBeNull();
   });
 
+  it('sends the Russian laser card address that used a translated id (GSC 404, 2026-12) to the vascular page', () => {
+    const encoded = '/ru/laser/%D1%81%D0%BE%D1%81%D1%83%D0%B4%D0%B8%D1%81%D1%82%D1%8B%D0%B9';
+    expect(resolveLegacyRequest(encoded, '')).toEqual(redirect('/ru/laser/vascular', 'utm-only'));
+    expect(resolveLegacyRequest('/ru/laser/сосудистый', '')).toEqual(redirect('/ru/laser/vascular', 'utm-only'));
+    expect(resolveLegacyRequest('/ru/laser/сосудистый/', '')).toEqual(redirect('/ru/laser/vascular', 'utm-only'));
+    expect(resolveLegacyRequest('/ru/laser/vascular', '')).toBeNull();
+  });
+
+  it('sends the removed tattoo-removal guide (2026-10-20, no replacement) to the guide list in the same locale', () => {
+    expect(resolveLegacyRequest('/zh-TW/guides/tattoo-removal-pico-seoul', '')).toEqual(
+      redirect('/zh-TW/guides', 'utm-only')
+    );
+    expect(resolveLegacyRequest('/en/guides/tattoo-removal-pico-seoul', '')).toEqual(redirect('/en/guides', 'utm-only'));
+    expect(resolveLegacyRequest('/ja/guides/tattoo-removal-pico-seoul/', 'utm_source=gsc')).toEqual(
+      redirect('/ja/guides', 'utm-only')
+    );
+    expect(resolveLegacyRequest('/en/guides', '')).toBeNull();
+    expect(resolveLegacyRequest('/en/guides/pigmentation-laser-seoul-guide', '')).toBeNull();
+  });
+
   it('handles the Korean event slugs whether the path arrives decoded or percent-encoded', () => {
     expect(resolveLegacyRequest('/덴서티-이벤트', '')).toEqual(redirect('/ko/events', 'utm-only'));
     expect(resolveLegacyRequest(encodeURI('/직원픽-이벤트'), 'lang=jp')).toEqual(redirect('/ja/events', 'utm-only'));
@@ -172,8 +192,26 @@ describe('resolveLegacyRequest — WordPress remnants are gone (410)', () => {
     expect(resolveLegacyRequest('/ko', 'kboard_content_redirect=5&lang=en')).toEqual({ kind: 'gone' });
   });
 
+  // 옛 게시판 주소에서 `?` 자리에 `&` 가 들어간 형태 — 쿼리가 통째로 경로에 붙어 온다(GSC 404, 2026-12).
+  // 그대로 두면 next-intl 이 /ko/notice&uid=… 로 307 보낸 뒤 404 가 난다.
+  it.each([
+    '/notice&uid=53&mod=document&pageid=1&lang=cn',
+    '/notice&mod=document&uid=22',
+    '/ko/notice&uid=53&mod=document&pageid=1&lang=cn',
+    '/NOTICE&uid=1',
+  ])('%s → gone (query glued onto the path with "&")', (path) => {
+    expect(resolveLegacyRequest(path, '')).toEqual({ kind: 'gone' });
+  });
+
+  it('keeps sending the well-formed notice board address to /media', () => {
+    expect(resolveLegacyRequest('/notice', 'uid=53&mod=document&pageid=1&lang=cn')).toEqual(
+      redirect('/zh/media', 'utm-only')
+    );
+  });
+
   it('does not mark unrelated paths as gone', () => {
     expect(resolveLegacyRequest('/ko/about', '')).toBeNull();
     expect(resolveLegacyRequest('/archives-of-something', '')).toBeNull();
+    expect(resolveLegacyRequest('/notices', '')).toBeNull();
   });
 });

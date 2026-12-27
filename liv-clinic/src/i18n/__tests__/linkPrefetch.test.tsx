@@ -49,7 +49,8 @@ describe('next/link 를 바로 쓰는 공개 화면', () => {
     .filter(({ source }) => /from 'next\/link'/.test(source));
 
   it('검사할 파일을 찾았다', () => {
-    expect(files.map((f) => f.file)).toContain('components/layout/Header.tsx');
+    // 헤더의 관리자 링크를 없앤 뒤로(2026-12) next/link 를 바로 쓰는 공개 화면은 가이드와 not-found 다
+    expect(files.map((f) => f.file)).toContain('components/guides/GuideCard.tsx');
   });
 
   it.each(files.map(({ file, source }) => [file, source] as const))('%s 의 모든 링크가 prefetch={false} 로 시작한다', (_file, source) => {
