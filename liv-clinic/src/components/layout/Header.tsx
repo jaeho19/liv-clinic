@@ -11,6 +11,7 @@ import MobileMenu, { type NavItem } from './MobileMenu';
 import { useHashNavigation } from '@/hooks/useHashNavigation';
 import { LOCALES, type Locale } from '@/i18n/routing';
 import { trackCTAClick } from '@/lib/analytics-events';
+import { openAdminLogin } from '@/lib/adminEntry';
 import { hasKoreanColumns } from '@/lib/guides/publicIndex';
 import { GUIDE_UI } from '@/lib/guides/ui';
 
@@ -378,8 +379,22 @@ export default function Header() {
                 {tCommon('consultation')}
               </Link>
 
-              {/* 관리자 로그인 링크는 공개 화면에 두지 않는다 — 검색 로봇이 따라가 robots.txt 로 막힌 주소를
-                  크롤링했다(GSC "Blocked by robots.txt", 2026-12). 관리자는 주소를 직접 입력해 들어간다. */}
+              {/* 관리자 로그인 단추. 링크(<a href>)로 바꾸지 않는다 — 이유는 lib/adminEntry.ts */}
+              <button
+                type="button"
+                onClick={openAdminLogin}
+                className={`hidden md:flex items-center justify-center w-9 h-9 rounded-full cursor-pointer transition-colors ${
+                  useDarkStyle
+                    ? 'text-mono-light hover:text-secondary hover:bg-background'
+                    : 'text-white/50 hover:text-white hover:bg-white/10'
+                }`}
+                title={t('admin')}
+                aria-label={t('admin')}
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5} aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                </svg>
+              </button>
 
               {/* Multilingual support trust chip - Desktop.
                   Only rendered in the band where the desktop nav is still hidden (xl → NAV_MIN_WIDTH),

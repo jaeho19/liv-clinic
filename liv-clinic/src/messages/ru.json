@@ -390,7 +390,8 @@
     "beforeAfter": "До и После",
     "medical": "Медицинская информация",
     "events": "События",
-    "contact": "Контакт"
+    "contact": "Контакт",
+    "admin": "Админ"
   },
   "hero": {
     "slide1": {

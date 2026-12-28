@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { Link, usePathname } from '@/i18n/routing';
 import { LOCALE_META, LOCALE_ORDER } from '@/i18n/locales-meta';
 import { localeSwitchPath } from '@/lib/guides/publicIndex';
+import { openAdminLogin } from '@/lib/adminEntry';
 import { useLocale } from 'next-intl';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useDirection } from '@/hooks/useDirection';
@@ -44,6 +45,7 @@ const languages = LOCALE_ORDER.map((code) => ({
 
 export default function MobileMenu({ isOpen, onClose, navItems }: MobileMenuProps) {
   const t = useTranslations('common');
+  const tNav = useTranslations('nav');
   const tLang = useTranslations('langSupport');
   const [expandedItems, setExpandedItems] = useState<string[]>([]);
   const locale = useLocale();
@@ -172,6 +174,17 @@ export default function MobileMenu({ isOpen, onClose, navItems }: MobileMenuProp
                 className="h-7 w-auto object-contain"
               />
               <div className="flex items-center">
+                {/* 관리자 로그인 단추. 링크(<a href>)로 바꾸지 않는다 — 이유는 lib/adminEntry.ts */}
+                <button
+                  type="button"
+                  onClick={openAdminLogin}
+                  className="p-3 min-w-[44px] min-h-[44px] flex items-center justify-center text-mono-light/40 hover:text-primary-ink transition-colors"
+                  aria-label={tNav('admin')}
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.5} aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                  </svg>
+                </button>
                 <button
                   ref={closeButtonRef}
                   onClick={onClose}

@@ -390,7 +390,8 @@
     "beforeAfter": "ビフォーアフター",
     "medical": "医療情報",
     "events": "イベント",
-    "contact": "お問い合わせ"
+    "contact": "お問い合わせ",
+    "admin": "管理者"
   },
   "hero": {
     "slide1": {

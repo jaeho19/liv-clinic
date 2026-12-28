@@ -390,7 +390,8 @@
     "beforeAfter": "Avant/Après",
     "medical": "Informations médicales",
     "events": "Événements",
-    "contact": "Réservation"
+    "contact": "Réservation",
+    "admin": "Administrateur"
   },
   "hero": {
     "slide1": {

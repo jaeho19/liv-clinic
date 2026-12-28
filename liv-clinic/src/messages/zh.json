@@ -390,7 +390,8 @@
     "beforeAfter": "术前术后",
     "medical": "医疗信息",
     "events": "活动",
-    "contact": "联系我们"
+    "contact": "联系我们",
+    "admin": "管理员"
   },
   "hero": {
     "slide1": {

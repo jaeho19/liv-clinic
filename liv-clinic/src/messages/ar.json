@@ -390,7 +390,8 @@
     "beforeAfter": "قبل/بعد",
     "medical": "معلومات طبية",
     "events": "العروض",
-    "contact": "حجز الاستشارة"
+    "contact": "حجز الاستشارة",
+    "admin": "المسؤول"
   },
   "hero": {
     "slide1": {

@@ -390,7 +390,8 @@
     "beforeAfter": "術前術後",
     "medical": "醫療資訊",
     "events": "活動",
-    "contact": "聯繫我們"
+    "contact": "聯繫我們",
+    "admin": "行政"
   },
   "hero": {
     "slide1": {
