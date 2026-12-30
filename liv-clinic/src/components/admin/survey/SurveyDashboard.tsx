@@ -2,22 +2,32 @@
 
 import {
   QUESTION_ADMIN_LABELS,
+  SCALE_MAX,
   SURVEY_PARTS,
   TREATMENT_ADMIN_LABELS,
+  reverseScore,
   type PartId,
   type TreatmentId,
 } from '@/lib/survey/questions';
+import { SURVEY_COPY } from '@/lib/survey/copy';
 import type { SurveyResponseLike, SurveySummary } from '@/lib/survey/summary';
 import ResponseList from './ResponseList';
 import { seoulDateTime } from '@/lib/survey/csv';
 
 /**
  * 「만족도 설문」 결과 — summarizeSurvey() 결과를 그대로 그린다(계산 없음).
- * 막대는 한 가지 색(브랜드 주색), 숫자는 글자색. 파트·문항은 점수가 낮은 순서로 보여 준다.
+ * 점수는 설문 화면의 번호와 같다(1점 = 매우 그렇다 … 5점 = 전혀 아니다) — 평균이 1점에 가까울수록 좋다.
+ * 막대는 한 가지 색(브랜드 주색)이고 좋을수록 길다. 파트·문항은 아쉬운 순서(평균 점수가 큰 순서)로 보여 준다.
  */
 
 const PART_LABEL = Object.fromEntries(SURVEY_PARTS.map((p) => [p.id, p.adminLabel])) as Record<PartId, string>;
+const OVERALL_WORDS = SURVEY_COPY.ko.recommend.scale;
 const SMALL_SAMPLE = 30;
+
+/** 아쉬운 순 = 평균 점수가 큰 순(1점이 가장 좋다). 응답이 없는 줄은 맨 뒤로 */
+function worstFirst(a: { avg: number | null }, b: { avg: number | null }): number {
+  return (b.avg ?? -1) - (a.avg ?? -1);
+}
 
 function score(value: number | null): string {
   return value === null ? '–' : value.toFixed(1);
@@ -63,8 +73,8 @@ export default function SurveyDashboard({
   /** 「응답 하나씩 보기」용 원본 응답(최신순) */
   responses: SurveyResponseLike[];
 }) {
-  const parts = [...summary.parts].sort((a, b) => (a.avg ?? 99) - (b.avg ?? 99));
-  const questions = [...summary.questions].sort((a, b) => (a.avg ?? 99) - (b.avg ?? 99));
+  const parts = [...summary.parts].sort(worstFirst);
+  const questions = [...summary.questions].sort(worstFirst);
 
   if (summary.count === 0) {
     return (
@@ -76,6 +86,11 @@ export default function SurveyDashboard({
 
   return (
     <div className="space-y-4">
+      <p className="rounded-lg border border-[#eadfd9] bg-[#faf6f3] px-3 py-2 text-xs leading-relaxed text-[#6d4e42]">
+        <b>점수 읽는 법</b> 설문 화면의 번호와 같아요. 1점이 「매우 그렇다」, 5점이 「전혀 아니다」라서 평균이 1점에 가까울수록 좋아요.
+        2026년 12월 30일에 바꿨고, 그 전에 받은 응답도 같은 기준으로 옮겼어요(예전에는 5점이 「매우 그렇다」였어요).
+      </p>
+
       {summary.count < SMALL_SAMPLE && (
         <p className="rounded-lg bg-[#faf6f3] px-3 py-2 text-xs text-[#6d4e42]">
           응답이 {summary.count}건이라 숫자가 크게 흔들릴 수 있어요. 30건쯤 모일 때까지는 참고만 해 주세요.
@@ -92,17 +107,17 @@ export default function SurveyDashboard({
         <Tile
           label="종합 평가 평균"
           value={score(summary.recommendAvg)}
-          unit="/ 5점"
-          sub={`4~5점 ${summary.top}명 · 3점 ${summary.middle}명 · 1~2점 ${summary.low}명`}
+          unit="점"
+          sub={`1~2점(추천) ${summary.positive}명, 3점 ${summary.neutral}명, 4~5점 ${summary.negative}명`}
         />
-        <Tile label="추천하는 분" value={percent(summary.recommendTop)} sub="종합 평가에 4~5점을 준 분" />
+        <Tile label="추천하는 분" value={percent(summary.recommendPositive)} sub="종합 평가에 1~2점(꼭 추천함, 추천함)을 준 분" />
         <Tile label="첫 방문 손님" value={percent(summary.firstVisitShare)} sub="나머지는 다시 방문" />
       </div>
       <p className="text-xs text-[#8a8a8a]">
-        종합 평가 = 「가족이나 지인에게 추천하시겠습니까?」에 준 1~5점. 「추천하는 분」은 그중 4~5점을 준 분의 비율이에요.
+        종합 평가는 「가족이나 지인에게 추천하시겠습니까?」에 준 점수예요(1점 꼭 추천함, 5점 전혀 추천 안 함). 「추천하는 분」은 그중 1~2점을 준 분의 비율이에요.
       </p>
 
-      <Card title="파트별 점수" note="5점 만점 · 그 파트 문항 2개의 평균 · 낮은 순">
+      <Card title="파트별 점수" note="그 파트 문항 2개의 평균이에요. 아쉬운 파트부터 보여 주고, 막대는 길수록 좋아요.">
         <ul className="space-y-2.5">
           {parts.map((part) => (
             <li key={part.id} className="grid grid-cols-[88px_1fr_auto] items-center gap-3 sm:grid-cols-[120px_1fr_auto]">
@@ -114,7 +129,8 @@ export default function SurveyDashboard({
                 {part.avg !== null && (
                   <div
                     className="h-full rounded-[4px] bg-[#b4988d]"
-                    style={{ width: `${(part.avg / 5) * 100}%` }}
+                    // 1점(매우 그렇다)이 꽉 찬 막대, 5점이 가장 짧은 막대 — 좋을수록 길다
+                    style={{ width: `${(reverseScore(part.avg) / SCALE_MAX) * 100}%` }}
                   />
                 )}
               </div>
@@ -128,7 +144,7 @@ export default function SurveyDashboard({
         </ul>
       </Card>
 
-      <Card title="문항별 점수" note="낮게 준 비율 = 1~2점(아니다 이하)을 준 분의 비율">
+      <Card title="문항별 점수" note="아쉽게 답한 비율은 4~5점(아니다, 전혀 아니다)을 준 분의 비율이에요.">
         <div className="-mx-4 overflow-x-auto px-4 lg:-mx-5 lg:px-5">
           <table className="w-full min-w-[520px] text-sm">
             <thead>
@@ -136,7 +152,7 @@ export default function SurveyDashboard({
                 <th className="py-2 pe-3 font-medium">파트</th>
                 <th className="py-2 pe-3 font-medium">문항</th>
                 <th className="py-2 pe-3 text-end font-medium">평균</th>
-                <th className="py-2 pe-3 text-end font-medium">낮게 준 비율</th>
+                <th className="py-2 pe-3 text-end font-medium">아쉽게 답한 비율</th>
                 <th className="py-2 text-end font-medium">응답</th>
               </tr>
             </thead>
@@ -146,7 +162,7 @@ export default function SurveyDashboard({
                   <td className="py-2 pe-3 text-[#8a8a8a]">{PART_LABEL[q.part]}</td>
                   <td className="py-2 pe-3 text-[#575756]">{QUESTION_ADMIN_LABELS[q.id]}</td>
                   <td className="py-2 pe-3 text-end font-semibold text-[#6d4e42] tabular-nums">{score(q.avg)}</td>
-                  <td className="py-2 pe-3 text-end tabular-nums text-[#575756]">{percent(q.lowShare)}</td>
+                  <td className="py-2 pe-3 text-end tabular-nums text-[#575756]">{percent(q.negativeShare)}</td>
                   <td className="py-2 text-end tabular-nums text-[#8a8a8a]">{q.n}</td>
                 </tr>
               ))}
@@ -155,7 +171,7 @@ export default function SurveyDashboard({
         </div>
       </Card>
 
-      <Card title="달별 변화" note="종합 평가·파트 점수는 5점 만점">
+      <Card title="달별 변화" note="종합 평가와 파트 점수는 1점에 가까울수록 좋아요.">
         <div className="-mx-4 overflow-x-auto px-4 lg:-mx-5 lg:px-5">
           <table className="w-full min-w-[720px] text-sm">
             <thead>
@@ -177,7 +193,7 @@ export default function SurveyDashboard({
                   <td className="py-2 pe-3 text-[#575756]">{m.month.replace('-', '년 ')}월</td>
                   <td className="py-2 pe-3 text-end text-[#575756]">{m.count}</td>
                   <td className="py-2 pe-3 text-end font-semibold text-[#6d4e42]">{score(m.recommendAvg)}</td>
-                  <td className="py-2 pe-3 text-end text-[#575756]">{percent(m.recommendTop)}</td>
+                  <td className="py-2 pe-3 text-end text-[#575756]">{percent(m.recommendPositive)}</td>
                   {SURVEY_PARTS.map((p) => (
                     <td key={p.id} className="py-2 pe-3 text-end text-[#575756] last:pe-0">
                       {score(m.parts[p.id])}
@@ -221,7 +237,9 @@ export default function SurveyDashboard({
                 <li key={`${c.created_at}-${i}`} className="rounded-lg bg-[#faf8f7] px-3.5 py-3">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#8a8a8a]">
                     <span className="tabular-nums">{seoulDateTime(c.created_at)}</span>
-                    <span className="rounded-full bg-white px-2 py-px font-semibold text-[#6d4e42]">종합 {c.recommend}점</span>
+                    <span className="rounded-full bg-white px-2 py-px font-semibold text-[#6d4e42]">
+                      종합 {c.recommend}점 {OVERALL_WORDS[c.recommend - 1] ?? ''}
+                    </span>
                     <span>{c.first_visit ? '첫 방문' : '다시 방문'}</span>
                     <span>
                       ·{' '}

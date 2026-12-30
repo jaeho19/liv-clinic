@@ -2,12 +2,14 @@ import { z } from 'zod';
 import {
   CONSULT_ONLY,
   RATING_QUESTION_IDS,
+  REVERSED_SCALE_VERSION,
   SKIPPABLE_PART_IDS,
   SURVEY_LOCALES,
   SURVEY_PARTS,
   SURVEY_VERSION,
   TREATMENT_IDS,
   isPartShown,
+  reverseScore,
   type RatingQuestionId,
   type SkippablePartId,
   type SurveyLocale,
@@ -28,7 +30,9 @@ const ratingsShape = Object.fromEntries(
 export const surveySubmissionSchema = z
   .object({
     locale: z.enum(SURVEY_LOCALES),
-    version: z.literal(SURVEY_VERSION),
+    // 지금 버전(매우 그렇다 = 1점)과, 배포 전에 열어 둔 화면이 보내는 버전 2(매우 그렇다 = 5점)만 받는다.
+    // 버전 2 는 toSurveyResponseInsert 가 지금 방향으로 뒤집어 저장한다.
+    version: z.union([z.literal(SURVEY_VERSION), z.literal(REVERSED_SCALE_VERSION)]),
     first_visit: z.boolean(),
     treatments: z.array(z.enum(TREATMENT_IDS)).min(1).max(TREATMENT_IDS.length),
     treatment_other: z.string().trim().max(100).optional(),
@@ -93,13 +97,17 @@ export function toSurveyResponseInsert(input: SurveySubmission): SurveyResponseI
   const skipped = effectiveSkippedParts(treatments, input.skipped_parts);
   const skippedSet = new Set<string>(skipped);
 
+  // 버전 2 화면(매우 그렇다 = 5점)이 낸 점수는 지금 방향(매우 그렇다 = 1점)으로 뒤집어 저장한다 —
+  // DB 에는 한 방향의 점수만 있어야 관리자 화면의 평균이 맞는다.
+  const toStored = input.version === REVERSED_SCALE_VERSION ? reverseScore : (score: number) => score;
+
   // 넘긴 파트의 문항 점수는 버린다(화면에서 다시 답하기 전에 눌러 둔 값이 남아 올 수 있다)
   const ratings: Partial<Record<RatingQuestionId, number>> = {};
   for (const part of SURVEY_PARTS) {
     if (skippedSet.has(part.id)) continue;
     for (const questionId of part.questions) {
       const value = input.ratings[questionId];
-      if (typeof value === 'number') ratings[questionId] = value;
+      if (typeof value === 'number') ratings[questionId] = toStored(value);
     }
   }
 
@@ -107,14 +115,14 @@ export function toSurveyResponseInsert(input: SurveySubmission): SurveyResponseI
   const comment = input.comment?.trim() ?? '';
 
   return {
-    survey_version: input.version,
+    survey_version: SURVEY_VERSION,
     locale: input.locale,
     first_visit: input.first_visit,
     treatments,
     treatment_other: treatments.includes('other') && other.length > 0 ? other : null,
     ratings,
     skipped_parts: skipped,
-    recommend: input.recommend,
+    recommend: toStored(input.recommend),
     comment: comment.length > 0 ? comment : null,
   };
 }

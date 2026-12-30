@@ -10,7 +10,6 @@ import {
   SURVEY_VERSION,
   TREATMENT_IDS,
   isPartShown,
-  scaleChoices,
   type RatingQuestionId,
   type SkippablePartId,
   type SurveyLocale,
@@ -27,7 +26,9 @@ import { formatGiftCode } from '@/lib/survey/giftCode';
  * 응답한 지 RESUBMIT_AFTER_DAYS(90)일이 지나야 다시 낼 수 있다 — 한 사람은 90일에 한 번만.
  */
 
-const STORAGE_KEY = `liv-survey-v${SURVEY_VERSION}`;
+// 문항 버전이 3이 된 뒤에도(2026-12-30 점수 방향만 바꿈) 버전 2 때의 키를 그대로 쓴다 —
+// 키가 바뀌면 이미 응답한 분이 90일 안에 다시 낼 수 있고, 받은 답례품 번호도 다시 보이지 않는다.
+const STORAGE_KEY = 'liv-survey-v2';
 const ERROR_COLOR = '#b4483c';
 
 interface Language {
@@ -686,8 +687,7 @@ function Thanks({ copy, code, already }: { copy: SurveyCopy; code: string | null
 
 /**
  * 5단계 다섯 단추 — 파트 문항과 종합 평가가 함께 쓴다.
- * labels 는 1점~5점 순서로 받고, 화면에는 긍정부터 1번~5번으로 놓는다(scaleChoices).
- * 단추 번호(1번 = 매우 그렇다)와 보내는 점수(매우 그렇다 = 5점)는 다르다.
+ * labels 는 1점~5점 순서(1점 = 매우 그렇다 … 5점 = 전혀 아니다)이고, 단추에 적힌 번호가 곧 보내는 점수다.
  */
 function ScaleChoices({
   name,
@@ -702,18 +702,21 @@ function ScaleChoices({
 }) {
   return (
     <div className="grid grid-cols-5 gap-1.5" role="radiogroup">
-      {scaleChoices(labels).map((choice) => (
-        <ChoiceButton
-          key={choice.score}
-          name={name}
-          checked={value === choice.score}
-          onChange={() => onChange(choice.score)}
-          className="h-full min-h-[58px] flex-col gap-0.5 px-1 py-2 text-center"
-        >
-          <span className="font-serif text-[19px] leading-none lining-nums">{choice.number}</span>
-          <span className="text-[10.5px] leading-tight">{choice.label}</span>
-        </ChoiceButton>
-      ))}
+      {labels.map((label, i) => {
+        const score = i + 1;
+        return (
+          <ChoiceButton
+            key={score}
+            name={name}
+            checked={value === score}
+            onChange={() => onChange(score)}
+            className="h-full min-h-[58px] flex-col gap-0.5 px-1 py-2 text-center"
+          >
+            <span className="font-serif text-[19px] leading-none lining-nums">{score}</span>
+            <span className="text-[10.5px] leading-tight">{label}</span>
+          </ChoiceButton>
+        );
+      })}
     </div>
   );
 }

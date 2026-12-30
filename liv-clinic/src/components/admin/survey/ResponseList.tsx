@@ -5,6 +5,7 @@ import {
   QUESTION_ADMIN_LABELS,
   SURVEY_PARTS,
   TREATMENT_ADMIN_LABELS,
+  isNegativeScore,
   isPartShown,
   type TreatmentId,
 } from '@/lib/survey/questions';
@@ -15,6 +16,7 @@ import { seoulDateTime } from '@/lib/survey/csv';
 /**
  * 「응답 하나씩 보기」 — 응답을 최신순으로 나열하고, 누르면 그 응답의 답을 파트별로 모두 펼친다(사용자 요청 2026-11-18).
  * 엑셀 내려받기와 같은 내용을 화면에서 본다. 익명이라 누가 썼는지는 나오지 않는다.
+ * 점수는 설문 화면의 번호와 같다(1점 = 매우 그렇다 … 5점 = 전혀 아니다). 4~5점(아니다 이하)은 다른 색으로 보여 준다.
  */
 
 const PAGE_SIZE = 20;
@@ -81,10 +83,10 @@ export default function ResponseList({ responses }: { responses: SurveyResponseL
                 )}
                 <span
                   className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold tabular-nums ${
-                    response.recommend <= 2 ? 'bg-[#fbeee9] text-[#9a4a2f]' : 'bg-[#faf6f3] text-[#6d4e42]'
+                    isNegativeScore(response.recommend) ? 'bg-[#fbeee9] text-[#9a4a2f]' : 'bg-[#faf6f3] text-[#6d4e42]'
                   }`}
                 >
-                  종합 {response.recommend}점
+                  종합 {response.recommend}점 {OVERALL_WORDS[response.recommend - 1] ?? ''}
                 </span>
                 <svg
                   aria-hidden
@@ -173,7 +175,7 @@ function ResponseDetail({ response }: { response: SurveyResponseLike }) {
                       className={`py-1.5 tabular-nums ${
                         score === undefined
                           ? 'text-[#b3aaa6]'
-                          : score <= 2
+                          : isNegativeScore(score)
                             ? 'font-semibold text-[#9a4a2f]'
                             : 'text-[#6d4e42]'
                       }`}
@@ -189,7 +191,7 @@ function ResponseDetail({ response }: { response: SurveyResponseLike }) {
               <td className="py-1.5 pe-3 text-[#575756]">가족·지인에게 추천</td>
               <td
                 className={`py-1.5 font-semibold tabular-nums ${
-                  response.recommend <= 2 ? 'text-[#9a4a2f]' : 'text-[#6d4e42]'
+                  isNegativeScore(response.recommend) ? 'text-[#9a4a2f]' : 'text-[#6d4e42]'
                 }`}
               >
                 {scoreText(response.recommend, OVERALL_WORDS)}

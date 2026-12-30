@@ -9,8 +9,17 @@
  * 순수 데이터 모듈이라 서버·클라이언트 어디서나 import 할 수 있다.
  */
 
-// 2 = 2026-11-18 종합 평가(추천)를 0~10점에서 1~5점으로 바꿈. 1(0~10점)은 시험 응답뿐이라 관리자 화면에서 뺀다.
-export const SURVEY_VERSION = 2;
+// 3 = 2026-12-30 점수 방향을 설문 화면의 번호와 같게 바꿈(매우 그렇다 = 1점 … 전혀 아니다 = 5점, 사용자 요청).
+//     그때까지 쌓인 버전 2 응답은 supabase/migrations/055 가 뒤집어 버전 3으로 올렸다.
+// 2 = 2026-11-18 종합 평가(추천)를 0~10점에서 1~5점으로 바꿈(매우 그렇다 = 5점이던 때).
+// 1(0~10점)은 시험 응답뿐이라 관리자 화면에서 뺀다.
+export const SURVEY_VERSION = 3;
+
+/**
+ * 매우 그렇다 = 5점으로 보내던 버전. 배포 전에 열어 둔 설문 화면이 이 버전으로 낼 수 있어
+ * 서버가 받아서 지금 방향으로 뒤집어 저장한다(schema.ts toSurveyResponseInsert).
+ */
+export const REVERSED_SCALE_VERSION = 2;
 
 /** 같은 휴대폰에서 다시 응답할 수 있기까지의 날 수(2026-11-18 3일 → 2026-11-24 사용자 요청으로 90일). */
 export const RESUBMIT_AFTER_DAYS = 90;
@@ -41,7 +50,7 @@ export type TreatmentId = (typeof TREATMENT_IDS)[number];
 /** 「상담만 받음」은 다른 시술과 같이 고를 수 없다. */
 export const CONSULT_ONLY: TreatmentId = 'consult_only';
 
-/** 평가 문항(3~13번). 5단계: 1 전혀 아니다 ~ 5 매우 그렇다. */
+/** 평가 문항(3~13번). 5단계: 1 매우 그렇다 ~ 5 전혀 아니다(설문 화면의 단추 번호 = 저장하는 점수). */
 export const RATING_QUESTION_IDS = [
   'desk_kind',
   'desk_flow',
@@ -57,25 +66,26 @@ export const RATING_QUESTION_IDS = [
 ] as const;
 export type RatingQuestionId = (typeof RATING_QUESTION_IDS)[number];
 
-/** 5단계 단추를 화면에 놓는 순서 — 긍정(5점)부터 보여 준다(사용자 요청 2026-12-30). */
-const SCALE_DISPLAY_SCORES = [5, 4, 3, 2, 1] as const;
+/**
+ * 5단계 점수 읽는 법 — 파트별 평가와 종합 평가(추천)가 같다(사용자 요청 2026-12-30).
+ * 1점 = 매우 그렇다(꼭 추천함) … 5점 = 전혀 아니다(전혀 추천 안 함). 설문 화면의 단추 번호가 곧 점수이고,
+ * 숫자가 작을수록 좋다. 관리자 화면의 평균도 1점에 가까울수록 좋은 값이다.
+ */
+export const SCALE_MAX = 5;
 
-export interface ScaleChoice {
-  /** 단추에 적는 번호 — 놓인 순서대로 1번(매우 그렇다)~5번(전혀 아니다) */
-  number: number;
-  /** 저장하는 점수 — 매우 그렇다 = 5점, 전혀 아니다 = 1점 */
-  score: number;
-  label: string;
+/** 1~2점 — 그렇다 이상(종합 평가는 추천함 이상) */
+export function isPositiveScore(score: number): boolean {
+  return score <= 2;
 }
 
-/**
- * 5단계 단추 다섯 개(파트별 평가와 종합 평가가 함께 쓴다). labels 는 copy.ts 의 1점~5점 순서 문구.
- * 사용자 요청(2026-12-30)으로 긍정부터 놓고 번호도 그 순서로 1번~5번을 적는다.
- * 단추 번호와 저장하는 점수는 서로 반대다 — 점수를 그대로 둬야(매우 그렇다 = 5점) 옛 응답과 평균이 이어지고
- * 관리자 화면의 「5점 만점」 계산이 맞는다. 번호에 맞춰 점수를 뒤집지 말 것.
- */
-export function scaleChoices(labels: readonly string[]): ScaleChoice[] {
-  return SCALE_DISPLAY_SCORES.map((score, i) => ({ number: i + 1, score, label: labels[score - 1] }));
+/** 4~5점 — 아니다 이하(종합 평가는 추천 안 함 이하) */
+export function isNegativeScore(score: number): boolean {
+  return score >= 4;
+}
+
+/** 옛 방향(매우 그렇다 = 5점)의 점수를 지금 방향(매우 그렇다 = 1점)으로 바꾼다. 두 번 하면 원래 값이다. */
+export function reverseScore(score: number): number {
+  return SCALE_MAX + 1 - score;
 }
 
 export const PART_IDS = ['desk', 'counselor', 'doctor', 'nurse', 'skincare', 'facility'] as const;

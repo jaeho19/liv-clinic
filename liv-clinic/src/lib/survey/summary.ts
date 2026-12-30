@@ -2,16 +2,21 @@ import {
   RATING_QUESTION_IDS,
   SURVEY_PARTS,
   TREATMENT_IDS,
+  isNegativeScore,
   isPartShown,
+  isPositiveScore,
   type PartId,
   type RatingQuestionId,
   type TreatmentId,
 } from './questions';
 
 /**
- * 관리자 화면 「만족도 설문」의 숫자 계산 — 순수 함수(테스트: __tests__/summary.test.ts).
+ * 관리자 화면 「만족도 설문」의 숫자 계산 — 순수 함수(테스트: __tests__/survey.test.ts).
  *
- * - 종합 평가 = 「가족이나 지인에게 추천하시겠습니까?」 1~5점(문항 버전 2). 추천 비율 = 4~5점을 준 분의 비율.
+ * 점수는 설문 화면의 단추 번호와 같다(문항 버전 3): 1점 = 매우 그렇다 … 5점 = 전혀 아니다.
+ * 그래서 평균은 1점에 가까울수록 좋다.
+ *
+ * - 종합 평가 = 「가족이나 지인에게 추천하시겠습니까?」 1~5점(1점 꼭 추천함). 추천 비율 = 1~2점을 준 분의 비율.
  * - 파트 점수 = 그 파트 문항 점수(1~5)를 모두 모은 평균. 넘긴 파트·보이지 않은 파트는 빠진다.
  * - 달은 서울 시각 기준.
  */
@@ -45,16 +50,16 @@ export interface PartStat extends ScoreStat {
 export interface QuestionStat extends ScoreStat {
   id: RatingQuestionId;
   part: PartId;
-  /** 1~2점(아니다 이하) 비율 0~1 */
-  lowShare: number | null;
+  /** 4~5점(아니다 이하)을 준 비율 0~1 */
+  negativeShare: number | null;
 }
 
 export interface MonthStat {
   month: string;
   count: number;
   recommendAvg: number | null;
-  /** 4~5점 비율 0~1 */
-  recommendTop: number | null;
+  /** 1~2점(추천함 이상) 비율 0~1 */
+  recommendPositive: number | null;
   parts: Record<PartId, number | null>;
 }
 
@@ -75,14 +80,14 @@ export interface SurveyComment {
 
 export interface SurveySummary {
   count: number;
-  /** 종합 평가 평균(1~5) */
+  /** 종합 평가 평균(1~5, 1점에 가까울수록 좋다) */
   recommendAvg: number | null;
-  /** 4~5점 비율 0~1 */
-  recommendTop: number | null;
-  /** 4~5점 · 3점 · 1~2점 응답 수 */
-  top: number;
-  middle: number;
-  low: number;
+  /** 1~2점(추천함 이상) 비율 0~1 */
+  recommendPositive: number | null;
+  /** 종합 평가 응답 수: 1~2점(추천함 이상), 3점(보통), 4~5점(추천 안 함 이하) */
+  positive: number;
+  neutral: number;
+  negative: number;
   firstVisitShare: number | null;
   parts: PartStat[];
   questions: QuestionStat[];
@@ -114,10 +119,10 @@ export function readRatings(raw: unknown): Partial<Record<RatingQuestionId, numb
   return out;
 }
 
-/** 4~5점(추천하겠다)을 준 비율 0~1. 응답이 없으면 null */
-export function topShareOf(scores: number[]): number | null {
+/** 1~2점(추천하겠다)을 준 비율 0~1. 응답이 없으면 null */
+export function positiveShareOf(scores: number[]): number | null {
   if (scores.length === 0) return null;
-  return scores.filter((s) => s >= 4).length / scores.length;
+  return scores.filter(isPositiveScore).length / scores.length;
 }
 
 /** created_at(UTC ISO) → 서울 기준 'YYYY-MM' */
@@ -168,7 +173,7 @@ export function summarizeSurvey(responses: SurveyResponseLike[]): SurveySummary 
         part: part.id,
         avg: mean(values),
         n: values.length,
-        lowShare: values.length > 0 ? values.filter((v) => v <= 2).length / values.length : null,
+        negativeShare: values.length > 0 ? values.filter(isNegativeScore).length / values.length : null,
       };
     }),
   );
@@ -188,7 +193,7 @@ export function summarizeSurvey(responses: SurveyResponseLike[]): SurveySummary 
       month,
       count: rows.length,
       recommendAvg: mean(monthScores),
-      recommendTop: topShareOf(monthScores),
+      recommendPositive: positiveShareOf(monthScores),
       parts: partAvgs,
     };
   });
@@ -215,10 +220,10 @@ export function summarizeSurvey(responses: SurveyResponseLike[]): SurveySummary 
   return {
     count,
     recommendAvg: mean(scores),
-    recommendTop: topShareOf(scores),
-    top: scores.filter((s) => s >= 4).length,
-    middle: scores.filter((s) => s === 3).length,
-    low: scores.filter((s) => s <= 2).length,
+    recommendPositive: positiveShareOf(scores),
+    positive: scores.filter(isPositiveScore).length,
+    neutral: scores.filter((s) => !isPositiveScore(s) && !isNegativeScore(s)).length,
+    negative: scores.filter(isNegativeScore).length,
     firstVisitShare: count > 0 ? responses.filter((r) => r.first_visit).length / count : null,
     parts,
     questions,
