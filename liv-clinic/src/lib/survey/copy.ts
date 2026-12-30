@@ -34,7 +34,7 @@ export interface SurveyCopy {
     items: Record<TreatmentId, TreatmentCopy>;
     otherPlaceholder: string;
   };
-  /** 1점~5점 순서 */
+  /** 1점~5점 순서(화면에는 5점짜리 문구부터 1번~5번으로 놓는다 — questions.ts scaleChoices) */
   scale: readonly [string, string, string, string, string];
   parts: Record<PartId, { title: string; subtitle: string }>;
   questions: Record<RatingQuestionId, string>;

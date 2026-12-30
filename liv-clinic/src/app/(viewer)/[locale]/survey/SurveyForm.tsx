@@ -10,6 +10,7 @@ import {
   SURVEY_VERSION,
   TREATMENT_IDS,
   isPartShown,
+  scaleChoices,
   type RatingQuestionId,
   type SkippablePartId,
   type SurveyLocale,
@@ -683,7 +684,11 @@ function Thanks({ copy, code, already }: { copy: SurveyCopy; code: string | null
   );
 }
 
-/** 1~5점 다섯 단추 — 파트 문항과 종합 평가가 함께 쓴다 */
+/**
+ * 5단계 다섯 단추 — 파트 문항과 종합 평가가 함께 쓴다.
+ * labels 는 1점~5점 순서로 받고, 화면에는 긍정부터 1번~5번으로 놓는다(scaleChoices).
+ * 단추 번호(1번 = 매우 그렇다)와 보내는 점수(매우 그렇다 = 5점)는 다르다.
+ */
 function ScaleChoices({
   name,
   labels,
@@ -697,21 +702,18 @@ function ScaleChoices({
 }) {
   return (
     <div className="grid grid-cols-5 gap-1.5" role="radiogroup">
-      {labels.map((label, i) => {
-        const score = i + 1;
-        return (
-          <ChoiceButton
-            key={score}
-            name={name}
-            checked={value === score}
-            onChange={() => onChange(score)}
-            className="h-full min-h-[58px] flex-col gap-0.5 px-1 py-2 text-center"
-          >
-            <span className="font-serif text-[19px] leading-none lining-nums">{score}</span>
-            <span className="text-[10.5px] leading-tight">{label}</span>
-          </ChoiceButton>
-        );
-      })}
+      {scaleChoices(labels).map((choice) => (
+        <ChoiceButton
+          key={choice.score}
+          name={name}
+          checked={value === choice.score}
+          onChange={() => onChange(choice.score)}
+          className="h-full min-h-[58px] flex-col gap-0.5 px-1 py-2 text-center"
+        >
+          <span className="font-serif text-[19px] leading-none lining-nums">{choice.number}</span>
+          <span className="text-[10.5px] leading-tight">{choice.label}</span>
+        </ChoiceButton>
+      ))}
     </div>
   );
 }

@@ -57,6 +57,27 @@ export const RATING_QUESTION_IDS = [
 ] as const;
 export type RatingQuestionId = (typeof RATING_QUESTION_IDS)[number];
 
+/** 5단계 단추를 화면에 놓는 순서 — 긍정(5점)부터 보여 준다(사용자 요청 2026-12-30). */
+const SCALE_DISPLAY_SCORES = [5, 4, 3, 2, 1] as const;
+
+export interface ScaleChoice {
+  /** 단추에 적는 번호 — 놓인 순서대로 1번(매우 그렇다)~5번(전혀 아니다) */
+  number: number;
+  /** 저장하는 점수 — 매우 그렇다 = 5점, 전혀 아니다 = 1점 */
+  score: number;
+  label: string;
+}
+
+/**
+ * 5단계 단추 다섯 개(파트별 평가와 종합 평가가 함께 쓴다). labels 는 copy.ts 의 1점~5점 순서 문구.
+ * 사용자 요청(2026-12-30)으로 긍정부터 놓고 번호도 그 순서로 1번~5번을 적는다.
+ * 단추 번호와 저장하는 점수는 서로 반대다 — 점수를 그대로 둬야(매우 그렇다 = 5점) 옛 응답과 평균이 이어지고
+ * 관리자 화면의 「5점 만점」 계산이 맞는다. 번호에 맞춰 점수를 뒤집지 말 것.
+ */
+export function scaleChoices(labels: readonly string[]): ScaleChoice[] {
+  return SCALE_DISPLAY_SCORES.map((score, i) => ({ number: i + 1, score, label: labels[score - 1] }));
+}
+
 export const PART_IDS = ['desk', 'counselor', 'doctor', 'nurse', 'skincare', 'facility'] as const;
 export type PartId = (typeof PART_IDS)[number];
 

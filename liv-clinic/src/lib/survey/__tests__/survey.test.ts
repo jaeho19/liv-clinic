@@ -9,6 +9,7 @@ import {
   SURVEY_PUBLIC_PATH,
   SURVEY_SHARE_PATH,
   SURVEY_VERSION,
+  scaleChoices,
 } from '../questions';
 import { SURVEY_COPY, fillCopy } from '../copy';
 import { surveySubmissionSchema, toSurveyResponseInsert, visibleParts } from '../schema';
@@ -58,6 +59,31 @@ describe('문항 구조', () => {
       expect(SURVEY_COPY[locale].recommend.scale).toHaveLength(5);
       expect(SURVEY_COPY[locale].already.again).toContain('{days}');
     }
+  });
+
+  it('5단계 단추는 긍정부터 1번~5번으로 놓고, 저장하는 점수는 매우 그렇다 = 5점 그대로다', () => {
+    expect(scaleChoices(SURVEY_COPY.ko.scale)).toEqual([
+      { number: 1, score: 5, label: '매우 그렇다' },
+      { number: 2, score: 4, label: '그렇다' },
+      { number: 3, score: 3, label: '보통이다' },
+      { number: 4, score: 2, label: '아니다' },
+      { number: 5, score: 1, label: '전혀 아니다' },
+    ]);
+    expect(scaleChoices(SURVEY_COPY.ko.recommend.scale).map((c) => `${c.number} ${c.label} ${c.score}점`)).toEqual([
+      '1 꼭 추천함 5점',
+      '2 추천함 4점',
+      '3 보통 3점',
+      '4 추천 안 함 2점',
+      '5 전혀 추천 안 함 1점',
+    ]);
+    for (const locale of SURVEY_LOCALES) {
+      // 언어가 달라도 1번이 5점짜리(가장 긍정) 문구다
+      expect(scaleChoices(SURVEY_COPY[locale].scale)[0]).toMatchObject({ number: 1, score: 5, label: SURVEY_COPY[locale].scale[4] });
+      expect(scaleChoices(SURVEY_COPY[locale].recommend.scale)[4]).toMatchObject({ number: 5, score: 1 });
+    }
+    // 관리자 「응답 하나씩 보기」는 점수 - 1 번째 문구를 쓴다 — 문구 배열은 1점~5점 순서 그대로여야 한다
+    expect(SURVEY_COPY.ko.scale[4]).toBe('매우 그렇다');
+    expect(SURVEY_COPY.ko.scale[0]).toBe('전혀 아니다');
   });
 
   it('대표원장 확정안: 평가 문항 11개 + 시작 2 + 추천 1 + 의견 1 = 15문항', () => {
