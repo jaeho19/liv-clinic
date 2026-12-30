@@ -75,7 +75,7 @@ describe('finishAiTurn — 답이 나간 차례', () => {
 
   it('금액 줄을 썼으면 "안내한 금액"을 한국어로 넘긴다', async () => {
     await finish({ ...SENT, usedRows: [THERMAGE] });
-    expect(relayAi.mock.calls[0][0].reply?.quoted).toEqual(['써마지 레이저 · 600샷 2,400,000원~']);
+    expect(relayAi.mock.calls[0][0].reply?.quoted).toEqual(['써마지 FLX · 600샷 2,400,000원~']);
   });
 
   it('가예약이 찼거나 바뀌었으면 한 줄 요약과 날짜를 넘긴다', async () => {

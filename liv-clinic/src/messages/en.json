@@ -974,7 +974,7 @@
               {
                 "feature": "Duration",
                 "ulthera": "6 Months to Over a Year",
-                "shurink": "6-12 Months",
+                "shurink": "3-6 months",
                 "thermage": "6-12 Months"
               },
               {
@@ -1220,7 +1220,7 @@
                 "desc": "Collagen remodeling complete"
               },
               {
-                "time": "12 Months+",
+                "time": "6-12 Months",
                 "effect": "Sustained Results",
                 "desc": "Annual maintenance recommended"
               }
@@ -1240,7 +1240,7 @@
                 "feature": "Technology",
                 "flx": "AccuREP Auto Control",
                 "cpt": "Manual Energy Setting",
-                "nxt": "1st Gen Technology"
+                "nxt": "2nd Gen Technology"
               },
               {
                 "feature": "Treatment Time",
@@ -4625,8 +4625,8 @@
         "id": "thread-duration",
         "category": "lifting",
         "question": "How long do thread lift results last?",
-        "shortAnswer": "PDO threads last 6-8 months, PCL threads last 12-18 months.",
-        "answer": "It depends on the type of thread. PDO (dissolvable threads) last 6-8 months, while PLLA or PCL threads last 12-18 months. As threads dissolve, they promote collagen regeneration, so effects continue for some time even after threads are completely absorbed. Regular maintenance treatments can extend the results.",
+        "shortAnswer": "PDO threads last 6-8 months, PCL threads last 18-24 months.",
+        "answer": "It depends on the type of thread. PDO (dissolvable threads) last 6-8 months, PLLA threads last 12-18 months, and PCL threads last 18-24 months. As threads dissolve, they promote collagen regeneration, so effects continue for some time even after threads are completely absorbed. Regular maintenance treatments can extend the results.",
         "relatedTreatments": [
           "thread"
         ],
@@ -5710,7 +5710,7 @@
         "fullFaceNeck": "Full face + neck (600 shots~)"
       },
       "thermage": {
-        "name": "Thermage Laser",
+        "name": "Thermage FLX",
         "shot600": "600 shots",
         "eyeTip225": "Eye Tip 225 shots"
       },

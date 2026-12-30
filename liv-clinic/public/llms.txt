@@ -262,11 +262,11 @@ General information only. Whether a treatment is suitable is decided at an in-pe
 - [Density](https://liv-clinic.net/vi/lifting/density)
 - [ONDA](https://liv-clinic.net/vi/lifting/onda)
 - [Shurink](https://liv-clinic.net/vi/lifting/shurink)
-- [Nâng sợi chỉ (Thread Lifting)](https://liv-clinic.net/vi/lifting/thread)
+- [Căng chỉ (Thread Lifting)](https://liv-clinic.net/vi/lifting/thread)
 - [Nâng cơ sinh học APTOS (APTOS Bio Lifting)](https://liv-clinic.net/vi/lifting/aptos)
 - [Botox](https://liv-clinic.net/vi/antiaging/botox)
 - [Chất làm đầy (Filler)](https://liv-clinic.net/vi/antiaging/filler)
-- [Tăng cường da (Skin Booster)](https://liv-clinic.net/vi/antiaging/skinbooster)
+- [Tiêm dưỡng da (skin booster)](https://liv-clinic.net/vi/antiaging/skinbooster)
 - [Chăm sóc da (Skincare)](https://liv-clinic.net/vi/antiaging/skincare)
 - [HILO WAVE](https://liv-clinic.net/vi/antiaging/hilowave)
 - [Điều trị sắc tố (Pigmentation laser)](https://liv-clinic.net/vi/laser/pigmentation)
@@ -276,7 +276,7 @@ General information only. Whether a treatment is suitable is decided at an in-pe
 
 ### Thai / ไทย
 
-- [บ้าน](https://liv-clinic.net/th)
+- [หน้าแรก](https://liv-clinic.net/th)
 - [ราคา](https://liv-clinic.net/th/pricing)
 - [ติดต่อ](https://liv-clinic.net/th/contact)
 - [อัลเทอราพี ไพร์ม (Ultherapy Prime)](https://liv-clinic.net/th/lifting/ulthera)
@@ -288,17 +288,17 @@ General information only. Whether a treatment is suitable is decided at an in-pe
 - [APTOS ไบโอลิฟติ้ง (APTOS Bio Lifting)](https://liv-clinic.net/th/lifting/aptos)
 - [โบท็อกซ์ (Botox)](https://liv-clinic.net/th/antiaging/botox)
 - [ฟิลเลอร์ (Filler)](https://liv-clinic.net/th/antiaging/filler)
-- [บูสเตอร์ผิว (Skin Booster)](https://liv-clinic.net/th/antiaging/skinbooster)
-- [ผลิตภัณฑ์ดูแลผิว (Skincare)](https://liv-clinic.net/th/antiaging/skincare)
+- [สกินบูสเตอร์ (Skin Booster)](https://liv-clinic.net/th/antiaging/skinbooster)
+- [ดูแลผิว (Skincare)](https://liv-clinic.net/th/antiaging/skincare)
 - [HILO WAVE](https://liv-clinic.net/th/antiaging/hilowave)
-- [การรักษาผิวคล้ำ (Pigmentation laser)](https://liv-clinic.net/th/laser/pigmentation)
+- [การรักษาเม็ดสี (Pigmentation laser)](https://liv-clinic.net/th/laser/pigmentation)
 - [การรักษาหลอดเลือด (Vascular laser)](https://liv-clinic.net/th/laser/vascular)
 - [เนื้อผิว (Skin tone laser)](https://liv-clinic.net/th/laser/skintone)
 - [เลเซอร์กำจัดขน (Laser hair removal)](https://liv-clinic.net/th/laser/hair-removal)
 
 ### Russian / Русский
 
-- [Дом](https://liv-clinic.net/ru)
+- [Главная](https://liv-clinic.net/ru)
 - [Цены](https://liv-clinic.net/ru/pricing)
 - [Контакт](https://liv-clinic.net/ru/contact)
 - [Ультерапия Прайм (Ultherapy Prime)](https://liv-clinic.net/ru/lifting/ulthera)
@@ -310,11 +310,11 @@ General information only. Whether a treatment is suitable is decided at an in-pe
 - [АПТОС Био Лифтинг (APTOS Bio Lifting)](https://liv-clinic.net/ru/lifting/aptos)
 - [Ботокс (Botox)](https://liv-clinic.net/ru/antiaging/botox)
 - [Филлеры (Filler)](https://liv-clinic.net/ru/antiaging/filler)
-- [Усилитель кожи (Skin Booster)](https://liv-clinic.net/ru/antiaging/skinbooster)
+- [Скинбустеры (Skin Booster)](https://liv-clinic.net/ru/antiaging/skinbooster)
 - [Уход за кожей (Skincare)](https://liv-clinic.net/ru/antiaging/skincare)
 - [HILO WAVE](https://liv-clinic.net/ru/antiaging/hilowave)
 - [Лечение пигментации (Pigmentation laser)](https://liv-clinic.net/ru/laser/pigmentation)
-- [Сосудистое лечение (Vascular laser)](https://liv-clinic.net/ru/laser/vascular)
+- [Лечение сосудов (Vascular laser)](https://liv-clinic.net/ru/laser/vascular)
 - [Текстура кожи (Skin tone laser)](https://liv-clinic.net/ru/laser/skintone)
 - [Лазерная эпиляция (Laser hair removal)](https://liv-clinic.net/ru/laser/hair-removal)
 

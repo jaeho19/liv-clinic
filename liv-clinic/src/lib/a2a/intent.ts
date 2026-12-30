@@ -33,8 +33,8 @@ const TREATMENT_NAMES: Record<TreatmentPageId, RegExp> = {
   skinbooster: /스킨\s*부스터|리쥬란|쥬베룩|리투오|리바이브|skin\s*booster|rejuran|juvelook|スキンブースター|水光[针針]|tăng cường da|tiêm dưỡng da|บูสเตอร์ผิว|สกินบูสเตอร์|усилитель кожи|скин\s*бустер|حقن البشرة/i,
   skincare: /스킨\s*케어|물톡스|플라필|울블랑|ulblanc|skin\s*care|スキンケア|皮[肤膚]管理|chăm sóc da|ดูแลผิว|уход за кожей|soins de la peau|арьс арчилгаа|العناية بالبشرة/i,
   hilowave: /힐로\s*우?\s*웨이브|hilo\s*wave/i,
-  pigmentation: /색소\s*(?:치료|레이저)|(?:기미|잡티)\s*(?:레이저|치료|제거)|피콜로|pigmentation|色素治[疗療]|sắc tố|ผิวคล้ำ|пигментац|التصبغات/i,
-  vascular: /(?:혈관|홍조)\s*(?:치료|레이저)|vascular\s*(?:laser|treatment)|血管治[疗療]|mạch máu|หลอดเลือด|сосудист|traitement vasculaire|судасны|الوعائي/i,
+  pigmentation: /색소\s*(?:치료|레이저)|(?:기미|잡티)\s*(?:레이저|치료|제거)|피콜로|pigmentation|色素治[疗療]|sắc tố|เม็ดสี|ผิวคล้ำ|пигментац|التصبغات/i,
+  vascular: /(?:혈관|홍조)\s*(?:치료|레이저)|vascular\s*(?:laser|treatment)|血管治[疗療]|mạch máu|หลอดเลือด|сосудист|лечение сосудов|traitement vasculaire|судасны|الوعائي/i,
   skintone: /피부\s*결|레이저\s*토닝|skin\s*(?:tone|texture)|肌質|[肤膚][质質]改善|kết cấu da|เนื้อผิว|текстура кожи|texture de la peau|арьсны бүтэц|ملمس البشرة/i,
   'hair-removal': /제모|hair\s*removal|脱毛|脫毛|triệt lông|กำจัดขน|эпиляц|épilation|үс арилгах|إزالة الشعر/i,
 };

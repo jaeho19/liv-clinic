@@ -314,7 +314,7 @@ describe('checkReplyText — C-4 꼬리표', () => {
   });
 
   it('이력에 넣는 표시([price line shown: …] 등)를 따라 쓰면 걸린다', () => {
-    expect(codes('Here are the prices:\n[price line shown: 써마지 레이저 · 600샷]')).toEqual(['marker']);
+    expect(codes('Here are the prices:\n[price line shown: 써마지 FLX · 600샷]')).toEqual(['marker']);
     expect(codes('It is [amount].')).toEqual(['marker']);
     expect(codes('[our staff] We will call you.')).toEqual(['marker']);
   });

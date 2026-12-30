@@ -306,7 +306,7 @@ describe('runAiTurn — 답이 나간다', () => {
           { id: 'a-0', sender: 'operator', source: 'ai', original_text: '번역', translated_text: '• Thermage: from KRW 2,400,000' },
           { id: 'v-1', sender: 'visitor', source: 'app', original_text: 'Oct 14 please', translated_text: null },
         ],
-        turns: [{ reply_message_id: 'a-0', history_text: 'Prices:\n[price line shown: 써마지 레이저 · 600샷]' }],
+        turns: [{ reply_message_id: 'a-0', history_text: 'Prices:\n[price line shown: 써마지 FLX · 600샷]' }],
         booking: {
           id: 'b-1',
           status: 'collecting',
@@ -338,7 +338,7 @@ describe('runAiTurn — 답이 나간다', () => {
     expect(messages[0].content).toContain('2026-10-05 Mon: CLOSED (clinic holiday)');
     expect(messages.slice(1)).toEqual([
       { role: 'user', content: 'How much is Thermage?' },
-      { role: 'assistant', content: JSON.stringify({ reply: 'Prices:\n[price line shown: 써마지 레이저 · 600샷]' }) },
+      { role: 'assistant', content: JSON.stringify({ reply: 'Prices:\n[price line shown: 써마지 FLX · 600샷]' }) },
       { role: 'user', content: 'Oct 14 please' },
     ]);
   });
@@ -351,7 +351,7 @@ describe('runAiTurn — 답이 나간다', () => {
     // 써마지가 든 이달 프로모션 줄 둘은 AI가 쓰지 않았어도 붙는다 (2026-10-23) — 끝의 질문 앞에 머리 줄과 함께 (2026-12-18)
     expect(out.text.split('\n')).toEqual([
       'Here is the price:',
-      '• Thermage Laser · 600 shots: from KRW 2,400,000 (KRW 2,640,000 incl. VAT)',
+      '• Thermage FLX · 600 shots: from KRW 2,400,000 (KRW 2,640,000 incl. VAT)',
       'Related promotions available now:',
       "• Ultherapy Prime 200 shots + Thermage FLX 600 shots + LDM care (this month's promotion, until Oct 31): KRW 2,500,000 (KRW 2,750,000 incl. VAT)",
       "• Thermage FLX 600 shots + ONDA Lifting 30kJ + LDM care (this month's promotion, until Oct 31): KRW 2,200,000 (KRW 2,420,000 incl. VAT)",
@@ -362,7 +362,7 @@ describe('runAiTurn — 답이 나간다', () => {
     expect(turnLog(admin)).toMatchObject({
       raw_reply: `Here is the price:\n{{${THERMAGE}}}\nWhich date suits you?`,
       history_text:
-        'Here is the price:\n[price line shown: 써마지 레이저 · 600샷]\nRelated promotions available now:\n[price line shown: [리프팅] 울쎄라피 프라임 200샷 + 써마지 FLX 600샷 + LDM관리]\n[price line shown: [리프팅] 써마지 FLX 600샷 + 온다리프팅 30kJ + LDM관리]\nWhich date suits you?',
+        'Here is the price:\n[price line shown: 써마지 FLX · 600샷]\nRelated promotions available now:\n[price line shown: [리프팅] 울쎄라피 프라임 200샷 + 써마지 FLX 600샷 + LDM관리]\n[price line shown: [리프팅] 써마지 FLX 600샷 + 온다리프팅 30kJ + LDM관리]\nWhich date suits you?',
     });
   });
 
@@ -925,7 +925,7 @@ describe('runAiTurn — 제안형 응대 (이 대화에 켜짐, 스펙 2026-10-1
 
 describe('runAiTurn — 직원 의견 반영 (스펙 2026-12-18)', () => {
   const CAVEAT = 'The exact amount is decided after your consultation with the doctor; the amounts above are approximate.';
-  const THERMAGE_LINE = '• Thermage Laser · 600 shots: from KRW 2,400,000 (KRW 2,640,000 incl. VAT)';
+  const THERMAGE_LINE = '• Thermage FLX · 600 shots: from KRW 2,400,000 (KRW 2,640,000 incl. VAT)';
   const systemOf = (call = 0) => (callAi.mock.calls[call][0] as AiMessage[])[0].content;
 
   it('맺음말(closing)은 관련 프로모션 묶음 뒤에 붙는다', async () => {

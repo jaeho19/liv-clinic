@@ -47,7 +47,7 @@ describe('assembleReply — 금액 줄', () => {
     expect(a.text).toBe(
       [
         'Here are the regular and promotion options:',
-        '• Thermage Laser · 600 shots: from KRW 2,400,000 (KRW 2,640,000 incl. VAT)',
+        '• Thermage FLX · 600 shots: from KRW 2,400,000 (KRW 2,640,000 incl. VAT)',
         "• Thermage FLX 600 shots + ONDA Lifting 30kJ + LDM care (this month's promotion, until Oct 31): KRW 2,200,000 (KRW 2,420,000 incl. VAT)",
         'The exact amount is decided after your consultation with the doctor; the amounts above are approximate.',
         'What date would you prefer?',
@@ -58,7 +58,7 @@ describe('assembleReply — 금액 줄', () => {
 
   it('이력용 글에는 금액이 없고 가격 줄의 한국어 이름만 남는다', () => {
     const a = assembleReply({ ...base, reply: `Prices:\n{{${THERMAGE}}}\nOK?` });
-    expect(a.historyText).toBe('Prices:\n[price line shown: 써마지 레이저 · 600샷]\nOK?');
+    expect(a.historyText).toBe('Prices:\n[price line shown: 써마지 FLX · 600샷]\nOK?');
     expect(a.historyText).not.toMatch(/KRW|\d{1,3},\d{3}/);
   });
 
@@ -98,7 +98,7 @@ describe('assembleReply — 금액 줄', () => {
       ...base,
       reply: `Regular price:\n{{${THERMAGE}}}\nFor comparison with the promotion:\n{{${PROMO}}}\n{{${THERMAGE}}}`,
     });
-    expect(a.text.match(/Thermage Laser · 600 shots: from KRW 2,400,000/g)).toHaveLength(2);
+    expect(a.text.match(/Thermage FLX · 600 shots: from KRW 2,400,000/g)).toHaveLength(2);
     expect(a.usedRows.map((r) => r.key)).toEqual(['thermage.name.shot600', 'promo.2026-10.20']);
     expect(a.text.match(/The exact amount/g)).toHaveLength(1);
   });
@@ -112,7 +112,7 @@ describe('assembleReply — 금액 줄', () => {
   it('부가세 표기 규칙을 넘기면 그 규칙으로 그린다', () => {
     const a = assembleReply({ ...base, reply: `{{${THERMAGE}}}`, vat: 'excluded' });
     expect(a.text).toBe(
-      '• Thermage Laser · 600 shots: from KRW 2,400,000\nPrices exclude VAT. The exact amount is decided after your consultation with the doctor; the amounts above are approximate.'
+      '• Thermage FLX · 600 shots: from KRW 2,400,000\nPrices exclude VAT. The exact amount is decided after your consultation with the doctor; the amounts above are approximate.'
     );
   });
 
@@ -129,7 +129,7 @@ describe('assembleReply — 관련 프로모션 줄을 붙인다 (2026-10-23 · 
   const full: AssembleArgs = { ...base, rowById: K.rowById };
   const CAVEAT = 'The exact amount is decided after your consultation with the doctor; the amounts above are approximate.';
   const LEAD = 'Related promotions available now:';
-  const THERMAGE_LINE = '• Thermage Laser · 600 shots: from KRW 2,400,000 (KRW 2,640,000 incl. VAT)';
+  const THERMAGE_LINE = '• Thermage FLX · 600 shots: from KRW 2,400,000 (KRW 2,640,000 incl. VAT)';
   const M16_LINE =
     "• Ultherapy Prime 200 shots + Thermage FLX 600 shots + LDM care (this month's promotion, until Oct 31): KRW 2,500,000 (KRW 2,750,000 incl. VAT)";
   const M20_LINE =
@@ -159,7 +159,7 @@ describe('assembleReply — 관련 프로모션 줄을 붙인다 (2026-10-23 · 
     expect(a.historyText).toBe(
       [
         'Here is the price:',
-        '[price line shown: 써마지 레이저 · 600샷]',
+        '[price line shown: 써마지 FLX · 600샷]',
         'It takes about 45 minutes.',
         '[direct-booking benefit sentence shown]',
         LEAD,

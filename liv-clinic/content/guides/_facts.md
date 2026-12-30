@@ -1,6 +1,6 @@
 # 가이드 근거 시트 (자동 생성 — 수정하지 말고 `npx tsx scripts/dump-guide-facts.mjs`로 재생성)
 
-생성: 2026-12-26. 출처는 각 표의 머리말에 있다. **여기에 없는 가격·시간·자격·비행 시점은 가이드에 쓰지 않는다.**
+생성: 2026-12-30. 출처는 각 표의 머리말에 있다. **여기에 없는 가격·시간·자격·비행 시점은 가이드에 쓰지 않는다.**
 
 ## 1. 병원 기본 정보 (src/lib/constants.ts SITE_INFO·BUSINESS_HOURS)
 
@@ -938,16 +938,11 @@
 - rednessTypes.types[3].type: Hemangioma / Vascular Malformation
 - rednessTypes.types[3].description: Congenital or acquired vascular lesions
 - rednessTypes.types[3].treatment: Clarity II Intensive Treatment
-- dualWavelength.title: Dual Wavelength Principle
-- dualWavelength.subtitle: 755nm and 1064nm wavelengths selectively treat from shallow to deep vessels
+- dualWavelength.title: How the 1064nm Wavelength Works
+- dualWavelength.subtitle: The 1064nm wavelength reaches deep vessels in the dermis and treats them selectively
 - dualWavelength.epidermis: Epidermis
 - dualWavelength.dermis: Dermis
-- dualWavelength.shallow755: 755nm - Shallow Vessel Target
 - dualWavelength.deep1064: 1064nm - Deep Vessel Target
-- dualWavelength.alexandrite.title: 755nm Alexandrite
-- dualWavelength.alexandrite.points[0]: Targets shallow vessels near epidermis
-- dualWavelength.alexandrite.points[1]: Effective for capillary dilation treatment
-- dualWavelength.alexandrite.points[2]: High hemoglobin absorption rate
 - dualWavelength.ndyag.title: 1064nm Nd:YAG
 - dualWavelength.ndyag.points[0]: Reaches deep vessels in dermis
 - dualWavelength.ndyag.points[1]: Effective for chronic redness and rosacea
@@ -1009,16 +1004,11 @@
 - rednessTypes.types[3].type: 血管腫 / 血管奇形
 - rednessTypes.types[3].description: 先天性または後天性血管病変
 - rednessTypes.types[3].treatment: クラリティII 集中治療
-- dualWavelength.title: デュアル波長の原理
-- dualWavelength.subtitle: 755nmと1064nmの2波長が浅い血管から深い血管まで選択的に治療
+- dualWavelength.title: 1064nm波長の原理
+- dualWavelength.subtitle: 1064nmの波長が真皮層の深い血管まで到達し、選択的に治療
 - dualWavelength.epidermis: 表皮
 - dualWavelength.dermis: 真皮
-- dualWavelength.shallow755: 755nm - 浅い血管ターゲット
 - dualWavelength.deep1064: 1064nm - 深い血管ターゲット
-- dualWavelength.alexandrite.title: 755nm アレキサンドライト
-- dualWavelength.alexandrite.points[0]: 表皮近くの浅い血管ターゲット
-- dualWavelength.alexandrite.points[1]: 毛細血管拡張治療に効果的
-- dualWavelength.alexandrite.points[2]: ヘモグロビン吸収率が高い
 - dualWavelength.ndyag.title: 1064nm Nd:YAG
 - dualWavelength.ndyag.points[0]: 真皮層の深い血管まで到達
 - dualWavelength.ndyag.points[1]: 慢性赤ら顔、酒さ治療に効果的
@@ -1080,16 +1070,11 @@
 - rednessTypes.types[3].type: 血管瘤 / 血管畸形
 - rednessTypes.types[3].description: 先天性或后天性血管病变
 - rednessTypes.types[3].treatment: Clarity II 集中治疗
-- dualWavelength.title: 双波长原理
-- dualWavelength.subtitle: 755nm和1064nm两种波长选择性治疗从浅层到深层的血管
+- dualWavelength.title: 1064nm波长原理
+- dualWavelength.subtitle: 1064nm波长可到达真皮层的深层血管，进行选择性治疗
 - dualWavelength.epidermis: 表皮
 - dualWavelength.dermis: 真皮
-- dualWavelength.shallow755: 755nm - 靶向浅层血管
 - dualWavelength.deep1064: 1064nm - 靶向深层血管
-- dualWavelength.alexandrite.title: 755nm 亚历山大
-- dualWavelength.alexandrite.points[0]: 靶向表皮附近的浅层血管
-- dualWavelength.alexandrite.points[1]: 对毛细血管扩张治疗有效
-- dualWavelength.alexandrite.points[2]: 血红蛋白吸收率高
 - dualWavelength.ndyag.title: 1064nm Nd:YAG
 - dualWavelength.ndyag.points[0]: 可到达真皮层的深层血管
 - dualWavelength.ndyag.points[1]: 对慢性红血丝、酒糟鼻治疗有效
@@ -1151,16 +1136,11 @@
 - rednessTypes.types[3].type: 血管瘤 / 血管畸形
 - rednessTypes.types[3].description: 先天性或後天性血管病變
 - rednessTypes.types[3].treatment: Clarity II 集中治療
-- dualWavelength.title: 雙波長原理
-- dualWavelength.subtitle: 755nm和1064nm兩種波長選擇性治療從淺層到深層的血管
+- dualWavelength.title: 1064nm波長原理
+- dualWavelength.subtitle: 1064nm波長可到達真皮層的深層血管，進行選擇性治療
 - dualWavelength.epidermis: 表皮
 - dualWavelength.dermis: 真皮
-- dualWavelength.shallow755: 755nm - 靶向淺層血管
 - dualWavelength.deep1064: 1064nm - 靶向深層血管
-- dualWavelength.alexandrite.title: 755nm 亞歷山大
-- dualWavelength.alexandrite.points[0]: 靶向表皮附近的淺層血管
-- dualWavelength.alexandrite.points[1]: 對毛細血管擴張治療有效
-- dualWavelength.alexandrite.points[2]: 血紅蛋白吸收率高
 - dualWavelength.ndyag.title: 1064nm Nd:YAG
 - dualWavelength.ndyag.points[0]: 可到達真皮層的深層血管
 - dualWavelength.ndyag.points[1]: 對慢性紅血絲、酒糟鼻治療有效
@@ -1596,11 +1576,11 @@
   - (zh) Q 激光治疗后需要多长恢复期？ → 取决于激光类型。激光调Q几乎没有恢复期，可以立即恢复日常生活。用Clarity II激光治疗表皮色素的情况下，色素会加深或形成薄痂，3-5天后自然脱落。
   - (zh-TW) Q 激光治療後需要多長恢復期？ → 取決於激光類型。激光調Q幾乎沒有恢復期，可以立即恢復日常生活。用Clarity II激光治療表皮色素的情況下，色素會加深或形成薄痂，3-5天後自然脫落。
 
-- **thread-duration** (ko) Q 실리프팅 효과는 얼마나 유지되나요? → 실 종류에 따라 다릅니다. PDO(녹는 실)는 6-8개월, PLLA나 PCL 실은 12-18개월 정도 효과가 유지됩니다. 실이 녹으면서 콜라겐 재생을 촉진하므로, 실이 완전히 녹은 후에도 일정 기간 효과가 유지됩니다. 정기적인 유지 시술을 통해 효과를 지속시킬 수 있습니다.
-  - (en) Q How long do thread lift results last? → It depends on the type of thread. PDO (dissolvable threads) last 6-8 months, while PLLA or PCL threads last 12-18 months. As threads dissolve, they promote collagen regeneration, so effects continue for some time even after threads are completely absorbed. Regular maintenance treatments can extend the results.
-  - (ja) Q 糸リフト効果はどのくらい維持されますか？ → 糸の種類によって異なります。PDO（溶ける糸）は6-8ヶ月、PLLAやPCL糸は12-18ヶ月程度効果が維持されます。糸が溶けながらコラーゲン再生を促進するため、糸が完全に溶けた後も一定期間効果が維持されます。定期的なメンテナンス施術で効果を持続させることができます。
-  - (zh) Q 线雕效果能维持多久？ → 取决于线的类型。PDO（可溶解线）6-8个月，PLLA或PCL线12-18个月。线溶解时会促进胶原蛋白再生，所以线完全溶解后效果也会持续一段时间。通过定期维护治疗可以延长效果。
-  - (zh-TW) Q 埋線效果能維持多久？ → 取決於線的類型。PDO（可溶解線）6-8個月，PLLA或PCL線12-18個月。線溶解時會促進膠原蛋白再生，所以線完全溶解後效果也會持續一段時間。通過定期維護治療可以延長效果。
+- **thread-duration** (ko) Q 실리프팅 효과는 얼마나 유지되나요? → 실 종류에 따라 다릅니다. PDO(녹는 실)는 6-8개월, PLLA 실은 12-18개월, PCL 실은 18-24개월 정도 효과가 유지됩니다. 실이 녹으면서 콜라겐 재생을 촉진하므로, 실이 완전히 녹은 후에도 일정 기간 효과가 유지됩니다. 정기적인 유지 시술을 통해 효과를 지속시킬 수 있습니다.
+  - (en) Q How long do thread lift results last? → It depends on the type of thread. PDO (dissolvable threads) last 6-8 months, PLLA threads last 12-18 months, and PCL threads last 18-24 months. As threads dissolve, they promote collagen regeneration, so effects continue for some time even after threads are completely absorbed. Regular maintenance treatments can extend the results.
+  - (ja) Q 糸リフト効果はどのくらい維持されますか？ → 糸の種類によって異なります。PDO（溶ける糸）は6-8ヶ月、PLLA糸は12-18ヶ月、PCL糸は18-24ヶ月程度効果が維持されます。糸が溶けながらコラーゲン再生を促進するため、糸が完全に溶けた後も一定期間効果が維持されます。定期的なメンテナンス施術で効果を持続させることができます。
+  - (zh) Q 线雕效果能维持多久？ → 取决于线的类型。PDO（可溶解线）6-8个月，PLLA线12-18个月，PCL线18-24个月。线溶解时会促进胶原蛋白再生，所以线完全溶解后效果也会持续一段时间。通过定期维护治疗可以延长效果。
+  - (zh-TW) Q 埋線效果能維持多久？ → 取決於線的類型。PDO（可溶解線）6-8個月，PLLA線12-18個月，PCL線18-24個月。線溶解時會促進膠原蛋白再生，所以線完全溶解後效果也會持續一段時間。通過定期維護治療可以延長效果。
 
 - **consultation-fee** (ko) Q 상담만 받아도 되나요? 비용이 있나요? → 네, 상담만 받으셔도 됩니다. 1:1 전문 상담비용은 1만원이며, 당일 시술 진행 시 시술 금액에서 전액 차감됩니다. 성형외과 전문의가 직접 피부 상태를 진단하고 최적의 시술 플랜을 제안해 드립니다. 충분히 고민하신 후 결정하셔도 괜찮습니다.
   - (en) Q Can I just have a consultation? Is there a fee? → Yes, you can have just a consultation. The 1:1 professional consultation fee is 10,000 KRW, which is fully deducted from the treatment cost if you proceed with treatment on the same day. Our board-certified plastic surgeon will personally diagnose your skin condition and recommend the optimal treatment plan. You can take your time to decide after the consultation.

@@ -2854,7 +2854,7 @@ const VI: LocaleMap = {
       'Cần tư vấn nếu vùng điều trị có vật liệu cấy ghép kim loại',
     ],
     duration: '45-60 phút',
-    anesthesia: 'Có thể chọn: không gây tê / kem gây tê / gây tê tại chỗ / gây mê ngủ',
+    anesthesia: 'Có thể chọn: không gây tê / kem gây tê / gây tê tại chỗ / an thần gây ngủ',
     recovery: 'Có thể trở lại sinh hoạt thường ngày ngay',
     results: 'Cải thiện độ đàn hồi ngay lập tức, tái tạo collagen trong 3-6 tháng',
     process: [

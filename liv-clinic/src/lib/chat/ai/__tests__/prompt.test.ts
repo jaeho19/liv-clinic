@@ -147,11 +147,11 @@ describe('buildHistory', () => {
         msg({ id: 'o1', sender: 'operator', source: 'slack', original_text: '220만원입니다', translated_text: 'It is KRW 2,200,000.' }),
         msg({ id: 'v4', original_text: 'Thanks. Oct 14?' }),
       ],
-      new Map([['a1', 'Prices:\n[price line shown: 써마지 레이저 · 600샷]']])
+      new Map([['a1', 'Prices:\n[price line shown: 써마지 FLX · 600샷]']])
     );
     expect(turns).toEqual([
       { role: 'user', content: 'How much is Thermage?' },
-      { role: 'assistant', content: JSON.stringify({ reply: 'Prices:\n[price line shown: 써마지 레이저 · 600샷]' }) },
+      { role: 'assistant', content: JSON.stringify({ reply: 'Prices:\n[price line shown: 써마지 FLX · 600샷]' }) },
       { role: 'user', content: 'Can I get a discount?' },
       { role: 'assistant', content: JSON.stringify({ reply: "We've received your message." }) },
       { role: 'user', content: 'ok' },

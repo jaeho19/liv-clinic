@@ -974,7 +974,7 @@
               {
                 "feature": "Durée de l'effet",
                 "ulthera": "6 mois à plus d'un an",
-                "shurink": "6-12 mois",
+                "shurink": "3-6 mois",
                 "thermage": "6-12 mois"
               },
               {
@@ -1220,7 +1220,7 @@
                 "desc": "Remodelage du collagène achevé"
               },
               {
-                "time": "12 mois+",
+                "time": "6-12 mois",
                 "effect": "Maintien des résultats",
                 "desc": "1 séance d'entretien par an conseillée"
               }
@@ -1240,7 +1240,7 @@
                 "feature": "Technologie",
                 "flx": "Réglage automatique AccuREP",
                 "cpt": "Réglage manuel de l'énergie",
-                "nxt": "Technologie de 1re génération"
+                "nxt": "Technologie de 2e génération"
               },
               {
                 "feature": "Durée du traitement",
@@ -4625,8 +4625,8 @@
         "id": "thread-duration",
         "category": "lifting",
         "question": "Combien de temps durent les effets d'un lifting par fils ?",
-        "shortAnswer": "Les effets durent 6-8 mois avec les fils PDO et 12-18 mois avec les fils PCL.",
-        "answer": "Cela dépend du type de fil. Les effets durent 6-8 mois avec les fils PDO (résorbables) et environ 12-18 mois avec les fils PLLA ou PCL. En se résorbant, les fils stimulent la régénération du collagène : les effets se maintiennent donc un certain temps même après la résorption complète des fils. Des séances d'entretien régulières permettent de prolonger les effets.",
+        "shortAnswer": "Les effets durent 6-8 mois avec les fils PDO et 18-24 mois avec les fils PCL.",
+        "answer": "Cela dépend du type de fil. Les effets durent 6-8 mois avec les fils PDO (résorbables) environ 12-18 mois avec les fils PLLA et environ 18-24 mois avec les fils PCL. En se résorbant, les fils stimulent la régénération du collagène : les effets se maintiennent donc un certain temps même après la résorption complète des fils. Des séances d'entretien régulières permettent de prolonger les effets.",
         "relatedTreatments": [
           "thread"
         ],
@@ -5710,7 +5710,7 @@
         "fullFaceNeck": "Visage entier + cou (600 tirs~)"
       },
       "thermage": {
-        "name": "Laser Thermage",
+        "name": "Thermage FLX",
         "shot600": "600 tirs",
         "eyeTip225": "Eye Tip 225 tirs"
       },

@@ -135,7 +135,7 @@ describe('relayAiTurnToSlack', () => {
       reply: {
         sentText: 'Thermage 600 shots: from KRW 2,400,000',
         koreanText: '써마지 600샷은 240만 원부터입니다.',
-        quoted: ['써마지 레이저 · 600샷 2,400,000원~'],
+        quoted: ['써마지 FLX · 600샷 2,400,000원~'],
       },
     });
     expect(posts()).toHaveLength(1);
@@ -143,7 +143,7 @@ describe('relayAiTurnToSlack', () => {
       channelId: 'C0ROOM',
       username: 'AI 응대',
       iconEmoji: ':speech_balloon:',
-      text: '써마지 600샷은 240만 원부터입니다.\n> 안내한 금액: 써마지 레이저 · 600샷 2,400,000원~',
+      text: '써마지 600샷은 240만 원부터입니다.\n> 안내한 금액: 써마지 FLX · 600샷 2,400,000원~',
     });
   });
 

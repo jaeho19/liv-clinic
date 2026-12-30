@@ -113,7 +113,7 @@ export function priceRowLine(row: PriceRow): string {
   return `{{${row.id}}} ${row.labelKo} — ${krw(row.amount)}${row.unit === 'starting' ? ' 부터' : ''}${stack}${note}`;
 }
 
-/** 직원에게 보이는 "안내한 금액" 한 조각: `써마지 레이저 · 600샷 2,400,000원~` (부가세 별도) */
+/** 직원에게 보이는 "안내한 금액" 한 조각: `써마지 FLX · 600샷 2,400,000원~` (부가세 별도) */
 export function priceQuoteKo(row: PriceRow): string {
   return `${row.labelKo} ${row.amount.toLocaleString('en-US')}원${row.unit === 'starting' ? '~' : ''}`;
 }
