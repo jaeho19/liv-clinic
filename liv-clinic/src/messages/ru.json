@@ -1,207 +1,207 @@
 {
   "international": {
-    "footerLabel": "International Patients",
+    "footerLabel": "Информация для иностранных пациентов",
     "hero": {
-      "badge": "International Patients Welcome",
+      "badge": "Рады пациентам из-за рубежа",
       "langLine": "English · 日本語 · 中文",
-      "title": "For International Patients",
-      "subtitle": "LIV Clinic is a non-surgical anti-aging clinic in Gangnam, Seoul, one minute from Sinsa Station. Consultations are available in English, Japanese, and Chinese, with free interpretation arranged on request.",
-      "ctaChat": "Start live chat",
-      "ctaContact": "Book a consultation"
+      "title": "Для иностранных пациентов",
+      "subtitle": "LIV Plastic Surgery — клиника безоперационных антивозрастных процедур в Каннаме, в 1 минуте ходьбы от станции Синса. Консультации доступны на английском, японском и китайском языках, по запросу мы бесплатно организуем услуги переводчика.",
+      "ctaChat": "Начать онлайн-чат",
+      "ctaContact": "Записаться на консультацию"
     },
     "why": {
       "subtitle": "Why LIV",
-      "title": "Care you can trust in Seoul",
+      "title": "Лечение в Сеуле, которому можно доверять",
       "items": [
         {
-          "title": "Board-certified plastic surgeon",
-          "desc": "Every treatment is planned and performed under a board-certified plastic surgeon with SCI-indexed research publications."
+          "title": "Процедуры проводит сертифицированный пластический хирург",
+          "desc": "Все процедуры проводятся после осмотра и по плану сертифицированного пластического хирурга, автора научных статей в журналах, индексируемых в SCI."
         },
         {
-          "title": "Official Ultherapy Prime & Thermage FLX partner",
-          "desc": "LIV is an officially certified provider using genuine Ultherapy Prime and Thermage FLX systems with authentic cartridges."
+          "title": "Официальный партнёр Ultherapy Prime и Thermage FLX",
+          "desc": "Мы — официально сертифицированная клиника и используем оригинальные аппараты Ultherapy Prime и Thermage FLX с оригинальными картриджами."
         },
         {
-          "title": "Same price as Korean patients",
-          "desc": "International patients pay from the same price list as local patients. There is no foreigner surcharge."
+          "title": "Те же цены, что и для корейских пациентов",
+          "desc": "Для иностранных пациентов действует тот же прайс-лист, что и для местных. Доплаты для иностранцев нет."
         },
         {
-          "title": "Focused on non-surgical anti-aging",
-          "desc": "Lifting, skin tightening, botox, filler, and skin boosters — treatments designed for natural, refreshed results without surgery."
+          "title": "Акцент на безоперационных антивозрастных процедурах",
+          "desc": "Лифтинг, повышение упругости кожи, ботокс, филлеры, скинбустеры: мы сосредоточены на процедурах, которые помогают выглядеть естественно и свежо без операции."
         }
       ]
     },
     "communication": {
-      "subtitle": "Communication",
-      "title": "Consult in your language",
-      "desc": "Consultations are available in English, Japanese, and Chinese. If you prefer, we arrange interpretation free of charge so nothing is lost in translation.",
+      "subtitle": "Языки консультаций",
+      "title": "Консультация на удобном для вас языке",
+      "desc": "Консультации доступны на английском, японском и китайском языках. При желании мы бесплатно организуем услуги переводчика, чтобы общение было точным и понятным.",
       "channels": [
         {
           "lang": "English",
-          "value": "WhatsApp · Live chat on this site"
+          "value": "WhatsApp · Онлайн-чат на сайте"
         },
         {
           "lang": "日本語",
-          "value": "LINE · Live chat"
+          "value": "LINE · Онлайн-чат"
         },
         {
           "lang": "中文",
-          "value": "WeChat 微信 · Online chat"
+          "value": "WeChat 微信 · Онлайн-консультация"
         }
       ],
-      "note": "You can reach us through the same channel before and after your visit."
+      "note": "И до, и после визита вы можете обращаться к нам по одному и тому же каналу связи."
     },
     "booking": {
-      "subtitle": "Booking process",
-      "title": "Five simple steps",
-      "desc": "Most non-surgical treatments take 30 to 90 minutes and require no hospitalization, so many patients are treated on the same day as their visit.",
-      "duration": "30–90 minutes · no hospitalization",
+      "subtitle": "Порядок записи",
+      "title": "5 простых шагов",
+      "desc": "Большинство безоперационных процедур занимает 30–90 минут и не требует госпитализации, поэтому многие пациенты проходят процедуру в день визита.",
+      "duration": "30–90 минут · без госпитализации",
       "steps": [
         {
-          "title": "Contact us",
-          "desc": "Message us on WhatsApp, LINE, WeChat, or the live chat on this site, in your language."
+          "title": "Обращение в клинику",
+          "desc": "Напишите нам на удобном для вас языке в WhatsApp, LINE, WeChat или в онлайн-чат на сайте."
         },
         {
-          "title": "Remote consultation & quote",
-          "desc": "Share your concerns and photos. We suggest suitable treatments and send a clear price estimate."
+          "title": "Дистанционная консультация и расчёт стоимости",
+          "desc": "Расскажите, что вас беспокоит, и пришлите фотографии. Мы предложим подходящие процедуры и сообщим понятную предварительную стоимость."
         },
         {
-          "title": "Schedule your visit",
-          "desc": "Pick a date and time that fits your travel plans and reserve your appointment."
+          "title": "Выбор даты визита",
+          "desc": "Выберите дату и время, которые вписываются в план вашей поездки, и запишитесь на приём."
         },
         {
-          "title": "Visit & same-day treatment",
-          "desc": "Meet the surgeon for a final in-person consultation, then receive your treatment the same day in most cases."
+          "title": "Визит и процедура в тот же день",
+          "desc": "После итоговой очной консультации с врачом-специалистом процедура в большинстве случаев проводится в тот же день."
         },
         {
-          "title": "Remote aftercare",
-          "desc": "After you return home, we follow up and answer your questions through your messenger or chat."
+          "title": "Дистанционное наблюдение после процедуры",
+          "desc": "После вашего возвращения домой мы продолжим следить за восстановлением и отвечать на вопросы в мессенджере или чате."
         }
       ]
     },
     "gettingHere": {
-      "subtitle": "Getting here",
-      "title": "One minute from Sinsa Station",
-      "address": "4F, Jaeun Building, 80 Naruteo-ro, Seocho-gu, Seoul, Korea",
-      "addressNote": "1-minute walk from Sinsa Station (Subway Line 3), Exit 4, in the Gangnam area.",
+      "subtitle": "Как добраться",
+      "title": "1 минута пешком от станции Синса",
+      "address": "Сеул, Сочо-гу, Нарутхо-ро (Naruteo-ro), 80, здание Чаын (Jaeun), 4 этаж",
+      "addressNote": "1 минута пешком от выхода 4 станции метро Синса (3-я линия), в районе Каннам.",
       "routes": [
         {
-          "from": "Incheon Airport (ICN)",
-          "detail": "About 70–90 minutes by AREX train, limousine bus, or taxi (about 60 minutes)."
+          "from": "Аэропорт Инчхон (ICN)",
+          "detail": "Около 70–90 минут: аэропортовый поезд (AREX), автобус-лимузин или такси (около 60 минут)."
         },
         {
-          "from": "Gimpo Airport (GMP)",
-          "detail": "About 40 minutes by taxi or subway."
+          "from": "Аэропорт Кимпхо (GMP)",
+          "detail": "Около 40 минут на такси или метро."
         },
         {
-          "from": "Sinsa Station",
-          "detail": "Line 3, Exit 4 — a 1-minute walk."
+          "from": "Станция Синса",
+          "detail": "3-я линия, выход 4: 1 минута пешком."
         }
       ]
     },
     "stay": {
-      "subtitle": "Stay duration",
-      "title": "How long to plan for",
-      "desc": "Non-surgical treatments generally need no downtime and no revisit, so they fit easily into a short trip.",
-      "colTreatment": "Treatment",
-      "colStay": "Stay / revisit",
-      "note": "Timelines are general guidance and are confirmed during your consultation.",
+      "subtitle": "Срок пребывания",
+      "title": "На сколько дней планировать поездку",
+      "desc": "Безоперационные процедуры, как правило, не требуют восстановительного периода и повторного визита, поэтому их легко вписать даже в короткую поездку.",
+      "colTreatment": "Процедура",
+      "colStay": "Пребывание / повторный визит",
+      "note": "Сроки указаны ориентировочно и окончательно определяются на консультации.",
       "rows": [
         {
           "treatment": "Ultherapy Prime",
-          "stay": "Same day · no revisit required"
+          "stay": "В тот же день · повторный визит не нужен"
         },
         {
           "treatment": "Thermage FLX",
-          "stay": "Same day · no revisit required"
+          "stay": "В тот же день · повторный визит не нужен"
         },
         {
-          "treatment": "Botox",
-          "stay": "Same day · no revisit required"
+          "treatment": "Ботокс",
+          "stay": "В тот же день · повторный визит не нужен"
         },
         {
-          "treatment": "Filler",
-          "stay": "Same day · no revisit required"
+          "treatment": "Филлеры",
+          "stay": "В тот же день · повторный визит не нужен"
         },
         {
-          "treatment": "Skin boosters",
-          "stay": "Same day · no revisit required"
+          "treatment": "Скинбустеры",
+          "stay": "В тот же день · повторный визит не нужен"
         },
         {
-          "treatment": "Thread lift",
-          "stay": "Optional check about 1 week later, or a remote photo check"
+          "treatment": "Нитевой лифтинг",
+          "stay": "Осмотр примерно через 1 неделю (по желанию) или дистанционная проверка по фото"
         }
       ]
     },
     "aftercare": {
-      "subtitle": "Aftercare for travelers",
-      "title": "Support after you fly home",
-      "desc": "We provide a written aftercare guide in English, Japanese, and Chinese, and offer photo follow-up through your messenger or live chat so you can check in with us from anywhere."
+      "subtitle": "Поддержка приезжих пациентов после процедуры",
+      "title": "Забота продолжается и после возвращения домой",
+      "desc": "Мы предоставляем памятку по уходу после процедуры на английском, японском и китайском языках и следим за восстановлением по фотографиям в мессенджере или онлайн-чате, поэтому обратиться к нам можно откуда угодно."
     },
     "payment": {
-      "subtitle": "Payment",
-      "title": "How to pay",
-      "desc": "We accept major international credit cards and Korean won in cash.",
-      "methods": "Visa · Mastercard · American Express · JCB · UnionPay · KRW cash"
+      "subtitle": "Оплата",
+      "title": "Способы оплаты",
+      "desc": "Мы принимаем основные международные кредитные карты и наличные в корейских вонах.",
+      "methods": "Visa · Mastercard · American Express · JCB · UnionPay · наличные в вонах (KRW)"
     },
     "faq": {
-      "title": "Have more questions?",
-      "desc": "Read answers from our plastic surgeon on treatments, safety, and recovery.",
-      "cta": "Visit the medical Q&A"
+      "title": "Есть ещё вопросы?",
+      "desc": "Ознакомьтесь с ответами пластического хирурга о процедурах, безопасности и восстановлении.",
+      "cta": "Посмотреть медицинские вопросы и ответы"
     },
     "closing": {
-      "title": "Ready to plan your visit?",
-      "desc": "Send us a message in English, Japanese, or Chinese. We will help you plan every step.",
-      "ctaChat": "Start live chat",
-      "ctaContact": "Book a consultation"
+      "title": "Готовы запланировать визит?",
+      "desc": "Напишите нам на английском, японском или китайском языке. Мы поможем вам на каждом этапе.",
+      "ctaChat": "Начать онлайн-чат",
+      "ctaContact": "Записаться на консультацию"
     }
   },
   "privacy": {
-    "title": "Privacy Policy",
-    "intro": "LIV Plastic Surgery ('the Clinic') values your privacy and handles personal information in accordance with the Personal Information Protection Act of Korea and related regulations. This policy explains what information we collect, why, and how we protect it.",
-    "updatedLabel": "Effective date",
+    "title": "Политика конфиденциальности",
+    "intro": "Клиника LIV Plastic Surgery (далее — «Клиника») бережно относится к персональным данным пользователей и соблюдает Закон Республики Корея «О защите персональных данных» и другие применимые нормативные акты. Настоящая политика разъясняет, какие персональные данные собирает Клиника, в каких целях они используются и какие меры защиты применяются.",
+    "updatedLabel": "Дата вступления в силу",
     "effectiveDate": "2026-10-22",
     "sections": [
       {
-        "heading": "1. Personal information we collect",
-        "body": "We collect the following through consultation forms, chat, and phone: name, phone number, email address, consultation and inquiry details, and live-chat message logs. Through cookies and analytics tools we also collect access logs, browser and device information, and IP address."
+        "heading": "1. Собираемые персональные данные",
+        "body": "Через форму заявки на консультацию, чат и по телефону Клиника собирает следующие сведения: имя, контактные данные (номер телефона), адрес электронной почты, содержание консультаций и обращений, история переписки в онлайн-чате. Кроме того, с помощью файлов cookie и инструментов аналитики могут собираться журналы доступа, сведения о браузере и устройстве, а также IP-адрес."
       },
       {
-        "heading": "2. Purpose of collection and use",
-        "body": "We use personal information to respond to consultations and inquiries, arrange and manage bookings, provide medical and customer service, and improve our website and services."
+        "heading": "2. Цели сбора и использования персональных данных",
+        "body": "Собранные персональные данные используются для проведения консультаций и ответов на обращения, приёма записи и управления ею, оказания медицинских услуг и обслуживания клиентов, а также для улучшения сайта и сервисов."
       },
       {
-        "heading": "3. Retention and use period",
-        "body": "We retain consultation and booking records until the purpose of collection is fulfilled, or for the period required by applicable laws (for example, records related to medical services and consumer transactions). When the retention period ends, the information is destroyed without delay."
+        "heading": "3. Срок хранения и использования персональных данных",
+        "body": "Записи о консультациях и бронировании хранятся до достижения цели сбора либо в течение срока, установленного применимым законодательством (например, для записей, связанных с медицинской помощью и потребительскими сделками). По истечении срока хранения данные незамедлительно уничтожаются."
       },
       {
-        "heading": "4. Provision to third parties",
-        "body": "We do not provide personal information to third parties except with your consent or where required by law."
+        "heading": "4. Передача персональных данных третьим лицам",
+        "body": "Клиника не передаёт персональные данные третьим лицам, за исключением случаев, когда пользователь дал на это согласие или для этого есть основание в законодательстве."
       },
       {
-        "heading": "5. Processing on our behalf",
-        "body": "To operate our services we use trusted processors: Supabase (database hosting), Google Analytics (website usage analysis), OpenAI (translation of and automated replies to live chat messages — United States) and Slack (relaying live chat conversations to our staff — United States). These providers process data only as needed to deliver their service."
+        "heading": "5. Поручение обработки персональных данных",
+        "body": "Для работы сервисов Клиника поручает обработку данных надёжным подрядчикам: Supabase (хостинг базы данных), Google Analytics (анализ использования сайта), OpenAI (перевод сообщений онлайн-чата и автоматические ответы на них — США), Slack (передача содержания консультаций из онлайн-чата сотрудникам — США). Подрядчики обрабатывают данные только в объёме, необходимом для оказания услуг."
       },
       {
-        "heading": "6. Your rights",
-        "body": "You may request access to, correction of, or deletion of your personal information, and you may withdraw consent at any time. To exercise these rights, contact us using the details below."
+        "heading": "6. Права субъекта персональных данных",
+        "body": "Пользователь вправе в любое время запросить доступ к своим персональным данным, их исправление или удаление, а также отозвать согласие. Для реализации этих прав обратитесь по контактам, указанным ниже."
       },
       {
-        "heading": "7. Security measures",
-        "body": "We apply administrative and technical safeguards, including access control for personal data, encryption of data in transit, and restricting access to authorized staff."
+        "heading": "7. Меры по обеспечению безопасности персональных данных",
+        "body": "Клиника применяет организационные и технические меры защиты, включая контроль доступа к персональным данным, шифрование при их передаче и минимизацию прав доступа."
       },
       {
-        "heading": "8. Cookies and analytics",
-        "body": "Our website uses cookies and analytics tools to understand usage and improve the experience. You can refuse or delete cookies in your browser settings, though some features may then be limited."
+        "heading": "8. Файлы cookie и инструменты аналитики",
+        "body": "Сайт использует файлы cookie и инструменты аналитики, чтобы изучать статистику использования и повышать удобство работы с сайтом. Вы можете отклонить или удалить файлы cookie в настройках браузера, однако в этом случае некоторые функции могут быть ограничены."
       },
       {
-        "heading": "9. Contact",
-        "body": "For privacy inquiries, contact the Clinic using the phone number and channels listed in the site footer. You may also contact the Personal Information Dispute Mediation Committee (Korea) for dispute mediation."
+        "heading": "9. Ответственный за защиту персональных данных и контакты",
+        "body": "По вопросам, связанным с персональными данными, обращайтесь по телефону и каналам связи, указанным в нижней части сайта. Если требуется урегулирование спора о персональных данных, вы можете обратиться за помощью в Комитет по урегулированию споров о персональных данных (Республика Корея)."
       }
     ]
   },
   "heroSeo": {
-    "h1": "Premium Non-Surgical Anti-Aging & Lifting Clinic in Gangnam, Seoul"
+    "h1": "LIV Plastic Surgery — премиальная клиника антивозрастных процедур и лифтинга у станции Синса, Каннам, Сеул"
   },
   "inquiry": {
     "title": "Проверка заявки",
@@ -329,7 +329,7 @@
       "thread": "Нитевой лифтинг",
       "filler": "Филлеры",
       "thermage": "Thermage",
-      "ulthera": "Ultherapy"
+      "ulthera": "Ультерапия"
     },
     "rows": {
       "thread": {
@@ -382,8 +382,8 @@
     "thread": "Нитевой лифтинг",
     "aptos": "АПТОС Био Лифтинг",
     "antiaging": "Антивозрастной",
-    "botox": "Botox",
-    "filler": "Filler",
+    "botox": "Ботокс",
+    "filler": "Филлеры",
     "skinbooster": "Усилитель кожи",
     "skincare": "Уход за кожей",
     "hilowave": "HILO WAVE",
@@ -812,7 +812,7 @@
       "treatmentOptions": {
         "laser": "Лазерное лечение",
         "filler": "Лечение филлерами",
-        "botox": "Botox",
+        "botox": "Ботокс",
         "skincare": "Уход за кожей",
         "lifting": "Лифтинг",
         "antiaging": "Антивозрастной",
@@ -2612,14 +2612,14 @@
         }
       },
       "botox": {
-        "name": "Botox",
+        "name": "Ботокс",
         "fullName": "Botox",
         "tagline": "Уменьшение морщин и контурирование лица",
         "description": "Использование ботулотоксина для уменьшения мимических морщин и сокращения мышц челюсти для более тонкой линии лица.",
         "detail": {
           "hero": {
             "badge": "Антивозрастное лечение",
-            "title": "Botox",
+            "title": "Ботокс",
             "description": "Использование ботулотоксина для уменьшения мимических морщин и сокращения мышц челюсти для более тонкой линии лица."
           },
           "benefits": {
@@ -2821,14 +2821,14 @@
         }
       },
       "filler": {
-        "name": "Filler",
+        "name": "Филлеры",
         "fullName": "Filler",
         "tagline": "Увеличение объема и контура",
         "description": "Использование филлеров на основе гиалуроновой кислоты для заполнения впадин и создания естественного объема.",
         "detail": {
           "hero": {
             "badge": "Антивозрастное лечение",
-            "title": "Filler",
+            "title": "Филлеры",
             "description": "Использование филлеров на основе гиалуроновой кислоты для заполнения впадин и создания естественного объема."
           },
           "benefits": {
@@ -4464,7 +4464,7 @@
           "Thermage",
           "подъем",
           "HIFU",
-          "RF"
+          "радиочастота"
         ]
       },
       {
@@ -4527,7 +4527,7 @@
           "ботокс"
         ],
         "tags": [
-          "Botox",
+          "Ботокс",
           "выражение",
           "естественный"
         ]
@@ -4542,7 +4542,7 @@
           "ботокс"
         ],
         "tags": [
-          "Botox",
+          "Ботокс",
           "продолжительность",
           "цикл лечения"
         ]
@@ -4688,7 +4688,7 @@
         "tags": [
           "ЛИВ Пластическая хирургия",
           "специальность",
-          "Ultherapy",
+          "Ультерапия",
           "Thermage"
         ]
       },
@@ -4708,28 +4708,28 @@
       {
         "id": "foreign-consultation-language",
         "category": "general",
-        "question": "Do you offer consultations in English, Japanese or Chinese?",
-        "shortAnswer": "Yes — consultations in English, Japanese and Chinese are available, and interpretation is arranged free of charge.",
-        "answer": "Yes. We support consultations in English, Japanese and Chinese, and interpretation is arranged free of charge. You can book easily via WhatsApp, LINE, WeChat or the live chat on our website, and we match your language for the in-person consultation as well.",
+        "question": "Можно ли получить консультацию на английском, японском или китайском языке?",
+        "shortAnswer": "Да, консультации на иностранных языках доступны, а услуги переводчика мы организуем бесплатно.",
+        "answer": "Да, мы проводим консультации на английском, японском и китайском языках и бесплатно организуем услуги переводчика. Записаться можно через WhatsApp, LINE, WeChat или онлайн-чат на сайте. На очной консультации мы также учтём ваш язык, поэтому обращайтесь без опасений.",
         "relatedTreatments": [],
         "tags": [
-          "foreign consultation",
-          "interpreter",
-          "English",
-          "Japanese",
-          "Chinese"
+          "консультация на иностранном языке",
+          "устный перевод",
+          "английский язык",
+          "японский язык",
+          "китайский язык"
         ]
       },
       {
         "id": "foreign-booking-overseas",
         "category": "general",
-        "question": "How do I book an appointment from overseas?",
-        "shortAnswer": "Book via live chat, WhatsApp, LINE, WeChat or our contact form — we reply within one business day.",
-        "answer": "From overseas you can book through the live chat on our website, WhatsApp, LINE, WeChat or the online contact form. We reply within one business day. No deposit is required to reserve a consultation.",
+        "question": "Как записаться на приём из-за рубежа?",
+        "shortAnswer": "Запишитесь через онлайн-чат, WhatsApp, LINE, WeChat или форму заявки — мы ответим в течение 1 рабочего дня.",
+        "answer": "Из-за рубежа можно записаться через онлайн-чат на сайте, WhatsApp, LINE, WeChat или форму заявки на консультацию. Мы отвечаем в течение 1 рабочего дня. Предоплата для записи на консультацию не требуется.",
         "relatedTreatments": [],
         "tags": [
-          "overseas booking",
-          "online booking",
+          "запись из-за рубежа",
+          "онлайн-запись",
           "WhatsApp",
           "LINE",
           "WeChat"
@@ -4738,87 +4738,87 @@
       {
         "id": "foreign-pricing-same",
         "category": "general",
-        "question": "Do foreign patients pay more?",
-        "shortAnswer": "No — foreign patients follow the same price list as Korean patients.",
-        "answer": "No. Foreign patients are charged the same price list as Korean patients. Treatment prices are published on our pricing page so you can check them before your visit. There is also no extra charge for language support or interpretation.",
+        "question": "Платят ли иностранные пациенты больше?",
+        "shortAnswer": "Нет, действует тот же прайс-лист, что и для корейских пациентов.",
+        "answer": "Нет. Для иностранных пациентов действует тот же прайс-лист, что и для корейских. Цены на процедуры опубликованы на странице цен, и с ними можно ознакомиться до визита. Консультации на иностранных языках и услуги переводчика также не требуют дополнительной оплаты.",
         "relatedTreatments": [],
         "tags": [
-          "foreign pricing",
-          "same price",
-          "price list"
+          "цены для иностранцев",
+          "одинаковые цены",
+          "цены на процедуры"
         ]
       },
       {
         "id": "foreign-stay-duration",
         "category": "general",
-        "question": "How many days should I stay in Seoul for treatment?",
-        "shortAnswer": "Most non-surgical lifting and anti-aging treatments are same-day, so no extended stay is needed.",
-        "answer": "Most non-surgical lifting and anti-aging treatments take about 30–90 minutes, are done in a single day and require no hospitalization. Ultherapy Prime and Thermage are completed in one session with no revisit needed. For a thread lift, an optional check-up after one week is recommended but not required.",
+        "question": "Сколько дней нужно провести в Сеуле для процедуры?",
+        "shortAnswer": "Большинство безоперационных лифтинговых и антивозрастных процедур проводится за один день и не требует госпитализации.",
+        "answer": "Большинство безоперационных лифтинговых и антивозрастных процедур занимает около 30–90 минут, проводится за один день и не требует госпитализации. Ultherapy Prime и Thermage выполняются за 1 сеанс без повторного визита. После нитевого лифтинга при необходимости рекомендуется контрольный осмотр через 1 неделю, но он не обязателен.",
         "relatedTreatments": [
           "ulthera",
           "thermage"
         ],
         "tags": [
-          "length of stay",
-          "same-day treatment",
-          "no hospitalization"
+          "срок пребывания",
+          "процедура в день визита",
+          "без госпитализации"
         ]
       },
       {
         "id": "foreign-aftercare-remote",
         "category": "general",
-        "question": "Is aftercare possible after I fly home?",
-        "shortAnswer": "Yes — we provide follow-up by chat or messenger, including photo reviews.",
-        "answer": "Yes. After you return home, you can send photos via chat or messenger and we will review your progress and guide your aftercare. We also provide a written aftercare guide in English, Japanese and Chinese. Feel free to reach out any time with questions.",
+        "question": "Возможно ли наблюдение после возвращения домой?",
+        "shortAnswer": "Да, мы продолжаем наблюдение в чате или мессенджере, в том числе по фотографиям.",
+        "answer": "Да. После возвращения домой пришлите фотографии в чат или мессенджер: мы проверим, как идёт восстановление, и поможем с дальнейшим уходом. Мы также предоставляем памятку по уходу после процедуры на английском, японском и китайском языках. Если возникнут вопросы, обращайтесь в любое время.",
         "relatedTreatments": [],
         "tags": [
-          "aftercare",
-          "follow-up",
-          "remote consultation"
+          "уход после процедуры",
+          "наблюдение после возвращения домой",
+          "дистанционная консультация"
         ]
       },
       {
         "id": "foreign-airport-access",
         "category": "general",
-        "question": "How do I get to the clinic from Incheon Airport?",
-        "shortAnswer": "Take the airport railroad or limousine bus to Sinsa Station (Line 3), Exit 4 — the clinic is a 1-minute walk.",
-        "answer": "From Incheon Airport, take the airport railroad (AREX) or a limousine bus to Sinsa Station on Subway Line 3. The clinic is a 1-minute walk from Exit 4. Public transport takes about 70–90 minutes and a taxi about 60 minutes.",
+        "question": "Как добраться до клиники из аэропорта Инчхон?",
+        "shortAnswer": "Доезжайте на аэропортовом поезде или автобусе-лимузине до станции Синса (3-я линия), выход 4. Оттуда 1 минута пешком.",
+        "answer": "Из аэропорта Инчхон доезжайте на аэропортовом поезде (AREX) или автобусе-лимузине до станции метро Синса (3-я линия). Клиника находится в 1 минуте ходьбы от выхода 4. Дорога на общественном транспорте занимает около 70–90 минут, на такси — около 60 минут.",
         "relatedTreatments": [],
         "tags": [
-          "Incheon Airport",
-          "directions",
-          "Sinsa Station",
-          "access"
+          "аэропорт Инчхон",
+          "как добраться",
+          "Станция Синса",
+          "транспорт"
         ]
       },
       {
         "id": "foreign-payment-methods",
         "category": "general",
-        "question": "What payment methods do foreign patients use?",
-        "shortAnswer": "International cards (Visa, Mastercard, Amex, UnionPay, JCB) and cash in Korean won are accepted.",
-        "answer": "Foreign patients can pay with internationally issued cards including Visa, Mastercard, American Express, UnionPay and JCB. Cash payment in Korean won (KRW) is also accepted. Let us know during your consultation if you have any questions about payment.",
+        "question": "Какие способы оплаты доступны иностранным пациентам?",
+        "shortAnswer": "Принимаются международные карты (Visa, Mastercard, Amex, UnionPay, JCB) и наличные в корейских вонах.",
+        "answer": "Иностранные пациенты могут оплатить картами, выпущенными за пределами Кореи, включая Visa, Mastercard, American Express, UnionPay и JCB. Также принимаются наличные в корейских вонах (KRW). Если у вас есть вопросы об оплате, сообщите о них заранее на консультации, и мы всё подскажем.",
         "relatedTreatments": [],
         "tags": [
-          "payment methods",
-          "international cards",
-          "cash"
+          "способы оплаты",
+          "международные карты",
+          "наличные"
         ]
       },
       {
         "id": "foreign-device-authentic",
         "category": "general",
-        "question": "Are the treatment devices authentic?",
-        "shortAnswer": "Yes — we are an official Ultherapy Prime and Thermage FLX partner clinic using only genuine certified handpieces.",
-        "answer": "Yes. LIV is an official Ultherapy Prime certified clinic and a Thermage FLX partner clinic. We treat using only genuine, certified handpieces (tips). You are welcome to verify that authentic devices are used before your treatment.",
+        "question": "Используется ли оригинальное оборудование?",
+        "shortAnswer": "Да, мы сертифицированная клиника Ultherapy Prime и клиника-партнёр Thermage FLX и используем только оригинальные сертифицированные насадки.",
+        "answer": "Да, LIV Plastic Surgery — сертифицированная клиника Ultherapy Prime и клиника-партнёр Thermage FLX. Процедуры проводятся только с оригинальными сертифицированными манипулами (насадками). Перед процедурой вы можете лично убедиться в их подлинности.",
         "relatedTreatments": [
           "ulthera",
           "thermage"
         ],
         "tags": [
-          "authentic devices",
-          "Ultherapy Prime",
+          "оригинальное оборудование",
+          "Ультерапия Прайм",
           "Thermage FLX",
-          "genuine"
+          "сертификат подлинности"
         ]
       }
     ]
@@ -5761,7 +5761,7 @@
         "melasma": "Инъекции от мелазмы",
         "glow": "Инъекции для сияния кожи (Water Glow)",
         "rejuranHbPlus": "Rejuran HB plus",
-        "eyeRejuran": "Eye Rejuran",
+        "eyeRejuran": "Rejuran для области вокруг глаз",
         "rejuran": "Rejuran",
         "volume1cc": "1 мл",
         "volume2cc": "2 мл",
@@ -5774,7 +5774,7 @@
         "dualToningDesc": "Мелазма / пигментные пятна / поры / рубцы после акне",
         "potenza": "Potenza",
         "single": "1 сеанс",
-        "pumpingTip": "Pumping Tip",
+        "pumpingTip": "Насадка Pumping Tip",
         "semiPermanent": "Удаление перманентного макияжа (PicoLO)",
         "semiPermanentDesc": "Брови / подводка глаз",
         "semiPermanentOnePart": "1 зона",
@@ -5815,7 +5815,7 @@
     "captureCodeInstruction": "Отправьте этот код, чтобы мы нашли вашу переписку: {code}",
     "captureContactLead": "Или оставьте контакт — мы сами вам напишем:",
     "captureContactPlaceholderWhatsapp": "Номер WhatsApp (напр. +7 912 345 67 89)",
-    "captureContactPlaceholderWechat": "WeChat ID",
+    "captureContactPlaceholderWechat": "ID в WeChat",
     "captureContactPlaceholderLine": "LINE ID",
     "captureBusyLead": "Вам не обязательно ждать здесь. Оставьте контакт, и мы сами свяжемся с вами.",
     "captureChannelsLead": "Свяжитесь с нами удобным для вас способом:",
@@ -5823,7 +5823,7 @@
     "captureMessengerFallback": "Отправьте нам там код {code}. Если не открывается, оставьте контакт ниже.",
     "capturePrivacyNote": "Мы используем ваш контакт только для ответа на этот запрос.",
     "captureWechatLead": "Отсканируйте этот QR-код в WeChat или скопируйте наш ID и найдите его, чтобы добавить нас. Затем отправьте нам код {code}.",
-    "captureWechatIdLabel": "WeChat ID",
+    "captureWechatIdLabel": "ID в WeChat",
     "captureEmailLead": "Напишите нам на этот адрес и укажите код {code}.",
     "captureCopy": "Копировать",
     "captureCopied": "Скопировано ✓",
@@ -5876,21 +5876,21 @@
   },
   "stickyCta": {
     "chat": "Написать в чат",
-    "callback": "Request a callback",
-    "call": "Call now",
+    "callback": "Заказать звонок",
+    "call": "Позвонить",
     "whatsapp": "WhatsApp",
     "line": "LINE",
     "wechat": "WeChat"
   },
   "formExtras": {
-    "passwordOptional": "Password (optional — to check your inquiry later)",
-    "country": "Country",
-    "countryPlaceholder": "Your country",
-    "reassurance": "We reply within 24 hours on business days · Your information is kept confidential",
-    "privacyPolicy": "Privacy Policy",
-    "lineDesc": "Chat with us on LINE",
-    "wechatDesc": "Chat with us on WeChat",
-    "whatsappDesc": "Chat with us on WhatsApp"
+    "passwordOptional": "Пароль (необязательно, для проверки заявки)",
+    "country": "Страна",
+    "countryPlaceholder": "Укажите страну",
+    "reassurance": "Отвечаем в течение 24 часов в рабочие дни · Содержание консультации надёжно защищено",
+    "privacyPolicy": "Политика конфиденциальности",
+    "lineDesc": "Удобная консультация в LINE",
+    "wechatDesc": "Удобная консультация в WeChat",
+    "whatsappDesc": "Удобная консультация в WhatsApp"
   },
   "messengers": {
     "whatsappPrefill": "Здравствуйте! Хочу узнать о консультации в клинике LIV Plastic Surgery."
@@ -5959,7 +5959,7 @@
   "ui": {
     "stickyCta": {
       "phone": "Вызов",
-      "kakao": "KakaoTalk"
+      "kakao": "Чат в KakaoTalk"
     }
   },
   "beforeAfter": {
@@ -5974,53 +5974,53 @@
     "dismissToday": "Не показывать сегодня"
   },
   "reviews": {
-    "footerLabel": "Reviews",
+    "footerLabel": "Отзывы",
     "hero": {
       "eyebrow": "Patient Reviews",
-      "title": "Patient Reviews",
-      "subtitle": "Stories shared by patients who received treatment at LIV Plastic Surgery."
+      "title": "Отзывы пациентов",
+      "subtitle": "Истории, которые написали сами клиенты, прошедшие процедуры в клинике LIV Plastic Surgery."
     },
-    "filterAll": "All",
-    "verifiedBadge": "Verified patient",
-    "videoBadge": "Video review",
-    "playVideo": "Play video",
-    "empty": "No reviews yet. Be the first to share your experience.",
-    "loadMore": "Load more",
-    "googleReviews": "Also see our Google reviews",
-    "summary": "{count} reviews",
-    "ratingAria": "{rating} out of 5 stars",
-    "writeCta": "Write a review",
+    "filterAll": "Все",
+    "verifiedBadge": "Лечение подтверждено",
+    "videoBadge": "Видеоотзыв",
+    "playVideo": "Воспроизвести видео",
+    "empty": "Отзывов пока нет. Оставьте первый отзыв.",
+    "loadMore": "Показать ещё",
+    "googleReviews": "Посмотрите также отзывы в Google",
+    "summary": "Отзывов: {count}",
+    "ratingAria": "Оценка: {rating} из 5",
+    "writeCta": "Написать отзыв",
     "form": {
-      "title": "Write a review",
-      "name": "Name",
-      "namePlaceholder": "Your name or nickname",
-      "country": "Country (optional)",
-      "countryPlaceholder": "e.g. United States",
-      "treatment": "Treatment",
-      "treatmentPlaceholder": "Select a treatment",
-      "rating": "Rating",
-      "content": "Your review",
-      "contentPlaceholder": "Share your experience (at least 10 characters)",
-      "consent": "I agree to the collection and use of my personal information.",
-      "consentLink": "Privacy Policy",
-      "submit": "Submit review",
-      "submitting": "Submitting...",
-      "successTitle": "Your review has been received",
-      "successBody": "It will appear after moderation. Thank you for sharing.",
-      "writeAnother": "Write another review",
-      "errorRating": "Please select a rating.",
-      "errorLength": "Please enter at least 10 characters.",
-      "errorConsent": "Please agree to the collection and use of your personal information.",
-      "errorGeneric": "Failed to submit your review. Please try again later.",
+      "title": "Написать отзыв",
+      "name": "Имя",
+      "namePlaceholder": "Ваше имя или никнейм",
+      "country": "Страна (необязательно)",
+      "countryPlaceholder": "Например: Южная Корея",
+      "treatment": "Процедура",
+      "treatmentPlaceholder": "Выберите процедуру",
+      "rating": "Оценка",
+      "content": "Текст отзыва",
+      "contentPlaceholder": "Расскажите о своём опыте (не менее 10 символов)",
+      "consent": "Даю согласие на сбор и использование персональных данных.",
+      "consentLink": "Политика конфиденциальности",
+      "submit": "Отправить отзыв",
+      "submitting": "Отправка...",
+      "successTitle": "Ваш отзыв принят",
+      "successBody": "Он будет опубликован после проверки. Спасибо за ваш отзыв.",
+      "writeAnother": "Написать ещё один отзыв",
+      "errorRating": "Пожалуйста, поставьте оценку.",
+      "errorLength": "Пожалуйста, напишите отзыв длиной не менее 10 символов.",
+      "errorConsent": "Пожалуйста, дайте согласие на сбор и использование персональных данных.",
+      "errorGeneric": "Не удалось отправить отзыв. Пожалуйста, попробуйте ещё раз немного позже.",
       "treatmentOptions": {
-        "lifting": "Lifting",
-        "antiaging": "Anti-aging",
-        "laser": "Laser",
-        "signature": "Signature",
-        "botox": "Botox",
-        "filler": "Filler",
-        "skinbooster": "Skin Booster",
-        "other": "Other"
+        "lifting": "Лифтинг",
+        "antiaging": "Антивозрастные процедуры",
+        "laser": "Лазер",
+        "signature": "Фирменные программы",
+        "botox": "Ботокс",
+        "filler": "Филлеры",
+        "skinbooster": "Скинбустер",
+        "other": "Другое"
       }
     }
   },
@@ -6442,7 +6442,7 @@
       "keywords": [
         "Ultherapy Корея",
         "Ulthera Сеул",
-        "Ultherapy Prime",
+        "Ulthera цена",
         "Ultherapy цена Корея",
         "HIFU лифтинг Сеул",
         "косметология Каннам",
@@ -6454,7 +6454,7 @@
       "description": "Частые вопросы об Ultherapy, Thermage, ботоксе и филлерах — отвечает сертифицированный пластический хирург клиники LIV в Каннаме, Сеул.",
       "keywords": [
         "Ultherapy вопросы Корея",
-        "Thermage FAQ",
+        "Thermage вопросы и ответы",
         "ботокс вопросы Сеул",
         "филлеры вопросы Корея",
         "косметология Сеул гид",
@@ -6464,8 +6464,8 @@
     }
   },
   "langSupport": {
-    "badge": "EN·日本語·中文 OK",
-    "badgeAria": "Multilingual consultations available",
-    "contactNote": "Consultations available in English, Japanese & Chinese — interpretation arranged free of charge."
+    "badge": "Приём: EN·日本語·中文",
+    "badgeAria": "Консультации на иностранных языках",
+    "contactNote": "Консультации на иностранных языках: английский, японский и китайский. Услуги переводчика организуем бесплатно."
   }
 }

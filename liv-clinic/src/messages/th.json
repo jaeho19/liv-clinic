@@ -1,207 +1,207 @@
 {
   "international": {
-    "footerLabel": "International Patients",
+    "footerLabel": "คู่มือการรักษาสำหรับชาวต่างชาติ",
     "hero": {
-      "badge": "International Patients Welcome",
+      "badge": "ยินดีต้อนรับผู้รับบริการจากต่างประเทศ",
       "langLine": "English · 日本語 · 中文",
-      "title": "For International Patients",
-      "subtitle": "LIV Clinic is a non-surgical anti-aging clinic in Gangnam, Seoul, one minute from Sinsa Station. Consultations are available in English, Japanese, and Chinese, with free interpretation arranged on request.",
-      "ctaChat": "Start live chat",
-      "ctaContact": "Book a consultation"
+      "title": "ข้อมูลสำหรับผู้รับบริการชาวต่างชาติ",
+      "subtitle": "LIV Plastic Surgery เป็นคลินิกชะลอวัยแบบไม่ผ่าตัดในย่านกังนัม เดิน 1 นาทีจากสถานีชินซา เราให้คำปรึกษาเป็นภาษาอังกฤษ ญี่ปุ่น และจีน และจัดเตรียมล่ามให้โดยไม่มีค่าใช้จ่ายเมื่อแจ้งความประสงค์",
+      "ctaChat": "เริ่มแชทสด",
+      "ctaContact": "จองนัดปรึกษา"
     },
     "why": {
       "subtitle": "Why LIV",
-      "title": "Care you can trust in Seoul",
+      "title": "การรักษาที่คุณวางใจได้ในกรุงโซล",
       "items": [
         {
-          "title": "Board-certified plastic surgeon",
-          "desc": "Every treatment is planned and performed under a board-certified plastic surgeon with SCI-indexed research publications."
+          "title": "รักษาโดยแพทย์เฉพาะทางด้านศัลยกรรมตกแต่ง",
+          "desc": "การรักษาทั้งหมดดำเนินการภายใต้การตรวจและการวางแผนของแพทย์เฉพาะทางด้านศัลยกรรมตกแต่งที่มีผลงานวิจัยตีพิมพ์ในวารสาร SCI"
         },
         {
-          "title": "Official Ultherapy Prime & Thermage FLX partner",
-          "desc": "LIV is an officially certified provider using genuine Ultherapy Prime and Thermage FLX systems with authentic cartridges."
+          "title": "พันธมิตรอย่างเป็นทางการของ Ultherapy Prime และ Thermage FLX",
+          "desc": "เราเป็นสถานพยาบาลที่ได้รับการรับรองอย่างเป็นทางการ ใช้เครื่อง Ultherapy Prime และ Thermage FLX ของแท้ พร้อมคาร์ทริดจ์ของแท้"
         },
         {
-          "title": "Same price as Korean patients",
-          "desc": "International patients pay from the same price list as local patients. There is no foreigner surcharge."
+          "title": "ราคาเดียวกับชาวเกาหลี",
+          "desc": "ผู้รับบริการชาวต่างชาติใช้ตารางราคาเดียวกับชาวเกาหลี ไม่มีการคิดค่าใช้จ่ายเพิ่มสำหรับชาวต่างชาติ"
         },
         {
-          "title": "Focused on non-surgical anti-aging",
-          "desc": "Lifting, skin tightening, botox, filler, and skin boosters — treatments designed for natural, refreshed results without surgery."
+          "title": "เน้นการชะลอวัยแบบไม่ผ่าตัด",
+          "desc": "เรามุ่งเน้นการรักษาโดยไม่ต้องผ่าตัดเพื่อผลลัพธ์ที่เป็นธรรมชาติและดูสดใส เช่น การยกกระชับ การเพิ่มความยืดหยุ่นของผิว โบท็อกซ์ ฟิลเลอร์ และสกินบูสเตอร์"
         }
       ]
     },
     "communication": {
-      "subtitle": "Communication",
-      "title": "Consult in your language",
-      "desc": "Consultations are available in English, Japanese, and Chinese. If you prefer, we arrange interpretation free of charge so nothing is lost in translation.",
+      "subtitle": "ภาษาที่ให้คำปรึกษา",
+      "title": "ปรึกษาในภาษาที่คุณถนัด",
+      "desc": "เราให้คำปรึกษาเป็นภาษาอังกฤษ ญี่ปุ่น และจีน หากต้องการ เราจะจัดเตรียมล่ามให้โดยไม่มีค่าใช้จ่าย เพื่อช่วยให้สื่อสารกันได้อย่างถูกต้อง",
       "channels": [
         {
           "lang": "English",
-          "value": "WhatsApp · Live chat on this site"
+          "value": "WhatsApp · แชทสดบนเว็บไซต์"
         },
         {
           "lang": "日本語",
-          "value": "LINE · Live chat"
+          "value": "LINE · แชทสด"
         },
         {
           "lang": "中文",
-          "value": "WeChat 微信 · Online chat"
+          "value": "WeChat 微信 · ปรึกษาออนไลน์"
         }
       ],
-      "note": "You can reach us through the same channel before and after your visit."
+      "note": "คุณสามารถติดต่อเราผ่านช่องทางเดียวกันได้ทั้งก่อนและหลังมาที่คลินิก"
     },
     "booking": {
-      "subtitle": "Booking process",
-      "title": "Five simple steps",
-      "desc": "Most non-surgical treatments take 30 to 90 minutes and require no hospitalization, so many patients are treated on the same day as their visit.",
-      "duration": "30–90 minutes · no hospitalization",
+      "subtitle": "ขั้นตอนการจอง",
+      "title": "5 ขั้นตอนง่าย ๆ",
+      "desc": "การรักษาแบบไม่ผ่าตัดส่วนใหญ่ใช้เวลา 30-90 นาที และไม่ต้องนอนโรงพยาบาล จึงมีผู้รับบริการจำนวนมากที่รับการรักษาในวันเดียวกับที่มาคลินิก",
+      "duration": "30-90 นาที · ไม่ต้องนอนโรงพยาบาล",
       "steps": [
         {
-          "title": "Contact us",
-          "desc": "Message us on WhatsApp, LINE, WeChat, or the live chat on this site, in your language."
+          "title": "ติดต่อสอบถาม",
+          "desc": "ติดต่อเราในภาษาที่คุณต้องการผ่าน WhatsApp, LINE, WeChat หรือแชทสดบนเว็บไซต์นี้"
         },
         {
-          "title": "Remote consultation & quote",
-          "desc": "Share your concerns and photos. We suggest suitable treatments and send a clear price estimate."
+          "title": "ปรึกษาทางไกลและประเมินราคา",
+          "desc": "เมื่อคุณแจ้งข้อกังวลและส่งรูปถ่ายมา เราจะเสนอการรักษาที่เหมาะสมและแจ้งค่าใช้จ่ายโดยประมาณอย่างชัดเจน"
         },
         {
-          "title": "Schedule your visit",
-          "desc": "Pick a date and time that fits your travel plans and reserve your appointment."
+          "title": "กำหนดวันมาคลินิก",
+          "desc": "เลือกวันและเวลาที่ตรงกับแผนการเดินทางของคุณ แล้วทำการจอง"
         },
         {
-          "title": "Visit & same-day treatment",
-          "desc": "Meet the surgeon for a final in-person consultation, then receive your treatment the same day in most cases."
+          "title": "มาคลินิกและรับการรักษาในวันเดียวกัน",
+          "desc": "หลังปรึกษาขั้นสุดท้ายกับแพทย์เฉพาะทางแบบพบหน้า ส่วนใหญ่จะได้รับการรักษาในวันเดียวกัน"
         },
         {
-          "title": "Remote aftercare",
-          "desc": "After you return home, we follow up and answer your questions through your messenger or chat."
+          "title": "การดูแลหลังการรักษาทางไกล",
+          "desc": "แม้คุณกลับประเทศแล้ว เราก็ยังติดตามอาการและตอบข้อสงสัยผ่านแอปส่งข้อความหรือแชท"
         }
       ]
     },
     "gettingHere": {
-      "subtitle": "Getting here",
-      "title": "One minute from Sinsa Station",
-      "address": "4F, Jaeun Building, 80 Naruteo-ro, Seocho-gu, Seoul, Korea",
-      "addressNote": "1-minute walk from Sinsa Station (Subway Line 3), Exit 4, in the Gangnam area.",
+      "subtitle": "การเดินทางมาคลินิก",
+      "title": "เดิน 1 นาทีจากสถานีชินซา",
+      "address": "ชั้น 4 อาคาร Jaeun 80 Naruteo-ro, Seocho-gu, กรุงโซล ประเทศเกาหลีใต้",
+      "addressNote": "เดิน 1 นาทีจากทางออก 4 สถานีชินซา รถไฟใต้ดินสาย 3 ตั้งอยู่ในย่านกังนัม",
       "routes": [
         {
-          "from": "Incheon Airport (ICN)",
-          "detail": "About 70–90 minutes by AREX train, limousine bus, or taxi (about 60 minutes)."
+          "from": "สนามบินอินชอน (ICN)",
+          "detail": "ประมาณ 70-90 นาที โดยรถไฟสนามบิน (AREX) รถบัสลีมูซีน หรือแท็กซี่ (ประมาณ 60 นาที)"
         },
         {
-          "from": "Gimpo Airport (GMP)",
-          "detail": "About 40 minutes by taxi or subway."
+          "from": "สนามบินกิมโป (GMP)",
+          "detail": "ประมาณ 40 นาที โดยแท็กซี่หรือรถไฟใต้ดิน"
         },
         {
-          "from": "Sinsa Station",
-          "detail": "Line 3, Exit 4 — a 1-minute walk."
+          "from": "สถานีชินซา",
+          "detail": "เดิน 1 นาทีจากทางออก 4 รถไฟใต้ดินสาย 3"
         }
       ]
     },
     "stay": {
-      "subtitle": "Stay duration",
-      "title": "How long to plan for",
-      "desc": "Non-surgical treatments generally need no downtime and no revisit, so they fit easily into a short trip.",
-      "colTreatment": "Treatment",
-      "colStay": "Stay / revisit",
-      "note": "Timelines are general guidance and are confirmed during your consultation.",
+      "subtitle": "ระยะเวลาพำนัก",
+      "title": "ควรพักอยู่นานเท่าไร",
+      "desc": "โดยทั่วไป การรักษาแบบไม่ผ่าตัดไม่ต้องพักฟื้นหรือกลับมาพบแพทย์ซ้ำ จึงเข้ากับแผนการเดินทางระยะสั้นได้ไม่ยาก",
+      "colTreatment": "การรักษา",
+      "colStay": "ระยะเวลาพำนัก / การกลับมาซ้ำ",
+      "note": "กำหนดเวลานี้เป็นข้อมูลทั่วไป และจะยืนยันอีกครั้งในการปรึกษา",
       "rows": [
         {
           "treatment": "Ultherapy Prime",
-          "stay": "Same day · no revisit required"
+          "stay": "ภายในวันเดียว · ไม่ต้องกลับมาซ้ำ"
         },
         {
           "treatment": "Thermage FLX",
-          "stay": "Same day · no revisit required"
+          "stay": "ภายในวันเดียว · ไม่ต้องกลับมาซ้ำ"
         },
         {
-          "treatment": "Botox",
-          "stay": "Same day · no revisit required"
+          "treatment": "โบท็อกซ์",
+          "stay": "ภายในวันเดียว · ไม่ต้องกลับมาซ้ำ"
         },
         {
-          "treatment": "Filler",
-          "stay": "Same day · no revisit required"
+          "treatment": "ฟิลเลอร์",
+          "stay": "ภายในวันเดียว · ไม่ต้องกลับมาซ้ำ"
         },
         {
-          "treatment": "Skin boosters",
-          "stay": "Same day · no revisit required"
+          "treatment": "สกินบูสเตอร์",
+          "stay": "ภายในวันเดียว · ไม่ต้องกลับมาซ้ำ"
         },
         {
-          "treatment": "Thread lift",
-          "stay": "Optional check about 1 week later, or a remote photo check"
+          "treatment": "ร้อยไหม",
+          "stay": "เลือกกลับมาตรวจหลังประมาณ 1 สัปดาห์ (ไม่บังคับ) หรือส่งรูปถ่ายให้ตรวจทางไกล"
         }
       ]
     },
     "aftercare": {
-      "subtitle": "Aftercare for travelers",
-      "title": "Support after you fly home",
-      "desc": "We provide a written aftercare guide in English, Japanese, and Chinese, and offer photo follow-up through your messenger or live chat so you can check in with us from anywhere."
+      "subtitle": "การดูแลหลังการรักษาสำหรับผู้เดินทาง",
+      "title": "ดูแลต่อเนื่องแม้คุณกลับประเทศแล้ว",
+      "desc": "เรามีเอกสารแนะนำการดูแลหลังการรักษาเป็นภาษาอังกฤษ ญี่ปุ่น และจีน และติดตามอาการจากรูปถ่ายผ่านแอปส่งข้อความหรือแชทสด คุณจึงสอบถามเราได้จากทุกที่"
     },
     "payment": {
-      "subtitle": "Payment",
-      "title": "How to pay",
-      "desc": "We accept major international credit cards and Korean won in cash.",
-      "methods": "Visa · Mastercard · American Express · JCB · UnionPay · KRW cash"
+      "subtitle": "การชำระเงิน",
+      "title": "วิธีการชำระเงิน",
+      "desc": "เรารับบัตรเครดิตต่างประเทศที่ใช้กันทั่วไปและเงินสดสกุลวอนเกาหลี",
+      "methods": "Visa · Mastercard · American Express · JCB · UnionPay · เงินสดสกุลวอน (KRW)"
     },
     "faq": {
-      "title": "Have more questions?",
-      "desc": "Read answers from our plastic surgeon on treatments, safety, and recovery.",
-      "cta": "Visit the medical Q&A"
+      "title": "มีคำถามเพิ่มเติมหรือไม่?",
+      "desc": "อ่านคำตอบจากแพทย์เฉพาะทางด้านศัลยกรรมตกแต่งเกี่ยวกับการรักษา ความปลอดภัย และการฟื้นตัว",
+      "cta": "ดูคำถามและคำตอบทางการแพทย์"
     },
     "closing": {
-      "title": "Ready to plan your visit?",
-      "desc": "Send us a message in English, Japanese, or Chinese. We will help you plan every step.",
-      "ctaChat": "Start live chat",
-      "ctaContact": "Book a consultation"
+      "title": "พร้อมวางแผนมาที่คลินิกแล้วหรือยัง?",
+      "desc": "ส่งข้อความหาเราเป็นภาษาอังกฤษ ญี่ปุ่น หรือจีน เราจะช่วยแนะนำคุณในทุกขั้นตอน",
+      "ctaChat": "เริ่มแชทสด",
+      "ctaContact": "จองนัดปรึกษา"
     }
   },
   "privacy": {
-    "title": "Privacy Policy",
-    "intro": "LIV Plastic Surgery ('the Clinic') values your privacy and handles personal information in accordance with the Personal Information Protection Act of Korea and related regulations. This policy explains what information we collect, why, and how we protect it.",
-    "updatedLabel": "Effective date",
+    "title": "นโยบายความเป็นส่วนตัว",
+    "intro": "LIV Plastic Surgery (ต่อไปนี้เรียกว่า “คลินิก”) ให้ความสำคัญกับข้อมูลส่วนบุคคลของผู้ใช้บริการ และปฏิบัติตามกฎหมายคุ้มครองข้อมูลส่วนบุคคลของเกาหลีและกฎหมายอื่นที่เกี่ยวข้อง นโยบายนี้อธิบายรายการข้อมูลส่วนบุคคลที่คลินิกเก็บรวบรวม วัตถุประสงค์ในการใช้ และมาตรการคุ้มครองข้อมูล",
+    "updatedLabel": "วันที่มีผลบังคับใช้",
     "effectiveDate": "2026-10-22",
     "sections": [
       {
-        "heading": "1. Personal information we collect",
-        "body": "We collect the following through consultation forms, chat, and phone: name, phone number, email address, consultation and inquiry details, and live-chat message logs. Through cookies and analytics tools we also collect access logs, browser and device information, and IP address."
+        "heading": "1. รายการข้อมูลส่วนบุคคลที่เก็บรวบรวม",
+        "body": "คลินิกเก็บรวบรวมข้อมูลต่อไปนี้ผ่านแบบฟอร์มขอคำปรึกษา แชท และโทรศัพท์: ชื่อ ข้อมูลติดต่อ (หมายเลขโทรศัพท์) ที่อยู่อีเมล เนื้อหาการปรึกษาและการสอบถาม และบันทึกการสนทนาในแชทสด นอกจากนี้ อาจมีการเก็บรวบรวมบันทึกการเข้าใช้งาน ข้อมูลเบราว์เซอร์และอุปกรณ์ และที่อยู่ IP ผ่านคุกกี้และเครื่องมือวิเคราะห์"
       },
       {
-        "heading": "2. Purpose of collection and use",
-        "body": "We use personal information to respond to consultations and inquiries, arrange and manage bookings, provide medical and customer service, and improve our website and services."
+        "heading": "2. วัตถุประสงค์ในการเก็บรวบรวมและใช้ข้อมูลส่วนบุคคล",
+        "body": "ข้อมูลส่วนบุคคลที่เก็บรวบรวมจะใช้เพื่อตอบการขอคำปรึกษาและการสอบถาม รับและจัดการการจอง ให้บริการทางการแพทย์และบริการลูกค้า และปรับปรุงเว็บไซต์และบริการ"
       },
       {
-        "heading": "3. Retention and use period",
-        "body": "We retain consultation and booking records until the purpose of collection is fulfilled, or for the period required by applicable laws (for example, records related to medical services and consumer transactions). When the retention period ends, the information is destroyed without delay."
+        "heading": "3. ระยะเวลาการเก็บรักษาและใช้ข้อมูลส่วนบุคคล",
+        "body": "บันทึกการปรึกษาและการจองจะถูกเก็บรักษาไว้จนกว่าจะบรรลุวัตถุประสงค์ของการเก็บรวบรวม หรือตลอดระยะเวลาที่กฎหมายที่เกี่ยวข้องกำหนด (เช่น บันทึกที่เกี่ยวกับการรักษาพยาบาลและธุรกรรมของผู้บริโภค) เมื่อสิ้นสุดระยะเวลาการเก็บรักษา ข้อมูลจะถูกทำลายโดยไม่ชักช้า"
       },
       {
-        "heading": "4. Provision to third parties",
-        "body": "We do not provide personal information to third parties except with your consent or where required by law."
+        "heading": "4. การให้ข้อมูลส่วนบุคคลแก่บุคคลที่สาม",
+        "body": "คลินิกจะไม่ให้ข้อมูลส่วนบุคคลแก่บุคคลที่สาม เว้นแต่ได้รับความยินยอมจากผู้ใช้บริการหรือมีกฎหมายรองรับ"
       },
       {
-        "heading": "5. Processing on our behalf",
-        "body": "To operate our services we use trusted processors: Supabase (database hosting), Google Analytics (website usage analysis), OpenAI (translation of and automated replies to live chat messages — United States) and Slack (relaying live chat conversations to our staff — United States). These providers process data only as needed to deliver their service."
+        "heading": "5. การมอบหมายให้ผู้อื่นประมวลผลข้อมูลส่วนบุคคล",
+        "body": "เพื่อการดำเนินบริการ คลินิกมอบหมายงานให้ผู้ให้บริการที่เชื่อถือได้ ได้แก่ Supabase (โฮสติ้งฐานข้อมูล), Google Analytics (วิเคราะห์การใช้งานเว็บไซต์), OpenAI (แปลและตอบกลับข้อความในแชทสดโดยอัตโนมัติ — สหรัฐอเมริกา) และ Slack (ส่งต่อเนื้อหาการปรึกษาในแชทสดให้เจ้าหน้าที่ — สหรัฐอเมริกา) ผู้ให้บริการเหล่านี้จะประมวลผลข้อมูลเฉพาะในขอบเขตที่จำเป็นต่อการให้บริการเท่านั้น"
       },
       {
-        "heading": "6. Your rights",
-        "body": "You may request access to, correction of, or deletion of your personal information, and you may withdraw consent at any time. To exercise these rights, contact us using the details below."
+        "heading": "6. สิทธิของเจ้าของข้อมูลส่วนบุคคล",
+        "body": "ผู้ใช้บริการสามารถขอเข้าถึง แก้ไข หรือลบข้อมูลส่วนบุคคล และเพิกถอนความยินยอมได้ทุกเมื่อ หากต้องการใช้สิทธิดังกล่าว โปรดติดต่อเราตามข้อมูลติดต่อด้านล่าง"
       },
       {
-        "heading": "7. Security measures",
-        "body": "We apply administrative and technical safeguards, including access control for personal data, encryption of data in transit, and restricting access to authorized staff."
+        "heading": "7. มาตรการรักษาความปลอดภัยของข้อมูลส่วนบุคคล",
+        "body": "คลินิกดำเนินมาตรการคุ้มครองด้านการบริหารจัดการและด้านเทคนิค เช่น การควบคุมการเข้าถึงข้อมูลส่วนบุคคล การเข้ารหัสข้อมูลระหว่างการรับส่ง และการจำกัดสิทธิ์การเข้าถึงให้น้อยที่สุด"
       },
       {
-        "heading": "8. Cookies and analytics",
-        "body": "Our website uses cookies and analytics tools to understand usage and improve the experience. You can refuse or delete cookies in your browser settings, though some features may then be limited."
+        "heading": "8. คุกกี้และเครื่องมือวิเคราะห์",
+        "body": "เว็บไซต์ใช้คุกกี้และเครื่องมือวิเคราะห์เพื่อทำความเข้าใจสภาพการใช้งานและปรับปรุงความสะดวกในการใช้งาน คุณสามารถปฏิเสธหรือลบคุกกี้ได้ในการตั้งค่าเบราว์เซอร์ แต่ในกรณีนี้ฟังก์ชันบางอย่างอาจถูกจำกัด"
       },
       {
-        "heading": "9. Contact",
-        "body": "For privacy inquiries, contact the Clinic using the phone number and channels listed in the site footer. You may also contact the Personal Information Dispute Mediation Committee (Korea) for dispute mediation."
+        "heading": "9. ผู้รับผิดชอบด้านการคุ้มครองข้อมูลส่วนบุคคลและการติดต่อสอบถาม",
+        "body": "หากมีข้อสอบถามเกี่ยวกับข้อมูลส่วนบุคคล โปรดติดต่อทางโทรศัพท์หรือช่องทางที่แสดงไว้ด้านล่างของเว็บไซต์ หากต้องการการไกล่เกลี่ยข้อพิพาทเกี่ยวกับข้อมูลส่วนบุคคล คุณสามารถขอความช่วยเหลือจากคณะกรรมการไกล่เกลี่ยข้อพิพาทด้านข้อมูลส่วนบุคคล (เกาหลี) ได้"
       }
     ]
   },
   "heroSeo": {
-    "h1": "Premium Non-Surgical Anti-Aging & Lifting Clinic in Gangnam, Seoul"
+    "h1": "LIV Plastic Surgery คลินิกชะลอวัยและยกกระชับระดับพรีเมียม สถานีชินซา กังนัม โซล"
   },
   "inquiry": {
     "title": "ตรวจสอบการสอบถาม",
@@ -329,7 +329,7 @@
       "thread": "ร้อยไหม",
       "filler": "ฟิลเลอร์",
       "thermage": "Thermage",
-      "ulthera": "Ultherapy"
+      "ulthera": "อัลเทอราพี"
     },
     "rows": {
       "thread": {
@@ -382,8 +382,8 @@
     "thread": "ร้อยไหม",
     "aptos": "APTOS ไบโอลิฟติ้ง",
     "antiaging": "ต่อต้านริ้วรอย",
-    "botox": "Botox",
-    "filler": "Filler",
+    "botox": "โบท็อกซ์",
+    "filler": "ฟิลเลอร์",
     "skinbooster": "บูสเตอร์ผิว",
     "skincare": "ผลิตภัณฑ์ดูแลผิว",
     "hilowave": "HILO WAVE",
@@ -812,7 +812,7 @@
       "treatmentOptions": {
         "laser": "การรักษาด้วยเลเซอร์",
         "filler": "การรักษาด้วยฟิลเลอร์",
-        "botox": "Botox",
+        "botox": "โบท็อกซ์",
         "skincare": "การดูแลผิว",
         "lifting": "ยก",
         "antiaging": "ต่อต้านริ้วรอย",
@@ -985,7 +985,7 @@
               }
             ],
             "synergy": {
-              "title": "Ultherapy Prime + Thermage Synergy",
+              "title": "การทำงานเสริมกันของ Ultherapy Prime + Thermage",
               "description": "การผสมผสาน Ultherapy Prime (การยกชั้น SMAS) เข้ากับ Thermage (ความยืดหยุ่นของหนังกำพร้า-ชั้นหนังแท้) ในช่วงเวลา 3 เดือนจะสร้างการทำงานร่วมกันของการสร้างคอลลาเจนหลายชั้นอันทรงพลัง"
             }
           },
@@ -2612,14 +2612,14 @@
         }
       },
       "botox": {
-        "name": "Botox",
+        "name": "โบท็อกซ์",
         "fullName": "Botox",
         "tagline": "ลดริ้วรอยและปรับรูปหน้า",
         "description": "การใช้โบทูลินั่ม ทอกซินเพื่อปรับปรุงการแสดงริ้วรอยและลดกล้ามเนื้อกรามเพื่อให้ใบหน้าเรียวเล็กลง",
         "detail": {
           "hero": {
             "badge": "การบำบัดต่อต้านริ้วรอย",
-            "title": "Botox",
+            "title": "โบท็อกซ์",
             "description": "การใช้โบทูลินั่ม ทอกซินเพื่อปรับปรุงการแสดงริ้วรอยและลดกล้ามเนื้อกรามเพื่อให้ใบหน้าเรียวเล็กลง"
           },
           "benefits": {
@@ -2821,14 +2821,14 @@
         }
       },
       "filler": {
-        "name": "Filler",
+        "name": "ฟิลเลอร์",
         "fullName": "Filler",
         "tagline": "การปรับปรุงปริมาตรและรูปร่าง",
         "description": "การใช้ฟิลเลอร์ที่มีกรดไฮยาลูโรนิกเพื่อเติมเต็มบริเวณที่เป็นโพรงและสร้างปริมาตรที่เป็นธรรมชาติ",
         "detail": {
           "hero": {
             "badge": "การบำบัดต่อต้านริ้วรอย",
-            "title": "Filler",
+            "title": "ฟิลเลอร์",
             "description": "การใช้ฟิลเลอร์ที่มีกรดไฮยาลูโรนิกเพื่อเติมเต็มบริเวณที่เป็นโพรงและสร้างปริมาตรที่เป็นธรรมชาติ"
           },
           "benefits": {
@@ -4464,7 +4464,7 @@
           "Thermage",
           "ยก",
           "HIFU",
-          "RF"
+          "RF (ความถี่วิทยุ)"
         ]
       },
       {
@@ -4527,7 +4527,7 @@
           "โบท็อกซ์"
         ],
         "tags": [
-          "Botox",
+          "โบท็อกซ์",
           "การแสดงออก",
           "เป็นธรรมชาติ"
         ]
@@ -4542,7 +4542,7 @@
           "โบท็อกซ์"
         ],
         "tags": [
-          "Botox",
+          "โบท็อกซ์",
           "ระยะเวลา",
           "วงจรการรักษา"
         ]
@@ -4688,7 +4688,7 @@
         "tags": [
           "ศัลยกรรมพลาสติกลีฟ",
           "พิเศษ",
-          "Ultherapy",
+          "อัลเทอราพี",
           "Thermage"
         ]
       },
@@ -4708,28 +4708,28 @@
       {
         "id": "foreign-consultation-language",
         "category": "general",
-        "question": "Do you offer consultations in English, Japanese or Chinese?",
-        "shortAnswer": "Yes — consultations in English, Japanese and Chinese are available, and interpretation is arranged free of charge.",
-        "answer": "Yes. We support consultations in English, Japanese and Chinese, and interpretation is arranged free of charge. You can book easily via WhatsApp, LINE, WeChat or the live chat on our website, and we match your language for the in-person consultation as well.",
+        "question": "สามารถปรึกษาเป็นภาษาอังกฤษ ญี่ปุ่น หรือจีนได้หรือไม่?",
+        "shortAnswer": "ได้ เราให้คำปรึกษาเป็นภาษาต่างประเทศ (อังกฤษ ญี่ปุ่น จีน) และจัดเตรียมล่ามให้โดยไม่มีค่าใช้จ่าย",
+        "answer": "ได้ เราให้คำปรึกษาเป็นภาษาอังกฤษ ญี่ปุ่น และจีน และจัดเตรียมล่ามให้โดยไม่มีค่าใช้จ่าย คุณสามารถจองได้สะดวกผ่าน WhatsApp, LINE, WeChat หรือแชทสดบนเว็บไซต์ เมื่อมาปรึกษาที่คลินิก เราก็จะให้คำแนะนำตามภาษาที่คุณใช้ จึงสอบถามได้โดยไม่ต้องกังวล",
         "relatedTreatments": [],
         "tags": [
-          "foreign consultation",
-          "interpreter",
-          "English",
-          "Japanese",
-          "Chinese"
+          "ปรึกษาภาษาต่างประเทศ",
+          "ล่าม",
+          "ภาษาอังกฤษ",
+          "ภาษาญี่ปุ่น",
+          "ภาษาจีน"
         ]
       },
       {
         "id": "foreign-booking-overseas",
         "category": "general",
-        "question": "How do I book an appointment from overseas?",
-        "shortAnswer": "Book via live chat, WhatsApp, LINE, WeChat or our contact form — we reply within one business day.",
-        "answer": "From overseas you can book through the live chat on our website, WhatsApp, LINE, WeChat or the online contact form. We reply within one business day. No deposit is required to reserve a consultation.",
+        "question": "จองนัดจากต่างประเทศได้อย่างไร?",
+        "shortAnswer": "จองได้ผ่านแชทสด, WhatsApp, LINE, WeChat หรือแบบฟอร์มขอคำปรึกษา เราจะตอบกลับภายใน 1 วันทำการ",
+        "answer": "หากอยู่ต่างประเทศ คุณสามารถจองผ่านแชทสดบนเว็บไซต์, WhatsApp, LINE, WeChat หรือแบบฟอร์มขอคำปรึกษา เราจะตอบกลับข้อสอบถามภายใน 1 วันทำการ การจองนัดปรึกษาไม่ต้องวางมัดจำ",
         "relatedTreatments": [],
         "tags": [
-          "overseas booking",
-          "online booking",
+          "จองจากต่างประเทศ",
+          "จองออนไลน์",
           "WhatsApp",
           "LINE",
           "WeChat"
@@ -4738,87 +4738,87 @@
       {
         "id": "foreign-pricing-same",
         "category": "general",
-        "question": "Do foreign patients pay more?",
-        "shortAnswer": "No — foreign patients follow the same price list as Korean patients.",
-        "answer": "No. Foreign patients are charged the same price list as Korean patients. Treatment prices are published on our pricing page so you can check them before your visit. There is also no extra charge for language support or interpretation.",
+        "question": "ผู้รับบริการชาวต่างชาติต้องจ่ายเพิ่มหรือไม่?",
+        "shortAnswer": "ไม่ ใช้ตารางราคาเดียวกับผู้รับบริการชาวเกาหลี",
+        "answer": "ไม่ ผู้รับบริการชาวต่างชาติใช้ตารางราคาเดียวกับผู้รับบริการชาวเกาหลี ราคาการรักษาเปิดเผยไว้ในหน้าราคา คุณจึงตรวจสอบได้ก่อนมาที่คลินิก และไม่มีค่าใช้จ่ายแยกต่างหากสำหรับการปรึกษาภาษาอื่นหรือบริการล่าม",
         "relatedTreatments": [],
         "tags": [
-          "foreign pricing",
-          "same price",
-          "price list"
+          "ราคาสำหรับชาวต่างชาติ",
+          "ราคาเดียวกัน",
+          "ข้อมูลราคา"
         ]
       },
       {
         "id": "foreign-stay-duration",
         "category": "general",
-        "question": "How many days should I stay in Seoul for treatment?",
-        "shortAnswer": "Most non-surgical lifting and anti-aging treatments are same-day, so no extended stay is needed.",
-        "answer": "Most non-surgical lifting and anti-aging treatments take about 30–90 minutes, are done in a single day and require no hospitalization. Ultherapy Prime and Thermage are completed in one session with no revisit needed. For a thread lift, an optional check-up after one week is recommended but not required.",
+        "question": "ต้องพักอยู่ในโซลกี่วันเพื่อรับการรักษา?",
+        "shortAnswer": "การยกกระชับและการชะลอวัยแบบไม่ผ่าตัดส่วนใหญ่เสร็จภายในวันเดียวและไม่ต้องนอนโรงพยาบาล",
+        "answer": "การยกกระชับและการชะลอวัยแบบไม่ผ่าตัดส่วนใหญ่ใช้เวลาประมาณ 30-90 นาที เสร็จภายในวันเดียวและไม่ต้องนอนโรงพยาบาล Ultherapy Prime และ Thermage เสร็จสิ้นใน 1 ครั้งโดยไม่ต้องกลับมาซ้ำ ส่วนการร้อยไหม เราแนะนำให้ตรวจติดตามอาการหลัง 1 สัปดาห์หากจำเป็น แต่ไม่บังคับ",
         "relatedTreatments": [
           "ulthera",
           "thermage"
         ],
         "tags": [
-          "length of stay",
-          "same-day treatment",
-          "no hospitalization"
+          "ระยะเวลาพำนัก",
+          "รักษาเสร็จในวันเดียว",
+          "ไม่ต้องนอนโรงพยาบาล"
         ]
       },
       {
         "id": "foreign-aftercare-remote",
         "category": "general",
-        "question": "Is aftercare possible after I fly home?",
-        "shortAnswer": "Yes — we provide follow-up by chat or messenger, including photo reviews.",
-        "answer": "Yes. After you return home, you can send photos via chat or messenger and we will review your progress and guide your aftercare. We also provide a written aftercare guide in English, Japanese and Chinese. Feel free to reach out any time with questions.",
+        "question": "กลับประเทศแล้วยังรับการดูแลหลังการรักษาได้หรือไม่?",
+        "shortAnswer": "ได้ เราช่วยดูแลหลังการรักษาผ่านแชทหรือแอปส่งข้อความ โดยดูจากรูปถ่ายประกอบ",
+        "answer": "ได้ แม้กลับประเทศแล้ว หากคุณส่งรูปถ่ายมาทางแชทหรือแอปส่งข้อความ เราจะตรวจดูอาการและช่วยแนะนำการดูแล นอกจากนี้ยังมีเอกสารแนะนำการดูแลหลังการรักษาเป็นภาษาอังกฤษ ญี่ปุ่น และจีน หากมีข้อสงสัย สอบถามได้ทุกเมื่อ",
         "relatedTreatments": [],
         "tags": [
-          "aftercare",
-          "follow-up",
-          "remote consultation"
+          "การดูแลหลังการรักษา",
+          "การดูแลหลังกลับประเทศ",
+          "ปรึกษาทางไกล"
         ]
       },
       {
         "id": "foreign-airport-access",
         "category": "general",
-        "question": "How do I get to the clinic from Incheon Airport?",
-        "shortAnswer": "Take the airport railroad or limousine bus to Sinsa Station (Line 3), Exit 4 — the clinic is a 1-minute walk.",
-        "answer": "From Incheon Airport, take the airport railroad (AREX) or a limousine bus to Sinsa Station on Subway Line 3. The clinic is a 1-minute walk from Exit 4. Public transport takes about 70–90 minutes and a taxi about 60 minutes.",
+        "question": "เดินทางจากสนามบินอินชอนมาที่คลินิกได้อย่างไร?",
+        "shortAnswer": "นั่งรถไฟสนามบินหรือรถบัสลีมูซีนมาที่ทางออก 4 สถานีชินซา สาย 3 แล้วเดินอีก 1 นาที",
+        "answer": "จากสนามบินอินชอน นั่งรถไฟสนามบิน (AREX) หรือรถบัสลีมูซีนมาที่สถานีชินซา รถไฟใต้ดินสาย 3 คลินิกอยู่ห่างจากทางออก 4 ของสถานีชินซาในระยะเดิน 1 นาที ขนส่งสาธารณะใช้เวลาประมาณ 70-90 นาที ส่วนแท็กซี่ใช้เวลาประมาณ 60 นาที",
         "relatedTreatments": [],
         "tags": [
-          "Incheon Airport",
-          "directions",
-          "Sinsa Station",
-          "access"
+          "สนามบินอินชอน",
+          "เส้นทางมาคลินิก",
+          "สถานีชินซา",
+          "การเดินทาง"
         ]
       },
       {
         "id": "foreign-payment-methods",
         "category": "general",
-        "question": "What payment methods do foreign patients use?",
-        "shortAnswer": "International cards (Visa, Mastercard, Amex, UnionPay, JCB) and cash in Korean won are accepted.",
-        "answer": "Foreign patients can pay with internationally issued cards including Visa, Mastercard, American Express, UnionPay and JCB. Cash payment in Korean won (KRW) is also accepted. Let us know during your consultation if you have any questions about payment.",
+        "question": "ผู้รับบริการชาวต่างชาติชำระเงินด้วยวิธีใดได้บ้าง?",
+        "shortAnswer": "ชำระได้ด้วยบัตรต่างประเทศ (Visa, Mastercard, Amex, UnionPay, JCB) และเงินสดสกุลวอน",
+        "answer": "ผู้รับบริการชาวต่างชาติสามารถชำระด้วยบัตรที่ออกในต่างประเทศ เช่น Visa, Mastercard, American Express, UnionPay และ JCB และชำระเป็นเงินสดสกุลวอน (KRW) ได้เช่นกัน หากมีคำถามเกี่ยวกับการชำระเงิน โปรดแจ้งล่วงหน้าในการปรึกษา แล้วเราจะให้ข้อมูลแก่คุณ",
         "relatedTreatments": [],
         "tags": [
-          "payment methods",
-          "international cards",
-          "cash"
+          "วิธีการชำระเงิน",
+          "บัตรต่างประเทศ",
+          "เงินสด"
         ]
       },
       {
         "id": "foreign-device-authentic",
         "category": "general",
-        "question": "Are the treatment devices authentic?",
-        "shortAnswer": "Yes — we are an official Ultherapy Prime and Thermage FLX partner clinic using only genuine certified handpieces.",
-        "answer": "Yes. LIV is an official Ultherapy Prime certified clinic and a Thermage FLX partner clinic. We treat using only genuine, certified handpieces (tips). You are welcome to verify that authentic devices are used before your treatment.",
+        "question": "อุปกรณ์ที่ใช้เป็นของแท้หรือไม่?",
+        "shortAnswer": "ใช่ เราเป็นคลินิกที่ได้รับการรับรองของแท้จาก Ultherapy Prime และเป็นพันธมิตรของ Thermage FLX โดยใช้เฉพาะทิปที่ผ่านการรับรองว่าเป็นของแท้เท่านั้น",
+        "answer": "ใช่ LIV Plastic Surgery เป็นคลินิกที่ได้รับการรับรองของแท้จาก Ultherapy Prime และเป็นคลินิกพันธมิตรของ Thermage FLX เราใช้เฉพาะแฮนด์พีซ (ทิป) ที่ผ่านการรับรองว่าเป็นของแท้ในการรักษา คุณสามารถตรวจสอบด้วยตนเองได้ก่อนการรักษาว่าใช้ของแท้หรือไม่",
         "relatedTreatments": [
           "ulthera",
           "thermage"
         ],
         "tags": [
-          "authentic devices",
-          "Ultherapy Prime",
+          "ของแท้",
+          "อัลเทอราพี ไพร์ม",
           "Thermage FLX",
-          "genuine"
+          "รับรองของแท้"
         ]
       }
     ]
@@ -5774,7 +5774,7 @@
         "dualToningDesc": "ฝ้า / จุดด่างดำ / รูขุมขน / แผลเป็นจากสิว",
         "potenza": "Potenza",
         "single": "1 ครั้ง",
-        "pumpingTip": "Pumping Tip",
+        "pumpingTip": "ทิปปั๊มปิ้ง (Pumping Tip)",
         "semiPermanent": "ลบเมคอัพกึ่งถาวร (PicoLO)",
         "semiPermanentDesc": "คิ้ว / อายไลเนอร์",
         "semiPermanentOnePart": "1 ตำแหน่ง",
@@ -5876,21 +5876,21 @@
   },
   "stickyCta": {
     "chat": "แชทกับเราตอนนี้",
-    "callback": "Request a callback",
-    "call": "Call now",
+    "callback": "ขอให้โทรกลับ",
+    "call": "โทรหาเรา",
     "whatsapp": "WhatsApp",
     "line": "LINE",
     "wechat": "WeChat"
   },
   "formExtras": {
-    "passwordOptional": "Password (optional — to check your inquiry later)",
-    "country": "Country",
-    "countryPlaceholder": "Your country",
-    "reassurance": "We reply within 24 hours on business days · Your information is kept confidential",
-    "privacyPolicy": "Privacy Policy",
-    "lineDesc": "Chat with us on LINE",
-    "wechatDesc": "Chat with us on WeChat",
-    "whatsappDesc": "Chat with us on WhatsApp"
+    "passwordOptional": "รหัสผ่าน (ไม่บังคับ · ใช้ตรวจสอบการสอบถาม)",
+    "country": "ประเทศ",
+    "countryPlaceholder": "กรุณากรอกประเทศ",
+    "reassurance": "เราจะตอบกลับภายใน 24 ชั่วโมงในวันทำการ · เนื้อหาการปรึกษาได้รับการคุ้มครองอย่างปลอดภัย",
+    "privacyPolicy": "นโยบายความเป็นส่วนตัว",
+    "lineDesc": "ปรึกษาเราได้สะดวกทาง LINE",
+    "wechatDesc": "ปรึกษาเราได้สะดวกทาง WeChat",
+    "whatsappDesc": "ปรึกษาเราได้สะดวกทาง WhatsApp"
   },
   "messengers": {
     "whatsappPrefill": "สวัสดี ฉันต้องการสอบถามเกี่ยวกับการให้คำปรึกษาที่ LIV Plastic Surgery"
@@ -5959,7 +5959,7 @@
   "ui": {
     "stickyCta": {
       "phone": "เรียก",
-      "kakao": "KakaoTalk"
+      "kakao": "KakaoTalk แชท"
     }
   },
   "beforeAfter": {
@@ -5974,53 +5974,53 @@
     "dismissToday": "วันนี้อย่ามาโชว์นะ."
   },
   "reviews": {
-    "footerLabel": "Reviews",
+    "footerLabel": "รีวิว",
     "hero": {
       "eyebrow": "Patient Reviews",
-      "title": "Patient Reviews",
-      "subtitle": "Stories shared by patients who received treatment at LIV Plastic Surgery."
+      "title": "รีวิวจากผู้เข้ารับบริการ",
+      "subtitle": "เรื่องราวที่ผู้เข้ารับการรักษาที่ LIV Plastic Surgery เขียนไว้ด้วยตนเอง"
     },
-    "filterAll": "All",
-    "verifiedBadge": "Verified patient",
-    "videoBadge": "Video review",
-    "playVideo": "Play video",
-    "empty": "No reviews yet. Be the first to share your experience.",
-    "loadMore": "Load more",
-    "googleReviews": "Also see our Google reviews",
-    "summary": "{count} reviews",
-    "ratingAria": "{rating} out of 5 stars",
-    "writeCta": "Write a review",
+    "filterAll": "ทั้งหมด",
+    "verifiedBadge": "ยืนยันการรักษาแล้ว",
+    "videoBadge": "รีวิววิดีโอ",
+    "playVideo": "เล่นวิดีโอ",
+    "empty": "ยังไม่มีรีวิว ร่วมเขียนรีวิวแรกให้เรา",
+    "loadMore": "ดูเพิ่มเติม",
+    "googleReviews": "ดูรีวิวบน Google ได้เช่นกัน",
+    "summary": "รีวิว {count} รายการ",
+    "ratingAria": "{rating} จาก 5 คะแนน",
+    "writeCta": "เขียนรีวิว",
     "form": {
-      "title": "Write a review",
-      "name": "Name",
-      "namePlaceholder": "Your name or nickname",
-      "country": "Country (optional)",
-      "countryPlaceholder": "e.g. United States",
-      "treatment": "Treatment",
-      "treatmentPlaceholder": "Select a treatment",
-      "rating": "Rating",
-      "content": "Your review",
-      "contentPlaceholder": "Share your experience (at least 10 characters)",
-      "consent": "I agree to the collection and use of my personal information.",
-      "consentLink": "Privacy Policy",
-      "submit": "Submit review",
-      "submitting": "Submitting...",
-      "successTitle": "Your review has been received",
-      "successBody": "It will appear after moderation. Thank you for sharing.",
-      "writeAnother": "Write another review",
-      "errorRating": "Please select a rating.",
-      "errorLength": "Please enter at least 10 characters.",
-      "errorConsent": "Please agree to the collection and use of your personal information.",
-      "errorGeneric": "Failed to submit your review. Please try again later.",
+      "title": "เขียนรีวิว",
+      "name": "ชื่อ",
+      "namePlaceholder": "ชื่อหรือชื่อเล่น",
+      "country": "ประเทศ (ไม่บังคับ)",
+      "countryPlaceholder": "เช่น ประเทศไทย",
+      "treatment": "รายการรักษา",
+      "treatmentPlaceholder": "กรุณาเลือกการรักษา",
+      "rating": "คะแนน",
+      "content": "เนื้อหารีวิว",
+      "contentPlaceholder": "เล่าประสบการณ์การรักษาของคุณได้อย่างอิสระ (อย่างน้อย 10 ตัวอักษร)",
+      "consent": "ฉันยินยอมให้เก็บรวบรวมและใช้ข้อมูลส่วนบุคคล",
+      "consentLink": "นโยบายความเป็นส่วนตัว",
+      "submit": "ส่งรีวิว",
+      "submitting": "กำลังส่ง...",
+      "successTitle": "เราได้รับรีวิวของคุณแล้ว",
+      "successBody": "รีวิวจะแสดงหลังผ่านการตรวจสอบ ขอบคุณสำหรับรีวิวที่มีค่าของคุณ",
+      "writeAnother": "เขียนรีวิวอื่น",
+      "errorRating": "กรุณาเลือกคะแนน",
+      "errorLength": "กรุณาเขียนรีวิวอย่างน้อย 10 ตัวอักษร",
+      "errorConsent": "กรุณายินยอมให้เก็บรวบรวมและใช้ข้อมูลส่วนบุคคล",
+      "errorGeneric": "ส่งรีวิวไม่สำเร็จ กรุณาลองอีกครั้งในภายหลัง",
       "treatmentOptions": {
-        "lifting": "Lifting",
-        "antiaging": "Anti-aging",
-        "laser": "Laser",
-        "signature": "Signature",
-        "botox": "Botox",
-        "filler": "Filler",
-        "skinbooster": "Skin Booster",
-        "other": "Other"
+        "lifting": "ยกกระชับ",
+        "antiaging": "ชะลอวัย",
+        "laser": "เลเซอร์",
+        "signature": "ซิกเนเจอร์",
+        "botox": "โบท็อกซ์",
+        "filler": "ฟิลเลอร์",
+        "skinbooster": "สกินบูสเตอร์",
+        "other": "อื่น ๆ"
       }
     }
   },
@@ -6031,7 +6031,7 @@
       "keywords": [
         "สื่อ LIV ศัลยกรรมความงาม",
         "ข่าว LIV คลินิก",
-        "APTOS official trainer",
+        "เทรนเนอร์อย่างเป็นทางการของ APTOS",
         "LIV ออกรายการโทรทัศน์",
         "คลินิกความงาม โซล ข่าว"
       ]
@@ -6147,7 +6147,7 @@
       "title": "Signature Program | แผนแอนตี้เอจจิ้งเฉพาะบุคคล | ศัลยกรรมความงาม LIV",
       "description": "Signature Program ของ ศัลยกรรมความงาม LIV ผสานลิฟติ้ง แอนตี้เอจจิ้ง และเลเซอร์ เป็นโซลูชันครบวงจรที่ออกแบบตามสภาพผิวของคุณ ในกังนัม โซล ใกล้สถานีชินซา",
       "keywords": [
-        "LIV signature program",
+        "ซิกเนเจอร์ ศัลยกรรมความงาม LIV",
         "แอนตี้เอจจิ้งเฉพาะบุคคล โซล",
         "โปรแกรมลิฟติ้งพรีเมียม",
         "แอนตี้เอจจิ้งครบวงจร เกาหลี",
@@ -6442,7 +6442,7 @@
       "keywords": [
         "Ultherapy เกาหลี",
         "Ulthera โซล",
-        "Ultherapy Prime",
+        "ราคา Ultherapy",
         "Ultherapy ราคา เกาหลี",
         "HIFU ลิฟติ้ง โซล",
         "คลินิกผิวหนัง กังนัม",
@@ -6464,8 +6464,8 @@
     }
   },
   "langSupport": {
-    "badge": "EN·日本語·中文 OK",
-    "badgeAria": "Multilingual consultations available",
-    "contactNote": "Consultations available in English, Japanese & Chinese — interpretation arranged free of charge."
+    "badge": "ปรึกษา EN·日本語·中文",
+    "badgeAria": "มีบริการให้คำปรึกษาภาษาต่างประเทศ",
+    "contactNote": "มีบริการให้คำปรึกษาภาษาต่างประเทศ — ปรึกษาเป็นภาษาอังกฤษ ญี่ปุ่น และจีนได้ และเราจะจัดเตรียมล่ามให้โดยไม่มีค่าใช้จ่าย"
   }
 }

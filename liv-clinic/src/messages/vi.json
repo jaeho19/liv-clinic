@@ -1,207 +1,207 @@
 {
   "international": {
-    "footerLabel": "International Patients",
+    "footerLabel": "Hướng dẫn khám cho người nước ngoài",
     "hero": {
-      "badge": "International Patients Welcome",
+      "badge": "Chào đón bệnh nhân quốc tế",
       "langLine": "English · 日本語 · 中文",
-      "title": "For International Patients",
-      "subtitle": "LIV Clinic is a non-surgical anti-aging clinic in Gangnam, Seoul, one minute from Sinsa Station. Consultations are available in English, Japanese, and Chinese, with free interpretation arranged on request.",
-      "ctaChat": "Start live chat",
-      "ctaContact": "Book a consultation"
+      "title": "Hướng dẫn cho bệnh nhân quốc tế",
+      "subtitle": "Phẫu thuật thẩm mỹ LIV là phòng khám chống lão hóa không phẫu thuật tại Gangnam, cách ga Sinsa 1 phút đi bộ. Chúng tôi có tư vấn bằng tiếng Anh, tiếng Nhật và tiếng Trung, đồng thời sắp xếp phiên dịch miễn phí khi bạn yêu cầu.",
+      "ctaChat": "Bắt đầu chat trực tiếp",
+      "ctaContact": "Đặt lịch tư vấn"
     },
     "why": {
       "subtitle": "Why LIV",
-      "title": "Care you can trust in Seoul",
+      "title": "An tâm khám và điều trị tại Seoul",
       "items": [
         {
-          "title": "Board-certified plastic surgeon",
-          "desc": "Every treatment is planned and performed under a board-certified plastic surgeon with SCI-indexed research publications."
+          "title": "Do bác sĩ chuyên khoa phẫu thuật thẩm mỹ thực hiện",
+          "desc": "Mọi điều trị đều được tiến hành theo sự thăm khám và kế hoạch của bác sĩ chuyên khoa phẫu thuật thẩm mỹ, người đã công bố bài báo khoa học trên tạp chí thuộc danh mục SCI."
         },
         {
-          "title": "Official Ultherapy Prime & Thermage FLX partner",
-          "desc": "LIV is an officially certified provider using genuine Ultherapy Prime and Thermage FLX systems with authentic cartridges."
+          "title": "Đối tác chính thức của Ultherapy Prime và Thermage FLX",
+          "desc": "Phòng khám được chứng nhận chính thức, sử dụng thiết bị Ultherapy Prime và Thermage FLX chính hãng cùng đầu điều trị (cartridge) chính hãng."
         },
         {
-          "title": "Same price as Korean patients",
-          "desc": "International patients pay from the same price list as local patients. There is no foreigner surcharge."
+          "title": "Cùng mức giá với bệnh nhân Hàn Quốc",
+          "desc": "Bệnh nhân nước ngoài được áp dụng cùng bảng giá với bệnh nhân Hàn Quốc, không có phụ thu dành cho người nước ngoài."
         },
         {
-          "title": "Focused on non-surgical anti-aging",
-          "desc": "Lifting, skin tightening, botox, filler, and skin boosters — treatments designed for natural, refreshed results without surgery."
+          "title": "Tập trung vào chống lão hóa không phẫu thuật",
+          "desc": "Chúng tôi tập trung vào các phương pháp như nâng cơ, cải thiện độ đàn hồi, Botox, chất làm đầy (filler) và tiêm dưỡng da (skin booster), hướng đến kết quả tự nhiên, tươi tắn mà không cần phẫu thuật."
         }
       ]
     },
     "communication": {
-      "subtitle": "Communication",
-      "title": "Consult in your language",
-      "desc": "Consultations are available in English, Japanese, and Chinese. If you prefer, we arrange interpretation free of charge so nothing is lost in translation.",
+      "subtitle": "Ngôn ngữ tư vấn",
+      "title": "Tư vấn bằng ngôn ngữ thuận tiện cho bạn",
+      "desc": "Chúng tôi có tư vấn bằng tiếng Anh, tiếng Nhật và tiếng Trung. Nếu bạn muốn, chúng tôi sẽ sắp xếp phiên dịch miễn phí để việc trao đổi được chính xác.",
       "channels": [
         {
           "lang": "English",
-          "value": "WhatsApp · Live chat on this site"
+          "value": "WhatsApp · Chat trực tiếp trên trang web này"
         },
         {
           "lang": "日本語",
-          "value": "LINE · Live chat"
+          "value": "LINE · Chat trực tiếp"
         },
         {
           "lang": "中文",
-          "value": "WeChat 微信 · Online chat"
+          "value": "WeChat 微信 · Tư vấn trực tuyến"
         }
       ],
-      "note": "You can reach us through the same channel before and after your visit."
+      "note": "Bạn có thể liên hệ qua cùng một kênh cả trước và sau khi đến khám."
     },
     "booking": {
-      "subtitle": "Booking process",
-      "title": "Five simple steps",
-      "desc": "Most non-surgical treatments take 30 to 90 minutes and require no hospitalization, so many patients are treated on the same day as their visit.",
-      "duration": "30–90 minutes · no hospitalization",
+      "subtitle": "Quy trình đặt lịch",
+      "title": "5 bước đơn giản",
+      "desc": "Hầu hết các phương pháp không phẫu thuật mất 30–90 phút và không cần nhập viện, nên nhiều người được điều trị ngay trong ngày đến khám.",
+      "duration": "30–90 phút · không cần nhập viện",
       "steps": [
         {
-          "title": "Contact us",
-          "desc": "Message us on WhatsApp, LINE, WeChat, or the live chat on this site, in your language."
+          "title": "Liên hệ với chúng tôi",
+          "desc": "Hãy nhắn cho chúng tôi bằng ngôn ngữ bạn muốn qua WhatsApp, LINE, WeChat hoặc chat trực tiếp trên trang web này."
         },
         {
-          "title": "Remote consultation & quote",
-          "desc": "Share your concerns and photos. We suggest suitable treatments and send a clear price estimate."
+          "title": "Tư vấn từ xa và báo giá",
+          "desc": "Khi bạn chia sẻ băn khoăn và hình ảnh của mình, chúng tôi sẽ đề xuất phương pháp phù hợp và thông báo rõ chi phí dự kiến."
         },
         {
-          "title": "Schedule your visit",
-          "desc": "Pick a date and time that fits your travel plans and reserve your appointment."
+          "title": "Lên lịch đến khám",
+          "desc": "Chọn ngày giờ phù hợp với lịch trình chuyến đi rồi đặt lịch hẹn."
         },
         {
-          "title": "Visit & same-day treatment",
-          "desc": "Meet the surgeon for a final in-person consultation, then receive your treatment the same day in most cases."
+          "title": "Đến khám và điều trị trong ngày",
+          "desc": "Sau buổi tư vấn trực tiếp cuối cùng với bác sĩ chuyên khoa, phần lớn bệnh nhân được điều trị ngay trong ngày."
         },
         {
-          "title": "Remote aftercare",
-          "desc": "After you return home, we follow up and answer your questions through your messenger or chat."
+          "title": "Chăm sóc từ xa sau điều trị",
+          "desc": "Sau khi bạn về nước, chúng tôi vẫn theo dõi tình trạng và giải đáp thắc mắc qua ứng dụng nhắn tin hoặc chat."
         }
       ]
     },
     "gettingHere": {
-      "subtitle": "Getting here",
-      "title": "One minute from Sinsa Station",
-      "address": "4F, Jaeun Building, 80 Naruteo-ro, Seocho-gu, Seoul, Korea",
-      "addressNote": "1-minute walk from Sinsa Station (Subway Line 3), Exit 4, in the Gangnam area.",
+      "subtitle": "Đường đến phòng khám",
+      "title": "Cách ga Sinsa 1 phút đi bộ",
+      "address": "Tầng 4, tòa nhà Jaeun, 80 Naruteo-ro, Seocho-gu, Seoul, Hàn Quốc",
+      "addressNote": "Cách lối ra số 4 của ga Sinsa (tàu điện ngầm tuyến số 3) 1 phút đi bộ, thuộc khu vực Gangnam.",
       "routes": [
         {
-          "from": "Incheon Airport (ICN)",
-          "detail": "About 70–90 minutes by AREX train, limousine bus, or taxi (about 60 minutes)."
+          "from": "Sân bay Incheon (ICN)",
+          "detail": "Khoảng 70–90 phút. Đi bằng tàu sân bay (AREX), xe buýt limousine hoặc taxi (khoảng 60 phút)."
         },
         {
-          "from": "Gimpo Airport (GMP)",
-          "detail": "About 40 minutes by taxi or subway."
+          "from": "Sân bay Gimpo (GMP)",
+          "detail": "Khoảng 40 phút bằng taxi hoặc tàu điện ngầm."
         },
         {
-          "from": "Sinsa Station",
-          "detail": "Line 3, Exit 4 — a 1-minute walk."
+          "from": "Ga Sinsa",
+          "detail": "Tuyến số 3, lối ra số 4, đi bộ 1 phút."
         }
       ]
     },
     "stay": {
-      "subtitle": "Stay duration",
-      "title": "How long to plan for",
-      "desc": "Non-surgical treatments generally need no downtime and no revisit, so they fit easily into a short trip.",
-      "colTreatment": "Treatment",
-      "colStay": "Stay / revisit",
-      "note": "Timelines are general guidance and are confirmed during your consultation.",
+      "subtitle": "Thời gian lưu trú",
+      "title": "Cần ở lại bao lâu?",
+      "desc": "Các phương pháp không phẫu thuật nhìn chung không cần thời gian hồi phục hay tái khám, nên phù hợp cả với chuyến đi ngắn ngày.",
+      "colTreatment": "Phương pháp điều trị",
+      "colStay": "Lưu trú / tái khám",
+      "note": "Lịch trình trên là hướng dẫn chung và sẽ được xác nhận khi tư vấn.",
       "rows": [
         {
           "treatment": "Ultherapy Prime",
-          "stay": "Same day · no revisit required"
+          "stay": "Trong ngày · không cần tái khám"
         },
         {
           "treatment": "Thermage FLX",
-          "stay": "Same day · no revisit required"
+          "stay": "Trong ngày · không cần tái khám"
         },
         {
           "treatment": "Botox",
-          "stay": "Same day · no revisit required"
+          "stay": "Trong ngày · không cần tái khám"
         },
         {
-          "treatment": "Filler",
-          "stay": "Same day · no revisit required"
+          "treatment": "Chất làm đầy",
+          "stay": "Trong ngày · không cần tái khám"
         },
         {
-          "treatment": "Skin boosters",
-          "stay": "Same day · no revisit required"
+          "treatment": "Tiêm dưỡng da (skin booster)",
+          "stay": "Trong ngày · không cần tái khám"
         },
         {
-          "treatment": "Thread lift",
-          "stay": "Optional check about 1 week later, or a remote photo check"
+          "treatment": "Căng chỉ",
+          "stay": "Kiểm tra sau khoảng 1 tuần (tùy chọn) hoặc kiểm tra từ xa qua ảnh"
         }
       ]
     },
     "aftercare": {
-      "subtitle": "Aftercare for travelers",
-      "title": "Support after you fly home",
-      "desc": "We provide a written aftercare guide in English, Japanese, and Chinese, and offer photo follow-up through your messenger or live chat so you can check in with us from anywhere."
+      "subtitle": "Chăm sóc sau điều trị cho du khách",
+      "title": "Tiếp tục được chăm sóc sau khi về nước",
+      "desc": "Chúng tôi cung cấp bản hướng dẫn chăm sóc sau điều trị bằng tiếng Anh, tiếng Nhật và tiếng Trung, đồng thời theo dõi tình trạng qua ảnh gửi bằng ứng dụng nhắn tin hoặc chat trực tiếp, nên bạn có thể liên hệ dù ở bất cứ đâu."
     },
     "payment": {
-      "subtitle": "Payment",
-      "title": "How to pay",
-      "desc": "We accept major international credit cards and Korean won in cash.",
-      "methods": "Visa · Mastercard · American Express · JCB · UnionPay · KRW cash"
+      "subtitle": "Thanh toán",
+      "title": "Phương thức thanh toán",
+      "desc": "Chúng tôi nhận các thẻ tín dụng quốc tế phổ biến và tiền mặt bằng won Hàn Quốc.",
+      "methods": "Visa · Mastercard · American Express · JCB · UnionPay · tiền mặt won Hàn Quốc (KRW)"
     },
     "faq": {
-      "title": "Have more questions?",
-      "desc": "Read answers from our plastic surgeon on treatments, safety, and recovery.",
-      "cta": "Visit the medical Q&A"
+      "title": "Bạn còn thắc mắc?",
+      "desc": "Hãy xem giải đáp của bác sĩ chuyên khoa phẫu thuật thẩm mỹ về phương pháp điều trị, độ an toàn và quá trình hồi phục.",
+      "cta": "Xem Hỏi đáp y tế"
     },
     "closing": {
-      "title": "Ready to plan your visit?",
-      "desc": "Send us a message in English, Japanese, or Chinese. We will help you plan every step.",
-      "ctaChat": "Start live chat",
-      "ctaContact": "Book a consultation"
+      "title": "Bạn đã sẵn sàng lên kế hoạch đến khám?",
+      "desc": "Hãy nhắn tin cho chúng tôi bằng tiếng Anh, tiếng Nhật hoặc tiếng Trung. Chúng tôi sẽ hướng dẫn bạn trong từng bước.",
+      "ctaChat": "Bắt đầu chat trực tiếp",
+      "ctaContact": "Đặt lịch tư vấn"
     }
   },
   "privacy": {
-    "title": "Privacy Policy",
-    "intro": "LIV Plastic Surgery ('the Clinic') values your privacy and handles personal information in accordance with the Personal Information Protection Act of Korea and related regulations. This policy explains what information we collect, why, and how we protect it.",
-    "updatedLabel": "Effective date",
+    "title": "Chính sách bảo mật",
+    "intro": "Phẫu thuật thẩm mỹ LIV (sau đây gọi là “Phòng khám”) coi trọng thông tin cá nhân của người dùng và tuân thủ Luật Bảo vệ thông tin cá nhân của Hàn Quốc cùng các quy định pháp luật liên quan. Chính sách này giải thích các hạng mục thông tin cá nhân mà Phòng khám thu thập, mục đích sử dụng và các biện pháp bảo vệ.",
+    "updatedLabel": "Ngày hiệu lực",
     "effectiveDate": "2026-10-22",
     "sections": [
       {
-        "heading": "1. Personal information we collect",
-        "body": "We collect the following through consultation forms, chat, and phone: name, phone number, email address, consultation and inquiry details, and live-chat message logs. Through cookies and analytics tools we also collect access logs, browser and device information, and IP address."
+        "heading": "1. Các hạng mục thông tin cá nhân được thu thập",
+        "body": "Phòng khám thu thập các thông tin sau qua đơn đăng ký tư vấn, chat và điện thoại: họ tên, thông tin liên lạc (số điện thoại), địa chỉ email, nội dung tư vấn và câu hỏi, lịch sử trò chuyện trong chat trực tiếp. Ngoài ra, nhật ký truy cập, thông tin trình duyệt và thiết bị, địa chỉ IP có thể được thu thập thông qua cookie và công cụ phân tích."
       },
       {
-        "heading": "2. Purpose of collection and use",
-        "body": "We use personal information to respond to consultations and inquiries, arrange and manage bookings, provide medical and customer service, and improve our website and services."
+        "heading": "2. Mục đích thu thập và sử dụng thông tin cá nhân",
+        "body": "Thông tin cá nhân đã thu thập được sử dụng để phản hồi yêu cầu tư vấn và câu hỏi, tiếp nhận và quản lý lịch hẹn, cung cấp dịch vụ khám chữa bệnh và dịch vụ khách hàng, cải thiện trang web và dịch vụ."
       },
       {
-        "heading": "3. Retention and use period",
-        "body": "We retain consultation and booking records until the purpose of collection is fulfilled, or for the period required by applicable laws (for example, records related to medical services and consumer transactions). When the retention period ends, the information is destroyed without delay."
+        "heading": "3. Thời gian lưu giữ và sử dụng thông tin cá nhân",
+        "body": "Hồ sơ tư vấn và đặt lịch được lưu giữ cho đến khi đạt được mục đích thu thập hoặc trong thời hạn do pháp luật liên quan quy định (ví dụ: hồ sơ liên quan đến khám chữa bệnh và giao dịch tiêu dùng). Khi hết thời hạn lưu giữ, thông tin sẽ được tiêu hủy không chậm trễ."
       },
       {
-        "heading": "4. Provision to third parties",
-        "body": "We do not provide personal information to third parties except with your consent or where required by law."
+        "heading": "4. Cung cấp thông tin cá nhân cho bên thứ ba",
+        "body": "Phòng khám không cung cấp thông tin cá nhân cho bên thứ ba, trừ trường hợp có sự đồng ý của người dùng hoặc có căn cứ pháp luật."
       },
       {
-        "heading": "5. Processing on our behalf",
-        "body": "To operate our services we use trusted processors: Supabase (database hosting), Google Analytics (website usage analysis), OpenAI (translation of and automated replies to live chat messages — United States) and Slack (relaying live chat conversations to our staff — United States). These providers process data only as needed to deliver their service."
+        "heading": "5. Ủy thác xử lý thông tin cá nhân",
+        "body": "Để vận hành dịch vụ, Phòng khám ủy thác công việc cho các đơn vị đáng tin cậy sau: Supabase (lưu trữ cơ sở dữ liệu), Google Analytics (phân tích việc sử dụng trang web), OpenAI (dịch và tự động trả lời tin nhắn chat trực tiếp — Hoa Kỳ), Slack (chuyển nội dung tư vấn qua chat trực tiếp đến nhân viên — Hoa Kỳ). Các đơn vị nhận ủy thác chỉ xử lý thông tin trong phạm vi cần thiết để cung cấp dịch vụ."
       },
       {
-        "heading": "6. Your rights",
-        "body": "You may request access to, correction of, or deletion of your personal information, and you may withdraw consent at any time. To exercise these rights, contact us using the details below."
+        "heading": "6. Quyền của chủ thể thông tin",
+        "body": "Người dùng có thể yêu cầu xem, chỉnh sửa, xóa thông tin cá nhân và rút lại sự đồng ý bất cứ lúc nào. Để thực hiện các quyền này, vui lòng liên hệ theo thông tin bên dưới."
       },
       {
-        "heading": "7. Security measures",
-        "body": "We apply administrative and technical safeguards, including access control for personal data, encryption of data in transit, and restricting access to authorized staff."
+        "heading": "7. Biện pháp bảo đảm an toàn thông tin cá nhân",
+        "body": "Phòng khám thực hiện các biện pháp bảo vệ về quản lý và kỹ thuật như kiểm soát truy cập thông tin cá nhân, mã hóa dữ liệu trên đường truyền và giới hạn quyền truy cập ở mức tối thiểu."
       },
       {
-        "heading": "8. Cookies and analytics",
-        "body": "Our website uses cookies and analytics tools to understand usage and improve the experience. You can refuse or delete cookies in your browser settings, though some features may then be limited."
+        "heading": "8. Cookie và công cụ phân tích",
+        "body": "Trang web sử dụng cookie và công cụ phân tích để nắm bắt tình hình sử dụng và cải thiện tính dễ sử dụng. Bạn có thể từ chối hoặc xóa cookie trong phần cài đặt trình duyệt, nhưng khi đó một số chức năng có thể bị hạn chế."
       },
       {
-        "heading": "9. Contact",
-        "body": "For privacy inquiries, contact the Clinic using the phone number and channels listed in the site footer. You may also contact the Personal Information Dispute Mediation Committee (Korea) for dispute mediation."
+        "heading": "9. Người phụ trách bảo vệ thông tin cá nhân và liên hệ",
+        "body": "Nếu có thắc mắc về thông tin cá nhân, vui lòng liên hệ qua số điện thoại và các kênh ghi ở cuối trang web. Khi cần hòa giải tranh chấp về thông tin cá nhân, bạn có thể yêu cầu hỗ trợ từ Ủy ban Hòa giải Tranh chấp Thông tin Cá nhân (Hàn Quốc)."
       }
     ]
   },
   "heroSeo": {
-    "h1": "Premium Non-Surgical Anti-Aging & Lifting Clinic in Gangnam, Seoul"
+    "h1": "Phẫu thuật thẩm mỹ LIV, phòng khám chống lão hóa và nâng cơ cao cấp tại ga Sinsa, Gangnam, Seoul"
   },
   "inquiry": {
     "title": "Tra cứu yêu cầu tư vấn",
@@ -327,7 +327,7 @@
     },
     "categories": {
       "thread": "Căng chỉ",
-      "filler": "Filler",
+      "filler": "Chất làm đầy",
       "thermage": "Thermage",
       "ulthera": "Ultherapy"
     },
@@ -345,17 +345,17 @@
         "imported": { "name": "Nhập khẩu", "basis": "1cc", "price": "KRW 550,000~" }
       },
       "thermage": {
-        "flx600": { "name": "Thermage FLX", "basis": "600 shots", "price": "KRW 2,400,000~" },
-        "eye225": { "name": "Thermage mắt", "basis": "225 shots", "price": "KRW 1,000,000~" }
+        "flx600": { "name": "Thermage FLX", "basis": "600 shot", "price": "KRW 2,400,000~" },
+        "eye225": { "name": "Thermage mắt", "basis": "225 shot", "price": "KRW 1,000,000~" }
       },
       "ulthera": {
-        "shot100": { "name": "Ultherapy Prime", "basis": "100 shots", "price": "KRW 490,000~" },
-        "shot400": { "name": "Ultherapy Prime", "basis": "400 shots", "price": "KRW 1,800,000~" },
-        "shot600": { "name": "Ultherapy Prime", "basis": "600 shots", "price": "KRW 2,500,000~" },
-        "upperFace": { "name": "Vùng mặt trên", "basis": "200-300 shots", "price": "KRW 780,000~" },
-        "lowerFace": { "name": "Vùng mặt dưới", "basis": "300-400 shots", "price": "KRW 1,170,000~" },
-        "fullFace": { "name": "Toàn mặt", "basis": "400-800 shots", "price": "KRW 1,560,000~" },
-        "fullFaceNeck": { "name": "Toàn mặt + cổ", "basis": "600 shots~", "price": "KRW 2,340,000~" }
+        "shot100": { "name": "Ultherapy Prime", "basis": "100 shot", "price": "KRW 490,000~" },
+        "shot400": { "name": "Ultherapy Prime", "basis": "400 shot", "price": "KRW 1,800,000~" },
+        "shot600": { "name": "Ultherapy Prime", "basis": "600 shot", "price": "KRW 2,500,000~" },
+        "upperFace": { "name": "Vùng mặt trên", "basis": "200-300 shot", "price": "KRW 780,000~" },
+        "lowerFace": { "name": "Vùng mặt dưới", "basis": "300-400 shot", "price": "KRW 1,170,000~" },
+        "fullFace": { "name": "Toàn mặt", "basis": "400-800 shot", "price": "KRW 1,560,000~" },
+        "fullFaceNeck": { "name": "Toàn mặt + cổ", "basis": "Từ 600 shot", "price": "KRW 2,340,000~" }
       }
     },
     "notes": {
@@ -383,7 +383,7 @@
     "aptos": "Nâng cơ sinh học APTOS",
     "antiaging": "Chống lão hóa",
     "botox": "Botox",
-    "filler": "Filler",
+    "filler": "Chất làm đầy",
     "skinbooster": "Tăng cường da",
     "skincare": "Chăm sóc da",
     "hilowave": "HILO WAVE",
@@ -770,7 +770,7 @@
     "location": "Vị trí",
     "form": {
       "name": "Tên",
-      "namePlaceholder": "John Doe",
+      "namePlaceholder": "Nguyễn Văn A",
       "nameError": "Vui lòng nhập tên của bạn",
       "phone": "Điện thoại",
       "phonePlaceholder": "+82-10-1234-5678",
@@ -1346,7 +1346,7 @@
             "subtitle": "Kích thước đầu tip khác nhau cho phép điều trị tối ưu cho từng vùng",
             "eye": {
               "sectionLabel": "Thermage Eye",
-              "title": "Thermage Eye",
+              "title": "Thermage mắt",
               "desc": "Total Tip chuyên dụng dành cho mắt giúp cải thiện hiệu quả tình trạng chảy xệ mí mắt, nếp nhăn dưới mắt và vết chân chim. Da mắt mỏng và nhạy cảm nên cần được điều trị tinh tế bằng đầu chuyên dụng.",
               "benefits": [
                 "Cải thiện độ đàn hồi của mí mắt",
@@ -2084,8 +2084,8 @@
             }
           },
           "comparison": {
-            "title": "Ultherapy Prime vs <span class=\"text-[#00D4FF]\">Shurink</span>",
-            "titlePlain": "Ultherapy Prime vs Shurink",
+            "title": "Ultherapy Prime so với <span class=\"text-[#00D4FF]\">Shurink</span>",
+            "titlePlain": "Ultherapy Prime so với Shurink",
             "subtitle": "So sánh đặc điểm của cả 2 thiết bị HIFU để lựa chọn phương pháp điều trị phù hợp cho mình",
             "headers": {
               "feature": "So sánh",
@@ -2648,7 +2648,7 @@
             "subtitle": "Điều trị chính xác trên các vùng da mặt khác nhau",
             "areas": {
               "forehead": "Trán",
-              "glabella": "Glabella",
+              "glabella": "Giữa hai lông mày",
               "crowsFeet": "chân quạ",
               "nasalis": "Mũi",
               "lips": "Môi",
@@ -2673,7 +2673,7 @@
           },
           "treatmentAreasLabels": {
             "forehead": "Trán",
-            "glabella": "Glabella",
+            "glabella": "Giữa hai lông mày",
             "crowsFeet": "chân quạ",
             "masseter": "Máy mát xa",
             "mouthCorners": "Góc miệng",
@@ -2762,7 +2762,7 @@
           },
           "targetAreasItems": [
             "Trán",
-            "Glabella",
+            "Giữa hai lông mày",
             "Vùng mắt",
             "Máy mát xa",
             "Khóe miệng",
@@ -2821,14 +2821,14 @@
         }
       },
       "filler": {
-        "name": "Filler",
+        "name": "Chất làm đầy",
         "fullName": "Filler",
         "tagline": "Tăng cường khối lượng & đường viền",
         "description": "Sử dụng chất làm đầy chứa axit hyaluronic để lấp đầy các vùng rỗng và tạo độ phồng tự nhiên.",
         "detail": {
           "hero": {
             "badge": "Điều trị chống lão hóa",
-            "title": "Filler",
+            "title": "Chất làm đầy",
             "description": "Sử dụng chất làm đầy chứa axit hyaluronic để lấp đầy các vùng rỗng và tạo độ phồng tự nhiên."
           },
           "benefits": {
@@ -2963,7 +2963,7 @@
               },
               {
                 "id": 8,
-                "name": "Aegyo-sal",
+                "name": "Bọng mắt cười",
                 "description": "Khối lượng dưới mắt"
               },
               {
@@ -3605,7 +3605,7 @@
               },
               {
                 "name": "Pico Toning",
-                "nameKo": "Pico Toning",
+                "nameKo": "Laser Pico Toning",
                 "wavelength": "532nm + 1064nm",
                 "feature": "Xung Pico giây (450ps)",
                 "targets": [
@@ -4464,7 +4464,7 @@
           "Thermage",
           "nâng",
           "HIFU",
-          "RF"
+          "RF (Tần số vô tuyến)"
         ]
       },
       {
@@ -4708,28 +4708,28 @@
       {
         "id": "foreign-consultation-language",
         "category": "general",
-        "question": "Do you offer consultations in English, Japanese or Chinese?",
-        "shortAnswer": "Yes — consultations in English, Japanese and Chinese are available, and interpretation is arranged free of charge.",
-        "answer": "Yes. We support consultations in English, Japanese and Chinese, and interpretation is arranged free of charge. You can book easily via WhatsApp, LINE, WeChat or the live chat on our website, and we match your language for the in-person consultation as well.",
+        "question": "Có tư vấn bằng tiếng Anh, tiếng Nhật và tiếng Trung không?",
+        "shortAnswer": "Có, chúng tôi tư vấn được bằng tiếng Anh, tiếng Nhật và tiếng Trung, phiên dịch được sắp xếp miễn phí.",
+        "answer": "Có. Chúng tôi hỗ trợ tư vấn bằng tiếng Anh, tiếng Nhật và tiếng Trung, đồng thời sắp xếp phiên dịch miễn phí. Bạn có thể dễ dàng đặt lịch qua WhatsApp, LINE, WeChat hoặc chat trực tiếp trên trang web. Khi bạn đến tư vấn tại phòng khám, chúng tôi cũng hướng dẫn theo ngôn ngữ phù hợp, nên bạn cứ yên tâm liên hệ.",
         "relatedTreatments": [],
         "tags": [
-          "foreign consultation",
-          "interpreter",
-          "English",
-          "Japanese",
-          "Chinese"
+          "tư vấn bằng ngoại ngữ",
+          "phiên dịch",
+          "tiếng Anh",
+          "tiếng Nhật",
+          "tiếng Trung"
         ]
       },
       {
         "id": "foreign-booking-overseas",
         "category": "general",
-        "question": "How do I book an appointment from overseas?",
-        "shortAnswer": "Book via live chat, WhatsApp, LINE, WeChat or our contact form — we reply within one business day.",
-        "answer": "From overseas you can book through the live chat on our website, WhatsApp, LINE, WeChat or the online contact form. We reply within one business day. No deposit is required to reserve a consultation.",
+        "question": "Tôi đặt lịch từ nước ngoài bằng cách nào?",
+        "shortAnswer": "Bạn đặt lịch qua chat trực tiếp, WhatsApp, LINE, WeChat hoặc biểu mẫu tư vấn, chúng tôi trả lời trong vòng 1 ngày làm việc.",
+        "answer": "Từ nước ngoài, bạn có thể đặt lịch qua chat trực tiếp trên trang web, WhatsApp, LINE, WeChat hoặc biểu mẫu đăng ký tư vấn. Chúng tôi trả lời trong vòng 1 ngày làm việc. Đặt lịch tư vấn không cần đặt cọc.",
         "relatedTreatments": [],
         "tags": [
-          "overseas booking",
-          "online booking",
+          "đặt lịch từ nước ngoài",
+          "đặt lịch trực tuyến",
           "WhatsApp",
           "LINE",
           "WeChat"
@@ -4738,87 +4738,87 @@
       {
         "id": "foreign-pricing-same",
         "category": "general",
-        "question": "Do foreign patients pay more?",
-        "shortAnswer": "No — foreign patients follow the same price list as Korean patients.",
-        "answer": "No. Foreign patients are charged the same price list as Korean patients. Treatment prices are published on our pricing page so you can check them before your visit. There is also no extra charge for language support or interpretation.",
+        "question": "Bệnh nhân nước ngoài có phải trả chi phí cao hơn không?",
+        "shortAnswer": "Không, bệnh nhân nước ngoài được áp dụng cùng bảng giá với bệnh nhân Hàn Quốc.",
+        "answer": "Không. Bệnh nhân nước ngoài cũng được áp dụng cùng bảng giá với bệnh nhân Hàn Quốc. Giá điều trị được công khai trên trang Bảng giá nên bạn có thể xem trước khi đến khám. Tư vấn bằng ngoại ngữ và phiên dịch cũng không tính thêm phí.",
         "relatedTreatments": [],
         "tags": [
-          "foreign pricing",
-          "same price",
-          "price list"
+          "giá cho người nước ngoài",
+          "cùng mức giá",
+          "bảng giá"
         ]
       },
       {
         "id": "foreign-stay-duration",
         "category": "general",
-        "question": "How many days should I stay in Seoul for treatment?",
-        "shortAnswer": "Most non-surgical lifting and anti-aging treatments are same-day, so no extended stay is needed.",
-        "answer": "Most non-surgical lifting and anti-aging treatments take about 30–90 minutes, are done in a single day and require no hospitalization. Ultherapy Prime and Thermage are completed in one session with no revisit needed. For a thread lift, an optional check-up after one week is recommended but not required.",
+        "question": "Tôi cần ở lại Seoul mấy ngày để điều trị?",
+        "shortAnswer": "Hầu hết các phương pháp nâng cơ và chống lão hóa không phẫu thuật hoàn tất trong ngày và không cần nhập viện.",
+        "answer": "Hầu hết các phương pháp nâng cơ và chống lão hóa không phẫu thuật mất khoảng 30–90 phút, hoàn tất trong ngày và không cần nhập viện. Ultherapy Prime và Thermage hoàn thành trong 1 lần, không cần tái khám. Với căng chỉ, chúng tôi khuyên bạn kiểm tra tình trạng sau 1 tuần nếu cần, nhưng việc này là tùy chọn.",
         "relatedTreatments": [
           "ulthera",
           "thermage"
         ],
         "tags": [
-          "length of stay",
-          "same-day treatment",
-          "no hospitalization"
+          "thời gian lưu trú",
+          "điều trị trong ngày",
+          "không cần nhập viện"
         ]
       },
       {
         "id": "foreign-aftercare-remote",
         "category": "general",
-        "question": "Is aftercare possible after I fly home?",
-        "shortAnswer": "Yes — we provide follow-up by chat or messenger, including photo reviews.",
-        "answer": "Yes. After you return home, you can send photos via chat or messenger and we will review your progress and guide your aftercare. We also provide a written aftercare guide in English, Japanese and Chinese. Feel free to reach out any time with questions.",
+        "question": "Sau khi về nước, tôi có được hỗ trợ chăm sóc sau điều trị không?",
+        "shortAnswer": "Có, bạn gửi ảnh qua chat hoặc ứng dụng nhắn tin, chúng tôi sẽ hỗ trợ chăm sóc sau điều trị.",
+        "answer": "Có. Sau khi về nước, bạn chỉ cần gửi ảnh qua chat hoặc ứng dụng nhắn tin, chúng tôi sẽ kiểm tra tình trạng và hỗ trợ chăm sóc. Chúng tôi cũng cung cấp bản hướng dẫn chăm sóc sau điều trị bằng tiếng Anh, tiếng Nhật và tiếng Trung. Nếu có thắc mắc, bạn cứ thoải mái liên hệ bất cứ lúc nào.",
         "relatedTreatments": [],
         "tags": [
-          "aftercare",
-          "follow-up",
-          "remote consultation"
+          "chăm sóc sau điều trị",
+          "chăm sóc sau khi về nước",
+          "tư vấn từ xa"
         ]
       },
       {
         "id": "foreign-airport-access",
         "category": "general",
-        "question": "How do I get to the clinic from Incheon Airport?",
-        "shortAnswer": "Take the airport railroad or limousine bus to Sinsa Station (Line 3), Exit 4 — the clinic is a 1-minute walk.",
-        "answer": "From Incheon Airport, take the airport railroad (AREX) or a limousine bus to Sinsa Station on Subway Line 3. The clinic is a 1-minute walk from Exit 4. Public transport takes about 70–90 minutes and a taxi about 60 minutes.",
+        "question": "Từ sân bay Incheon đến phòng khám đi như thế nào?",
+        "shortAnswer": "Bạn đi tàu sân bay hoặc xe buýt limousine đến ga Sinsa (tuyến số 3), từ lối ra số 4 đi bộ 1 phút là tới.",
+        "answer": "Từ sân bay Incheon, bạn đi tàu sân bay (AREX) hoặc xe buýt limousine để đến ga Sinsa (tàu điện ngầm tuyến số 3). Phòng khám cách lối ra số 4 của ga Sinsa 1 phút đi bộ. Phương tiện công cộng mất khoảng 70–90 phút, taxi mất khoảng 60 phút.",
         "relatedTreatments": [],
         "tags": [
-          "Incheon Airport",
-          "directions",
-          "Sinsa Station",
-          "access"
+          "sân bay Incheon",
+          "đường đi",
+          "Ga Sinsa",
+          "giao thông"
         ]
       },
       {
         "id": "foreign-payment-methods",
         "category": "general",
-        "question": "What payment methods do foreign patients use?",
-        "shortAnswer": "International cards (Visa, Mastercard, Amex, UnionPay, JCB) and cash in Korean won are accepted.",
-        "answer": "Foreign patients can pay with internationally issued cards including Visa, Mastercard, American Express, UnionPay and JCB. Cash payment in Korean won (KRW) is also accepted. Let us know during your consultation if you have any questions about payment.",
+        "question": "Bệnh nhân nước ngoài có thể thanh toán bằng phương thức nào?",
+        "shortAnswer": "Bạn có thể thanh toán bằng thẻ quốc tế (Visa, Mastercard, Amex, UnionPay, JCB) và tiền mặt bằng won Hàn Quốc.",
+        "answer": "Bệnh nhân nước ngoài có thể thanh toán bằng thẻ phát hành ở nước ngoài như Visa, Mastercard, American Express, UnionPay và JCB. Phòng khám cũng nhận tiền mặt bằng won Hàn Quốc (KRW). Nếu có câu hỏi về thanh toán, vui lòng cho chúng tôi biết khi tư vấn để được hướng dẫn.",
         "relatedTreatments": [],
         "tags": [
-          "payment methods",
-          "international cards",
-          "cash"
+          "phương thức thanh toán",
+          "thẻ quốc tế",
+          "tiền mặt"
         ]
       },
       {
         "id": "foreign-device-authentic",
         "category": "general",
-        "question": "Are the treatment devices authentic?",
-        "shortAnswer": "Yes — we are an official Ultherapy Prime and Thermage FLX partner clinic using only genuine certified handpieces.",
-        "answer": "Yes. LIV is an official Ultherapy Prime certified clinic and a Thermage FLX partner clinic. We treat using only genuine, certified handpieces (tips). You are welcome to verify that authentic devices are used before your treatment.",
+        "question": "Thiết bị được sử dụng có phải hàng chính hãng không?",
+        "shortAnswer": "Có, chúng tôi là phòng khám được chứng nhận chính hãng Ultherapy Prime và là đối tác của Thermage FLX, chỉ sử dụng đầu tip được chứng nhận chính hãng.",
+        "answer": "Có. Phẫu thuật thẩm mỹ LIV là phòng khám được chứng nhận chính hãng Ultherapy Prime và là phòng khám đối tác của Thermage FLX. Chúng tôi chỉ điều trị bằng đầu tay cầm (đầu tip) được chứng nhận chính hãng. Bạn có thể trực tiếp kiểm tra việc sử dụng hàng chính hãng trước khi điều trị.",
         "relatedTreatments": [
           "ulthera",
           "thermage"
         ],
         "tags": [
-          "authentic devices",
+          "hàng chính hãng",
           "Ultherapy Prime",
           "Thermage FLX",
-          "genuine"
+          "chứng nhận chính hãng"
         ]
       }
     ]
@@ -5629,10 +5629,10 @@
       "botoxKr": { "name": "Botox góc hàm 50U (Hàn Quốc)", "desc": "Tạm thời giảm thể tích cơ hàm phát triển quá mức (cơ cắn) để cải thiện đường nét mặt dưới." },
       "botoxDe": { "name": "Botox góc hàm 50U (Đức)", "desc": "Tạm thời giảm thể tích cơ hàm phát triển quá mức (cơ cắn) để cải thiện đường nét mặt dưới." },
       "botoxUs": { "name": "Botox góc hàm 50U (Mỹ)", "desc": "Tạm thời giảm thể tích cơ hàm phát triển quá mức (cơ cắn) để cải thiện đường nét mặt dưới." },
-      "rejuran2cc": { "name": "Rejuran Healer 2cc", "desc": "Đưa thành phần chiết xuất từ cá hồi (PN) vào lớp hạ bì để tăng khả năng tự phục hồi của da." },
+      "rejuran2cc": { "name": "Rejuran Healer 2cc (tiêm tái tạo da)", "desc": "Đưa thành phần chiết xuất từ cá hồi (PN) vào lớp hạ bì để tăng khả năng tự phục hồi của da." },
       "rejuran2cc3x": { "name": "Rejuran Healer 2cc · 3 lần (chăm sóc 12 tuần)", "desc": "Đưa thành phần chiết xuất từ cá hồi (PN) vào lớp hạ bì để tăng khả năng tự phục hồi của da." },
       "ivCustom": { "name": "Truyền dịch theo nhu cầu", "desc": "Liệu pháp bổ sung vitamin và dưỡng chất cần thiết qua đường tĩnh mạch theo thể trạng cá nhân." },
-      "ulthera300": { "name": "Ultherapy Prime 300 shots", "desc": "Truyền sóng siêu âm hội tụ cường độ cao (HIFU) vào sâu trong da để săn chắc và nâng cơ." }
+      "ulthera300": { "name": "Ultherapy Prime 300 shot", "desc": "Truyền sóng siêu âm hội tụ cường độ cao (HIFU) vào sâu trong da để săn chắc và nâng cơ." }
     },
     "disclaimer": "Mọi liệu trình đều có thể gây tác dụng phụ như sưng, bầm tím hoặc viêm tùy theo từng người, vì vậy cần tư vấn kỹ với đội ngũ y tế.",
     "vatNote": "Giá hiển thị chưa bao gồm VAT.",
@@ -5701,9 +5701,9 @@
     "labels": {
       "ulthera": {
         "name": "Ultherapy Prime",
-        "shot100": "100 shots",
-        "shot400": "400 shots",
-        "shot600": "600 shots",
+        "shot100": "100 shot",
+        "shot400": "400 shot",
+        "shot600": "600 shot",
         "upperFace": "Vùng mặt trên (200-300 shots)",
         "lowerFace": "Vùng mặt dưới (300-400 shots)",
         "fullFace": "Toàn mặt (400-800 shots)",
@@ -5711,23 +5711,23 @@
       },
       "thermage": {
         "name": "Laser Thermage",
-        "shot600": "600 shots",
-        "eyeTip225": "Eye Tip 225 shots"
+        "shot600": "600 shot",
+        "eyeTip225": "Đầu tip mắt 225 shot"
       },
       "shurink": {
         "shurinkLaser": "Laser Shurink",
         "shurinkAreas": "V-line / Má / Trán / Cằm đôi / Nếp nhăn cổ / Dưới mắt",
         "ultheraLaser": "Laser Ulthera",
         "ultheraAreas": "V-line / Má / Cằm đôi / Nếp nhăn cổ",
-        "shot300": "300 shots",
-        "shot600": "600 shots",
-        "shot900": "900 shots"
+        "shot300": "300 shot",
+        "shot600": "600 shot",
+        "shot900": "900 shot"
       },
       "density": {
         "hiTip": "Laser Density (Hi-Tip)",
         "alphaTip": "Laser Density (Alpha-Tip)",
-        "shot300": "300 shots",
-        "shot600": "600 shots"
+        "shot300": "300 shot",
+        "shot600": "600 shot"
       },
       "thread": {
         "name": "Nâng chỉ",
@@ -5756,12 +5756,12 @@
       "skinbooster": {
         "hilowave": "Hilowave",
         "juvelook": "Juvelook Skin Booster",
-        "elementWhitening": "Element Whitening Booster",
+        "elementWhitening": "Booster làm sáng da Element",
         "stemcell": "Skin Booster tế bào gốc",
         "melasma": "Tiêm trị nám",
         "glow": "Tiêm căng bóng da (Water Glow)",
         "rejuranHbPlus": "Rejuran HB plus",
-        "eyeRejuran": "Eye Rejuran",
+        "eyeRejuran": "Rejuran mắt",
         "rejuran": "Rejuran",
         "volume1cc": "1 cc",
         "volume2cc": "2 cc",
@@ -5774,7 +5774,7 @@
         "dualToningDesc": "Nám / Đốm sắc tố / Lỗ chân lông / Sẹo mụn",
         "potenza": "Potenza",
         "single": "1 lần",
-        "pumpingTip": "Pumping Tip",
+        "pumpingTip": "Đầu tip Pumping",
         "semiPermanent": "Xóa trang điểm bán vĩnh viễn (PicoLO)",
         "semiPermanentDesc": "Lông mày / Kẻ mắt",
         "semiPermanentOnePart": "1 vùng",
@@ -5876,21 +5876,21 @@
   },
   "stickyCta": {
     "chat": "Chat trực tiếp ngay",
-    "callback": "Request a callback",
-    "call": "Call now",
+    "callback": "Yêu cầu gọi lại",
+    "call": "Gọi ngay",
     "whatsapp": "WhatsApp",
     "line": "LINE",
     "wechat": "WeChat"
   },
   "formExtras": {
-    "passwordOptional": "Password (optional — to check your inquiry later)",
-    "country": "Country",
-    "countryPlaceholder": "Your country",
-    "reassurance": "We reply within 24 hours on business days · Your information is kept confidential",
-    "privacyPolicy": "Privacy Policy",
-    "lineDesc": "Chat with us on LINE",
-    "wechatDesc": "Chat with us on WeChat",
-    "whatsappDesc": "Chat with us on WhatsApp"
+    "passwordOptional": "Mật khẩu (tùy chọn · để tra cứu yêu cầu tư vấn)",
+    "country": "Quốc gia",
+    "countryPlaceholder": "Vui lòng nhập quốc gia",
+    "reassurance": "Trả lời trong vòng 24 giờ (tính theo ngày làm việc) · Nội dung tư vấn được bảo vệ an toàn",
+    "privacyPolicy": "Chính sách bảo mật",
+    "lineDesc": "Tư vấn dễ dàng qua LINE",
+    "wechatDesc": "Tư vấn dễ dàng qua WeChat",
+    "whatsappDesc": "Tư vấn dễ dàng qua WhatsApp"
   },
   "messengers": {
     "whatsappPrefill": "Xin chào, tôi muốn hỏi về tư vấn tại LIV Plastic Surgery."
@@ -5959,7 +5959,7 @@
   "ui": {
     "stickyCta": {
       "phone": "Gọi",
-      "kakao": "KakaoTalk"
+      "kakao": "Chat Kakao"
     }
   },
   "beforeAfter": {
@@ -5974,53 +5974,53 @@
     "dismissToday": "Không hiển thị hôm nay"
   },
   "reviews": {
-    "footerLabel": "Reviews",
+    "footerLabel": "Cảm nhận khách hàng",
     "hero": {
       "eyebrow": "Patient Reviews",
-      "title": "Patient Reviews",
-      "subtitle": "Stories shared by patients who received treatment at LIV Plastic Surgery."
+      "title": "Cảm nhận khách hàng",
+      "subtitle": "Những câu chuyện do chính khách hàng đã điều trị tại Phẫu thuật thẩm mỹ LIV chia sẻ."
     },
-    "filterAll": "All",
-    "verifiedBadge": "Verified patient",
-    "videoBadge": "Video review",
-    "playVideo": "Play video",
-    "empty": "No reviews yet. Be the first to share your experience.",
-    "loadMore": "Load more",
-    "googleReviews": "Also see our Google reviews",
-    "summary": "{count} reviews",
-    "ratingAria": "{rating} out of 5 stars",
-    "writeCta": "Write a review",
+    "filterAll": "Tất cả",
+    "verifiedBadge": "Đã xác nhận điều trị",
+    "videoBadge": "Đánh giá qua video",
+    "playVideo": "Phát video",
+    "empty": "Chưa có đánh giá nào. Hãy là người đầu tiên để lại đánh giá.",
+    "loadMore": "Xem thêm",
+    "googleReviews": "Xem cả đánh giá trên Google",
+    "summary": "{count} đánh giá",
+    "ratingAria": "{rating} trên 5 sao",
+    "writeCta": "Viết đánh giá",
     "form": {
-      "title": "Write a review",
-      "name": "Name",
-      "namePlaceholder": "Your name or nickname",
-      "country": "Country (optional)",
-      "countryPlaceholder": "e.g. United States",
-      "treatment": "Treatment",
-      "treatmentPlaceholder": "Select a treatment",
-      "rating": "Rating",
-      "content": "Your review",
-      "contentPlaceholder": "Share your experience (at least 10 characters)",
-      "consent": "I agree to the collection and use of my personal information.",
-      "consentLink": "Privacy Policy",
-      "submit": "Submit review",
-      "submitting": "Submitting...",
-      "successTitle": "Your review has been received",
-      "successBody": "It will appear after moderation. Thank you for sharing.",
-      "writeAnother": "Write another review",
-      "errorRating": "Please select a rating.",
-      "errorLength": "Please enter at least 10 characters.",
-      "errorConsent": "Please agree to the collection and use of your personal information.",
-      "errorGeneric": "Failed to submit your review. Please try again later.",
+      "title": "Viết đánh giá",
+      "name": "Tên",
+      "namePlaceholder": "Họ tên hoặc biệt danh",
+      "country": "Quốc gia (tùy chọn)",
+      "countryPlaceholder": "VD: Việt Nam",
+      "treatment": "Phương pháp điều trị",
+      "treatmentPlaceholder": "Chọn phương pháp điều trị",
+      "rating": "Điểm đánh giá",
+      "content": "Nội dung đánh giá",
+      "contentPlaceholder": "Hãy tự do chia sẻ trải nghiệm điều trị của bạn (ít nhất 10 ký tự)",
+      "consent": "Tôi đồng ý với việc thu thập và sử dụng thông tin cá nhân.",
+      "consentLink": "Chính sách bảo mật",
+      "submit": "Gửi đánh giá",
+      "submitting": "Đang gửi...",
+      "successTitle": "Đã tiếp nhận đánh giá của bạn",
+      "successBody": "Đánh giá sẽ được đăng sau khi xem xét. Cảm ơn đánh giá quý báu của bạn.",
+      "writeAnother": "Viết đánh giá khác",
+      "errorRating": "Vui lòng chọn điểm đánh giá.",
+      "errorLength": "Vui lòng nhập nội dung đánh giá ít nhất 10 ký tự.",
+      "errorConsent": "Vui lòng đồng ý với việc thu thập và sử dụng thông tin cá nhân.",
+      "errorGeneric": "Không gửi được đánh giá. Vui lòng thử lại sau ít phút.",
       "treatmentOptions": {
-        "lifting": "Lifting",
-        "antiaging": "Anti-aging",
+        "lifting": "Nâng cơ",
+        "antiaging": "Chống lão hóa",
         "laser": "Laser",
-        "signature": "Signature",
+        "signature": "Chương trình đặc trưng",
         "botox": "Botox",
-        "filler": "Filler",
-        "skinbooster": "Skin Booster",
-        "other": "Other"
+        "filler": "Chất làm đầy",
+        "skinbooster": "Tiêm dưỡng da (skin booster)",
+        "other": "Khác"
       }
     }
   },
@@ -6085,7 +6085,7 @@
       "title": "Thiết bị | Ultherapy & Thermage FLX | Phẫu thuật Thẩm mỹ LIV",
       "description": "Phẫu thuật Thẩm mỹ LIV tại Gangnam, Seoul vận hành thiết bị được hãng chứng nhận: Ultherapy Prime, Thermage FLX, laser Pico, với cartridge và tip chính hãng.",
       "keywords": [
-        "Ultherapy Prime Seoul",
+        "thiết bị Phẫu thuật thẩm mỹ LIV",
         "Thermage FLX Hàn Quốc",
         "phòng khám thiết bị chính hãng Seoul",
         "laser Pico Gangnam",
@@ -6111,7 +6111,7 @@
       "keywords": [
         "trẻ hóa da Seoul",
         "Botox Hàn Quốc",
-        "filler Seoul",
+        "tiêm filler Seoul",
         "skin booster Hàn Quốc",
         "phòng khám trẻ hóa Gangnam",
         "tiêm căng bóng da Hàn Quốc",
@@ -6147,7 +6147,7 @@
       "title": "Signature Program | Trẻ hóa cá nhân hóa | Phẫu thuật Thẩm mỹ LIV",
       "description": "Signature Program của Phẫu thuật Thẩm mỹ LIV kết hợp nâng cơ, trẻ hóa và laser thành giải pháp tổng thể riêng cho làn da bạn. Gangnam, Seoul, gần ga Sinsa.",
       "keywords": [
-        "LIV signature program",
+        "chương trình đặc trưng Phẫu thuật thẩm mỹ LIV",
         "trẻ hóa cá nhân hóa Seoul",
         "liệu trình nâng cơ cao cấp",
         "trẻ hóa toàn diện Hàn Quốc",
@@ -6230,7 +6230,7 @@
       "title": "Botox Gangnam, Seoul | Nếp nhăn & góc hàm | Phẫu thuật Thẩm mỹ LIV",
       "description": "Botox tại Phẫu thuật Thẩm mỹ LIV, Gangnam, Seoul — nếp nhăn trán, giữa chân mày, đuôi mắt và thon gọn góc hàm, cơ thang bằng botulinum chính hãng. Tư vấn tiếng Anh.",
       "keywords": [
-        "Botox Seoul",
+        "tiêm Botox Seoul",
         "Botox Hàn Quốc",
         "Botox trán Seoul",
         "Botox góc hàm Hàn Quốc",
@@ -6243,7 +6243,7 @@
       "title": "Filler Gangnam, Seoul | Volume & đường nét | Phẫu thuật Thẩm mỹ LIV",
       "description": "Filler tại Phẫu thuật Thẩm mỹ LIV, Gangnam, Seoul — filler hyaluronic acid chính hãng tạo volume, đường nét mũi và cằm, cải thiện rãnh cười. Có tư vấn tiếng Anh.",
       "keywords": [
-        "filler Seoul",
+        "tiêm filler Seoul",
         "filler HA Hàn Quốc",
         "filler mũi Seoul",
         "filler cằm Hàn Quốc",
@@ -6258,7 +6258,7 @@
       "keywords": [
         "skin booster Hàn Quốc",
         "Rejuran Hàn Quốc",
-        "Juvelook Seoul",
+        "tiêm Juvelook Seoul",
         "tiêm căng bóng da Hàn Quốc",
         "giá skin booster Seoul",
         "skin booster Gangnam",
@@ -6335,7 +6335,7 @@
       "title": "Laser cải thiện kết cấu & tông da Seoul | Phẫu thuật Thẩm mỹ LIV",
       "description": "Cải thiện kết cấu da tại Phẫu thuật Thẩm mỹ LIV, Gangnam, Seoul — laser toning bằng PicoLO và Clarity II giúp se lỗ chân lông, mờ sẹo và đều màu da, gần như không downtime.",
       "keywords": [
-        "laser toning Seoul",
+        "cải thiện kết cấu da",
         "cải thiện kết cấu da Hàn Quốc",
         "thu nhỏ lỗ chân lông Seoul",
         "làm sáng da Hàn Quốc",
@@ -6414,7 +6414,7 @@
       "title": "Thermage FLX Seoul | Săn chắc da bằng RF | Phẫu thuật Thẩm mỹ LIV",
       "description": "Thermage FLX tại LIV: công nghệ RF, các loại đầu điều trị, quy trình, hồi phục, lưu ý và câu hỏi thường gặp.",
       "keywords": [
-        "Thermage FLX Seoul",
+        "Thermage Seoul",
         "Thermage Hàn Quốc",
         "giá Thermage Hàn Quốc",
         "săn chắc da bằng RF Seoul",
@@ -6441,8 +6441,8 @@
       "description": "Ultherapy Prime tại LIV: công nghệ siêu âm có hình ảnh, quy trình, hồi phục, lưu ý, câu hỏi thường gặp và tài liệu tham khảo.",
       "keywords": [
         "Ultherapy Hàn Quốc",
-        "Ulthera Seoul",
-        "Ultherapy Prime",
+        "Ultherapy Prime Seoul",
+        "giá Ultherapy",
         "giá Ultherapy Hàn Quốc",
         "nâng cơ HIFU Seoul",
         "phòng khám da Gangnam",
@@ -6464,8 +6464,8 @@
     }
   },
   "langSupport": {
-    "badge": "EN·日本語·中文 OK",
-    "badgeAria": "Multilingual consultations available",
-    "contactNote": "Consultations available in English, Japanese & Chinese — interpretation arranged free of charge."
+    "badge": "Tư vấn EN·日本語·中文",
+    "badgeAria": "Hỗ trợ tư vấn bằng ngoại ngữ",
+    "contactNote": "Hỗ trợ tư vấn bằng ngoại ngữ — có tư vấn bằng tiếng Anh, tiếng Nhật và tiếng Trung, phiên dịch được sắp xếp miễn phí."
   }
 }

@@ -1,207 +1,207 @@
 {
   "international": {
-    "footerLabel": "International Patients",
+    "footerLabel": "دليل علاج المرضى الأجانب",
     "hero": {
-      "badge": "International Patients Welcome",
+      "badge": "نرحّب بالمرضى القادمين من الخارج",
       "langLine": "English · 日本語 · 中文",
-      "title": "For International Patients",
-      "subtitle": "LIV Clinic is a non-surgical anti-aging clinic in Gangnam, Seoul, one minute from Sinsa Station. Consultations are available in English, Japanese, and Chinese, with free interpretation arranged on request.",
-      "ctaChat": "Start live chat",
-      "ctaContact": "Book a consultation"
+      "title": "دليل المرضى الدوليين",
+      "subtitle": "مستشفى ليف للتجميل عيادة لمكافحة الشيخوخة دون جراحة في غانغنام، على بُعد دقيقة واحدة سيرًا من محطة Sinsa. الاستشارات متاحة بالإنجليزية واليابانية والصينية، ونوفّر الترجمة الفورية مجانًا عند الطلب.",
+      "ctaChat": "ابدأ المحادثة المباشرة",
+      "ctaContact": "احجز استشارة"
     },
     "why": {
       "subtitle": "Why LIV",
-      "title": "Care you can trust in Seoul",
+      "title": "رعاية تثق بها في سيول",
       "items": [
         {
-          "title": "Board-certified plastic surgeon",
-          "desc": "Every treatment is planned and performed under a board-certified plastic surgeon with SCI-indexed research publications."
+          "title": "علاج على يد اختصاصية جراحة تجميل معتمدة",
+          "desc": "تُجرى جميع العلاجات بإشراف وتخطيط اختصاصية جراحة تجميل معتمدة نشرت أبحاثًا في مجلات مفهرسة ضمن SCI."
         },
         {
-          "title": "Official Ultherapy Prime & Thermage FLX partner",
-          "desc": "LIV is an officially certified provider using genuine Ultherapy Prime and Thermage FLX systems with authentic cartridges."
+          "title": "شريك رسمي لـ Ultherapy Prime و Thermage FLX",
+          "desc": "نحن جهة معتمدة رسميًا تستخدم أجهزة Ultherapy Prime و Thermage FLX الأصلية مع خراطيش أصلية."
         },
         {
-          "title": "Same price as Korean patients",
-          "desc": "International patients pay from the same price list as local patients. There is no foreigner surcharge."
+          "title": "الأسعار نفسها المطبّقة على المرضى الكوريين",
+          "desc": "تُطبَّق على المرضى الدوليين قائمة الأسعار نفسها المطبّقة على المرضى المحليين، دون أي رسوم إضافية على الأجانب."
         },
         {
-          "title": "Focused on non-surgical anti-aging",
-          "desc": "Lifting, skin tightening, botox, filler, and skin boosters — treatments designed for natural, refreshed results without surgery."
+          "title": "تركيز على مكافحة الشيخوخة دون جراحة",
+          "desc": "نركّز على علاجات مثل شد الوجه وتحسين مرونة البشرة والبوتوكس والفيلر وحقن البشرة، للوصول إلى نتائج طبيعية ونضرة دون جراحة."
         }
       ]
     },
     "communication": {
-      "subtitle": "Communication",
-      "title": "Consult in your language",
-      "desc": "Consultations are available in English, Japanese, and Chinese. If you prefer, we arrange interpretation free of charge so nothing is lost in translation.",
+      "subtitle": "لغات الاستشارة",
+      "title": "استشر باللغة التي تناسبك",
+      "desc": "الاستشارات متاحة بالإنجليزية واليابانية والصينية. وإذا رغبت في ذلك، نوفّر لك مترجمًا فوريًا مجانًا لمساعدتك على التواصل بدقة.",
       "channels": [
         {
           "lang": "English",
-          "value": "WhatsApp · Live chat on this site"
+          "value": "WhatsApp · المحادثة المباشرة في الموقع"
         },
         {
           "lang": "日本語",
-          "value": "LINE · Live chat"
+          "value": "LINE · المحادثة المباشرة"
         },
         {
           "lang": "中文",
-          "value": "WeChat 微信 · Online chat"
+          "value": "WeChat 微信 · استشارة عبر الإنترنت"
         }
       ],
-      "note": "You can reach us through the same channel before and after your visit."
+      "note": "يمكنك التواصل معنا عبر القناة نفسها قبل الزيارة وبعدها."
     },
     "booking": {
-      "subtitle": "Booking process",
-      "title": "Five simple steps",
-      "desc": "Most non-surgical treatments take 30 to 90 minutes and require no hospitalization, so many patients are treated on the same day as their visit.",
-      "duration": "30–90 minutes · no hospitalization",
+      "subtitle": "خطوات الحجز",
+      "title": "خمس خطوات بسيطة",
+      "desc": "تستغرق معظم العلاجات غير الجراحية من 30 إلى 90 دقيقة ولا تتطلب الإقامة في المستشفى، لذلك يتلقى كثيرون العلاج في يوم الزيارة نفسه.",
+      "duration": "30-90 دقيقة · دون إقامة في المستشفى",
       "steps": [
         {
-          "title": "Contact us",
-          "desc": "Message us on WhatsApp, LINE, WeChat, or the live chat on this site, in your language."
+          "title": "تواصل معنا",
+          "desc": "راسلنا بلغتك عبر WhatsApp أو LINE أو WeChat أو المحادثة المباشرة في الموقع."
         },
         {
-          "title": "Remote consultation & quote",
-          "desc": "Share your concerns and photos. We suggest suitable treatments and send a clear price estimate."
+          "title": "استشارة عن بُعد وتقدير التكلفة",
+          "desc": "شاركنا ما يقلقك مع صور، فنقترح عليك العلاجات المناسبة ونوضح لك التكلفة التقديرية."
         },
         {
-          "title": "Schedule your visit",
-          "desc": "Pick a date and time that fits your travel plans and reserve your appointment."
+          "title": "تحديد موعد الزيارة",
+          "desc": "اختر التاريخ والوقت المناسبين لبرنامج رحلتك واحجز موعدك."
         },
         {
-          "title": "Visit & same-day treatment",
-          "desc": "Meet the surgeon for a final in-person consultation, then receive your treatment the same day in most cases."
+          "title": "الزيارة والعلاج في اليوم نفسه",
+          "desc": "بعد استشارة نهائية وجهًا لوجه مع الطبيبة الاختصاصية، يُجرى العلاج في معظم الحالات في اليوم نفسه."
         },
         {
-          "title": "Remote aftercare",
-          "desc": "After you return home, we follow up and answer your questions through your messenger or chat."
+          "title": "المتابعة عن بُعد بعد العلاج",
+          "desc": "بعد عودتك إلى بلدك أيضًا، نتابع حالتك ونجيب عن أسئلتك عبر تطبيقات المراسلة أو المحادثة."
         }
       ]
     },
     "gettingHere": {
-      "subtitle": "Getting here",
-      "title": "One minute from Sinsa Station",
-      "address": "4F, Jaeun Building, 80 Naruteo-ro, Seocho-gu, Seoul, Korea",
-      "addressNote": "1-minute walk from Sinsa Station (Subway Line 3), Exit 4, in the Gangnam area.",
+      "subtitle": "كيفية الوصول",
+      "title": "دقيقة واحدة سيرًا من محطة Sinsa",
+      "address": "الطابق 4، مبنى جايون، 80 Naruteo-ro، منطقة Seocho-gu، سيول، كوريا",
+      "addressNote": "دقيقة واحدة سيرًا من مخرج 4 لمحطة Sinsa على الخط 3 لمترو الأنفاق، في منطقة غانغنام.",
       "routes": [
         {
-          "from": "Incheon Airport (ICN)",
-          "detail": "About 70–90 minutes by AREX train, limousine bus, or taxi (about 60 minutes)."
+          "from": "مطار إنتشون (ICN)",
+          "detail": "نحو 70-90 دقيقة بقطار المطار (AREX) أو حافلة الليموزين أو سيارة الأجرة (نحو 60 دقيقة)."
         },
         {
-          "from": "Gimpo Airport (GMP)",
-          "detail": "About 40 minutes by taxi or subway."
+          "from": "مطار غيمبو (GMP)",
+          "detail": "نحو 40 دقيقة بسيارة الأجرة أو المترو."
         },
         {
-          "from": "Sinsa Station",
-          "detail": "Line 3, Exit 4 — a 1-minute walk."
+          "from": "محطة Sinsa",
+          "detail": "دقيقة واحدة سيرًا من مخرج 4 على الخط 3."
         }
       ]
     },
     "stay": {
-      "subtitle": "Stay duration",
-      "title": "How long to plan for",
-      "desc": "Non-surgical treatments generally need no downtime and no revisit, so they fit easily into a short trip.",
-      "colTreatment": "Treatment",
-      "colStay": "Stay / revisit",
-      "note": "Timelines are general guidance and are confirmed during your consultation.",
+      "subtitle": "مدة الإقامة",
+      "title": "كم يومًا يلزم أن تبقى؟",
+      "desc": "لا تتطلب العلاجات غير الجراحية في الغالب فترة نقاهة أو زيارة ثانية، لذلك تناسب حتى الرحلات القصيرة.",
+      "colTreatment": "العلاج",
+      "colStay": "الإقامة / الزيارة الثانية",
+      "note": "هذه المدد إرشادات عامة، ويُؤكَّد الجدول النهائي أثناء الاستشارة.",
       "rows": [
         {
           "treatment": "Ultherapy Prime",
-          "stay": "Same day · no revisit required"
+          "stay": "في اليوم نفسه · لا حاجة إلى زيارة ثانية"
         },
         {
           "treatment": "Thermage FLX",
-          "stay": "Same day · no revisit required"
+          "stay": "في اليوم نفسه · لا حاجة إلى زيارة ثانية"
         },
         {
-          "treatment": "Botox",
-          "stay": "Same day · no revisit required"
+          "treatment": "البوتوكس",
+          "stay": "في اليوم نفسه · لا حاجة إلى زيارة ثانية"
         },
         {
-          "treatment": "Filler",
-          "stay": "Same day · no revisit required"
+          "treatment": "الفيلر",
+          "stay": "في اليوم نفسه · لا حاجة إلى زيارة ثانية"
         },
         {
-          "treatment": "Skin boosters",
-          "stay": "Same day · no revisit required"
+          "treatment": "حقن البشرة",
+          "stay": "في اليوم نفسه · لا حاجة إلى زيارة ثانية"
         },
         {
-          "treatment": "Thread lift",
-          "stay": "Optional check about 1 week later, or a remote photo check"
+          "treatment": "شد بالخيوط",
+          "stay": "فحص اختياري بعد نحو أسبوع، أو متابعة عن بُعد بالصور"
         }
       ]
     },
     "aftercare": {
-      "subtitle": "Aftercare for travelers",
-      "title": "Support after you fly home",
-      "desc": "We provide a written aftercare guide in English, Japanese, and Chinese, and offer photo follow-up through your messenger or live chat so you can check in with us from anywhere."
+      "subtitle": "الرعاية اللاحقة للمسافرين",
+      "title": "رعاية تستمر بعد عودتك إلى بلدك",
+      "desc": "نقدّم إرشادات مكتوبة للعناية بعد العلاج بالإنجليزية واليابانية والصينية، ونتابع حالتك من خلال الصور عبر تطبيقات المراسلة أو المحادثة المباشرة، فيمكنك التواصل معنا من أي مكان."
     },
     "payment": {
-      "subtitle": "Payment",
-      "title": "How to pay",
-      "desc": "We accept major international credit cards and Korean won in cash.",
-      "methods": "Visa · Mastercard · American Express · JCB · UnionPay · KRW cash"
+      "subtitle": "الدفع",
+      "title": "طرق الدفع",
+      "desc": "نقبل بطاقات الائتمان الدولية الرئيسية والدفع نقدًا بالوون الكوري.",
+      "methods": "Visa · Mastercard · American Express · JCB · UnionPay · نقدًا بالوون الكوري (KRW)"
     },
     "faq": {
-      "title": "Have more questions?",
-      "desc": "Read answers from our plastic surgeon on treatments, safety, and recovery.",
-      "cta": "Visit the medical Q&A"
+      "title": "هل لديك المزيد من الأسئلة؟",
+      "desc": "اطّلع على إجابات اختصاصية جراحة التجميل حول العلاجات والسلامة والتعافي.",
+      "cta": "عرض الأسئلة الطبية"
     },
     "closing": {
-      "title": "Ready to plan your visit?",
-      "desc": "Send us a message in English, Japanese, or Chinese. We will help you plan every step.",
-      "ctaChat": "Start live chat",
-      "ctaContact": "Book a consultation"
+      "title": "هل أنت مستعد للتخطيط لزيارتك؟",
+      "desc": "أرسل إلينا رسالة بالإنجليزية أو اليابانية أو الصينية، وسنرشدك في كل خطوة.",
+      "ctaChat": "ابدأ المحادثة المباشرة",
+      "ctaContact": "احجز استشارة"
     }
   },
   "privacy": {
-    "title": "Privacy Policy",
-    "intro": "LIV Plastic Surgery ('the Clinic') values your privacy and handles personal information in accordance with the Personal Information Protection Act of Korea and related regulations. This policy explains what information we collect, why, and how we protect it.",
-    "updatedLabel": "Effective date",
+    "title": "سياسة الخصوصية",
+    "intro": "يولي مستشفى ليف للتجميل (ويُشار إليه فيما يلي بـ«المستشفى») أهمية كبيرة للبيانات الشخصية للمستخدمين، ويلتزم بقانون حماية المعلومات الشخصية الكوري والقوانين واللوائح ذات الصلة. توضّح هذه السياسة أنواع البيانات الشخصية التي يجمعها المستشفى وأغراض استخدامها وتدابير حمايتها.",
+    "updatedLabel": "تاريخ السريان",
     "effectiveDate": "2026-10-22",
     "sections": [
       {
-        "heading": "1. Personal information we collect",
-        "body": "We collect the following through consultation forms, chat, and phone: name, phone number, email address, consultation and inquiry details, and live-chat message logs. Through cookies and analytics tools we also collect access logs, browser and device information, and IP address."
+        "heading": "1. البيانات الشخصية التي نجمعها",
+        "body": "يجمع المستشفى المعلومات التالية من خلال نموذج طلب الاستشارة والمحادثة والهاتف: الاسم، ورقم الهاتف، وعنوان البريد الإلكتروني، ومضمون الاستشارة والاستفسار، وسجلات المحادثة المباشرة. كما قد تُجمع سجلات الدخول ومعلومات المتصفح والجهاز وعنوان IP من خلال ملفات تعريف الارتباط وأدوات التحليل."
       },
       {
-        "heading": "2. Purpose of collection and use",
-        "body": "We use personal information to respond to consultations and inquiries, arrange and manage bookings, provide medical and customer service, and improve our website and services."
+        "heading": "2. أغراض جمع البيانات الشخصية واستخدامها",
+        "body": "تُستخدم البيانات الشخصية المجمّعة للرد على الاستشارات والاستفسارات، واستقبال الحجوزات وإدارتها، وتقديم الرعاية الطبية وخدمة العملاء، وتحسين الموقع الإلكتروني والخدمات."
       },
       {
-        "heading": "3. Retention and use period",
-        "body": "We retain consultation and booking records until the purpose of collection is fulfilled, or for the period required by applicable laws (for example, records related to medical services and consumer transactions). When the retention period ends, the information is destroyed without delay."
+        "heading": "3. مدة الاحتفاظ بالبيانات الشخصية واستخدامها",
+        "body": "نحتفظ بسجلات الاستشارات والحجوزات إلى أن يتحقق الغرض من جمعها، أو طوال المدة التي تحددها القوانين ذات الصلة (مثل السجلات المتعلقة بالرعاية الطبية ومعاملات المستهلكين). وعند انتهاء مدة الاحتفاظ تُتلف البيانات دون تأخير."
       },
       {
-        "heading": "4. Provision to third parties",
-        "body": "We do not provide personal information to third parties except with your consent or where required by law."
+        "heading": "4. تقديم البيانات الشخصية إلى أطراف ثالثة",
+        "body": "لا يقدّم المستشفى البيانات الشخصية إلى أطراف ثالثة إلا بموافقة المستخدم أو عند وجود أساس قانوني لذلك."
       },
       {
-        "heading": "5. Processing on our behalf",
-        "body": "To operate our services we use trusted processors: Supabase (database hosting), Google Analytics (website usage analysis), OpenAI (translation of and automated replies to live chat messages — United States) and Slack (relaying live chat conversations to our staff — United States). These providers process data only as needed to deliver their service."
+        "heading": "5. إسناد معالجة البيانات الشخصية إلى جهات خارجية",
+        "body": "لتشغيل خدماتنا نُسند بعض الأعمال إلى جهات معالجة موثوقة: Supabase (استضافة قاعدة البيانات)، و Google Analytics (تحليل استخدام الموقع)، و OpenAI (ترجمة رسائل المحادثة المباشرة والرد الآلي عليها — الولايات المتحدة)، و Slack (نقل محتوى المحادثات المباشرة إلى موظفينا — الولايات المتحدة). ولا تعالج هذه الجهات البيانات إلا في الحدود اللازمة لتقديم الخدمة."
       },
       {
-        "heading": "6. Your rights",
-        "body": "You may request access to, correction of, or deletion of your personal information, and you may withdraw consent at any time. To exercise these rights, contact us using the details below."
+        "heading": "6. حقوق أصحاب البيانات",
+        "body": "يمكن للمستخدم في أي وقت طلب الاطلاع على بياناته الشخصية أو تصحيحها أو حذفها، كما يمكنه سحب موافقته. لممارسة هذه الحقوق، يُرجى التواصل معنا عبر بيانات الاتصال أدناه."
       },
       {
-        "heading": "7. Security measures",
-        "body": "We apply administrative and technical safeguards, including access control for personal data, encryption of data in transit, and restricting access to authorized staff."
+        "heading": "7. تدابير ضمان أمن البيانات الشخصية",
+        "body": "يطبّق المستشفى تدابير حماية إدارية وتقنية، منها التحكم في الوصول إلى البيانات الشخصية، وتشفير البيانات أثناء نقلها، وتقليص صلاحيات الوصول إلى الحد الأدنى."
       },
       {
-        "heading": "8. Cookies and analytics",
-        "body": "Our website uses cookies and analytics tools to understand usage and improve the experience. You can refuse or delete cookies in your browser settings, though some features may then be limited."
+        "heading": "8. ملفات تعريف الارتباط وأدوات التحليل",
+        "body": "يستخدم الموقع ملفات تعريف الارتباط وأدوات التحليل لفهم كيفية استخدامه وتحسين سهولة الاستخدام. يمكنك رفض ملفات تعريف الارتباط أو حذفها من إعدادات المتصفح، إلا أن بعض الوظائف قد تصبح محدودة في هذه الحالة."
       },
       {
-        "heading": "9. Contact",
-        "body": "For privacy inquiries, contact the Clinic using the phone number and channels listed in the site footer. You may also contact the Personal Information Dispute Mediation Committee (Korea) for dispute mediation."
+        "heading": "9. المسؤول عن حماية البيانات الشخصية والاستفسارات",
+        "body": "للاستفسارات المتعلقة بالبيانات الشخصية، يُرجى التواصل معنا عبر رقم الهاتف والقنوات الموضحة أسفل الموقع. وإذا احتجت إلى تسوية نزاع يتعلق بالبيانات الشخصية، يمكنك طلب المساعدة من لجنة الوساطة في منازعات المعلومات الشخصية في كوريا."
       }
     ]
   },
   "heroSeo": {
-    "h1": "Premium Non-Surgical Anti-Aging & Lifting Clinic in Gangnam, Seoul"
+    "h1": "مستشفى ليف للتجميل: عيادة فاخرة لمكافحة الشيخوخة وشد الوجه عند محطة Sinsa في غانغنام"
   },
   "inquiry": {
     "title": "الاستعلام عن طلبك",
@@ -375,12 +375,12 @@
     "signature": "البرامج المميزة",
     "lifting": "شد الوجه",
     "ulthera": "Ultherapy Prime",
-    "thermage": "Thermage FLX",
+    "thermage": "ثيرماج FLX",
     "density": "Density",
     "onda": "ONDA",
     "shurink": "Shurink",
     "thread": "شد بالخيوط",
-    "aptos": "APTOS Bio Lifting",
+    "aptos": "شد أبتوس الحيوي",
     "antiaging": "مكافحة الشيخوخة",
     "botox": "البوتوكس",
     "filler": "الفيلر",
@@ -465,7 +465,7 @@
           "desc": "المعيار العالمي لشد HIFU المعتمد من FDA"
         },
         "thermage": {
-          "subTitle": "Thermage FLX",
+          "subTitle": "ثيرماج FLX",
           "desc": "قمة تقنية الشد بالترددات الراديوية من الجيل الرابع"
         },
         "onda": {
@@ -519,9 +519,9 @@
           "subtitle": "Ultherapy Prime و Thermage",
           "description": "قمة الشد غير الجراحي. اختبر تأثير الشد الطبيعي مع أجهزة بريميوم أصلية.",
           "features": [
-            "Ultherapy Prime Certified",
-            "Thermage FLX Partner",
-            "Customized Combination Treatments"
+            "معتمدة Ultherapy Prime",
+            "شريك Thermage FLX",
+            "علاجات مركّبة مخصصة"
           ]
         },
         "antiaging": {
@@ -530,9 +530,9 @@
           "subtitle": "فيلر و بوتوكس",
           "description": "احصل على الحجم والكنتور بلمسة دقيقة. نسعى لتحقيق الجمال الطبيعي.",
           "features": [
-            "Genuine Fillers",
-            "Anatomical Approach",
-            "Natural Results"
+            "فيلر أصلي",
+            "نهج قائم على التشريح",
+            "نتائج طبيعية"
           ]
         },
         "rejuvenation": {
@@ -541,9 +541,9 @@
           "subtitle": "العناية الطبية بالبشرة",
           "description": "رعاية مخصصة لاستعادة الصحة الطبيعية لبشرتك. نهج علمي لتحسين البشرة.",
           "features": [
-            "Skin Boosters",
+            "حقن البشرة",
             "Laser Toning",
-            "Personalized Skincare"
+            "عناية مخصصة بالبشرة"
           ]
         }
       }
@@ -575,7 +575,7 @@
     "doctor": {
       "title": "الفريق الطبي",
       "subtitle": "أطباؤنا",
-      "name": "Sooyoung Kim",
+      "name": "كيم سو-يونغ",
       "nameEn": "Dr. Sooyoung Kim",
       "directorTitle": "المديرة، عيادة ليف للتجميل",
       "directorTitleEn": "المديرة",
@@ -583,11 +583,11 @@
       "philosophy": "السعي وراء الطبيعية — هذا هو الجمال الحقيقي. نساعدك على اكتشاف جمالك الراقي والأصيل.",
       "credentials": "المؤهلات",
       "credentialsList": [
-        "M.D., Korea University College of Medicine",
-        "M.S. in Plastic Surgery, Korea University Graduate School",
-        "Member, Korean Society of Plastic and Reconstructive Surgeons",
-        "Member, Korean Society of Aesthetic Plastic Surgery",
-        "Fellowship, MD Anderson Cancer Center, Texas, USA"
+        "خريجة كلية الطب بجامعة كوريا",
+        "ماجستير في جراحة التجميل، كلية الدراسات العليا بجامعة كوريا",
+        "عضوة كاملة العضوية في الجمعية الكورية لجراحي التجميل والترميم",
+        "عضوة كاملة العضوية في الجمعية الكورية لجراحة التجميل التجميلية",
+        "تدريب في مركز MD Anderson للسرطان، الولايات المتحدة"
       ],
       "certifications": {
         "official": "معتمدة رسميًا",
@@ -598,16 +598,16 @@
       "internationalActivities": "الأنشطة الدولية",
       "activities": [
         {
-          "caption": "APTOS Headquarters Training",
+          "caption": "إتمام التدريب في مقر APTOS",
           "location": "Georgia, 2025"
         },
         {
-          "caption": "Clinical Experience Presentation",
-          "location": "International Conference"
+          "caption": "عرض تقديمي عن الخبرة السريرية",
+          "location": "مؤتمر دولي"
         },
         {
           "caption": "Clinical Practice",
-          "location": "Clinical Procedure Site"
+          "location": "أثناء إجراء علاج سريري"
         }
       ],
       "viewStaff": "عرض الفريق الطبي",
@@ -624,32 +624,32 @@
     },
     "doctors": {
       "kim": {
-        "name": "Sooyoung Kim",
+        "name": "كيم سو-يونغ",
         "nameEn": "Dr. Sooyoung Kim",
         "title": "المديرة",
         "specialty": "جراحة تجميل معتمدة",
         "philosophy": "السعي وراء الجمال الطبيعي — هذا هو الجمال الحقيقي.",
         "education": [
-          "M.D., Korea University College of Medicine",
-          "Internship, Korea University Medical Center",
-          "Residency in Plastic Surgery, Korea University Medical Center",
-          "M.S. in Plastic Surgery, Korea University Graduate School",
-          "Former Clinical Professor, Korea University College of Medicine",
-          "Fellowship, MD Anderson Cancer Center, Houston, Texas, USA"
+          "خريجة كلية الطب بجامعة كوريا",
+          "إتمام سنة الامتياز في المركز الطبي بجامعة كوريا",
+          "إتمام برنامج الإقامة في جراحة التجميل، المركز الطبي بجامعة كوريا",
+          "ماجستير في جراحة التجميل، كلية الدراسات العليا بجامعة كوريا",
+          "أستاذة سريرية غير متفرغة سابقًا في كلية الطب بجامعة كوريا",
+          "تدريب في مركز MD Anderson للسرطان، هيوستن، ولاية تكساس، الولايات المتحدة"
         ],
         "experience": [
-          "Current) Director, LIV Plastic Surgery",
-          "Former) Director, Ichon Plastic Surgery",
-          "Former) Director, FI Plastic Surgery",
-          "Former) Director, Pladen Plastic Surgery",
-          "Former) Director, MadeMe Plastic Surgery"
+          "حاليًا: مديرة مستشفى ليف للتجميل",
+          "سابقًا: المديرة الرئيسية لعيادة Ichon لجراحة التجميل",
+          "سابقًا: مديرة في عيادة FI لجراحة التجميل",
+          "سابقًا: مديرة في عيادة Pladen لجراحة التجميل",
+          "سابقًا: مديرة في عيادة MadeMe لجراحة التجميل"
         ],
         "certifications": [
-          "Member, Korean Association of Plastic Surgeons",
-          "Member, Korean Society of Plastic and Reconstructive Surgeons",
-          "Member, Korean Society of Aesthetic Plastic Surgery",
-          "Member, Korean Cleft Palate-Craniofacial Association",
-          "Member, Korean Society for Laser Medicine and Surgery"
+          "عضوة كاملة العضوية في الرابطة الكورية لأطباء جراحة التجميل",
+          "عضوة كاملة العضوية في الجمعية الكورية لجراحي التجميل والترميم",
+          "عضوة كاملة العضوية في الجمعية الكورية لجراحة التجميل التجميلية",
+          "عضوة كاملة العضوية في الجمعية الكورية لجراحة التجميل القحفية الوجهية",
+          "عضوة كاملة العضوية في الجمعية الكورية لطب الليزر وجراحته"
         ],
         "specialties": [
           "شد Ultherapy Prime",
@@ -714,8 +714,8 @@
       "parkingLabel": "الموقف",
       "freeParking": "موقف سيارات تحت الأرض متاح",
       "parkingDetail": "يتوفر أيضًا موقف في الطابق الأرضي، حيث يمكن للسيارات الكهربائية والمركبات الكبيرة مثل سيارات الدفع الرباعي (SUV) الوقوف على مستوى الأرض.",
-      "naverMap": "Naver Map",
-      "kakaoMap": "Kakao Map",
+      "naverMap": "خرائط Naver",
+      "kakaoMap": "خرائط Kakao",
       "markerTitle": "مستشفى ليف للتجميل",
       "infoWindowSubway": "دقيقة واحدة سيرًا من مخرج 4 محطة Sinsa",
       "mapLoading": "جارٍ تحميل الخريطة...",
@@ -744,7 +744,7 @@
     "title": "حجز الاستشارة",
     "subtitle": "احصل على استشارة شخصية 1:1\nمع الفريق الطبي المتخصص في ليف.",
     "phone": "استشارة هاتفية",
-    "kakao": "KakaoTalk",
+    "kakao": "استشارة KakaoTalk",
     "kakaoDesc": "دردشة فورية",
     "visit": "زيارة شخصية",
     "weekdayHours": "أيام الأسبوع 10:00 - 19:00",
@@ -757,8 +757,8 @@
     "directions": "الاتجاهات",
     "floor": "مبنى جايون، الطابق الرابع",
     "walkTime": "دقيقة سيراً من محطة سينسا، المخرج 4",
-    "naverMap": "Naver Map",
-    "kakaoMap": "Kakao Map",
+    "naverMap": "خرائط Naver",
+    "kakaoMap": "خرائط Kakao",
     "parking": "مواقف السيارات",
     "parkingInfo": "موقف سيارات تحت الأرض متاح",
     "freeParking": "يتوفر أيضًا موقف في الطابق الأرضي، حيث يمكن للسيارات الكهربائية والمركبات الكبيرة مثل سيارات الدفع الرباعي (SUV) الوقوف على مستوى الأرض.",
@@ -916,29 +916,29 @@
           "timeline": {
             "items": [
               {
-                "time": "Immediately",
-                "effect": "Collagen Contraction",
-                "desc": "Instant Tightening"
+                "time": "مباشرة بعد العلاج",
+                "effect": "انكماش الكولاجين",
+                "desc": "شد فوري"
               },
               {
-                "time": "1 Month",
-                "effect": "New Collagen",
-                "desc": "Type III Formation"
+                "time": "شهر واحد",
+                "effect": "كولاجين جديد",
+                "desc": "بدء تكوّن النوع III"
               },
               {
-                "time": "3 Months",
-                "effect": "Visible Change",
-                "desc": "Defined Jawline"
+                "time": "3 أشهر",
+                "effect": "تغيّر ملحوظ",
+                "desc": "خط فك أكثر تحديدًا"
               },
               {
-                "time": "6 Months",
-                "effect": "Peak Results",
-                "desc": "Type I Collagen Matured"
+                "time": "6 أشهر",
+                "effect": "ذروة التأثير",
+                "desc": "نضج الكولاجين من النوع I"
               },
               {
-                "time": "6 Months to Over a Year",
-                "effect": "Sustained Effect",
-                "desc": "Gradual Maintenance"
+                "time": "من 6 أشهر إلى أكثر من سنة",
+                "effect": "استمرار التأثير",
+                "desc": "استمرار تدريجي"
               }
             ],
             "note": "بعد Ultherapy Prime، يتجدد الكولاجين وتظهر النتائج تدريجياً"
@@ -954,34 +954,34 @@
             },
             "rows": [
               {
-                "feature": "Energy Type",
-                "ulthera": "MFU-V (Ultrasound)",
-                "shurink": "HIFU (Ultrasound)",
-                "thermage": "RF (Radiofrequency)"
+                "feature": "نوع الطاقة",
+                "ulthera": "MFU-V (موجات فوق صوتية)",
+                "shurink": "HIFU (موجات فوق صوتية)",
+                "thermage": "RF (ترددات راديوية)"
               },
               {
-                "feature": "Real-time Visualization",
+                "feature": "الرؤية في الوقت الفعلي",
                 "ulthera": "DeepSEE O",
                 "shurink": "X",
                 "thermage": "X"
               },
               {
-                "feature": "Max Depth",
+                "feature": "أقصى عمق",
                 "ulthera": "4.5mm (SMAS)",
                 "shurink": "4.5mm",
-                "thermage": "Dermis"
+                "thermage": "الأدمة"
               },
               {
-                "feature": "Duration",
-                "ulthera": "6 Months to Over a Year",
-                "shurink": "6-12 Months",
-                "thermage": "6-12 Months"
+                "feature": "مدة التأثير",
+                "ulthera": "من 6 أشهر إلى أكثر من سنة",
+                "shurink": "6-12 شهرًا",
+                "thermage": "6-12 شهرًا"
               },
               {
-                "feature": "Best For",
-                "ulthera": "Severe Sagging/Lifting",
-                "shurink": "Maintenance",
-                "thermage": "Elasticity/Texture"
+                "feature": "أنسب الاستطبابات",
+                "ulthera": "الترهل الشديد / الشد",
+                "shurink": "الحفاظ على النتائج",
+                "thermage": "المرونة / ملمس البشرة"
               }
             ],
             "synergy": {
@@ -999,52 +999,52 @@
               "ds-10-1_5": {
                 "target": "ملتقى البشرة-الأدمة",
                 "applications": [
-                  "Fine Lines",
-                  "Eye Area",
-                  "Mouth Area",
-                  "Skin Texture"
+                  "الخطوط الدقيقة",
+                  "محيط العين",
+                  "محيط الفم",
+                  "ملمس البشرة"
                 ]
               },
               "ds-10-1_5-n": {
                 "target": "المناطق الضيقة",
                 "applications": [
-                  "Eye Wrinkles",
-                  "Under Eye",
-                  "Eyelids"
+                  "تجاعيد العين",
+                  "تحت العين",
+                  "الجفون"
                 ]
               },
               "ds-7-3_0": {
                 "target": "الأدمة السفلية",
                 "applications": [
-                  "Cheeks",
-                  "Forehead",
-                  "Cheekbones",
-                  "Jawline"
+                  "الخدّان",
+                  "الجبهة",
+                  "عظام الخدّ",
+                  "خط الفك"
                 ]
               },
               "ds-7-3_0-n": {
                 "target": "الأدمة الضيقة",
                 "applications": [
-                  "Eye Wrinkles",
-                  "Mouth Area",
-                  "Hands"
+                  "تجاعيد محيط العين",
+                  "محيط الفم",
+                  "ظهر اليد"
                 ]
               },
               "ds-4-4_5": {
                 "target": "طبقة SMAS",
                 "applications": [
-                  "Mid-face",
-                  "Lower Face",
-                  "Neck",
-                  "Décolletage"
+                  "منتصف الوجه",
+                  "الوجه السفلي",
+                  "الرقبة",
+                  "أعلى الصدر"
                 ]
               },
               "ds-7-4_5": {
                 "target": "SMAS عالي الدقة",
                 "applications": [
-                  "Jawline",
-                  "Double Chin",
-                  "Cheek Sagging"
+                  "خط الفك",
+                  "الذقن المزدوج",
+                  "ترهل الخدّين"
                 ]
               }
             }
@@ -1143,16 +1143,16 @@
             "medicalQaLink": "عرض المزيد من الأسئلة الطبية",
             "extended": [
               {
-                "q": "Can I return to daily activities immediately after Ultherapy Prime?",
-                "a": "Yes, Ultherapy Prime is a non-invasive treatment with minimal downtime. You may experience slight redness or swelling immediately after, but this typically subsides within the same day. Makeup can be applied immediately, and there are no restrictions on daily activities."
+                "q": "هل يمكنني العودة إلى حياتي اليومية مباشرة بعد Ultherapy Prime؟",
+                "a": "نعم، Ultherapy Prime علاج غير جراحي لا يحتاج إلى فترة توقف تُذكر. قد يظهر احمرار أو تورم بسيط بعد العلاج مباشرة، لكنه يزول في معظم الحالات خلال اليوم نفسه. ويمكنك وضع المكياج فورًا، ولا يعيق العلاج أنشطتك اليومية."
               },
               {
-                "q": "Can I combine Ultherapy Prime with Thermage?",
-                "a": "Yes, Ultherapy Prime and Thermage are complementary treatments that create synergy when combined. Ultherapy Prime targets deep SMAS layer lifting, while Thermage improves epidermis-dermis elasticity. Typically, treatments are spaced 3 months apart."
+                "q": "هل يمكن الجمع بين Ultherapy Prime و Thermage؟",
+                "a": "نعم، فهما علاجان متكاملان، ويمكن أن يحقق الجمع بينهما تأثيرًا تآزريًا. يفيد Ultherapy Prime في الشد العميق عند طبقة SMAS، ويفيد Thermage في تحسين المرونة من البشرة إلى الأدمة. وعادةً ما يفصل بين العلاجين 3 أشهر."
               },
               {
-                "q": "How can I verify authentic Ultherapy Prime?",
-                "a": "LIV Plastic Surgery is an official Merz Korea certified clinic. You can verify the serial number of genuine transducers during treatment, and we transparently disclose the actual number of shots delivered."
+                "q": "كيف أتأكد من أن جهاز Ultherapy Prime أصلي؟",
+                "a": "مستشفى ليف للتجميل عيادة معتمدة رسميًا من Merz Korea. يمكنك أثناء العلاج التحقق من الرقم التسلسلي للمحوّل الأصلي، كما نكشف بشفافية عن عدد النبضات المُسلَّمة فعليًا."
               }
             ]
           },
@@ -1174,7 +1174,7 @@
         }
       },
       "thermage": {
-        "name": "Thermage FLX",
+        "name": "ثيرماج FLX",
         "fullName": "Thermage FLX",
         "tagline": "حل شد البشرة بالترددات الراديوية",
         "description": "Thermage FLX من الجيل الرابع يقدم علاجاً أسرع بنسبة 25٪ مع تعزيز تجديد الكولاجين الشامل.",
@@ -1183,11 +1183,11 @@
             {
               "top": {
                 "title": "AccuREP",
-                "subtitle": "Auto Energy Control"
+                "subtitle": "ضبط تلقائي للطاقة"
               },
               "bottom": {
                 "title": "Comfort Pulse",
-                "subtitle": "Vibration Pain Relief"
+                "subtitle": "تخفيف الألم بالاهتزاز"
               }
             }
           ],
@@ -1200,29 +1200,29 @@
           "timeline": {
             "items": [
               {
-                "time": "Immediately",
-                "effect": "Instant Tightening",
-                "desc": "Collagen contraction effect"
+                "time": "مباشرة بعد العلاج",
+                "effect": "شد فوري",
+                "desc": "تأثير انكماش الكولاجين"
               },
               {
-                "time": "1 Month",
-                "effect": "Elasticity Improvement",
-                "desc": "Collagen regeneration begins"
+                "time": "شهر واحد",
+                "effect": "تحسّن المرونة",
+                "desc": "بدء تجدد الكولاجين"
               },
               {
-                "time": "3 Months",
-                "effect": "Visible Changes",
-                "desc": "New collagen increases"
+                "time": "3 أشهر",
+                "effect": "تغيّر ملحوظ",
+                "desc": "ازدياد الكولاجين الجديد"
               },
               {
-                "time": "6 Months",
-                "effect": "Maximum Effect",
-                "desc": "Collagen remodeling complete"
+                "time": "6 أشهر",
+                "effect": "ذروة التأثير",
+                "desc": "اكتمال إعادة تشكيل الكولاجين"
               },
               {
-                "time": "12 Months+",
-                "effect": "Sustained Results",
-                "desc": "Annual maintenance recommended"
+                "time": "12 شهرًا وأكثر",
+                "effect": "استمرار التأثير",
+                "desc": "يُنصح بجلسة صيانة سنويًا"
               }
             ]
           },
@@ -1237,37 +1237,37 @@
             },
             "rows": [
               {
-                "feature": "Technology",
-                "flx": "AccuREP Auto Control",
-                "cpt": "Manual Energy Setting",
-                "nxt": "1st Gen Technology"
+                "feature": "التقنية",
+                "flx": "ضبط تلقائي بتقنية AccuREP",
+                "cpt": "ضبط يدوي للطاقة",
+                "nxt": "تقنية الجيل الأول"
               },
               {
-                "feature": "Treatment Time",
-                "flx": "25% Reduced",
-                "cpt": "Standard",
-                "nxt": "Longest"
+                "feature": "مدة العلاج",
+                "flx": "أقصر بنسبة 25%",
+                "cpt": "قياسية",
+                "nxt": "الأطول"
               },
               {
-                "feature": "Pain",
-                "flx": "Minimized with Vibration",
-                "cpt": "Moderate",
-                "nxt": "High"
+                "feature": "الألم",
+                "flx": "أدنى حد بفضل تقنية الاهتزاز",
+                "cpt": "متوسط",
+                "nxt": "مرتفع"
               },
               {
-                "feature": "Uniformity",
-                "flx": "Optimal Auto Adjustment",
-                "cpt": "Operator Dependent",
-                "nxt": "May Be Uneven"
+                "feature": "تجانس التأثير",
+                "flx": "ضبط تلقائي مثالي",
+                "cpt": "يعتمد على المُعالِج",
+                "nxt": "قد يكون غير متجانس"
               },
               {
-                "feature": "Tip Types",
-                "flx": "600 / 225 (Eye)",
+                "feature": "أنواع الأطراف",
+                "flx": "600 / 225 (للعيون)",
                 "cpt": "900/600/400",
-                "nxt": "Limited"
+                "nxt": "محدودة"
               },
               {
-                "feature": "Eye Dedicated",
+                "feature": "مخصص لمنطقة العين",
                 "flx": "Total Tip O",
                 "cpt": "Eye Tip O",
                 "nxt": "X"
@@ -1280,19 +1280,19 @@
             "items": [
               {
                 "shots": "600",
-                "area": "Face",
-                "desc": "Cheeks, Forehead"
+                "area": "الوجه",
+                "desc": "الخدّان، الجبهة"
               },
               {
                 "shots": "225",
-                "area": "Eyes/Mouth",
-                "desc": "Delicate areas"
+                "area": "محيط العين / الفم",
+                "desc": "المناطق الدقيقة"
               }
             ]
           },
           "hero": {
             "badge": "RF بريميوم الجيل الرابع",
-            "title": "Thermage FLX",
+            "title": "ثيرماج FLX",
             "description": "تقنية AccuREP تُعدِّل الطاقة المُثلى تلقائياً وفقاً لحالة بشرتك.<br />تقنية الاهتزاز تُقلل الألم وتُعزز النتائج."
           },
           "about": {
@@ -1304,18 +1304,18 @@
               "steps": [
                 {
                   "num": "1",
-                  "title": "RF Energy Delivery",
-                  "desc": "RF energy is uniformly delivered to the dermis, generating heat of 65-75°C."
+                  "title": "توصيل طاقة RF",
+                  "desc": "تصل طاقة الترددات الراديوية إلى الأدمة بشكل متجانس، فتولّد حرارة تتراوح بين 65 و75 درجة مئوية."
                 },
                 {
                   "num": "2",
-                  "title": "Collagen Contraction",
-                  "desc": "Heat energy contracts existing collagen, producing immediate tightening effects."
+                  "title": "انكماش الكولاجين",
+                  "desc": "تؤدي الطاقة الحرارية إلى انكماش الكولاجين الموجود، فيظهر تحسّن فوري في مرونة البشرة."
                 },
                 {
                   "num": "3",
-                  "title": "New Collagen Production",
-                  "desc": "New collagen is generated over 3-6 months, providing continuous elasticity improvement."
+                  "title": "تكوّن كولاجين جديد",
+                  "desc": "يتكوّن كولاجين جديد على مدى 3-6 أشهر، فتتحسّن المرونة بشكل مستمر."
                 }
               ]
             },
@@ -1346,12 +1346,12 @@
             "subtitle": "أحجام أطراف متنوعة تتيح علاجاً مُحسَّناً لكل منطقة",
             "eye": {
               "sectionLabel": "Thermage Eye",
-              "title": "Thermage Eye",
+              "title": "Thermage للعيون",
               "desc": "Total Tip المخصص للعينين يُحسِّن بفعالية ترهل الجفون والتجاعيد تحت العينين وخطوط أقدام الغراب. بشرة العين رقيقة وحساسة، وتتطلب علاجاً دقيقاً بطرف مخصص.",
               "benefits": [
-                "Eyelid elasticity improvement",
-                "Under-eye wrinkle reduction",
-                "Overall eye area tightening"
+                "تحسين مرونة الجفون",
+                "تخفيف التجاعيد تحت العين",
+                "شد منطقة محيط العين بالكامل"
               ]
             }
           },
@@ -1407,16 +1407,16 @@
             "title": "الأسئلة الشائعة",
             "extendedFaqs": [
               {
-                "q": "Which is better, Thermage or Ultherapy Prime?",
-                "a": "The two treatments are complementary. Ultherapy Prime is effective for deep lifting of the SMAS layer, while Thermage excels at overall elasticity improvement through dermal collagen contraction. Ultherapy Prime is recommended for severe sagging, Thermage for elasticity concerns."
+                "q": "أيهما أنسب، Thermage أم Ultherapy Prime؟",
+                "a": "العلاجان متكاملان. يفيد Ultherapy Prime في الشد العميق عند طبقة SMAS، ويتميز Thermage بتحسين المرونة العامة من خلال انكماش كولاجين الأدمة. ننصح بـ Ultherapy Prime إذا كان الترهل شديدًا، وبـ Thermage إذا كان ضعف المرونة هو ما يقلقك أساسًا."
               },
               {
-                "q": "Is the Thermage treatment painful?",
-                "a": "FLX minimizes discomfort during treatment with Comfort Pulse Technology. Most patients only feel a tolerable level of heat, and anesthesia is chosen at the consultation from no anesthesia, numbing cream, local anesthesia or sedation, whichever suits you."
+                "q": "هل يكون الألم شديدًا أثناء علاج Thermage؟",
+                "a": "يقلّل FLX الانزعاج أثناء العلاج إلى أدنى حد بفضل تقنية الاهتزاز (Comfort Pulse Technology). يشعر معظم المرضى بحرارة يمكن تحمّلها فقط، ويُحدَّد التخدير بعد الاستشارة بالطريقة التي تريحك: بدون تخدير، أو كريم مخدّر، أو تخدير موضعي، أو تخدير بالتنويم."
               },
               {
-                "q": "How can I verify Thermage authenticity?",
-                "a": "LIV Plastic Surgery is an official Solta Medical certified clinic. You can verify the serial number and actual shot count of genuine tips before treatment, and receive an authenticity certificate after treatment."
+                "q": "كيف أتأكد من أن جهاز Thermage أصلي؟",
+                "a": "مستشفى ليف للتجميل عيادة معتمدة رسميًا من Solta Medical. يمكنك قبل العلاج التحقق من الرقم التسلسلي للطرف الأصلي ومن العدد الفعلي للنبضات، ونصدر لك شهادة أصالة بعد العلاج."
               }
             ],
             "moreInfo": "هل تريد المزيد من المعلومات الطبية؟",
@@ -1673,33 +1673,33 @@
           "timeline": {
             "items": [
               {
-                "time": "Immediately",
-                "effect": "Instant Tightening",
-                "desc": "Collagen contraction",
+                "time": "مباشرة بعد العلاج",
+                "effect": "شد فوري",
+                "desc": "انكماش الكولاجين",
                 "percent": 40
               },
               {
-                "time": "2 Weeks",
-                "effect": "Elasticity Improvement",
-                "desc": "RF effect manifests",
+                "time": "أسبوعان",
+                "effect": "تحسّن المرونة",
+                "desc": "بدء ظهور تأثير RF",
                 "percent": 55
               },
               {
-                "time": "1 Month",
-                "effect": "Skin Texture Improvement",
-                "desc": "Collagen regeneration starts",
+                "time": "شهر واحد",
+                "effect": "تحسّن ملمس البشرة",
+                "desc": "بدء تجدد الكولاجين",
                 "percent": 70
               },
               {
-                "time": "3 Months",
-                "effect": "Peak Results",
-                "desc": "RF collagen remodeling",
+                "time": "3 أشهر",
+                "effect": "ذروة التأثير",
+                "desc": "إعادة تشكيل الكولاجين بطاقة RF",
                 "percent": 100
               },
               {
-                "time": "6 Months+",
-                "effect": "Maintained Results",
-                "desc": "Regular maintenance recommended",
+                "time": "6 أشهر وأكثر",
+                "effect": "استمرار التأثير",
+                "desc": "يُنصح بعناية منتظمة",
                 "percent": 90
               }
             ]
@@ -1713,61 +1713,61 @@
             },
             "rows": [
               {
-                "feature": "Energy Type",
-                "density": "RF (Radiofrequency)",
-                "ulthera": "HIFU (Ultrasound)",
-                "thermage": "RF (Radiofrequency)"
+                "feature": "نوع الطاقة",
+                "density": "RF (ترددات راديوية)",
+                "ulthera": "HIFU (موجات فوق صوتية)",
+                "thermage": "RF (ترددات راديوية)"
               },
               {
-                "feature": "Target Depth",
-                "density": "Dermis-focused",
-                "ulthera": "SMAS-focused",
-                "thermage": "Dermis-focused"
+                "feature": "العمق المستهدف",
+                "density": "يركّز على الأدمة",
+                "ulthera": "يركّز على طبقة SMAS",
+                "thermage": "يركّز على الأدمة"
               },
               {
-                "feature": "Energy Distribution",
-                "density": "Uniform & Precise",
-                "ulthera": "Focused",
-                "thermage": "Broad"
+                "feature": "توزيع الطاقة",
+                "density": "متجانس ودقيق",
+                "ulthera": "مركّز",
+                "thermage": "واسع النطاق"
               },
               {
-                "feature": "Pain Level",
-                "density": "Low",
-                "ulthera": "Medium-High",
-                "thermage": "Low"
+                "feature": "الألم",
+                "density": "منخفض",
+                "ulthera": "متوسط إلى مرتفع",
+                "thermage": "منخفض"
               },
               {
-                "feature": "Treatment Time",
-                "density": "30-40 min",
-                "ulthera": "60-90 min",
-                "thermage": "45-60 min"
+                "feature": "مدة العلاج",
+                "density": "30-40 دقيقة",
+                "ulthera": "60-90 دقيقة",
+                "thermage": "45-60 دقيقة"
               },
               {
-                "feature": "Price Range",
-                "density": "Affordable",
-                "ulthera": "Premium",
-                "thermage": "Premium"
+                "feature": "فئة السعر",
+                "density": "اقتصادي",
+                "ulthera": "فاخر",
+                "thermage": "فاخر"
               },
               {
-                "feature": "Recommended For",
-                "density": "Elasticity/Pore care",
-                "ulthera": "Significant sagging",
-                "thermage": "Loss of elasticity"
+                "feature": "موصى به لـ",
+                "density": "العناية بالمرونة والمسام",
+                "ulthera": "حالات الترهل الشديد",
+                "thermage": "ضعف المرونة"
               }
             ]
           },
           "extendedFaqs": [
             {
-              "q": "Can I see results with just one Density treatment?",
-              "a": "Yes, you can experience immediate lifting effects with a single treatment. However, for optimal results, 2-3 treatments at 3-6 month intervals are recommended depending on your skin condition."
+              "q": "هل تظهر نتيجة بعد جلسة Density واحدة؟",
+              "a": "نعم، يمكن ملاحظة تأثير شد فوري حتى بعد جلسة واحدة. لكن للوصول إلى أفضل نتيجة، ننصح بعدد 2-3 جلسات بفاصل 3-6 أشهر حسب حالة البشرة."
             },
             {
-              "q": "Is there downtime after Density treatment?",
-              "a": "Generally, there is minimal to no downtime. You may experience slight redness or swelling immediately after treatment, but this typically subsides within the same day. You can resume daily activities and apply makeup right away."
+              "q": "هل توجد فترة توقف بعد علاج Density؟",
+              "a": "عادةً لا توجد فترة توقف تُذكر. قد يظهر احمرار أو تورم بسيط بعد العلاج مباشرة، لكنه يزول في معظم الحالات خلال اليوم نفسه. ويمكنك العودة فورًا إلى حياتك اليومية ووضع المكياج."
             },
             {
-              "q": "Can I get Density if I've had Ultherapy Prime or Thermage before?",
-              "a": "Yes, it's possible. However, we recommend waiting at least 3 months after your previous treatment. Through consultation, we'll assess your skin condition and determine the optimal timing for your treatment."
+              "q": "سبق أن خضعت لعلاج Ultherapy Prime أو Thermage، فهل يمكنني تلقي Density أيضًا؟",
+              "a": "نعم، يمكن ذلك. لكن يُفضَّل ترك فاصل لا يقل عن 3 أشهر بعد العلاج السابق. خلال الاستشارة نفحص حالة بشرتك ونحدد أنسب وقت للعلاج."
             }
           ],
           "hero": {
@@ -1996,22 +1996,22 @@
           "heroLabels": [
             {
               "top": {
-                "title": "Rapid Shot Technology",
-                "subtitle": "7+ shots per second"
+                "title": "تقنية الإطلاق السريع",
+                "subtitle": "أكثر من 7 طلقات في الثانية"
               },
               "bottom": {
-                "title": "Quick Treatment",
-                "subtitle": "About 30 minutes"
+                "title": "علاج سريع",
+                "subtitle": "نحو 30 دقيقة"
               }
             },
             {
               "top": {
-                "title": "Custom Cartridges",
-                "subtitle": "4 depth options"
+                "title": "خراطيش مخصصة",
+                "subtitle": "4 أعماق للاختيار"
               },
               "bottom": {
-                "title": "Uniform Effect",
-                "subtitle": "Precise energy delivery"
+                "title": "تأثير متجانس",
+                "subtitle": "توصيل دقيق للطاقة"
               }
             }
           ],
@@ -2023,16 +2023,16 @@
               "title": "مبدأ HIFU",
               "steps": [
                 {
-                  "title": "Focused Ultrasound",
-                  "desc": "High-intensity ultrasound energy concentrated deep into the skin"
+                  "title": "موجات فوق صوتية مركّزة",
+                  "desc": "تركيز طاقة الموجات فوق الصوتية عالية الشدة في عمق الجلد"
                 },
                 {
-                  "title": "Thermal Coagulation",
-                  "desc": "Creates precise thermal coagulation points in the SMAS layer"
+                  "title": "تكوّن نقاط تخثّر حراري",
+                  "desc": "تكوين نقاط تخثّر حراري دقيقة في طبقة SMAS"
                 },
                 {
-                  "title": "Collagen Regeneration",
-                  "desc": "Collagen remodeling through natural healing process"
+                  "title": "تجديد الكولاجين",
+                  "desc": "إعادة تشكيل الكولاجين من خلال عملية الالتئام الطبيعية"
                 }
               ]
             }
@@ -2094,39 +2094,39 @@
             },
             "rows": [
               {
-                "item": "Energy Type",
+                "item": "نوع الطاقة",
                 "ulthera": "HIFU",
                 "shurink": "HIFU"
               },
               {
-                "item": "Treatment Time",
-                "ulthera": "60-90 min",
-                "shurink": "30-45 min"
+                "item": "مدة العلاج",
+                "ulthera": "60-90 دقيقة",
+                "shurink": "30-45 دقيقة"
               },
               {
-                "item": "Visualization",
-                "ulthera": "DeepSEE Technology",
-                "shurink": "None"
+                "item": "خاصية التصوير المرئي",
+                "ulthera": "تقنية DeepSEE",
+                "shurink": "لا يوجد"
               },
               {
-                "item": "Pain Level",
-                "ulthera": "Moderate-High",
-                "shurink": "Low-Moderate"
+                "item": "الألم",
+                "ulthera": "متوسط إلى مرتفع",
+                "shurink": "منخفض إلى متوسط"
               },
               {
-                "item": "Results Duration",
-                "ulthera": "6 months to over a year",
-                "shurink": "3-6 months"
+                "item": "مدة التأثير",
+                "ulthera": "من 6 أشهر إلى أكثر من سنة",
+                "shurink": "3-6 أشهر"
               },
               {
-                "item": "Ideal For",
-                "ulthera": "Deep lifting desired",
-                "shurink": "Quick treatment, maintenance"
+                "item": "مناسب لـ",
+                "ulthera": "الراغبين في شد عميق",
+                "shurink": "علاج سريع والحفاظ على النتائج"
               },
               {
-                "item": "Cost",
-                "ulthera": "Premium",
-                "shurink": "Affordable"
+                "item": "التكلفة",
+                "ulthera": "فاخر",
+                "shurink": "اقتصادي"
               }
             ]
           },
@@ -2244,27 +2244,27 @@
               "title": "PDO",
               "subtitle": "الخيار الأكثر شعبية",
               "features": [
-                "Natural absorption in 6-8 months",
-                "Mono/Cog/Screw types",
-                "Affordable price range"
+                "امتصاص طبيعي خلال 6-8 أشهر",
+                "خيوط أحادية / مسنّنة / لولبية",
+                "أسعار معقولة"
               ]
             },
             "pllaCard": {
               "title": "PLLA",
               "subtitle": "محفّز للكولاجين",
               "features": [
-                "Lasts 12-18 months",
-                "Stimulates collagen production",
-                "Gradual volume improvement"
+                "يدوم 12-18 شهرًا",
+                "يحفّز إنتاج الكولاجين",
+                "تحسّن تدريجي في الحجم"
               ]
             },
             "pclCard": {
               "title": "PCL",
               "subtitle": "الأطول مفعولاً",
               "features": [
-                "Lasts 18-24 months",
-                "Soft texture",
-                "Strong support"
+                "يدوم 18-24 شهرًا",
+                "ملمس ناعم",
+                "دعم قوي"
               ]
             }
           },
@@ -2298,39 +2298,39 @@
             },
             "rows": [
               {
-                "item": "Mechanism",
-                "laser": "Collagen contraction via heat",
-                "thread": "Physical lifting + collagen stimulation"
+                "item": "المبدأ",
+                "laser": "انكماش الكولاجين بالطاقة الحرارية",
+                "thread": "شد ميكانيكي + تحفيز الكولاجين"
               },
               {
-                "item": "Effect Onset",
-                "laser": "Gradual (2-3 months)",
-                "thread": "Immediate"
+                "item": "ظهور التأثير",
+                "laser": "تدريجي (2-3 أشهر)",
+                "thread": "فوري"
               },
               {
-                "item": "Duration",
-                "laser": "6 months - 2 years",
-                "thread": "6-18 months (varies by thread type)"
+                "item": "مدة التأثير",
+                "laser": "من 6 أشهر إلى سنتين",
+                "thread": "6-18 شهرًا (حسب نوع الخيط)"
               },
               {
-                "item": "Downtime",
-                "laser": "Almost none",
-                "thread": "3-7 days (bruising, swelling)"
+                "item": "فترة التوقف",
+                "laser": "شبه معدومة",
+                "thread": "3-7 أيام (كدمات، تورم)"
               },
               {
-                "item": "Anesthesia",
-                "laser": "Topical or none",
-                "thread": "Local anesthesia"
+                "item": "التخدير",
+                "laser": "كريم مخدّر أو بدون تخدير",
+                "thread": "تخدير موضعي"
               },
               {
-                "item": "Ideal For",
-                "laser": "Early sagging, loss of elasticity",
-                "thread": "Moderate sagging, volume loss"
+                "item": "مناسب لـ",
+                "laser": "ترهل في بدايته، ضعف المرونة",
+                "thread": "ترهل متوسط، نقص الحجم"
               },
               {
-                "item": "Combination",
-                "laser": "Alone or combined",
-                "thread": "Synergy when combined with laser"
+                "item": "الجمع مع علاجات أخرى",
+                "laser": "منفردًا أو مع علاج آخر",
+                "thread": "تأثير تآزري عند الجمع مع الليزر"
               }
             ]
           },
@@ -2357,7 +2357,7 @@
         }
       },
       "aptos": {
-        "name": "APTOS Bio Lifting",
+        "name": "شد أبتوس الحيوي",
         "fullName": "APTOS Bio Lifting",
         "tagline": "شدّ فاخر بالخيوط",
         "description": "خيوط شدّ فاخرة من جورجيا توفّر تأثير شدّ طبيعي وطويل الأمد.",
@@ -2368,54 +2368,54 @@
           },
           "phaseEffects": [
             {
-              "phase": "Immediate Effect",
-              "period": "Right After",
-              "description": "Micro particles release HA immediately",
-              "detail": "Large particles dissolve first for instant volume and hydration"
+              "phase": "تأثير فوري",
+              "period": "مباشرة بعد العلاج",
+              "description": "الجسيمات الميكروية تُطلق HA فورًا",
+              "detail": "تذوب الجسيمات الكبيرة أولًا فتمنح حجمًا وترطيبًا فوريين"
             },
             {
-              "phase": "Mid-term Effect",
-              "period": "1-3 Months",
-              "description": "Gradual action of sub-micro particles",
-              "detail": "Medium particles gradually stimulate collagen production"
+              "phase": "تأثير متوسط المدى",
+              "period": "1-3 أشهر",
+              "description": "عمل تدريجي للجسيمات دون الميكروية",
+              "detail": "الجسيمات المتوسطة الحجم تحفّز إنتاج الكولاجين تدريجيًا"
             },
             {
-              "phase": "Long-term Effect",
-              "period": "3-6 Months",
-              "description": "Continuous HA supply from nano particles",
-              "detail": "Smallest particles maintain elasticity improvement over time"
+              "phase": "تأثير طويل المدى",
+              "period": "3-6 أشهر",
+              "description": "إمداد مستمر بـ HA من الجسيمات النانوية",
+              "detail": "أصغر الجسيمات تحافظ على تحسّن المرونة لفترة طويلة"
             }
           ],
           "certifications": [
             {
               "label": "KFDA",
-              "value": "Class 4 Medical Device Approval"
+              "value": "ترخيص رسمي كجهاز طبي من الفئة 4"
             },
             {
               "label": "CE",
-              "value": "European CE Certification"
+              "value": "شهادة CE الأوروبية"
             },
             {
               "label": "ISO",
-              "value": "ISO 13485 Quality Management"
+              "value": "نظام إدارة الجودة ISO 13485"
             },
             {
               "label": "FDA",
-              "value": "MDSAP Certification"
+              "value": "شهادة MDSAP"
             }
           ],
           "gallery": [
             {
-              "alt": "APTOS Professional Course Certificate Award",
-              "caption": "Certificate Award at Georgia HQ"
+              "alt": "تسلّم شهادة APTOS Professional Course",
+              "caption": "تسلّم الشهادة في المقر الرئيسي بجورجيا"
             },
             {
-              "alt": "Clinical Experience Presentation",
-              "caption": "Clinical Experience Presentation"
+              "alt": "عرض تقديمي عن الخبرة السريرية",
+              "caption": "عرض تقديمي عن الخبرة السريرية"
             },
             {
-              "alt": "Patient Consultation",
-              "caption": "Patient Consultation"
+              "alt": "استشارة مريض",
+              "caption": "فحص المرضى واستشارتهم"
             }
           ],
           "hero": {
@@ -2432,19 +2432,19 @@
             "features": [
               {
                 "icon": "🌍",
-                "text": "Used in over 100 countries worldwide"
+                "text": "مستخدم في أكثر من 100 دولة حول العالم"
               },
               {
                 "icon": "✅",
-                "text": "KFDA Class 4 Medical Device Approval"
+                "text": "ترخيص رسمي من KFDA كجهاز طبي من الفئة 4"
               },
               {
                 "icon": "⏱️",
-                "text": "Duration: Up to 24 months"
+                "text": "مدة التأثير: حتى 24 شهرًا"
               },
               {
                 "icon": "🧬",
-                "text": "Biostimulation (Collagen Production)"
+                "text": "التحفيز الحيوي (تحفيز إنتاج الكولاجين)"
               }
             ]
           },
@@ -2472,29 +2472,29 @@
             "positioning": [
               {
                 "code": "LL25",
-                "desc": "For lifting heavy cheek fat"
+                "desc": "لرفع الخدّين الممتلئين والثقيلين"
               },
               {
                 "code": "NAMICA",
-                "desc": "Overall elasticity and skin texture improvement"
+                "desc": "تحسين المرونة العامة وملمس البشرة"
               },
               {
                 "code": "LL50",
-                "desc": "Double chin and jawline detail"
+                "desc": "الذقن المزدوج وتفاصيل خط الفك"
               }
             ],
             "products": [
               {
                 "name": "APTOS Light Lift 25",
-                "desc": "Delicately applied along the jawline to support natural lifting and elasticity improvement. Designed with area-specific precision for more refined lifting results."
+                "desc": "يُطبَّق بعناية على امتداد خط الفك ليساعد على شد طبيعي وتحسين المرونة. صُمّم بمراعاة خصائص المنطقة ليمنح تأثير شد أكثر دقة."
               },
               {
                 "name": "APTOS NAMICA 19",
-                "desc": "Forms a deep support structure to help improve sagging in the mid and lower face. Stably supports the center of facial contours for natural lifting effects."
+                "desc": "يشكّل بنية داعمة تصل إلى الطبقات العميقة ليساعد على تحسين ترهل منتصف الوجه وأسفله. ويسند مركز ملامح الوجه بثبات ليمنح تأثير شد طبيعي."
               },
               {
                 "name": "APTOS Light Lift 50",
-                "desc": "Intensively applied to the double chin area to neatly refine the sagging jawline. Provides effective line improvement when both fat and sagging are concerns."
+                "desc": "يُطبَّق بتركيز على منطقة الذقن المزدوج لتنسيق الخط المترهل أسفل الذقن. ويساعد على تحسين الخط بفعالية عندما تجتمع الدهون مع الترهل."
               }
             ]
           }
@@ -2612,34 +2612,34 @@
         }
       },
       "botox": {
-        "name": "Botox",
+        "name": "البوتوكس",
         "fullName": "Botox",
         "tagline": "تقليل التجاعيد ونحت ملامح الوجه",
         "description": "استخدام توكسين البوتولينوم لتحسين تجاعيد التعابير وتقليل عضلات الفك للحصول على خط وجه أنحف.",
         "detail": {
           "hero": {
             "badge": "علاج مكافحة الشيخوخة",
-            "title": "Botox",
+            "title": "البوتوكس",
             "description": "استخدام توكسين البوتولينوم لتحسين تجاعيد التعابير وتقليل عضلات الفك للحصول على خط وجه أنحف."
           },
           "benefits": {
             "title": "فوائد Botox",
             "items": [
               {
-                "title": "Expression Wrinkle Improvement",
-                "desc": "Effectively reduces wrinkles on forehead, glabella, and eye area"
+                "title": "تحسين تجاعيد التعابير",
+                "desc": "تخفيف تجاعيد الجبهة وما بين الحاجبين ومحيط العين بفعالية"
               },
               {
-                "title": "Facial Contouring",
-                "desc": "Reduces masseter and trapezius muscle volume"
+                "title": "تحديد ملامح الوجه",
+                "desc": "تقليل حجم عضلات الفك والعضلة شبه المنحرفة"
               },
               {
-                "title": "Quick Treatment",
-                "desc": "Short treatment time of only 10-20 minutes"
+                "title": "علاج سريع",
+                "desc": "جلسة قصيرة تستغرق نحو 10-20 دقيقة"
               },
               {
-                "title": "Natural Expression",
-                "desc": "Maintains natural expression with optimal dosage"
+                "title": "تعابير طبيعية",
+                "desc": "الحفاظ على تعابير طبيعية بجرعة مناسبة"
               }
             ]
           },
@@ -2695,26 +2695,26 @@
             "items": [
               {
                 "time": "Day 1",
-                "title": "Treatment Day",
-                "desc": "Return to daily activities immediately after simple procedure",
+                "title": "يوم العلاج",
+                "desc": "إجراء بسيط يمكنك بعده العودة فورًا إلى حياتك اليومية",
                 "percentage": 0
               },
               {
-                "time": "3-7 Days",
-                "title": "Effects Begin",
-                "desc": "Muscles gradually begin to relax",
+                "time": "3-7 أيام",
+                "title": "بدء التأثير",
+                "desc": "تبدأ العضلات بالاسترخاء تدريجيًا",
                 "percentage": 30
               },
               {
-                "time": "2-4 Weeks",
-                "title": "Peak Effects",
-                "desc": "Natural wrinkle improvement effects are maximized",
+                "time": "2-4 أسابيع",
+                "title": "ذروة التأثير",
+                "desc": "يبلغ التحسّن الطبيعي في التجاعيد ذروته",
                 "percentage": 100
               },
               {
-                "time": "3-6 Months",
-                "title": "Maintained Effects",
-                "desc": "Duration of effects varies by individual",
+                "time": "3-6 أشهر",
+                "title": "استمرار التأثير",
+                "desc": "تختلف مدة استمرار التأثير من شخص إلى آخر",
                 "percentage": 70
               }
             ]
@@ -2730,76 +2730,76 @@
             "items": [
               {
                 "step": 1,
-                "title": "Consultation",
-                "desc": "Wrinkle analysis and desired result discussion"
+                "title": "الاستشارة",
+                "desc": "تحليل التجاعيد ومناقشة النتيجة المرغوبة"
               },
               {
                 "step": 2,
-                "title": "Cleansing",
-                "desc": "Makeup removal and disinfection"
+                "title": "تنظيف الوجه",
+                "desc": "إزالة المكياج والتعقيم"
               },
               {
                 "step": 3,
-                "title": "Anesthesia",
-                "desc": "Numbing cream application if needed"
+                "title": "التخدير",
+                "desc": "وضع كريم مخدّر عند الحاجة"
               },
               {
                 "step": 4,
-                "title": "Marking",
-                "desc": "Treatment points marking"
+                "title": "التحديد",
+                "desc": "تحديد نقاط العلاج"
               },
               {
                 "step": 5,
-                "title": "Treatment",
-                "desc": "Botox injection with fine needle"
+                "title": "العلاج",
+                "desc": "حقن البوتوكس بإبرة دقيقة"
               },
               {
                 "step": 6,
-                "title": "Completion",
-                "desc": "Post-treatment instructions"
+                "title": "الختام",
+                "desc": "شرح تعليمات ما بعد العلاج"
               }
             ]
           },
           "targetAreasItems": [
-            "Forehead",
-            "Glabella",
-            "Eye area",
-            "Masseter",
-            "Mouth corners",
-            "Trapezius",
-            "Calves"
+            "الجبهة",
+            "ما بين الحاجبين",
+            "محيط العين",
+            "الفك المربّع",
+            "زاويتا الفم",
+            "العضلة شبه المنحرفة",
+            "ربلة الساق"
           ],
           "idealFor": {
             "items": [
-              "Those concerned about expression wrinkles",
-              "Those wanting to reduce masseter or trapezius volume",
-              "Those seeking quick and simple treatment",
-              "Young people seeking preventive anti-aging"
+              "من تقلقهم تجاعيد التعابير",
+              "من يرغبون في تقليل حجم عضلات الفك أو العضلة شبه المنحرفة",
+              "من يبحثون عن علاج سريع وبسيط",
+              "الشباب الراغبون في الوقاية المبكرة من علامات الشيخوخة"
             ]
           },
           "cautions": {
             "items": [
-              "Avoid alcohol and sauna on treatment day",
-              "Do not massage the treatment area",
-              "Not suitable for pregnant/nursing women or those with neuromuscular disorders"
+              "تجنّب الكحول والساونا في يوم العلاج",
+              "عدم تدليك المنطقة المعالَجة",
+              "لا يُجرى العلاج للحوامل والمرضعات ومرضى الاضطرابات العصبية العضلية"
             ]
           },
           "faqs": {
             "items": [
               {
-                "q": "Will Botox make my expression unnatural?",
-                "shortA": "Natural expression is maintained with proper dosage.",
-                "a": "With proper dosage injected at the correct locations, you can maintain natural expression while improving wrinkles. Excessive dosage can lead to unnatural appearance, so treatment by experienced professionals is important."
+                "q": "هل يجعل البوتوكس تعابير الوجه غير طبيعية؟",
+                "shortA": "تبقى التعابير طبيعية عند استخدام الجرعة المناسبة.",
+                "a": "عند حقن الجرعة المناسبة في الموضع الصحيح، تتحسّن التجاعيد مع الحفاظ على تعابير طبيعية. وقد تبدو النتيجة غير طبيعية عند استخدام جرعة زائدة، لذلك من المهم أن يُجرى العلاج على يد فريق طبي متمرّس."
               },
               {
-                "q": "How long do Botox effects last?",
-                "shortA": "Usually 3-6 months depending on individual.",
-                "a": "Results vary by individual but typically last 3-6 months. Regular treatments can weaken the muscles, potentially extending the duration of effects."
+                "q": "كم يدوم تأثير البوتوكس؟",
+                "shortA": "يختلف من شخص إلى آخر، لكنه يدوم عادةً 3-6 أشهر.",
+                "a": "يختلف من شخص إلى آخر، لكنه يدوم عادةً نحو 3-6 أشهر. ومع العلاج المنتظم تضعف العضلات، وقد يدوم التأثير مدة أطول."
               },
               {
-                "q": "Do different Botox brands have different effects?",
-                "shortA": "Each product differs in onset time, diffusion, and duration.",
-                "a": "Each product has different onset time, diffusion rate, and duration. It's important to select the right product based on the treatment area and purpose."
+                "q": "هل توجد فروق بين أنواع البوتوكس؟",
+                "shortA": "يختلف كل منتج في وقت ظهور التأثير ودرجة الانتشار ومدة الاستمرار.",
+                "a": "يختلف كل منتج في وقت ظهور التأثير ودرجة الانتشار ومدة الاستمرار. ومن المهم اختيار المنتج المناسب للمنطقة والهدف من العلاج."
               }
             ]
           },
@@ -2821,34 +2821,34 @@
         }
       },
       "filler": {
-        "name": "Filler",
+        "name": "الفيلر",
         "fullName": "Filler",
         "tagline": "تعزيز الحجم والكفاف",
         "description": "استخدام فيلر يعتمد على حمض الهيالورونيك لملء المناطق الغائرة وخلق حجم طبيعي.",
         "detail": {
           "hero": {
             "badge": "علاج مكافحة الشيخوخة",
-            "title": "Filler",
+            "title": "الفيلر",
             "description": "استخدام فيلر يعتمد على حمض الهيالورونيك لملء المناطق الغائرة وخلق حجم طبيعي."
           },
           "benefits": {
             "title": "فوائد Filler",
             "items": [
               {
-                "title": "Immediate Results",
-                "desc": "See volume improvement right after treatment"
+                "title": "تأثير فوري",
+                "desc": "يمكن ملاحظة تحسّن الحجم مباشرة بعد العلاج"
               },
               {
-                "title": "Natural Texture",
-                "desc": "Soft feel of hyaluronic acid"
+                "title": "ملمس طبيعي",
+                "desc": "القوام الناعم لحمض الهيالورونيك"
               },
               {
-                "title": "Reversible Treatment",
-                "desc": "Can be dissolved if needed for safety"
+                "title": "علاج قابل للعكس",
+                "desc": "آمن لإمكانية إذابته عند الحاجة"
               },
               {
-                "title": "Versatile Application",
-                "desc": "Multi-purpose use for volume, wrinkles, contours"
+                "title": "استخدامات متنوعة",
+                "desc": "متعدد الأغراض: الحجم والتجاعيد وملامح الوجه"
               }
             ]
           },
@@ -2856,63 +2856,63 @@
             "items": [
               {
                 "step": 1,
-                "title": "Consultation",
-                "desc": "Facial analysis and treatment planning"
+                "title": "الاستشارة",
+                "desc": "تحليل الوجه ووضع خطة العلاج"
               },
               {
                 "step": 2,
-                "title": "Cleansing",
-                "desc": "Makeup removal and disinfection"
+                "title": "تنظيف الوجه",
+                "desc": "إزالة المكياج والتعقيم"
               },
               {
                 "step": 3,
-                "title": "Anesthesia",
-                "desc": "Numbing cream or nerve block"
+                "title": "التخدير",
+                "desc": "كريم مخدّر أو تخدير الأعصاب في منطقة العلاج"
               },
               {
                 "step": 4,
-                "title": "Treatment",
-                "desc": "Customized filler injection by area"
+                "title": "العلاج",
+                "desc": "حقن فيلر مخصص حسب المنطقة"
               },
               {
                 "step": 5,
-                "title": "Completion",
-                "desc": "Shaping and aftercare instructions"
+                "title": "الختام",
+                "desc": "تنسيق الشكل وشرح العناية اللاحقة"
               }
             ]
           },
           "idealFor": {
             "items": [
-              "Those wanting to fill hollowed areas",
-              "Those concerned about nasolabial folds and mouth lines",
-              "Those wanting to enhance nose and chin contours",
-              "Those wanting fuller lips"
+              "من يرغبون في ملء المناطق الغائرة",
+              "من تقلقهم الطيّات الأنفية الشفوية وتجاعيد محيط الفم",
+              "من يرغبون في إبراز ملامح الأنف والذقن",
+              "من يرغبون في شفاه أكثر امتلاءً"
             ]
           },
           "cautions": {
             "items": [
-              "Bruising and swelling may occur after treatment",
-              "Avoid massaging or pressing on treated areas",
-              "Avoid strenuous exercise and sauna for 3 days",
-              "Vascular occlusion risk exists - treatment by experienced professionals is essential"
+              "قد تظهر كدمات أو تورم بعد العلاج",
+              "عدم تدليك المنطقة المعالَجة أو الضغط عليها",
+              "تجنّب التمارين العنيفة والساونا لمدة 3 أيام",
+              "يوجد خطر نادر لانسداد الأوعية الدموية، لذا يجب أن يُجرى العلاج على يد فريق طبي متمرّس"
             ]
           },
           "faqs": {
             "items": [
               {
-                "q": "Will the filler clump or look unnatural?",
-                "shortA": "With proper amount and skilled professionals, results are natural.",
-                "a": "Using genuine filler in appropriate amounts and having treatment by professionals with anatomical knowledge ensures natural results. Excessive treatment can look unnatural, so proper dosing is important."
+                "q": "هل يمكن أن يتكتّل الفيلر أو يبدو غير طبيعي؟",
+                "shortA": "تكون النتيجة طبيعية مع كمية مناسبة وفريق طبي متمرّس.",
+                "a": "يمكن الحصول على نتيجة طبيعية عند استخدام فيلر أصلي بكمية مناسبة على يد فريق طبي ملمّ بعلم التشريح. وقد يبدو العلاج المفرط غير طبيعي، لذلك من المهم الالتزام بالكمية المناسبة."
               },
               {
-                "q": "Can I return to daily activities immediately after filler treatment?",
-                "shortA": "Most can resume activities immediately.",
-                "a": "Most people can resume daily activities immediately. However, depending on the treated area, bruising or swelling may occur, so it's best to schedule treatment with some buffer before important events."
+                "q": "هل يمكنني العودة إلى حياتي اليومية مباشرة بعد الفيلر؟",
+                "shortA": "يمكن لمعظم المرضى العودة إلى حياتهم اليومية فورًا.",
+                "a": "يمكن لمعظم المرضى العودة إلى حياتهم اليومية فورًا. لكن قد تظهر كدمات أو تورم حسب المنطقة المعالَجة، لذلك يُفضَّل إجراء العلاج قبل المناسبات المهمة بوقت كافٍ."
               },
               {
-                "q": "Can filler be dissolved?",
-                "shortA": "Yes, it can be safely dissolved with hyaluronidase.",
-                "a": "Hyaluronic acid filler can be dissolved with hyaluronidase. It can be safely removed if you're unsatisfied with results or if complications occur."
+                "q": "هل يمكن إذابة الفيلر؟",
+                "shortA": "نعم، يمكن إذابته بأمان باستخدام إنزيم الهيالورونيداز.",
+                "a": "يمكن إذابة فيلر حمض الهيالورونيك باستخدام إنزيم الهيالورونيداز. وإذا لم تُرضك النتيجة أو حدثت مضاعفات، يمكن إزالته بأمان."
               }
             ]
           },
@@ -2928,53 +2928,53 @@
             "areas": [
               {
                 "id": 1,
-                "name": "Forehead",
-                "description": "Forehead wrinkle improvement"
+                "name": "الجبهة",
+                "description": "تحسين تجاعيد الجبهة"
               },
               {
                 "id": 2,
-                "name": "Temple",
-                "description": "Volume loss restoration"
+                "name": "الصدغ",
+                "description": "استعادة الحجم المفقود"
               },
               {
                 "id": 3,
-                "name": "Nose",
-                "description": "Bridge/tip contouring"
+                "name": "الأنف",
+                "description": "تشكيل جسر الأنف وطرفه"
               },
               {
                 "id": 4,
-                "name": "Cheekbone",
-                "description": "Cheekbone volume"
+                "name": "مقدمة الخدّ",
+                "description": "حجم عظام الخدّ"
               },
               {
                 "id": 5,
-                "name": "Nasolabial",
-                "description": "Smile line improvement"
+                "name": "الطيّات الأنفية الشفوية",
+                "description": "تحسين الطيّات الأنفية الشفوية"
               },
               {
                 "id": 6,
-                "name": "Cheek",
-                "description": "Cheek sagging improvement"
+                "name": "جانب الخدّ",
+                "description": "تحسين ترهل الخدّ"
               },
               {
                 "id": 7,
-                "name": "Chin",
-                "description": "Chin volume"
+                "name": "الذقن",
+                "description": "تشكيل حجم الذقن"
               },
               {
                 "id": 8,
-                "name": "Aegyo-sal",
-                "description": "Under-eye volume"
+                "name": "امتلاء أسفل العين (Aegyo-sal)",
+                "description": "حجم ما تحت العين"
               },
               {
                 "id": 9,
-                "name": "Lips",
-                "description": "Lip volume"
+                "name": "الشفاه",
+                "description": "حجم الشفاه"
               },
               {
                 "id": 10,
-                "name": "Brow",
-                "description": "Brow lift"
+                "name": "الحاجب",
+                "description": "رفع الحاجب"
               }
             ]
           },
@@ -2984,27 +2984,27 @@
             "areas": [
               {
                 "id": 1,
-                "name": "Shoulder Filler",
-                "description": "Smooth, feminine shoulder line",
-                "detail": "Softens the trapezius muscle line to create a graceful shoulder silhouette"
+                "name": "فيلر الكتف",
+                "description": "خط كتف مستدير وناعم",
+                "detail": "يُنعّم خط العضلة شبه المنحرفة ليمنح الكتفين مظهرًا أنثويًا"
               },
               {
                 "id": 2,
-                "name": "Hip Filler",
-                "description": "Voluminous hip line",
-                "detail": "Adds natural volume to flat or volume-deficient hips"
+                "name": "فيلر الأرداف",
+                "description": "خط أرداف ممتلئ",
+                "detail": "يمنح حجمًا طبيعيًا للأرداف المسطحة أو قليلة الحجم"
               },
               {
                 "id": 3,
-                "name": "Pelvis Filler",
-                "description": "Smooth pelvic contour",
-                "detail": "Naturally covers protruding hip bones for a smooth body line"
+                "name": "فيلر الحوض",
+                "description": "محيط حوض أملس",
+                "detail": "يغطي عظام الحوض البارزة بشكل طبيعي ليمنح الجسم خطًا ناعمًا"
               },
               {
                 "id": 4,
-                "name": "Hip Dip Filler",
-                "description": "Hip dip correction",
-                "detail": "Fills the depression between hips and thighs for a smooth silhouette"
+                "name": "فيلر تجويف الورك (Hip Dip)",
+                "description": "تحسين تجويف الورك (الانخفاض بين الفخذ والأرداف)",
+                "detail": "يملأ المنطقة الغائرة بين الأرداف والفخذ ليمنح مظهرًا أملس"
               }
             ],
             "notice": "يستخدم Filler الجسم حمض هيالورونيك بحجم كبير، يتم تخصيصه وفق شكل جسم كل فرد.",
@@ -3016,18 +3016,18 @@
             "types": [
               {
                 "type": "Soft",
-                "areas": "Lips, Under-eye",
-                "desc": "Natural texture"
+                "areas": "الشفاه، تحت العين",
+                "desc": "ملمس طبيعي"
               },
               {
                 "type": "Medium",
-                "areas": "Nasolabial, Cheek",
-                "desc": "Volume + Support"
+                "areas": "الطيّات الأنفية الشفوية، الخدّ",
+                "desc": "حجم + دعم"
               },
               {
                 "type": "Firm",
-                "areas": "Nose, Chin, Forehead",
-                "desc": "Strong support"
+                "areas": "الأنف، الذقن، الجبهة",
+                "desc": "دعم قوي"
               }
             ]
           },
@@ -3037,18 +3037,18 @@
             "steps": [
               {
                 "step": "01",
-                "title": "Filler Injection",
-                "desc": "Volume formation"
+                "title": "حقن الفيلر",
+                "desc": "تشكيل الحجم"
               },
               {
                 "step": "02",
-                "title": "Hyaluronidase",
-                "desc": "Dissolve if needed"
+                "title": "الهيالورونيداز",
+                "desc": "إذابة عند الحاجة"
               },
               {
                 "step": "03",
-                "title": "Restoration",
-                "desc": "Safe removal"
+                "title": "العودة إلى الحالة الأصلية",
+                "desc": "إزالة آمنة"
               }
             ]
           },
@@ -3079,7 +3079,7 @@
         }
       },
       "skinbooster": {
-        "name": "Skin Booster",
+        "name": "حقن البشرة",
         "fullName": "Skin Booster",
         "tagline": "ترطيب عميق من الداخل",
         "description": "توصيل الترطيب والمغذيات إلى أعماق البشرة لتحسين صحتها العامة.",
@@ -3095,28 +3095,28 @@
           "courseTimeline": {
             "items": [
               {
-                "session": "Session 1",
-                "week": "Week 0",
+                "session": "الجلسة 1",
+                "week": "الأسبوع 0",
                 "effect": 20,
-                "desc": "Basic hydration"
+                "desc": "ترطيب أساسي"
               },
               {
-                "session": "Session 2",
-                "week": "Week 2-3",
+                "session": "الجلسة 2",
+                "week": "الأسبوع 2-3",
                 "effect": 50,
-                "desc": "Moisture barrier strengthening"
+                "desc": "تعزيز حاجز الرطوبة"
               },
               {
-                "session": "Session 3",
-                "week": "Week 4-6",
+                "session": "الجلسة 3",
+                "week": "الأسبوع 4-6",
                 "effect": 80,
-                "desc": "Collagen activation"
+                "desc": "تنشيط الكولاجين"
               },
               {
-                "session": "Session 4",
-                "week": "Week 6-8",
+                "session": "الجلسة 4",
+                "week": "الأسبوع 6-8",
                 "effect": 100,
-                "desc": "Maximum effect achieved"
+                "desc": "بلوغ ذروة التأثير"
               }
             ]
           },
@@ -3124,20 +3124,20 @@
             "title": "فوائد Skin Booster",
             "items": [
               {
-                "title": "Deep Hydration",
-                "desc": "Hyaluronic acid delivered to dermis layer"
+                "title": "ترطيب عميق",
+                "desc": "إيصال حمض الهيالورونيك إلى الأدمة"
               },
               {
-                "title": "Skin Elasticity Improvement",
-                "desc": "Stimulates collagen and elastin production"
+                "title": "تحسين مرونة البشرة",
+                "desc": "تحفيز إنتاج الكولاجين والإيلاستين"
               },
               {
-                "title": "Natural Radiance",
-                "desc": "Healthy glow from within"
+                "title": "إشراق طبيعي",
+                "desc": "نضارة صحية من أعماق البشرة"
               },
               {
-                "title": "Skin Texture Improvement",
-                "desc": "Fine line and pore refinement"
+                "title": "تحسّن ملمس البشرة",
+                "desc": "تحسين الخطوط الدقيقة والمسام"
               }
             ]
           },
@@ -3145,63 +3145,63 @@
             "items": [
               {
                 "step": 1,
-                "title": "Consultation",
-                "desc": "Skin condition analysis and product selection"
+                "title": "الاستشارة",
+                "desc": "تحليل حالة البشرة واختيار المنتج"
               },
               {
                 "step": 2,
-                "title": "Cleansing",
-                "desc": "Makeup removal and skin preparation"
+                "title": "تنظيف الوجه",
+                "desc": "إزالة المكياج وتهيئة البشرة"
               },
               {
                 "step": 3,
-                "title": "Anesthesia",
-                "desc": "Numbing cream application"
+                "title": "التخدير",
+                "desc": "وضع كريم مخدّر"
               },
               {
                 "step": 4,
-                "title": "Treatment",
-                "desc": "Injection via micro-needle or device"
+                "title": "العلاج",
+                "desc": "الحقن بإبر دقيقة أو بجهاز"
               },
               {
                 "step": 5,
-                "title": "Completion",
-                "desc": "Calming care and sun protection"
+                "title": "الختام",
+                "desc": "عناية مهدئة وحماية من الشمس"
               }
             ]
           },
           "idealFor": {
             "items": [
-              "Those with dry skin or lack of hydration",
-              "Those with reduced skin elasticity or fine lines",
-              "Those with dull skin tone or lack of radiance",
-              "Those wanting skin regeneration after laser treatment"
+              "من يعانون جفاف البشرة أو نقص ترطيبها",
+              "من يقلقهم ضعف مرونة البشرة أو الخطوط الدقيقة",
+              "من يقلقهم شحوب لون البشرة أو فقدانها الحيوية",
+              "من يرغبون في تجديد البشرة بعد علاج الليزر"
             ]
           },
           "cautions": {
             "items": [
-              "Micro injection marks and redness may occur after treatment",
-              "Avoid makeup and alcohol on treatment day",
-              "Apply sunscreen diligently",
-              "3-4 sessions at 2-4 week intervals recommended"
+              "قد تظهر آثار وخز دقيقة أو احمرار بعد العلاج",
+              "تجنّب المكياج والكحول في يوم العلاج",
+              "الالتزام التام بالحماية من الشمس",
+              "يُنصح بعدد 3-4 جلسات بفاصل 2-4 أسابيع"
             ]
           },
           "faqs": {
             "items": [
               {
-                "q": "Is skin booster the same as water glow injection?",
-                "shortA": "Similar, but skin boosters contain more diverse ingredients.",
-                "a": "Similar concept, but skin boosters include various ingredients (hyaluronic acid, polynucleotides, etc.). Water glow injections focus mainly on hyaluronic acid-based hydration."
+                "q": "هل حقن البشرة هي نفسها حقن النضارة (Water Glow)؟",
+                "shortA": "متشابهتان، لكن حقن البشرة تحتوي على مكونات أكثر تنوعًا.",
+                "a": "المفهوم متشابه، لكن حقن البشرة تحتوي على مكونات متنوعة (مثل حمض الهيالورونيك والبولي نيوكليوتيد)، بينما تركّز حقن النضارة أساسًا على الترطيب بحمض الهيالورونيك."
               },
               {
-                "q": "When will I see results?",
-                "shortA": "Hydration immediately + elasticity and radiance in 2-4 weeks.",
-                "a": "You can feel hydration immediately after treatment, and skin elasticity and radiance improve from 2-4 weeks. We recommend 3-4 sessions at 2-4 week intervals for optimal results."
+                "q": "متى يبدأ ظهور النتائج؟",
+                "shortA": "ترطيب فوري + تحسّن المرونة والإشراق بعد 2-4 أسابيع.",
+                "a": "يمكنك الشعور بالترطيب بعد العلاج مباشرة، ثم تتحسّن مرونة البشرة وإشراقها بعد 2-4 أسابيع. للحصول على أفضل تأثير، ننصح بعدد 3-4 جلسات بفاصل 2-4 أسابيع."
               },
               {
-                "q": "Which product is best?",
-                "shortA": "Selection is made after consultation based on skin condition and goals.",
-                "a": "Various products like Rejuran, Juvelook, Revive, Vital, and Rituo are available. Selection is based on skin condition and goals. The right product is determined through consultation."
+                "q": "ما المنتج الأنسب؟",
+                "shortA": "يُختار بعد الاستشارة حسب حالة البشرة والهدف.",
+                "a": "تتوفر منتجات متنوعة مثل Rejuran و Juvelook و Revive و Vital و Rituo، ويجري الاختيار حسب حالة البشرة والهدف. ونحدد المنتج المناسب لك خلال الاستشارة."
               }
             ]
           },
@@ -3216,18 +3216,18 @@
             "items": [
               {
                 "icon": "droplet",
-                "title": "Deep Hydration",
-                "desc": "Delivered to dermis layer"
+                "title": "ترطيب عميق",
+                "desc": "يصل إلى الأدمة"
               },
               {
                 "icon": "bounce",
-                "title": "Elasticity Improvement",
-                "desc": "Collagen production stimulation"
+                "title": "تحسّن المرونة",
+                "desc": "تحفيز إنتاج الكولاجين"
               },
               {
                 "icon": "glow",
-                "title": "Natural Radiance",
-                "desc": "Glowing from within"
+                "title": "إشراق طبيعي",
+                "desc": "إشراقة من أعماق البشرة"
               }
             ]
           },
@@ -3242,17 +3242,17 @@
             "items": [
               {
                 "name": "Juvelook",
-                "desc": "Collagen boosting",
+                "desc": "تعزيز الكولاجين",
                 "feature": "PDRN + HA"
               },
               {
                 "name": "Rejuran",
-                "desc": "Skin regeneration",
+                "desc": "تجديد البشرة",
                 "feature": "PN"
               },
               {
                 "name": "Volbella",
-                "desc": "Hydration + Elasticity",
+                "desc": "ترطيب + مرونة",
                 "feature": "Voluma HA"
               }
             ]
@@ -3290,50 +3290,50 @@
               {
                 "id": "hydration",
                 "icon": "droplet",
-                "title": "Hydration & Soothing Care",
+                "title": "عناية الترطيب / التهدئة",
                 "subtitle": "Hydration & Soothing",
-                "description": "Quickly soothes sensitive skin and provides deep hydration.",
-                "details": "Effective for redness, tightness, and heat after treatments."
+                "description": "تهدّئ البشرة المتحسسة سريعًا وتمنحها ترطيبًا عميقًا.",
+                "details": "فعّالة في تخفيف الاحمرار والشد والإحساس بالحرارة قبل العلاج وبعده."
               },
               {
                 "id": "vitaminC",
                 "icon": "sun",
-                "title": "Vitamin C Iontophoresis",
+                "title": "العناية بفيتامين C بالرحلان الأيوني",
                 "subtitle": "Vitamin C Iontophoresis",
-                "description": "Delivers high-concentration Vitamin C deep into the skin using iontophoresis.",
-                "details": "Achieves a clear, radiant complexion with antioxidant benefits."
+                "description": "يساعد جهاز الرحلان الأيوني على امتصاص فيتامين C عالي التركيز في عمق البشرة.",
+                "details": "تستعيد البشرة صفاءها وحيويتها بفضل التأثير المضاد للأكسدة."
               },
               {
                 "id": "peeling",
                 "icon": "sparkle",
-                "title": "Gentle Peeling Care",
+                "title": "عناية بالتقشير اللطيف",
                 "subtitle": "Gentle Peeling (Plafill)",
-                "description": "Safe exfoliation program using Plafill (Platinum LaLa Peel).",
-                "details": "Low-stimulation peeling suitable for sensitive skin, improving skin texture."
+                "description": "برنامج آمن لإزالة الخلايا الميتة باستخدام Plafill (Platinum LaLa Peel).",
+                "details": "تقشير لطيف يناسب حتى البشرة الحساسة ويحسّن ملمسها."
               },
               {
                 "id": "ultrasound",
                 "icon": "wave",
-                "title": "Ultrasound Lifting & Booster",
+                "title": "الشد بالموجات فوق الصوتية / عناية البوستر",
                 "subtitle": "Ultrasound Lifting & Boosting",
-                "description": "High-function skincare using Ulblanc ultrasound device.",
-                "details": "Experience booster penetration, skin regeneration, soothing, and lifting all at once."
+                "description": "عناية متقدمة بالبشرة باستخدام جهاز Ulblanc للموجات فوق الصوتية.",
+                "details": "نفاذ البوستر وتجديد البشرة وتهدئتها وشدها في جلسة عناية واحدة."
               },
               {
                 "id": "acne",
                 "icon": "shield",
-                "title": "Intensive Acne Care",
+                "title": "عناية مكثفة بحب الشباب",
                 "subtitle": "Acne Care Program",
-                "description": "Program designed for sebum control, inflammation relief, and prevention.",
-                "details": "Medical team coordination available for injection and extraction when needed."
+                "description": "برنامج مصمم لتنظيم إفراز الدهون وتهدئة الالتهاب والوقاية من عودة الحبوب.",
+                "details": "عند الحاجة، يمكن بالتنسيق مع الفريق الطبي الجمع بين هذه العناية والحقن المضادة للالتهاب واستخراج الحبوب."
               },
               {
                 "id": "exosome",
                 "icon": "glow",
-                "title": "Exosome & Brightening Booster",
+                "title": "الإكسوسومات / بوستر التفتيح",
                 "subtitle": "Exosome & Brightening Booster",
-                "description": "Skin boosting care using exosomes and high-function brightening ampoules.",
-                "details": "Improves skin vitality, radiance, and elasticity simultaneously."
+                "description": "عناية معززة للبشرة باستخدام الإكسوسومات وأمبولات تفتيح متقدمة.",
+                "details": "تحسّن حيوية البشرة وإشراقها ومرونتها في آن واحد."
               }
             ]
           },
@@ -3344,43 +3344,43 @@
             "items": [
               {
                 "id": "aqualab",
-                "name": "Aqualab",
+                "name": "جهاز Aqualab",
                 "brand": "Histolab",
                 "icon": "water",
-                "description": "Deep cleansing + exfoliation + blackhead care",
-                "feature": "Gentle care suitable for sensitive skin"
+                "description": "تنظيف عميق مرطّب + إزالة الخلايا الميتة + العناية بالرؤوس السوداء",
+                "feature": "عناية دون تهيّج حتى للبشرة الحساسة"
               },
               {
                 "id": "ulblanc",
-                "name": "Ulblanc Ultrasound",
+                "name": "جهاز Ulblanc للموجات فوق الصوتية",
                 "brand": "Ulblanc",
                 "icon": "wave",
-                "description": "High-function ultrasound system for soothing, regeneration, booster penetration, and lifting",
-                "feature": "All-in-one ultrasound skincare"
+                "description": "نظام موجات فوق صوتية متقدم يجمع بين التهدئة والتجديد ونفاذ البوستر والشد",
+                "feature": "عناية متكاملة بالبشرة بالموجات فوق الصوتية"
               },
               {
                 "id": "ionto",
-                "name": "Iontophoresis Device",
+                "name": "جهاز الرحلان الأيوني",
                 "brand": "Iontophoresis",
                 "icon": "zap",
-                "description": "Enhances effective skin absorption of concentrated ingredients (Vitamin C, brightening agents)",
-                "feature": "Maximizes ingredient penetration"
+                "description": "يساعد البشرة على امتصاص المكونات عالية التركيز (مثل فيتامين C ومواد التفتيح) بفعالية",
+                "feature": "تعزيز نفاذ المكونات إلى أقصى حد"
               },
               {
                 "id": "cryocell",
-                "name": "Cryocell",
+                "name": "جهاز Cryocell",
                 "brand": "Cryo Cooling",
                 "icon": "snowflake",
-                "description": "Relieves heat and redness after treatment, soothes skin and enhances moisture retention",
-                "feature": "Cooling & soothing care"
+                "description": "تخفيف الحرارة والاحمرار بعد العلاج، وتهدئة البشرة وتعزيز احتفاظها بالرطوبة",
+                "feature": "عناية بالتبريد والتهدئة"
               },
               {
                 "id": "led",
-                "name": "LED Therapy System",
+                "name": "نظام العلاج بضوء LED",
                 "brand": "LED Therapy",
                 "icon": "lightbulb",
-                "description": "Selectable red/blue/yellow wavelengths",
-                "feature": "Customized light therapy for acne relief, elasticity, and regeneration"
+                "description": "إمكانية اختيار الطول الموجي الأحمر أو الأزرق أو الأصفر",
+                "feature": "عناية ضوئية مخصصة لحالة البشرة: تهدئة حب الشباب وتعزيز المرونة وتحفيز التجديد"
               }
             ]
           },
@@ -3392,32 +3392,32 @@
               {
                 "id": "expert",
                 "icon": "award",
-                "title": "10+ Years Expert Estheticians On-Site",
-                "description": "Skilled techniques and extensive experience deliver the best results"
+                "title": "اختصاصيو عناية بالبشرة بخبرة تزيد على 10 سنوات موجودون في العيادة",
+                "description": "مهارة متقنة وخبرة واسعة لتقديم أفضل النتائج"
               },
               {
                 "id": "genuine",
                 "icon": "verified",
-                "title": "Genuine Products & Premium Equipment Only",
-                "description": "Safe and effective care with verified genuine products and premium devices"
+                "title": "منتجات أصلية وأجهزة راقية فقط",
+                "description": "عناية آمنة وفعّالة بمنتجات أصلية موثوقة وأجهزة فاخرة"
               },
               {
                 "id": "medical",
                 "icon": "stethoscope",
-                "title": "Medical Team Coordination Based on Skin Anatomy",
-                "description": "Integrated care with specialist consultation and medical procedures when needed"
+                "title": "خطة بالتنسيق مع الفريق الطبي قائمة على تشريح الجلد",
+                "description": "عناية متكاملة ترتبط عند الحاجة باستشارة الاختصاصية والعلاجات الطبية"
               },
               {
                 "id": "iv",
                 "icon": "heart",
-                "title": "IV Therapy Available",
-                "description": "Combine with brightening, hydration, antioxidant IV treatments based on skin condition"
+                "title": "إمكانية الجمع مع العلاج بالمحاليل الوريدية",
+                "description": "محاليل وريدية تناسب حالة البشرة، مثل التفتيح والترطيب ومضادات الأكسدة"
               },
               {
                 "id": "private",
                 "icon": "lock",
-                "title": "Comfortable & Private Space",
-                "description": "Exclusive care in a relaxing and private environment"
+                "title": "مكان مريح يحفظ خصوصيتك",
+                "description": "عناية مخصصة لك وحدك في أجواء مريحة وخاصة"
               }
             ]
           },
@@ -3439,36 +3439,36 @@
           "idealFor": {
             "title": "يُنصح به لمن",
             "items": [
-              "Those with dry, dull skin concerns",
-              "Those with decreased skin elasticity",
-              "Those needing pre/post-treatment skin conditioning",
-              "Those preparing for a special occasion",
-              "Those wanting regular skincare maintenance",
-              "Those with sensitive skin needing expert care"
+              "من يعانون بشرة جافة وباهتة",
+              "من ضعفت مرونة بشرتهم",
+              "من يحتاجون إلى العناية بحالة البشرة قبل العلاج وبعده",
+              "من يستعدون لمناسبة خاصة",
+              "من يرغبون في عناية منتظمة بالبشرة",
+              "أصحاب البشرة الحساسة الذين يحتاجون إلى عناية متخصصة"
             ]
           },
           "faqs": {
             "title": "الأسئلة الشائعة",
             "items": [
               {
-                "q": "What's the difference between skincare and skin booster treatments?",
-                "shortA": "Skincare is external care, while skin boosters are injectable treatments.",
-                "a": "Skincare is an external care program performed by estheticians, including cleansing, hydration, and soothing. Skin boosters are medical procedures where ingredients like Rejuran or Juvelook are injected directly into the skin by medical professionals."
+                "q": "ما الفرق بين العناية بالبشرة وحقن البشرة؟",
+                "shortA": "العناية بالبشرة عناية خارجية، أما حقن البشرة فعلاج يُحقن داخل الجلد.",
+                "a": "العناية بالبشرة برنامج خارجي يقدّمه اختصاصيو العناية بالبشرة، ويشمل العناية الأساسية مثل التنظيف والترطيب والتهدئة. أما حقن البشرة فإجراء بالحقن يجريه الفريق الطبي، وتُحقن فيه مكونات مثل Rejuran و Juvelook مباشرة داخل الجلد."
               },
               {
-                "q": "How often should I get treatments?",
-                "shortA": "Regular care every 2-4 weeks is recommended.",
-                "a": "While it varies by skin condition, regular treatments every 2-4 weeks maximize results. We'll recommend a personalized schedule during your consultation."
+                "q": "كم مرة يُنصح بتلقي العناية؟",
+                "shortA": "ننصح بعناية منتظمة كل 2-4 أسابيع.",
+                "a": "يختلف ذلك حسب حالة البشرة، لكن العناية المنتظمة كل 2-4 أسابيع تحقق أكبر فائدة. ونرشدك خلال الاستشارة إلى الفاصل المناسب لك."
               },
               {
-                "q": "Is it suitable for sensitive skin?",
-                "shortA": "Yes, we adjust the program for your skin type.",
-                "a": "Sensitive skin is welcome. We provide customized care using low-stimulation products and soothing-focused programs. Your skin condition will be assessed during the initial consultation to recommend the optimal program."
+                "q": "هل تناسب البشرة الحساسة؟",
+                "shortA": "نعم، نعدّل البرنامج وفق نوع بشرتك.",
+                "a": "يمكن لأصحاب البشرة الحساسة تلقي العناية باطمئنان. نقدّم عناية مخصصة بمنتجات لطيفة وبرنامج يركّز على التهدئة. ونفحص حالة بشرتك في استشارة مسبقة ثم نرشدك إلى البرنامج الأنسب."
               },
               {
-                "q": "Can I apply makeup right after treatment?",
-                "shortA": "Yes, makeup can be applied immediately.",
-                "a": "There's no downtime after skincare, so you can apply makeup right away. You may even notice your makeup applies better than before."
+                "q": "هل يمكن وضع المكياج مباشرة بعد العناية؟",
+                "shortA": "نعم، يمكن وضع المكياج فورًا.",
+                "a": "يمكنك وضع المكياج مباشرة بعد العناية بالبشرة دون فترة توقف. بل قد تلاحظ أن المكياج يثبت بشكل أفضل."
               }
             ]
           },
@@ -3495,24 +3495,24 @@
           "viewMore": "اعرف المزيد",
           "stats": [
             {
-              "label": "Equipment",
-              "value": "3 Types",
-              "desc": "Premium Lasers"
+              "label": "الأجهزة",
+              "value": "3 أنواع",
+              "desc": "ليزر فاخر"
             },
             {
-              "label": "Treatment Areas",
-              "value": "4 Types",
-              "desc": "Skin Concern Solutions"
+              "label": "مجالات العلاج",
+              "value": "4 مجالات",
+              "desc": "حلول لمشكلات البشرة"
             },
             {
-              "label": "Experience",
-              "value": "10+ Years",
-              "desc": "Laser Treatment Expertise"
+              "label": "الخبرة",
+              "value": "أكثر من 10 سنوات",
+              "desc": "خبرة في علاجات الليزر"
             },
             {
-              "label": "Safety",
-              "value": "Certified",
-              "desc": "FDA-Approved Equipment"
+              "label": "السلامة",
+              "value": "مُثبتة",
+              "desc": "أجهزة معتمدة من FDA"
             }
           ],
           "categories": {
@@ -3521,21 +3521,21 @@
             "items": [
               {
                 "id": "pigmentation",
-                "name": "Pigmentation Treatment",
+                "name": "تحسين الكلف / التصبغات",
                 "nameEn": "Pigmentation & Melasma",
-                "description": "Effectively treat melasma and spots with pico laser, and age spots with CO2 laser.",
+                "description": "يُحسَّن الكلف والبقع بفعالية بليزر البيكو، وبقع التقدّم في العمر بليزر CO2.",
                 "equipment": [
                   "PicoLO",
-                  "CO2 Laser",
+                  "ليزر CO2",
                   "Clarity II"
                 ],
                 "icon": "☀️"
               },
               {
                 "id": "vascular",
-                "name": "Redness & Vascular",
+                "name": "علاج الاحمرار / الأوعية الدموية",
                 "nameEn": "Redness & Vascular",
-                "description": "Treat facial redness, telangiectasia, and hemangiomas with Clarity II dual wavelength.",
+                "description": "علاج احمرار الوجه وتوسّع الشعيرات الدموية والأورام الوعائية بالطول الموجي المزدوج لجهاز Clarity II.",
                 "equipment": [
                   "Clarity II"
                 ],
@@ -3543,9 +3543,9 @@
               },
               {
                 "id": "skintone",
-                "name": "Skin Tone Evening",
+                "name": "توحيد لون البشرة",
                 "nameEn": "Skin Tone Brightening",
-                "description": "Care for dull, uneven skin tone with laser toning.",
+                "description": "عناية بلون البشرة الباهت لجعله أكثر تجانسًا باستخدام Laser Toning.",
                 "equipment": [
                   "Laser Toning"
                 ],
@@ -3553,9 +3553,9 @@
               },
               {
                 "id": "hair-removal",
-                "name": "Premium Hair Removal",
+                "name": "إزالة شعر فاخرة",
                 "nameEn": "Premium Hair Removal",
-                "description": "Safe hair removal for all skin types with Clarity II dual wavelength and IntelliTrak technology.",
+                "description": "إزالة شعر آمنة لجميع أنواع البشرة بالطول الموجي المزدوج لجهاز Clarity II وتقنية IntelliTrak.",
                 "equipment": [
                   "Clarity II"
                 ],
@@ -3571,13 +3571,13 @@
             "equipment": [
               "Clarity II",
               "PicoLO",
-              "CO2 Laser"
+              "ليزر CO2"
             ],
             "concerns": [
-              "Pigmentation",
-              "Redness/Vascular",
-              "Skin Tone",
-              "Hair Removal"
+              "الكلف / التصبغات",
+              "الاحمرار / الأوعية",
+              "لون البشرة",
+              "إزالة الشعر"
             ]
           },
           "equipmentSection": {
@@ -3594,34 +3594,34 @@
                 "name": "Clarity II",
                 "nameKo": "Clarity II",
                 "wavelength": "755nm + 1064nm",
-                "feature": "Dual Wavelength",
+                "feature": "طول موجي مزدوج",
                 "targets": [
-                  "Pigmentation",
-                  "Vascular",
-                  "Hair Removal",
-                  "Skin Tone"
+                  "التصبغات",
+                  "الأوعية الدموية",
+                  "إزالة الشعر",
+                  "لون البشرة"
                 ],
                 "highlight": true
               },
               {
                 "name": "Pico Toning",
-                "nameKo": "Pico Toning",
+                "nameKo": "توننغ البيكو",
                 "wavelength": "532nm + 1064nm",
-                "feature": "Picosecond Pulse (450ps)",
+                "feature": "نبضة بيكوثانية (450 بيكوثانية)",
                 "targets": [
-                  "Melasma",
-                  "Pigmentation"
+                  "الكلف",
+                  "التصبغات"
                 ],
                 "highlight": false
               },
               {
                 "name": "Ulblanc",
                 "nameKo": "Ulblanc",
-                "wavelength": "Ultrasound",
-                "feature": "Regeneration",
+                "wavelength": "موجات فوق صوتية",
+                "feature": "التجديد",
                 "targets": [
-                  "Lifting",
-                  "Firming"
+                  "الشد",
+                  "تحسين المرونة"
                 ],
                 "highlight": false
               }
@@ -3633,12 +3633,12 @@
             "subtitle": "نستخدم جهازين فاخرين معاً بما يناسب مشكلات بشرتك",
             "benefits": [
               {
-                "title": "Multi-Wavelength Coverage",
-                "desc": "From 532nm to 1064nm<br/>Target access at all depths"
+                "title": "تغطية بأطوال موجية متعددة",
+                "desc": "من 532 إلى 1064 نانومتر<br/>وصول إلى الأهداف في جميع الأعماق"
               },
               {
-                "title": "Combined Indication Treatment",
-                "desc": "Melasma+redness, pigmentation+pores<br/>Simultaneous treatment of multiple concerns"
+                "title": "علاج الحالات المركّبة",
+                "desc": "الكلف + الاحمرار، التصبغات + المسام وغيرها<br/>علاج عدة مشكلات في وقت واحد"
               }
             ]
           },
@@ -3647,23 +3647,23 @@
             "steps": [
               {
                 "step": 1,
-                "title": "Skin Analysis",
-                "desc": "Expert consultation and precise analysis of skin type and concerns"
+                "title": "تحليل البشرة",
+                "desc": "استشارة الاختصاصية وتحليل دقيق لنوع البشرة ومشكلاتها"
               },
               {
                 "step": 2,
-                "title": "Custom Planning",
-                "desc": "Optimal laser combination and treatment plan for each individual"
+                "title": "خطة مخصصة",
+                "desc": "وضع أنسب توليفة ليزر وخطة علاج لكل شخص"
               },
               {
                 "step": 3,
-                "title": "Laser Treatment",
-                "desc": "Safe and precise treatment by experienced specialists"
+                "title": "علاج بالليزر",
+                "desc": "علاج آمن ودقيق على يد اختصاصية متمرّسة"
               },
               {
                 "step": 4,
-                "title": "Aftercare",
-                "desc": "Post-treatment care, regular check-ups, and maintenance"
+                "title": "المتابعة بعد العلاج",
+                "desc": "العناية بعد العلاج والفحص الدوري والحفاظ على النتائج"
               }
             ]
           },
@@ -3671,20 +3671,20 @@
             "title": "الأسئلة الشائعة",
             "items": [
               {
-                "q": "Which laser is right for me?",
-                "a": "The optimal laser varies depending on your skin condition and concerns. Through a consultation, our specialists will analyze your skin and recommend a customized treatment plan."
+                "q": "أي ليزر يناسبني؟",
+                "a": "يختلف الليزر الأنسب حسب حالة البشرة وما يقلقك. خلال الاستشارة تحلّل الاختصاصية بشرتك بنفسها وتقترح خطة علاج مخصصة لك."
               },
               {
-                "q": "Does laser treatment hurt?",
-                "a": "It varies by equipment, but most describe it as a 'rubber band snap' sensation. Numbing cream can be applied if needed. Clarity II has a built-in cooling system for added comfort."
+                "q": "هل علاج الليزر مؤلم؟",
+                "a": "يختلف ذلك حسب الجهاز، لكن معظم المرضى يصفونه بأنه يشبه «لسعة شريط مطاطي». وعند الحاجة نضع كريمًا مخدّرًا لتقليل الألم إلى أدنى حد. أما Clarity II فيحتوي على نظام تبريد مدمج يجعل العلاج أكثر راحة."
               },
               {
-                "q": "How long is the downtime?",
-                "a": "It depends on the laser type. Laser toning has almost no downtime, allowing immediate return to daily activities. Pico laser may have mild redness for 3-5 days."
+                "q": "كم تدوم فترة التوقف؟",
+                "a": "يختلف ذلك حسب نوع الليزر. Laser Toning لا يحتاج إلى فترة توقف تُذكر، ويمكنك العودة فورًا إلى حياتك اليومية، أما ليزر البيكو فقد يسبب احمرارًا خفيفًا لمدة 3-5 أيام."
               },
               {
-                "q": "When will I see results?",
-                "a": "You can notice skin tone improvement immediately after treatment. Results become more pronounced over 2-4 weeks as collagen remodeling occurs. Completing the recommended sessions is advised for optimal results."
+                "q": "متى يبدأ ظهور النتائج؟",
+                "a": "يمكنك ملاحظة تحسّن في لون البشرة بعد العلاج مباشرة، ويزداد التأثير وضوحًا على مدى 2-4 أسابيع مع إعادة تشكيل الكولاجين. للحصول على أفضل نتيجة، يُنصح بإكمال عدد الجلسات الموصى به."
               }
             ]
           },
@@ -3784,22 +3784,22 @@
             "subtitle": "من الخفيف إلى الكلف العنيد، تحسّن فعّال للتصبغات عبر علاج مخصص بخطوات تدريجية",
             "stages": [
               {
-                "stage": "Stage 1",
-                "title": "Intensive Treatment",
+                "stage": "المرحلة 1",
+                "title": "علاج مكثف",
                 "equipment": "PicoLO",
-                "description": "Deep pigment breakdown with picosecond pulse"
+                "description": "تفتيت مركّز للصبغات العميقة بنبضات البيكوثانية"
               },
               {
-                "stage": "Stage 2",
-                "title": "Precision Targeting",
+                "stage": "المرحلة 2",
+                "title": "استهداف دقيق",
                 "equipment": "Clarity II 755nm",
-                "description": "Precise treatment of shallow pigment with alexandrite wavelength"
+                "description": "علاج دقيق للصبغات السطحية بالطول الموجي لليزر الألكسندرايت"
               },
               {
-                "stage": "Stage 3",
-                "title": "Maintenance",
+                "stage": "المرحلة 3",
+                "title": "الحفاظ على النتائج",
                 "equipment": "Laser Toning",
-                "description": "Gentle repeated treatment for effect maintenance and recurrence prevention"
+                "description": "علاج لطيف متكرر للحفاظ على التأثير والوقاية من عودة التصبغ"
               }
             ]
           },
@@ -3858,7 +3858,7 @@
             "severe": {
               "level": "شديدة / عنيدة",
               "description": "كلف عميق، عنيد",
-              "treatment": "PicoLO + Toning",
+              "treatment": "PicoLO + Laser Toning",
               "sessions": "5-10 جلسات",
               "interval": "بفاصل 2-4 أسابيع"
             },
@@ -3871,34 +3871,34 @@
             }
           },
           "idealFor": [
-            "Those whose melasma is getting darker and wider",
-            "Those who have had multiple toning sessions without results",
-            "Those concerned about many spots and freckles",
-            "Those starting to develop age spots",
-            "Those with dull and uneven skin tone",
-            "Those wanting consistent care without downtime",
-            "Those who want semi-permanent eyebrow or eyeliner makeup removed"
+            "من يزداد الكلف لديهم قتامةً واتساعًا",
+            "من خضعوا لعدة جلسات توننغ دون نتيجة",
+            "من تقلقهم كثرة البقع والنمش",
+            "من بدأت تظهر لديهم بقع التقدّم في العمر",
+            "من لديهم لون بشرة باهت وغير متجانس",
+            "من يرغبون في عناية مستمرة دون فترة توقف",
+            "من يرغبون في إزالة المكياج شبه الدائم للحواجب أو محدد العيون"
           ],
           "faq": [
             {
-              "q": "Can melasma be completely cured?",
-              "a": "Melasma should be approached as 'management' rather than 'cure'. After significant improvement with intensive treatment, regular maintenance and sun protection minimize recurrence. LIV's 3-stage system includes both treatment and maintenance."
+              "q": "هل يمكن الشفاء التام من الكلف؟",
+              "a": "ينبغي التعامل مع الكلف بمفهوم «السيطرة» أكثر من الشفاء التام. بعد تحسّن كبير بالعلاج المكثف، نقلّل عودته إلى أدنى حد بالمتابعة المنتظمة والحماية من الشمس. ويشمل نظام مستشفى ليف للتجميل المؤلف من 3 مراحل العلاج والحفاظ على النتائج معًا."
             },
             {
-              "q": "Should I choose pico laser or toning?",
-              "a": "It depends on your goals. Stubborn melasma or deep pigmentation requires pico laser intensive treatment, while mild pigmentation or maintenance suits toning. Often, a combination protocol of pico treatment followed by toning maintenance is most effective."
+              "q": "أيهما أنسب، ليزر البيكو أم التوننغ؟",
+              "a": "يعتمد ذلك على الهدف. يُعالَج الكلف العنيد أو التصبغ العميق علاجًا مكثفًا بليزر البيكو، بينما يناسب التوننغ التصبغ الخفيف أو الحفاظ على النتائج. وفي كثير من الحالات يكون البروتوكول المركّب فعّالًا، أي العلاج بالبيكو ثم الحفاظ على النتائج بالتوننغ."
             },
             {
-              "q": "Can pigmentation get darker after laser?",
-              "a": "Temporary post-inflammatory hyperpigmentation (PIH) can occur. This naturally improves within 2-4 weeks and can be prevented with thorough sun protection. LIV provides comprehensive post-treatment care guidance."
+              "q": "هل يمكن أن يزداد التصبغ قتامةً بعد الليزر؟",
+              "a": "قد يحدث فرط تصبغ مؤقت (PIH). يتحسّن ذلك تلقائيًا خلال 2-4 أسابيع، ويمكن الوقاية منه بالالتزام التام بالحماية من الشمس. ونقدّم في مستشفى ليف للتجميل إرشادات وافية للعناية بعد العلاج."
             },
             {
-              "q": "Can I get pigmentation laser during pregnancy?",
-              "a": "Laser treatments are not recommended during pregnancy or breastfeeding. We recommend treatment after completing pregnancy and breastfeeding. During pregnancy, focus on sun protection and moisturizing."
+              "q": "هل يمكن علاج التصبغات بالليزر أثناء الحمل؟",
+              "a": "لا ننصح بعلاج الليزر أثناء الحمل أو الرضاعة، بل بعد الولادة وانتهاء فترة الرضاعة. وخلال الحمل يُرجى التركيز على الحماية من الشمس والترطيب."
             },
             {
-              "q": "Can semi-permanent eyebrow or eyeliner makeup be removed?",
-              "a": "Yes. We remove semi-permanent eyebrow and eyeliner makeup with the PicoLO laser. Because it sits shallower than a regular tattoo, it usually takes 3-6 sessions at 4-6 week intervals, and special protective equipment is used around the eyes. We do not offer body tattoo removal."
+              "q": "هل يمكن أيضًا إزالة المكياج شبه الدائم للحواجب ومحدد العيون؟",
+              "a": "نعم. نزيل المكياج شبه الدائم للحواجب ومحدد العيون بليزر PicoLO. ولأنه أقل عمقًا من الوشم العادي، يحتاج عادةً إلى 3-6 جلسات بفاصل 4-6 أسابيع، ونستخدم واقيات خاصة عند العلاج حول العينين. ولا نقدّم إزالة وشوم الجسم."
             }
           ],
           "cta": {
@@ -3928,24 +3928,24 @@
             "recommendedTreatment": "العلاج الموصى به",
             "types": [
               {
-                "type": "Facial Flushing",
-                "description": "Redness easily triggered by emotional or temperature changes",
-                "treatment": "Clarity II 1064nm Low Power"
+                "type": "احمرار الوجه",
+                "description": "احمرار الوجه بسهولة عند تغيّر المشاعر أو درجة الحرارة",
+                "treatment": "Clarity II بطول موجي 1064 نانومتر وطاقة منخفضة"
               },
               {
-                "type": "Capillary Dilation",
-                "description": "Visible spider veins around nose and cheeks",
-                "treatment": "Clarity II 1064nm High Power"
+                "type": "توسّع الشعيرات الدموية",
+                "description": "ظهور شعيرات دموية دقيقة حول الأنف والخدّين",
+                "treatment": "Clarity II بطول موجي 1064 نانومتر وطاقة عالية"
               },
               {
-                "type": "Rosacea",
-                "description": "Chronic skin condition with redness, papules, and pustules",
-                "treatment": "Clarity II + Skincare Combined"
+                "type": "الوردية (Rosacea)",
+                "description": "مرض جلدي يصاحبه احمرار مزمن وحطاطات وبثور",
+                "treatment": "Clarity II مع العناية بالبشرة"
               },
               {
-                "type": "Hemangioma / Vascular Malformation",
-                "description": "Congenital or acquired vascular lesions",
-                "treatment": "Clarity II Intensive Treatment"
+                "type": "الورم الوعائي / التشوّه الوعائي",
+                "description": "آفات وعائية خلقية أو مكتسبة",
+                "treatment": "علاج مكثف بجهاز Clarity II"
               }
             ]
           },
@@ -3973,20 +3973,20 @@
             "recommendedSessions": "3-8 جلسات (حسب درجة الشدة)",
             "benefits": [
               {
-                "title": "Dual Wavelength",
-                "desc": "755nm (pigment/hair) + 1064nm (vascular/deep pigment) multi-solution"
+                "title": "طول موجي مزدوج",
+                "desc": "حل متعدد: 755 نانومتر (التصبغات / إزالة الشعر) + 1064 نانومتر (الأوعية الدموية / التصبغات العميقة)"
               },
               {
-                "title": "IntelliTrak Technology",
-                "desc": "Auto 18% overlap for uniform energy delivery"
+                "title": "تقنية IntelliTrak",
+                "desc": "توصيل متجانس للطاقة بتداخل تلقائي نسبته 18%"
               },
               {
-                "title": "All Skin Types",
-                "desc": "Safe treatment for Fitzpatrick I-VI"
+                "title": "جميع أنواع البشرة",
+                "desc": "علاج آمن ممكن لأنواع البشرة من I إلى VI"
               },
               {
-                "title": "Cryogen Cooling",
-                "desc": "Skin protection and pain minimization during treatment"
+                "title": "تبريد بالكريوجين",
+                "desc": "حماية البشرة وتقليل الألم إلى أدنى حد أثناء العلاج"
               }
             ],
             "duration": "15-30 دقيقة",
@@ -4018,29 +4018,29 @@
             }
           },
           "idealFor": [
-            "Those who flush easily with emotional or temperature changes",
-            "Those with visible spider veins around nose and cheeks",
-            "Those with chronic redness affecting makeup application",
-            "Those diagnosed with rosacea",
-            "Those with prolonged redness after laser treatment",
-            "Those uncomfortable in social situations due to facial flushing"
+            "من يحمرّ وجههم بسهولة عند تغيّر المشاعر أو درجة الحرارة",
+            "من تظهر لديهم شعيرات دموية دقيقة حول الأنف والخدّين",
+            "من لا يثبت المكياج على بشرتهم جيدًا بسبب الاحمرار المزمن",
+            "من شُخّصت لديهم الوردية",
+            "من يستمر لديهم الاحمرار طويلًا بعد علاج الليزر",
+            "من يسبب لهم احمرار الوجه حرجًا في التعامل مع الآخرين"
           ],
           "faq": [
             {
-              "q": "Will I see results immediately after redness treatment?",
-              "a": "Redness may appear temporarily worse immediately after treatment. This is a normal reaction and subsides within 2-3 days. Actual effects gradually appear from 3-4 weeks and progressively improve with repeated sessions."
+              "q": "هل تظهر النتيجة مباشرة بعد علاج الاحمرار؟",
+              "a": "قد يبدو الاحمرار أشد مؤقتًا بعد العلاج مباشرة، وهذا رد فعل طبيعي يهدأ خلال 2-3 أيام. أما التأثير الفعلي فيبدأ بالظهور تدريجيًا بعد 3-4 أسابيع، ويتحسّن شيئًا فشيئًا مع تكرار الجلسات."
             },
             {
-              "q": "Can redness be completely eliminated?",
-              "a": "Results vary depending on the cause and severity of redness. The goal is to ease symptoms rather than eliminate redness completely. Maintenance treatments help sustain results."
+              "q": "هل يزول الاحمرار تمامًا؟",
+              "a": "يختلف ذلك حسب سبب الاحمرار وشدته. الهدف هو تخفيف الأعراض أكثر من إزالتها تمامًا. ويمكن أن تساعد جلسات الصيانة على استمرار التأثير."
             },
             {
-              "q": "Can rosacea be treated with laser?",
-              "a": "Vascular dilation symptoms of rosacea can be effectively treated with laser. However, rosacea is a complex skin condition, so combining laser treatment with skincare and medication is most effective."
+              "q": "هل يمكن علاج الوردية بالليزر؟",
+              "a": "يمكن علاج توسّع الأوعية الدموية المصاحب للوردية بالليزر بفعالية. لكن الوردية مرض جلدي معقّد، لذلك من المفيد الجمع بين الليزر والعناية بالبشرة والعلاج الدوائي."
             },
             {
-              "q": "Are there post-treatment precautions?",
-              "a": "Avoid saunas, alcohol, and intense exercise for 2-3 days after treatment. Apply thorough sun protection and avoid irritating cosmetics. Temporary redness or swelling at the treatment site is normal."
+              "q": "هل توجد احتياطات بعد العلاج؟",
+              "a": "ينبغي تجنّب الساونا والكحول والتمارين العنيفة لمدة 2-3 أيام بعد العلاج. يُرجى الالتزام التام بالحماية من الشمس والحد من استخدام مستحضرات التجميل المهيّجة. ومن الطبيعي أن تحمرّ المنطقة المعالَجة أو تتورم مؤقتًا."
             }
           ],
           "cta": {
@@ -4066,34 +4066,34 @@
             "customSolution": "حلّ مخصص",
             "concerns": [
               {
-                "title": "Overall Dull Skin",
-                "description": "Skin appears dark and lifeless due to sun exposure, stress, or fatigue",
-                "solution": "Laser toning for overall skin brightness improvement",
+                "title": "بشرة باهتة بشكل عام",
+                "description": "بشرة تبدو داكنة وفاقدة للحيوية بسبب التعرض للشمس أو التوتر أو الإرهاق",
+                "solution": "تحسين إشراق البشرة بشكل عام باستخدام Laser Toning",
                 "equipment": [
                   "Laser Toning"
                 ]
               },
               {
-                "title": "Partial Pigmentation",
-                "description": "Dark pigmentation deposited on cheeks, forehead, or around cheekbones",
-                "solution": "Intensive laser toning + pico laser combination",
+                "title": "تصبغ جزئي",
+                "description": "تصبغات داكنة في أجزاء من الخدّين أو الجبهة أو حول عظام الخدّ",
+                "solution": "علاج مكثف باستخدام Laser Toning + ليزر البيكو",
                 "equipment": [
                   "Laser Toning",
                   "PicoLO"
                 ]
               },
               {
-                "title": "Pores/Skin Texture Issues",
-                "description": "Uneven skin tone due to enlarged pores and rough texture",
-                "solution": "Utilizing laser toning's collagen remodeling effect",
+                "title": "مشكلات المسام / ملمس البشرة",
+                "description": "لون بشرة يبدو غير متجانس بسبب اتساع المسام وخشونة الملمس",
+                "solution": "الاستفادة من تأثير Laser Toning في إعادة تشكيل الكولاجين",
                 "equipment": [
                   "Laser Toning"
                 ]
               },
               {
-                "title": "Reduced Skin Transparency",
-                "description": "Skin looks dull and lacks transparency, appearing unhealthy",
-                "solution": "Repeated laser toning to even out skin tone",
+                "title": "تراجع صفاء البشرة",
+                "description": "بشرة معتمة تفتقر إلى الصفاء ولا تبدو صحية",
+                "solution": "تكرار Laser Toning لتوحيد لون البشرة",
                 "equipment": [
                   "Laser Toning"
                 ]
@@ -4143,11 +4143,11 @@
               "feature": "إشعاع متكرر منخفض الطاقة (وضع MLA)",
               "advantage": "بدون فترة توقف، عودة فورية إلى النشاطات اليومية",
               "targets": [
-                "Dull Skin",
-                "Fine Lines",
-                "Pores",
-                "Texture",
-                "Brightness"
+                "البشرة الباهتة",
+                "الخطوط الدقيقة",
+                "المسام",
+                "ملمس البشرة",
+                "تحسين الإشراق"
               ]
             }
           },
@@ -4158,17 +4158,17 @@
             "steps": [
               {
                 "step": 1,
-                "title": "Skin Conditioning",
+                "title": "تهيئة البشرة",
                 "equipment": "Laser Toning",
-                "description": "Uniformly delivers low-power energy across the skin with 1064nm wavelength to improve baseline skin condition.",
-                "sessions": "Weekly, 4-5 sessions"
+                "description": "تُوزَّع طاقة منخفضة بطول موجي 1064 نانومتر بشكل متجانس على كامل البشرة لتحسين حالتها الأساسية.",
+                "sessions": "مرة أسبوعيًا، 4-5 جلسات"
               },
               {
                 "step": 2,
-                "title": "Maintenance",
+                "title": "الحفاظ على النتائج",
                 "equipment": "Laser Toning",
-                "description": "Monthly maintenance to preserve brightened skin tone and prevent new pigmentation.",
-                "sessions": "Monthly maintenance"
+                "description": "عناية منتظمة مرة شهريًا للحفاظ على إشراق البشرة والوقاية من تصبغات جديدة.",
+                "sessions": "جلسة صيانة شهرية"
               }
             ]
           },
@@ -4177,20 +4177,20 @@
             "subtitle": "عناية مريحة بالبشرة لأنماط الحياة العصرية المزدحمة",
             "items": [
               {
-                "title": "Zero Downtime",
-                "desc": "Return to daily activities immediately"
+                "title": "بدون فترة توقف",
+                "desc": "العودة إلى الحياة اليومية مباشرة بعد العلاج"
               },
               {
-                "title": "Lunchtime Treatment",
-                "desc": "Quick 15-20 minute sessions"
+                "title": "علاج في استراحة الغداء",
+                "desc": "جلسة سهلة تستغرق 15-20 دقيقة"
               },
               {
-                "title": "Natural Results",
-                "desc": "Gradually brightening skin"
+                "title": "تأثير طبيعي",
+                "desc": "بشرة تزداد إشراقًا تدريجيًا"
               },
               {
-                "title": "Comprehensive Care",
-                "desc": "Tone, pores, elasticity together"
+                "title": "تحسّن متعدد الجوانب",
+                "desc": "عناية باللون والمسام والمرونة معًا"
               }
             ]
           },
@@ -4198,24 +4198,24 @@
             "title": "الأسئلة الشائعة — تحسين لون البشرة",
             "items": [
               {
-                "q": "How many laser toning sessions are needed to see results?",
-                "a": "Generally, you'll notice visible results after 4-5 treatments. Individual results vary depending on skin condition, and optimal results can be expected after about 10 treatments. Monthly maintenance sessions can help maintain brightened skin tone long-term."
+                "q": "كم جلسة من Laser Toning أحتاج لملاحظة النتيجة؟",
+                "a": "عادةً يمكن ملاحظة تأثير واضح بعد 4-5 جلسات. وتختلف النتائج من شخص إلى آخر حسب حالة البشرة، ويمكن توقّع أفضل نتيجة بعد نحو 10 جلسات. وبعد ذلك تساعد جلسة صيانة شهرية على الحفاظ على إشراق البشرة مدة طويلة."
               },
               {
-                "q": "Are there any restrictions on daily activities after laser toning?",
-                "a": "The biggest advantage of laser toning is 'zero downtime.' Mild redness may appear immediately after treatment but subsides within 30 minutes to 1 hour. You can wash your face, apply makeup, and go out right away. However, avoid saunas and intense exercise on the treatment day, and be mindful of sun protection."
+                "q": "هل توجد قيود على الحياة اليومية بعد Laser Toning؟",
+                "a": "أبرز ميزة لعلاج Laser Toning هي أنه «بدون فترة توقف». قد يظهر احمرار خفيف بعد العلاج مباشرة، لكنه يهدأ خلال 30 دقيقة إلى ساعة، ويمكنك فورًا غسل الوجه ووضع المكياج والخروج وممارسة حياتك اليومية. لكن يُرجى تجنّب الساونا والتمارين العنيفة في يوم العلاج، والحرص على الحماية من الشمس."
               },
               {
-                "q": "Which devices do you use for laser toning?",
-                "a": "We use PicoLO and Clarity II. Both devices can deliver the 1064nm wavelength, and which one is used is decided at the consultation after looking at your skin."
+                "q": "ما الأجهزة المستخدمة في Laser Toning؟",
+                "a": "نستخدم PicoLO و Clarity II. يمكن للجهازين العمل بطول موجي 1064 نانومتر، ويُحدَّد الجهاز المستخدم خلال الاستشارة بعد فحص حالة بشرتك."
               },
               {
-                "q": "Can sensitive skin receive laser toning?",
-                "a": "Yes, it's possible. Laser toning uses low power, making it relatively safe for sensitive skin. For first treatments, we start with lower energy settings to check skin reactions, then gradually adjust. Please describe your skin condition accurately during consultation for a customized treatment plan."
+                "q": "هل يناسب Laser Toning البشرة الحساسة؟",
+                "a": "نعم، يناسبها. يعمل Laser Toning بطاقة منخفضة، لذلك فهو آمن نسبيًا للبشرة الحساسة. في الجلسة الأولى نبدأ بطاقة منخفضة ونراقب استجابة البشرة ثم نضبطها تدريجيًا. وإذا وصفت لنا حالة بشرتك بدقة أثناء الاستشارة، نضع لك خطة علاج مخصصة."
               },
               {
-                "q": "How is melasma treatment different from skin tone improvement?",
-                "a": "Melasma treatment focuses on pigmented lesions with clear boundaries using high-power equipment like pico lasers. Skin tone improvement targets overall dullness, fine pigmentation, and texture using laser toning. If you have melasma and want to improve overall skin tone, combining both treatments is effective."
+                "q": "ما الفرق بين علاج الكلف وعلاج تحسين لون البشرة؟",
+                "a": "يستهدف علاج الكلف الآفات الصبغية ذات الحدود الواضحة، ويُجرى بشكل مكثف بأجهزة عالية الطاقة مثل ليزر البيكو. أما تحسين لون البشرة فيعتمد على Laser Toning لمعالجة الشحوب العام والتصبغات الدقيقة وملمس البشرة. وإذا كان لديك كلف وترغب أيضًا في تحسين لون البشرة بشكل عام، فالجمع بين العلاجين فعّال."
               }
             ]
           },
@@ -4279,40 +4279,40 @@
             },
             "items": [
               {
-                "area": "Underarms",
-                "sessions": "6-8 sessions",
-                "interval": "4-6 weeks",
-                "description": "Most popular hair removal area. Also effective for sweat and odor management."
+                "area": "الإبطان",
+                "sessions": "6-8 جلسات",
+                "interval": "4-6 أسابيع",
+                "description": "أكثر مناطق إزالة الشعر رواجًا. ويفيد أيضًا في العناية المتعلقة بالتعرق والرائحة."
               },
               {
-                "area": "Arms/Legs",
-                "sessions": "6-10 sessions",
-                "interval": "6-8 weeks",
-                "description": "Fast treatment for large areas. Maintain smooth skin for longer."
+                "area": "الذراعان / الساقان",
+                "sessions": "6-10 جلسات",
+                "interval": "6-8 أسابيع",
+                "description": "علاج سريع حتى للمناطق الواسعة. يحافظ على نعومة البشرة مدة أطول."
               },
               {
-                "area": "Bikini Line",
-                "sessions": "8-10 sessions",
-                "interval": "4-6 weeks",
-                "description": "Settings optimized for sensitive areas ensure safe and effective treatment."
+                "area": "خط البكيني",
+                "sessions": "8-10 جلسات",
+                "interval": "4-6 أسابيع",
+                "description": "علاج آمن وفعّال بإعدادات مُهيّأة للمناطق الحساسة."
               },
               {
-                "area": "Face (Upper Lip, Jawline)",
-                "sessions": "8-12 sessions",
-                "interval": "3-4 weeks",
-                "description": "Delicate facial hair removal. Cleanly removes even fine hairs."
+                "area": "الوجه (فوق الشفة العليا، خط الفك)",
+                "sessions": "8-12 جلسة",
+                "interval": "3-4 أسابيع",
+                "description": "إزالة دقيقة لشعر الوجه، بما في ذلك الزغب الناعم."
               },
               {
-                "area": "Back/Chest (Men)",
-                "sessions": "8-12 sessions",
-                "interval": "6-8 weeks",
-                "description": "Specialized in men's hair removal. From natural reduction to complete removal."
+                "area": "الظهر / الصدر (للرجال)",
+                "sessions": "8-12 جلسة",
+                "interval": "6-8 أسابيع",
+                "description": "متخصصون في إزالة الشعر للرجال، من التخفيف الطبيعي إلى الإزالة الكاملة."
               },
               {
-                "area": "Full Body",
-                "sessions": "8-12 sessions",
-                "interval": "Varies by area",
-                "description": "Total body care. Package programs at reasonable prices."
+                "area": "إزالة شعر الجسم بالكامل",
+                "sessions": "8-12 جلسة",
+                "interval": "حسب المنطقة",
+                "description": "عناية شاملة بالجسم. برامج باقات بأسعار معقولة."
               }
             ]
           },
@@ -4321,20 +4321,20 @@
             "subtitle": "لماذا تختار Clarity II لإزالة الشعر؟",
             "items": [
               {
-                "title": "Dual Wavelength",
-                "description": "755nm + 1064nm for safe and effective treatment on all skin types"
+                "title": "طول موجي مزدوج",
+                "description": "آمن وفعّال لجميع أنواع البشرة بطولين موجيين: 755 نانومتر + 1064 نانومتر"
               },
               {
                 "title": "IntelliTrak™",
-                "description": "Real-time skin tracking for uniform energy delivery, minimizing burn risk"
+                "description": "تتبّع البشرة في الوقت الفعلي لتوصيل متجانس للطاقة وتقليل خطر الحروق إلى أدنى حد"
               },
               {
-                "title": "Large Spot Size",
-                "description": "Up to 3cm² spot size for fast treatment of large areas"
+                "title": "مساحة ضوئية واسعة",
+                "description": "علاج سريع حتى للمناطق الواسعة بمساحة بقعة ضوئية تصل إلى 3 سم²"
               },
               {
-                "title": "Integrated Cooling",
-                "description": "Cryogen cooling system minimizes pain and discomfort during treatment"
+                "title": "تبريد مدمج",
+                "description": "نظام تبريد بالكريوجين يقلّل الألم والانزعاج أثناء العلاج إلى أدنى حد"
               }
             ]
           },
@@ -4342,28 +4342,28 @@
             "title": "الأسئلة الشائعة — إزالة الشعر",
             "items": [
               {
-                "q": "Is laser hair removal permanent?",
-                "a": "We cannot call it permanent. The laser targets hair follicles in the growth phase, so hair decreases as sessions are repeated, but some dormant follicles may move into the growth phase and grow hair again. For this reason, 1-2 maintenance treatments per year are recommended."
+                "q": "هل إزالة الشعر بالليزر دائمة؟",
+                "a": "لا يمكننا القول إنها دائمة. يستهدف الليزر بصيلات الشعر في مرحلة النمو، لذلك يقلّ الشعر مع تكرار الجلسات، لكن بعض البصيلات الموجودة في مرحلة الراحة قد تنتقل إلى مرحلة النمو فينمو الشعر من جديد. لهذا ننصح بعدد 1-2 من جلسات الصيانة سنويًا."
               },
               {
-                "q": "Does laser hair removal hurt?",
-                "a": "Clarity II's built-in cryogen cooling system continuously cools the skin during treatment, minimizing pain. Most clients describe it as a \"rubber band snap\" level of mild sensation. Numbing cream can be applied beforehand if needed."
+                "q": "هل إزالة الشعر بالليزر مؤلمة؟",
+                "a": "يحتوي Clarity II على نظام تبريد مدمج بالكريوجين يبرّد البشرة باستمرار أثناء العلاج ويقلّل الألم إلى أدنى حد. ويصف معظم الأشخاص الإحساس بأنه وخز خفيف يشبه «لسعة شريط مطاطي»، ويمكن وضع كريم مخدّر مسبقًا عند الحاجة."
               },
               {
-                "q": "Can light-colored (blonde, white) hair be removed?",
-                "a": "Laser hair removal targets melanin, so it has limited effectiveness on white, blonde, or light-colored hair with low melanin content. Electrolysis may be an alternative in these cases. We'll assess your hair color during consultation and recommend the optimal method."
+                "q": "هل يمكن إزالة الشعر الفاتح (الأشقر أو الأبيض)؟",
+                "a": "تستهدف إزالة الشعر بالليزر صبغة الميلانين، لذلك يكون تأثيرها محدودًا على الشعر الأبيض أو الأشقر أو الفاتح القليل الميلانين. وفي هذه الحالات قد تكون إزالة الشعر بالإبر الكهربائية (التحليل الكهربائي) بديلًا. ونتحقق من لون الشعر أثناء الاستشارة ونرشدك إلى الطريقة الأنسب."
               },
               {
-                "q": "Can I get hair removal if I have dark skin?",
-                "a": "Yes, Clarity II's 1064nm Nd:YAG wavelength is safe for use on dark skin (Fitzpatrick Type IV-VI). The 755nm Alexandrite is optimized for lighter skin, while 1064nm is optimized for darker skin, enabling customized treatment for all skin types."
+                "q": "بشرتي داكنة، فهل يمكنني إزالة الشعر بالليزر؟",
+                "a": "نعم، يمكن استخدام ليزر Nd:YAG بطول موجي 1064 نانومتر في جهاز Clarity II بأمان حتى على البشرة الداكنة (الأنواع IV-VI حسب تصنيف Fitzpatrick). فالطول الموجي 755 نانومتر (ألكسندرايت) هو الأنسب للبشرة الفاتحة، والطول الموجي 1064 نانومتر هو الأنسب للبشرة الداكنة، لذلك يمكن تخصيص العلاج لجميع أنواع البشرة."
               },
               {
-                "q": "Are there pre- and post-treatment precautions?",
-                "a": "Before treatment: Avoid waxing, plucking, and depilatory creams for 2 weeks before; shaving only. Avoid excessive tanning on treatment day. After treatment: Avoid saunas and intense exercise for 24-48 hours, and apply sunscreen diligently."
+                "q": "هل توجد احتياطات قبل إزالة الشعر وبعدها؟",
+                "a": "قبل العلاج: تجنّب إزالة الشعر بالشمع أو النتف أو كريمات إزالة الشعر ابتداءً من أسبوعين قبل الموعد، واكتفِ بالحلاقة. وتجنّب التسمير المفرط في يوم العلاج. بعد العلاج: تجنّب الساونا والتمارين العنيفة لمدة 24-48 ساعة، وضع واقي الشمس بعناية."
               },
               {
-                "q": "How many sessions are needed to see results?",
-                "a": "Results vary by area and individual hair characteristics, but optimal results are typically achieved after 6-10 sessions. Since lasers are only effective during the growth phase (Anagen), multiple sessions at 4-8 week intervals are needed to target follicles at different cycle stages."
+                "q": "كم جلسة أحتاج لملاحظة النتيجة؟",
+                "a": "يختلف ذلك حسب المنطقة وخصائص الشعر لدى كل شخص، لكن يمكن عادةً توقّع أفضل نتيجة بعد 6-10 جلسات. ولأن الليزر يكون فعّالًا فقط في مرحلة نمو الشعر (Anagen)، تُجرى عدة جلسات بفاصل 4-8 أسابيع لاستهداف البصيلات في مراحل دورتها المختلفة."
               }
             ]
           },
@@ -4405,23 +4405,23 @@
           "processSteps": [
             {
               "step": 1,
-              "title": "Consultation & Skin Analysis",
-              "desc": "Analyze skin type and hair characteristics to create a customized treatment plan"
+              "title": "الاستشارة وتحليل البشرة",
+              "desc": "تحليل نوع البشرة وخصائص الشعر ووضع خطة علاج مخصصة"
             },
             {
               "step": 2,
-              "title": "Pre-Treatment Prep",
-              "desc": "Shave treatment area and apply numbing cream if needed"
+              "title": "التحضير المسبق",
+              "desc": "حلاقة منطقة العلاج ووضع كريم مخدّر عند الحاجة"
             },
             {
               "step": 3,
-              "title": "Laser Treatment",
-              "desc": "Precise, uniform energy delivery with IntelliTrak™"
+              "title": "تطبيق الليزر",
+              "desc": "توصيل دقيق ومتجانس للطاقة بتقنية IntelliTrak™"
             },
             {
               "step": 4,
-              "title": "Post-Care",
-              "desc": "Cooling and soothing care, schedule next appointment"
+              "title": "العناية اللاحقة",
+              "desc": "تبريد وتهدئة البشرة وتحديد موعد الجلسة التالية"
             }
           ]
         }
@@ -4452,9 +4452,9 @@
       {
         "id": "ulthera-vs-thermage",
         "category": "lifting",
-        "question": "What is the difference between Ultherapy Prime and Thermage?",
-        "shortAnswer": "Ultherapy uses ultrasound for deep layers, Thermage uses RF for elasticity.",
-        "answer": "Ultherapy Prime uses HIFU (High-Intensity Focused Ultrasound) technology to deliver energy deep into the skin's SMAS layer. Thermage uses RF (radiofrequency) energy to contract and promote regeneration of collagen in the dermal layer. Ultherapy Prime is effective for lifting sagging skin, while Thermage is effective for overall skin elasticity improvement. Combining both treatments can produce synergistic effects.",
+        "question": "ما الفرق بين Ultherapy Prime و Thermage؟",
+        "shortAnswer": "يعمل Ultherapy بالموجات فوق الصوتية على الطبقات العميقة، ويحسّن Thermage المرونة بالترددات الراديوية.",
+        "answer": "يستخدم Ultherapy Prime تقنية HIFU (الموجات فوق الصوتية المركّزة عالية الشدة) لإيصال الطاقة إلى طبقة SMAS العميقة. أما Thermage فيستخدم طاقة RF (الترددات الراديوية) لانكماش الكولاجين في الأدمة وتحفيز تجديده. يفيد Ultherapy Prime في شد البشرة المترهلة، ويفيد Thermage في تحسين مرونة البشرة بشكل عام. ويمكن أن يحقق الجمع بين العلاجين تأثيرًا تآزريًا.",
         "relatedTreatments": [
           "ulthera",
           "thermage"
@@ -4462,274 +4462,274 @@
         "tags": [
           "Ultherapy Prime",
           "Thermage",
-          "lifting",
+          "شد الوجه",
           "HIFU",
-          "RF"
+          "ترددات راديوية"
         ]
       },
       {
         "id": "lifting-pain",
         "category": "lifting",
-        "question": "How painful are lifting treatments?",
-        "shortAnswer": "Treatment is performed after numbing cream, and most people can tolerate it.",
-        "answer": "The pain level of lifting treatments varies depending on the treatment type and individual tolerance. Ultherapy Prime is performed after applying numbing cream for about 30 minutes, and for Thermage FLX the anesthesia is chosen at the consultation from no anesthesia, numbing cream, local anesthesia or sedation. Thermage FLX in particular uses vibration technology (Vibrating Tip) that significantly reduces discomfort. Most patients can receive treatment comfortably. If you are sensitive to pain, additional pain control is available - please let us know during consultation.",
+        "question": "ما مدى الألم في علاجات الشد؟",
+        "shortAnswer": "يُجرى العلاج بعد وضع كريم مخدّر، ويكون الألم في معظم الحالات محتملًا.",
+        "answer": "يختلف الألم في علاجات الشد حسب نوع العلاج ومن شخص إلى آخر. يُجرى Ultherapy Prime بعد وضع كريم مخدّر لمدة 30 دقيقة تقريبًا، أما في Thermage FLX فيُحدَّد التخدير بعد الاستشارة: بدون تخدير، أو كريم مخدّر، أو تخدير موضعي، أو تخدير بالتنويم. ويعتمد Thermage FLX على تقنية الاهتزاز (Vibrating Tip) التي خفّفت الألم كثيرًا، ويمكن لمعظم المرضى تلقي العلاج براحة. وإذا كنت حساسًا للألم، تتوفر وسائل إضافية للتحكم فيه، فأخبرنا بذلك أثناء الاستشارة.",
         "relatedTreatments": [
           "ulthera",
           "thermage",
           "shurink"
         ],
         "tags": [
-          "lifting",
-          "pain",
-          "anesthesia"
+          "شد الوجه",
+          "الألم",
+          "التخدير"
         ]
       },
       {
         "id": "lifting-frequency",
         "category": "lifting",
-        "question": "How often should I get lifting treatments?",
-        "shortAnswer": "Ultherapy is recommended once every 1-2 years, Thermage once every 6 months to 1 year.",
-        "answer": "Ultherapy Prime is recommended once every 1-2 years, and Thermage once every 6 months to 1 year. Maintenance treatments like Shurink can be done every 3-6 months. The treatment cycle may vary depending on your skin condition and desired results, so it's best to determine the exact frequency through consultation.",
+        "question": "كم مرة ينبغي تكرار علاجات الشد؟",
+        "shortAnswer": "ننصح بعلاج Ultherapy مرة كل سنة إلى سنتين، و Thermage مرة كل 6 أشهر إلى سنة.",
+        "answer": "ننصح بعلاج Ultherapy Prime مرة كل سنة إلى سنتين، و Thermage مرة كل 6 أشهر إلى سنة. أما علاجات الصيانة مثل Shurink فيمكن تلقيها كل 3-6 أشهر. وقد يختلف الفاصل بين الجلسات حسب حالة البشرة والنتيجة المرغوبة، لذلك يُفضَّل تحديده بدقة خلال الاستشارة.",
         "relatedTreatments": [
           "ulthera",
           "thermage",
           "shurink"
         ],
         "tags": [
-          "lifting",
-          "treatment cycle",
-          "maintenance"
+          "شد الوجه",
+          "الفاصل بين الجلسات",
+          "الصيانة"
         ]
       },
       {
         "id": "lifting-duration",
         "category": "lifting",
-        "question": "How long do lifting results last?",
-        "shortAnswer": "Ultherapy lasts about 6 months to more than a year, Thermage about 6 months to 1 year.",
-        "answer": "Ultherapy Prime results last about 6 months to more than a year, while Thermage lasts 6 months to 1 year. However, the duration may vary depending on individual skin condition, age, and lifestyle. Regular maintenance treatments can help extend the results.",
+        "question": "كم تدوم نتائج الشد؟",
+        "shortAnswer": "يدوم تأثير Ultherapy من نحو 6 أشهر إلى أكثر من سنة، و Thermage من 6 أشهر إلى سنة.",
+        "answer": "يدوم تأثير Ultherapy Prime من نحو 6 أشهر إلى أكثر من سنة، و Thermage من 6 أشهر إلى سنة تقريبًا. لكن مدة التأثير قد تختلف حسب حالة البشرة والعمر ونمط الحياة لدى كل شخص. ويمكن أن تساعد جلسات الصيانة المنتظمة على الحفاظ على التأثير مدة أطول.",
         "relatedTreatments": [
           "ulthera",
           "thermage"
         ],
         "tags": [
-          "lifting",
-          "duration",
-          "maintenance"
+          "شد الوجه",
+          "مدة التأثير",
+          "مدة الاستمرار"
         ]
       },
       {
         "id": "botox-natural",
         "category": "antiaging",
-        "question": "Will Botox make my facial expressions look unnatural?",
-        "shortAnswer": "Proper dosage at correct injection sites maintains natural expressions.",
-        "answer": "When the proper amount is injected at the correct locations, natural expressions are maintained while only improving wrinkles. Unnatural expressions typically occur from overdosing or incorrect injection sites. At LIV Plastic Surgery, our experienced specialists inject appropriate amounts tailored to each individual's muscle characteristics, so you can expect natural results.",
+        "question": "هل يجعل البوتوكس تعابير الوجه غير طبيعية؟",
+        "shortAnswer": "عند حقن الجرعة المناسبة في الموضع الصحيح تبقى التعابير طبيعية.",
+        "answer": "عند حقن الجرعة المناسبة في الموضع الصحيح، تتحسّن التجاعيد مع الحفاظ على تعابير طبيعية. وتنتج التعابير غير الطبيعية غالبًا عن جرعة زائدة أو موضع حقن غير صحيح. في مستشفى ليف للتجميل، تحقن اختصاصية متمرّسة الكمية المناسبة لخصائص عضلات كل شخص، لذلك يمكنك توقّع نتيجة طبيعية.",
         "relatedTreatments": [
           "botox"
         ],
         "tags": [
-          "Botox",
-          "expression",
-          "natural"
+          "البوتوكس",
+          "تعابير الوجه",
+          "مظهر طبيعي"
         ]
       },
       {
         "id": "botox-duration",
         "category": "antiaging",
-        "question": "How long does Botox last?",
-        "shortAnswer": "Usually 3-6 months, lasting longer with regular treatments.",
-        "answer": "Botox results vary by individual but typically last 3-6 months. With regular treatments, muscles gradually weaken, making results last longer and extending the interval between treatments. A touch-up may be needed 2-3 weeks after the first treatment, so it's good to check progress.",
+        "question": "كم يدوم تأثير البوتوكس؟",
+        "shortAnswer": "يدوم عادةً نحو 3-6 أشهر، ويدوم أطول مع العلاج المنتظم.",
+        "answer": "يختلف تأثير البوتوكس من شخص إلى آخر، لكنه يدوم عادةً نحو 3-6 أشهر. ومع العلاج المنتظم تضعف العضلات تدريجيًا، فيدوم التأثير أطول وقد تتباعد الجلسات. وقد تحتاج إلى حقن تكميلي بعد 2-3 أسابيع من الجلسة الأولى، لذلك يُفضَّل متابعة النتيجة.",
         "relatedTreatments": [
           "botox"
         ],
         "tags": [
-          "Botox",
-          "duration",
-          "treatment cycle"
+          "البوتوكس",
+          "مدة التأثير",
+          "الفاصل بين الجلسات"
         ]
       },
       {
         "id": "filler-dissolve",
         "category": "antiaging",
-        "question": "Can fillers be dissolved?",
-        "shortAnswer": "Yes, hyaluronic acid fillers can be safely removed with dissolving injections.",
-        "answer": "Yes, hyaluronic acid fillers can be dissolved with hyaluronidase (dissolving injection). If you're not satisfied with the results or experience side effects, they can be safely removed. This is one of the major advantages of hyaluronic acid fillers. However, non-reversible fillers (e.g., Artecoll) cannot be dissolved, so consider this when choosing fillers.",
+        "question": "هل يمكن إذابة الفيلر؟",
+        "shortAnswer": "نعم، يمكن إزالة فيلر حمض الهيالورونيك بأمان بحقن مُذيبة.",
+        "answer": "نعم، يمكن إذابة فيلر حمض الهيالورونيك باستخدام الهيالورونيداز (الحقن المُذيبة). وإذا لم تُرضك النتيجة أو ظهرت آثار جانبية، يمكن إزالته بأمان. وهذه من أبرز مزايا فيلر حمض الهيالورونيك. لكن أنواع الفيلر غير القابلة للعكس (مثل Artecoll) لا يمكن إذابتها، لذا ينبغي مراعاة ذلك عند اختيار الفيلر.",
         "relatedTreatments": [
           "filler"
         ],
         "tags": [
-          "filler",
-          "hyaluronic acid",
-          "dissolving injection"
+          "الفيلر",
+          "حمض الهيالورونيك",
+          "الحقن المُذيبة"
         ]
       },
       {
         "id": "filler-lumps",
         "category": "antiaging",
-        "question": "Can fillers cause lumps or unevenness?",
-        "shortAnswer": "This rarely occurs when experienced doctors use genuine products.",
-        "answer": "When genuine fillers are used in appropriate amounts by experienced medical professionals with anatomical knowledge, these problems rarely occur. Occasional unevenness can usually be resolved with massage, and if necessary, can be adjusted with hyaluronidase. If you experience any discomfort after treatment, please consult us immediately.",
+        "question": "هل يمكن أن يتكتّل الفيلر أو يصبح غير متساوٍ؟",
+        "shortAnswer": "نادرًا ما يحدث ذلك عندما يستخدم فريق طبي متمرّس منتجات أصلية.",
+        "answer": "نادرًا ما تحدث هذه المشكلات عند استخدام فيلر أصلي بكمية مناسبة على يد فريق طبي متمرّس وملمّ بعلم التشريح. وإذا ظهر عدم تساوٍ أحيانًا، فإنه يزول في معظم الحالات بالتدليك، ويمكن تعديله بالهيالورونيداز عند الحاجة. وإذا شعرت بأي انزعاج بعد العلاج، يُرجى استشارتنا فورًا.",
         "relatedTreatments": [
           "filler"
         ],
         "tags": [
-          "filler",
-          "side effects",
-          "lumps"
+          "الفيلر",
+          "الآثار الجانبية",
+          "التكتّل"
         ]
       },
       {
         "id": "skinbooster-frequency",
         "category": "antiaging",
-        "question": "How many sessions of skin boosters are needed for results?",
-        "shortAnswer": "A basic course of 3-4 sessions is recommended, with maintenance every 2-3 months.",
-        "answer": "Skin boosters are recommended as a basic course of 3-4 sessions at 2-4 week intervals. You may notice hydration improvement after one session, but the optimal effect requires completing the full course. Afterward, maintenance treatments every 2-3 months are recommended.",
+        "question": "كم جلسة من حقن البشرة أحتاج لملاحظة النتيجة؟",
+        "shortAnswer": "ننصح ببرنامج أساسي من 3-4 جلسات، ثم جلسة صيانة كل 2-3 أشهر.",
+        "answer": "ننصح ببرنامج أساسي من 3-4 جلسات لحقن البشرة بفاصل 2-4 أسابيع. يمكنك الشعور بتحسّن الترطيب حتى بعد جلسة واحدة، لكن الوصول إلى أفضل تأثير يتطلب إكمال البرنامج. وبعد ذلك يُستحسن تلقي جلسة صيانة كل 2-3 أشهر.",
         "relatedTreatments": [
           "skinbooster"
         ],
         "tags": [
-          "skin booster",
-          "treatment sessions"
+          "حقن البشرة",
+          "حقن النضارة"
         ]
       },
       {
         "id": "laser-sun",
         "category": "laser",
-        "question": "Should I avoid sunlight after laser treatment?",
-        "shortAnswer": "Yes, SPF 50+ sunscreen is essential for at least 2-4 weeks.",
-        "answer": "Yes, sun protection is very important after laser treatment. After treatment, your skin becomes sensitive and the risk of pigmentation from UV exposure increases. For at least 2-4 weeks, apply sunscreen (SPF 50+) thoroughly and use hats or parasols. It's best to avoid laser treatment during seasons with a lot of outdoor activities.",
+        "question": "هل يجب تجنّب الشمس بعد علاج الليزر؟",
+        "shortAnswer": "نعم، واقي الشمس بعامل حماية SPF 50 أو أكثر ضروري لمدة 2-4 أسابيع على الأقل.",
+        "answer": "نعم، الحماية من الشمس مهمة جدًا بعد علاج الليزر. فالبشرة تصبح حساسة بعد العلاج، ويزداد خطر التصبغ بسبب الأشعة فوق البنفسجية. يُستحسن وضع واقي الشمس بعناية (SPF 50 أو أكثر) واستخدام قبعة أو مظلة لمدة 2-4 أسابيع على الأقل. ويُفضَّل تجنّب علاج الليزر في الفترات التي تكثر فيها الأنشطة الخارجية.",
         "relatedTreatments": [
           "clarity"
         ],
         "tags": [
-          "laser",
-          "UV",
-          "pigmentation"
+          "الليزر",
+          "الأشعة فوق البنفسجية",
+          "التصبغات"
         ]
       },
       {
         "id": "laser-downtime",
         "category": "laser",
-        "question": "What is the downtime after laser treatment?",
-        "shortAnswer": "Toning has no downtime, pigment lasers take about 3-5 days.",
-        "answer": "It depends on the type of laser. Laser toning has almost no downtime, allowing immediate return to daily activities. When treating surface pigmentation with Clarity II laser, the pigment may darken or thin scabs may form for 3-5 days before naturally falling off.",
+        "question": "كم تدوم فترة التوقف بعد علاج الليزر؟",
+        "shortAnswer": "Laser Toning بدون فترة توقف، أما ليزر التصبغات فنحو 3-5 أيام.",
+        "answer": "يختلف ذلك حسب نوع الليزر. Laser Toning لا يحتاج إلى فترة توقف تُذكر، ويمكنك العودة فورًا إلى حياتك اليومية. أما عند علاج تصبغات البشرة السطحية بليزر Clarity II، فقد تصبح الصبغة أغمق أو تتكوّن قشور رقيقة لمدة 3-5 أيام ثم تسقط تلقائيًا.",
         "relatedTreatments": [
           "clarity"
         ],
         "tags": [
-          "laser",
-          "downtime",
-          "recovery"
+          "الليزر",
+          "فترة التوقف",
+          "فترة التعافي"
         ]
       },
       {
         "id": "thread-duration",
         "category": "lifting",
-        "question": "How long do thread lift results last?",
-        "shortAnswer": "PDO threads last 6-8 months, PCL threads last 12-18 months.",
-        "answer": "It depends on the type of thread. PDO (dissolvable threads) last 6-8 months, while PLLA or PCL threads last 12-18 months. As threads dissolve, they promote collagen regeneration, so effects continue for some time even after threads are completely absorbed. Regular maintenance treatments can extend the results.",
+        "question": "كم يدوم تأثير شد الوجه بالخيوط؟",
+        "shortAnswer": "يدوم تأثير خيوط PDO نحو 6-8 أشهر، وخيوط PCL نحو 12-18 شهرًا.",
+        "answer": "يختلف ذلك حسب نوع الخيط. يدوم تأثير خيوط PDO (القابلة للذوبان) نحو 6-8 أشهر، وخيوط PLLA أو PCL نحو 12-18 شهرًا. تحفّز الخيوط تجديد الكولاجين أثناء ذوبانها، لذلك يستمر التأثير مدة معينة حتى بعد ذوبانها تمامًا. ويمكن الحفاظ على التأثير بجلسات صيانة منتظمة.",
         "relatedTreatments": [
           "thread"
         ],
         "tags": [
-          "thread lift",
-          "duration",
+          "شد بالخيوط",
+          "مدة التأثير",
           "PDO"
         ]
       },
       {
         "id": "consultation-fee",
         "category": "general",
-        "question": "Can I just have a consultation? Is there a fee?",
-        "shortAnswer": "Yes, consultation fee is 10,000 KRW, fully deducted if treatment is done same day.",
-        "answer": "Yes, you can have just a consultation. The 1:1 professional consultation fee is 10,000 KRW, which is fully deducted from the treatment cost if you proceed with treatment on the same day. Our board-certified plastic surgeon will personally diagnose your skin condition and recommend the optimal treatment plan. You can take your time to decide after the consultation.",
+        "question": "هل يمكنني الاكتفاء بالاستشارة؟ وهل لها رسوم؟",
+        "shortAnswer": "نعم، رسوم الاستشارة 10,000 KRW، وتُخصم بالكامل عند إجراء العلاج في اليوم نفسه.",
+        "answer": "نعم، يمكنك الاكتفاء بالاستشارة. رسوم الاستشارة المتخصصة الفردية (1:1) هي 10,000 KRW، وتُخصم بالكامل من تكلفة العلاج عند إجرائه في اليوم نفسه. تفحص اختصاصية جراحة التجميل حالة بشرتك بنفسها وتقترح خطة العلاج الأنسب لك. ويمكنك التفكير بالقدر الكافي قبل اتخاذ القرار.",
         "relatedTreatments": [],
         "tags": [
-          "consultation",
-          "fee",
-          "appointment"
+          "الاستشارة",
+          "رسوم الاستشارة",
+          "الحجز"
         ]
       },
       {
         "id": "payment-installment",
         "category": "general",
-        "question": "Can I pay for treatments in installments?",
-        "shortAnswer": "Yes, credit card installments are available, with interest-free options varying by card.",
-        "answer": "Yes, credit card installment payments are available. Interest-free installment benefits may vary by credit card company and payment amount, so please inquire during consultation. There are also various promotions and package discounts available for different treatments.",
+        "question": "هل يمكن تقسيط تكلفة العلاج؟",
+        "shortAnswer": "نعم، يمكن التقسيط بالبطاقة، ويختلف عرض التقسيط دون فوائد حسب شركة البطاقة.",
+        "answer": "نعم، يمكن الدفع بالتقسيط بالبطاقة. وقد يختلف عرض التقسيط دون فوائد حسب شركة البطاقة ومبلغ الدفع، لذا يُرجى الاستفسار أثناء الاستشارة. كما تتوفر عروض ترويجية متنوعة وخصومات على الباقات حسب العلاج، فيُرجى الاطلاع عليها.",
         "relatedTreatments": [],
         "tags": [
-          "cost",
-          "installment",
-          "payment"
+          "التكلفة",
+          "التقسيط",
+          "الدفع"
         ]
       },
       {
         "id": "pregnant-treatment",
         "category": "general",
-        "question": "Can I receive treatment while pregnant or breastfeeding?",
-        "shortAnswer": "No, most cosmetic treatments are not recommended during pregnancy/breastfeeding.",
-        "answer": "Most cosmetic treatments are not recommended during pregnancy or breastfeeding. The safety of Botox, fillers, and lifting treatments on the fetus or breast milk has not been sufficiently verified. We recommend receiving treatment after pregnancy and breastfeeding are complete.",
+        "question": "هل يمكن تلقي العلاج أثناء الحمل أو الرضاعة؟",
+        "shortAnswer": "لا، لا يُنصح بمعظم العلاجات التجميلية أثناء الحمل أو الرضاعة.",
+        "answer": "لا يُنصح بمعظم العلاجات التجميلية أثناء الحمل أو الرضاعة، لأن سلامة البوتوكس والفيلر وعلاجات الشد من حيث تأثيرها في الجنين أو حليب الأم لم تثبت بشكل كافٍ. وننصح بتلقي العلاج بعد انتهاء الحمل والرضاعة.",
         "relatedTreatments": [],
         "tags": [
-          "pregnancy",
-          "breastfeeding",
-          "contraindications"
+          "الحمل",
+          "الرضاعة",
+          "موانع العلاج"
         ]
       },
       {
         "id": "liv-specialty",
         "category": "general",
-        "question": "What does LIV Plastic Surgery specialize in?",
-        "shortAnswer": "We are certified for Ultherapy Prime and Thermage FLX, specializing in non-surgical lifting.",
-        "answer": "LIV Plastic Surgery is an official Ultherapy Prime certified clinic and Thermage FLX partner hospital, specializing in non-surgical lifting treatments. Our board-certified plastic surgeon provides customized treatments based on academic experience with 4 SCI publications. We are located just 1 minute walk from Sinsa Station Exit 4.",
+        "question": "ما أبرز العلاجات في مستشفى ليف للتجميل؟",
+        "shortAnswer": "نحن متخصصون في الشد غير الجراحي كعيادة معتمدة لـ Ultherapy Prime و Thermage FLX.",
+        "answer": "مستشفى ليف للتجميل عيادة معتمدة لأجهزة Ultherapy Prime الأصلية وشريك Thermage FLX، ومتخصص في الشد غير الجراحي. تقدّم اختصاصية جراحة التجميل علاجًا مخصصًا لكل مريض استنادًا إلى خبرتها الأكاديمية التي تشمل 4 أبحاث منشورة في مجلات SCI. ويقع المستشفى على بُعد دقيقة واحدة سيرًا من مخرج 4 لمحطة Sinsa.",
         "relatedTreatments": [
           "ulthera",
           "thermage"
         ],
         "tags": [
-          "LIV Plastic Surgery",
-          "specialty",
-          "Ultherapy",
+          "مستشفى ليف للتجميل",
+          "مجال التخصص",
+          "ألثيرابي",
           "Thermage"
         ]
       },
       {
         "id": "first-visit",
         "category": "general",
-        "question": "What happens on my first visit?",
-        "shortAnswer": "After booking by phone or KakaoTalk, you'll receive a 1:1 consultation with our specialist.",
-        "answer": "Please make a consultation appointment by phone (02-797-2773) or KakaoTalk. During your visit, our board-certified plastic surgeon will personally diagnose your skin condition and recommend the optimal treatment plan based on your concerns and desired results. You can take your time to decide on treatment after the consultation.",
+        "question": "ماذا يحدث في الزيارة الأولى؟",
+        "shortAnswer": "بعد الحجز هاتفيًا أو عبر KakaoTalk، تحصل عند زيارتك على استشارة فردية (1:1) مع الاختصاصية.",
+        "answer": "يمكنك حجز استشارة عبر الهاتف (‎02-797-2773) أو KakaoTalk. عند زيارتك، تفحص اختصاصية جراحة التجميل حالة بشرتك بنفسها وتقترح خطة العلاج الأنسب لما يقلقك والنتيجة التي ترغب فيها. ويمكنك بعد الاستشارة التفكير بالقدر الكافي قبل أن تقرر إجراء العلاج.",
         "relatedTreatments": [],
         "tags": [
-          "first visit",
-          "appointment",
-          "consultation process"
+          "الزيارة الأولى",
+          "الحجز",
+          "خطوات الاستشارة"
         ]
       },
       {
         "id": "foreign-consultation-language",
         "category": "general",
-        "question": "Do you offer consultations in English, Japanese or Chinese?",
-        "shortAnswer": "Yes — consultations in English, Japanese and Chinese are available, and interpretation is arranged free of charge.",
-        "answer": "Yes. We support consultations in English, Japanese and Chinese, and interpretation is arranged free of charge. You can book easily via WhatsApp, LINE, WeChat or the live chat on our website, and we match your language for the in-person consultation as well.",
+        "question": "هل تتوفر استشارات بالإنجليزية أو اليابانية أو الصينية؟",
+        "shortAnswer": "نعم، تتوفر الاستشارة بلغات أجنبية، ونوفّر الترجمة الفورية مجانًا.",
+        "answer": "نعم، نقدّم الاستشارات بالإنجليزية واليابانية والصينية، ونوفّر الترجمة الفورية مجانًا. يمكنك الحجز بسهولة عبر WhatsApp أو LINE أو WeChat أو المحادثة المباشرة في الموقع. ونرشدك بلغتك أيضًا عند زيارة الاستشارة، فلا تتردد في التواصل معنا.",
         "relatedTreatments": [],
         "tags": [
-          "foreign consultation",
-          "interpreter",
-          "English",
-          "Japanese",
-          "Chinese"
+          "استشارة بلغات أجنبية",
+          "الترجمة الفورية",
+          "الإنجليزية",
+          "اليابانية",
+          "الصينية"
         ]
       },
       {
         "id": "foreign-booking-overseas",
         "category": "general",
-        "question": "How do I book an appointment from overseas?",
-        "shortAnswer": "Book via live chat, WhatsApp, LINE, WeChat or our contact form — we reply within one business day.",
-        "answer": "From overseas you can book through the live chat on our website, WhatsApp, LINE, WeChat or the online contact form. We reply within one business day. No deposit is required to reserve a consultation.",
+        "question": "كيف أحجز من خارج كوريا؟",
+        "shortAnswer": "يمكنك الحجز عبر المحادثة المباشرة أو WhatsApp أو LINE أو WeChat أو نموذج الاستشارة، ونرد خلال يوم عمل واحد.",
+        "answer": "من خارج كوريا، يمكنك الحجز عبر المحادثة المباشرة في الموقع أو WhatsApp أو LINE أو WeChat أو نموذج طلب الاستشارة. نرد على الاستفسارات خلال يوم عمل واحد. ولا يتطلب حجز الاستشارة دفع عربون.",
         "relatedTreatments": [],
         "tags": [
-          "overseas booking",
-          "online booking",
+          "الحجز من الخارج",
+          "الحجز عبر الإنترنت",
           "WhatsApp",
           "LINE",
           "WeChat"
@@ -4738,87 +4738,87 @@
       {
         "id": "foreign-pricing-same",
         "category": "general",
-        "question": "Do foreign patients pay more?",
-        "shortAnswer": "No — foreign patients follow the same price list as Korean patients.",
-        "answer": "No. Foreign patients are charged the same price list as Korean patients. Treatment prices are published on our pricing page so you can check them before your visit. There is also no extra charge for language support or interpretation.",
+        "question": "هل يدفع المرضى الأجانب أكثر؟",
+        "shortAnswer": "لا، تُطبَّق عليهم قائمة الأسعار نفسها المطبّقة على المرضى الكوريين.",
+        "answer": "لا. تُطبَّق على المرضى الأجانب قائمة الأسعار نفسها المطبّقة على المرضى الكوريين. أسعار العلاجات منشورة في صفحة الأسعار، ويمكنك الاطلاع عليها قبل زيارتك. ولا توجد أيضًا رسوم إضافية على الاستشارة بلغة أخرى أو الترجمة الفورية.",
         "relatedTreatments": [],
         "tags": [
-          "foreign pricing",
-          "same price",
-          "price list"
+          "أسعار الأجانب",
+          "الأسعار نفسها",
+          "دليل الأسعار"
         ]
       },
       {
         "id": "foreign-stay-duration",
         "category": "general",
-        "question": "How many days should I stay in Seoul for treatment?",
-        "shortAnswer": "Most non-surgical lifting and anti-aging treatments are same-day, so no extended stay is needed.",
-        "answer": "Most non-surgical lifting and anti-aging treatments take about 30–90 minutes, are done in a single day and require no hospitalization. Ultherapy Prime and Thermage are completed in one session with no revisit needed. For a thread lift, an optional check-up after one week is recommended but not required.",
+        "question": "كم يومًا يجب أن أبقى في سيول من أجل العلاج؟",
+        "shortAnswer": "تنتهي معظم علاجات الشد ومكافحة الشيخوخة غير الجراحية في اليوم نفسه، ولا تتطلب الإقامة في المستشفى.",
+        "answer": "تستغرق معظم علاجات الشد ومكافحة الشيخوخة غير الجراحية نحو 30-90 دقيقة وتنتهي في اليوم نفسه، ولا تتطلب الإقامة في المستشفى. يكتمل كل من Ultherapy Prime و Thermage في جلسة واحدة دون زيارة ثانية. أما شد الوجه بالخيوط، فننصح عند الحاجة بمتابعة الحالة بعد أسبوع، لكنها اختيارية.",
         "relatedTreatments": [
           "ulthera",
           "thermage"
         ],
         "tags": [
-          "length of stay",
-          "same-day treatment",
-          "no hospitalization"
+          "مدة الإقامة",
+          "علاج في اليوم نفسه",
+          "دون إقامة في المستشفى"
         ]
       },
       {
         "id": "foreign-aftercare-remote",
         "category": "general",
-        "question": "Is aftercare possible after I fly home?",
-        "shortAnswer": "Yes — we provide follow-up by chat or messenger, including photo reviews.",
-        "answer": "Yes. After you return home, you can send photos via chat or messenger and we will review your progress and guide your aftercare. We also provide a written aftercare guide in English, Japanese and Chinese. Feel free to reach out any time with questions.",
+        "question": "هل تتوفر المتابعة بعد عودتي إلى بلدي؟",
+        "shortAnswer": "نعم، نتابع حالتك عبر المحادثة أو تطبيقات المراسلة مع الاستعانة بالصور.",
+        "answer": "نعم، بعد عودتك إلى بلدك يمكنك إرسال الصور عبر المحادثة أو تطبيقات المراسلة، فنتابع تطور حالتك ونساعدك على العناية بها. كما نقدّم إرشادات مكتوبة للعناية بعد العلاج بالإنجليزية واليابانية والصينية. وإذا كان لديك أي سؤال، فتواصل معنا في أي وقت.",
         "relatedTreatments": [],
         "tags": [
-          "aftercare",
-          "follow-up",
-          "remote consultation"
+          "المتابعة بعد العلاج",
+          "المتابعة بعد العودة",
+          "استشارة عن بُعد"
         ]
       },
       {
         "id": "foreign-airport-access",
         "category": "general",
-        "question": "How do I get to the clinic from Incheon Airport?",
-        "shortAnswer": "Take the airport railroad or limousine bus to Sinsa Station (Line 3), Exit 4 — the clinic is a 1-minute walk.",
-        "answer": "From Incheon Airport, take the airport railroad (AREX) or a limousine bus to Sinsa Station on Subway Line 3. The clinic is a 1-minute walk from Exit 4. Public transport takes about 70–90 minutes and a taxi about 60 minutes.",
+        "question": "كيف أصل إلى المستشفى من مطار إنتشون؟",
+        "shortAnswer": "استقل قطار المطار أو حافلة الليموزين إلى محطة Sinsa على الخط 3، ثم سِر دقيقة واحدة من مخرج 4.",
+        "answer": "من مطار إنتشون، استقل قطار المطار أو حافلة الليموزين إلى محطة Sinsa على الخط 3 لمترو الأنفاق. يقع المستشفى على بُعد دقيقة واحدة سيرًا من مخرج 4. تستغرق الرحلة نحو 70-90 دقيقة بوسائل النقل العام، ونحو 60 دقيقة بسيارة الأجرة.",
         "relatedTreatments": [],
         "tags": [
-          "Incheon Airport",
-          "directions",
-          "Sinsa Station",
-          "access"
+          "مطار إنتشون",
+          "كيفية الوصول",
+          "محطة Sinsa",
+          "المواصلات"
         ]
       },
       {
         "id": "foreign-payment-methods",
         "category": "general",
-        "question": "What payment methods do foreign patients use?",
-        "shortAnswer": "International cards (Visa, Mastercard, Amex, UnionPay, JCB) and cash in Korean won are accepted.",
-        "answer": "Foreign patients can pay with internationally issued cards including Visa, Mastercard, American Express, UnionPay and JCB. Cash payment in Korean won (KRW) is also accepted. Let us know during your consultation if you have any questions about payment.",
+        "question": "ما وسائل الدفع المتاحة للمرضى الأجانب؟",
+        "shortAnswer": "يمكن الدفع بالبطاقات الدولية (Visa، Mastercard، Amex، UnionPay، JCB) أو نقدًا بالوون الكوري.",
+        "answer": "يمكن للمرضى الأجانب الدفع بالبطاقات الصادرة خارج كوريا، مثل Visa و Mastercard و American Express و UnionPay و JCB. كما يمكن الدفع نقدًا بالوون الكوري (KRW). وإذا كانت لديك أسئلة حول الدفع، فأخبرنا بها أثناء الاستشارة وسنرشدك.",
         "relatedTreatments": [],
         "tags": [
-          "payment methods",
-          "international cards",
-          "cash"
+          "وسائل الدفع",
+          "البطاقات الدولية",
+          "نقدًا"
         ]
       },
       {
         "id": "foreign-device-authentic",
         "category": "general",
-        "question": "Are the treatment devices authentic?",
-        "shortAnswer": "Yes — we are an official Ultherapy Prime and Thermage FLX partner clinic using only genuine certified handpieces.",
-        "answer": "Yes. LIV is an official Ultherapy Prime certified clinic and a Thermage FLX partner clinic. We treat using only genuine, certified handpieces (tips). You are welcome to verify that authentic devices are used before your treatment.",
+        "question": "هل الأجهزة المستخدمة أصلية؟",
+        "shortAnswer": "نعم، نحن عيادة معتمدة لأجهزة Ultherapy Prime الأصلية وشريك Thermage FLX، ولا نستخدم إلا الأطراف الأصلية المعتمدة.",
+        "answer": "نعم، مستشفى ليف للتجميل عيادة معتمدة لأجهزة Ultherapy Prime الأصلية وشريك Thermage FLX. نُجري العلاج باستخدام القبضات (الأطراف) الأصلية المعتمدة فقط، ويمكنك التحقق بنفسك من أصالتها قبل العلاج.",
         "relatedTreatments": [
           "ulthera",
           "thermage"
         ],
         "tags": [
-          "authentic devices",
+          "أجهزة أصلية",
           "Ultherapy Prime",
-          "Thermage FLX",
-          "genuine"
+          "ثيرماج FLX",
+          "اعتماد رسمي"
         ]
       }
     ]
@@ -4842,26 +4842,26 @@
     "programs": {
       "lifting": {
         "title": "LIFTING SIGNATURE",
-        "subtitle": "Ultherapy Prime & Thermage",
+        "subtitle": "Ultherapy Prime و Thermage",
         "tagline": "ذروة الشدّ غير الجراحي",
         "description": "اختبر تأثيرات شدّ قوية تتحدى الجاذبية مع شدّ SMAS من Ultherapy Prime وإعادة تشكيل الكولاجين من Thermage FLX. اشدد البشرة المترهلة واستعد ملامح وجه واضحة ومشدودة.",
         "features": [
-          "Ultherapy Prime Certified SMAS Lifting",
-          "Thermage FLX Collagen Regeneration",
-          "Synergistic Combination Treatment"
+          "شد طبقة SMAS بجهاز Ultherapy Prime الأصلي",
+          "تجديد الكولاجين بجهاز Thermage FLX",
+          "علاج مركّب بتأثير تآزري"
         ],
         "duration": "حوالي ساعتين",
         "recommended": "بشرة مترهلة، فقدان المرونة، ملامح غير واضحة"
       },
       "petit": {
         "title": "PETIT SIGNATURE",
-        "subtitle": "Botox & Filler",
+        "subtitle": "البوتوكس والفيلر",
         "tagline": "حجم وملامح دقيقة",
         "description": "احصل على حجم طبيعي وتحسين للتجاعيد مبني على فهم تشريحي. من التجاعيد الدقيقة إلى استعادة الحجم بإجراءات دقيقة تسعى للجمال الطبيعي.",
         "features": [
-          "Natural Volume with Authentic Filler",
-          "Botox Wrinkle Improvement",
-          "Anatomically Customized Treatment"
+          "حجم طبيعي بفيلر أصلي",
+          "تحسين التجاعيد بالبوتوكس",
+          "علاج مخصص قائم على التشريح"
         ],
         "duration": "حوالي ساعة واحدة",
         "recommended": "التجاعيد، فقدان الحجم، تحسين الملامح"
@@ -4872,9 +4872,9 @@
         "tagline": "الإشراق الطبيعي لبشرتك",
         "description": "حسّن ملمس البشرة جذرياً عبر تجديد الكولاجين والترطيب العميق. حوّل البشرة الباهتة والخشنة إلى بشرة صافية ومشرقة بإشراق صحي ينبع من الداخل.",
         "features": [
-          "Skin Booster Hydration",
-          "Collagen Boosting",
-          "Texture Improvement"
+          "ترطيب بحقن البشرة",
+          "تعزيز الكولاجين",
+          "تحسين ملمس البشرة"
         ],
         "duration": "حوالي ساعة واحدة",
         "recommended": "بشرة باهتة، جفاف، مسام/ملمس"
@@ -4885,9 +4885,9 @@
         "tagline": "عناية شاملة مثالية",
         "description": "باقة فاخرة تعتني بالشدّ والحجم وملمس البشرة في وقت واحد. اختبر تحولاً سينمائياً حيث يُشدّ وجهك بأكمله وتُحدّد ملامحه.",
         "features": [
-          "Combined Lifting Treatment",
-          "Volume Restructuring",
-          "Total Skin Regeneration"
+          "علاج شد مركّب",
+          "إعادة توزيع الحجم",
+          "تجديد شامل للبشرة"
         ],
         "duration": "تصميم مخصص",
         "recommended": "مكافحة شيخوخة شاملة، مناسبات خاصة"
@@ -4911,7 +4911,7 @@
       "headers": {
         "item": "العنصر",
         "individual": "فردي",
-        "signature": "Signature"
+        "signature": "برنامج Signature"
       },
       "rows": {
         "effect": {
@@ -4987,7 +4987,7 @@
         "recovery": "بدون فترة توقف"
       },
       "thermage": {
-        "name": "Thermage FLX",
+        "name": "ثيرماج FLX",
         "nameEn": "Thermage FLX",
         "description": "شدّ RF فاخر من الجيل الرابع بتقنية AccuREP لتوصيل طاقة أمثل وشدّ البشرة.",
         "duration": "45-60 دقيقة",
@@ -5442,7 +5442,7 @@
       },
       "thermage": {
         "name": "Thermage FLX",
-        "nameKo": "Thermage FLX",
+        "nameKo": "ثيرماج FLX",
         "description": "جوهر شدّ RF – شدّ من الداخل",
         "features": [
           "تقنية AccuREP",
@@ -5511,14 +5511,14 @@
         "nameKo": "PicoLO",
         "description": "ساطع وصافٍ من الداخل – معيار جديد في علاج التصبغات",
         "features": [
-          "Picosecond Pulse (450ps)",
+          "نبضة بيكوثانية (450 بيكوثانية)",
           "علاج الكلف والبقع"
         ],
         "certification": "معتمد من KFDA"
       },
       "co2": {
         "name": "CO2 Laser",
-        "nameKo": "CO2 Laser",
+        "nameKo": "ليزر CO2",
         "description": "تجديد دقيق وإعادة بناء البشرة – تحسين الندبات العميقة والخطوط الدقيقة",
         "features": [
           "تقنية فراكشنال",
@@ -5756,12 +5756,12 @@
       "skinbooster": {
         "hilowave": "Hilowave",
         "juvelook": "Juvelook Skin Booster",
-        "elementWhitening": "Element Whitening Booster",
+        "elementWhitening": "بوستر التفتيح Element",
         "stemcell": "Skin Booster بالخلايا الجذعية",
         "melasma": "حقن الكلف",
         "glow": "حقن النضارة (Water Glow)",
         "rejuranHbPlus": "Rejuran HB plus",
-        "eyeRejuran": "Eye Rejuran",
+        "eyeRejuran": "Rejuran للعيون",
         "rejuran": "Rejuran",
         "volume1cc": "1 سم³",
         "volume2cc": "2 سم³",
@@ -5774,7 +5774,7 @@
         "dualToningDesc": "الكلف / البقع / المسام / ندبات حب الشباب",
         "potenza": "Potenza",
         "single": "جلسة واحدة",
-        "pumpingTip": "Pumping Tip",
+        "pumpingTip": "طرف الضخ (Pumping Tip)",
         "semiPermanent": "إزالة المكياج شبه الدائم (PicoLO)",
         "semiPermanentDesc": "الحواجب / الآيلاينر",
         "semiPermanentOnePart": "منطقة واحدة",
@@ -5878,21 +5878,21 @@
   },
   "stickyCta": {
     "chat": "تحدث معنا الآن",
-    "callback": "Request a callback",
-    "call": "Call now",
+    "callback": "اطلب معاودة الاتصال",
+    "call": "اتصل الآن",
     "whatsapp": "WhatsApp",
     "line": "LINE",
     "wechat": "WeChat"
   },
   "formExtras": {
-    "passwordOptional": "Password (optional — to check your inquiry later)",
-    "country": "Country",
-    "countryPlaceholder": "Your country",
-    "reassurance": "We reply within 24 hours on business days · Your information is kept confidential",
-    "privacyPolicy": "Privacy Policy",
-    "lineDesc": "Chat with us on LINE",
-    "wechatDesc": "Chat with us on WeChat",
-    "whatsappDesc": "Chat with us on WhatsApp"
+    "passwordOptional": "كلمة المرور (اختياري · للاستعلام عن طلبك)",
+    "country": "الدولة",
+    "countryPlaceholder": "يُرجى إدخال الدولة",
+    "reassurance": "نرد خلال 24 ساعة في أيام العمل · محتوى استشارتك محمي بأمان",
+    "privacyPolicy": "سياسة الخصوصية",
+    "lineDesc": "استشارة سهلة عبر LINE",
+    "wechatDesc": "استشارة سهلة عبر WeChat",
+    "whatsappDesc": "استشارة سهلة عبر WhatsApp"
   },
   "messengers": {
     "whatsappPrefill": "مرحباً، أود الاستفسار عن استشارة في عيادة LIV للجراحة التجميلية."
@@ -5972,57 +5972,57 @@
   "ui": {
     "stickyCta": {
       "phone": "اتصل",
-      "kakao": "KakaoTalk"
+      "kakao": "استشارة KakaoTalk"
     }
   },
   "reviews": {
-    "footerLabel": "Reviews",
+    "footerLabel": "آراء المرضى",
     "hero": {
       "eyebrow": "Patient Reviews",
-      "title": "Patient Reviews",
-      "subtitle": "Stories shared by patients who received treatment at LIV Plastic Surgery."
+      "title": "آراء المرضى",
+      "subtitle": "تجارب كتبها بأنفسهم من تلقوا العلاج في مستشفى ليف للتجميل."
     },
-    "filterAll": "All",
-    "verifiedBadge": "Verified patient",
-    "videoBadge": "Video review",
-    "playVideo": "Play video",
-    "empty": "No reviews yet. Be the first to share your experience.",
-    "loadMore": "Load more",
-    "googleReviews": "Also see our Google reviews",
-    "summary": "{count} reviews",
-    "ratingAria": "{rating} out of 5 stars",
-    "writeCta": "Write a review",
+    "filterAll": "الكل",
+    "verifiedBadge": "تم التحقق من العلاج",
+    "videoBadge": "رأي بالفيديو",
+    "playVideo": "تشغيل الفيديو",
+    "empty": "لا توجد آراء منشورة بعد. كن أول من يشارك رأيه.",
+    "loadMore": "عرض المزيد",
+    "googleReviews": "اطّلع أيضًا على تقييمات Google",
+    "summary": "عدد الآراء: {count}",
+    "ratingAria": "{rating} من 5",
+    "writeCta": "اكتب رأيك",
     "form": {
-      "title": "Write a review",
-      "name": "Name",
-      "namePlaceholder": "Your name or nickname",
-      "country": "Country (optional)",
-      "countryPlaceholder": "e.g. United States",
-      "treatment": "Treatment",
-      "treatmentPlaceholder": "Select a treatment",
-      "rating": "Rating",
-      "content": "Your review",
-      "contentPlaceholder": "Share your experience (at least 10 characters)",
-      "consent": "I agree to the collection and use of my personal information.",
-      "consentLink": "Privacy Policy",
-      "submit": "Submit review",
-      "submitting": "Submitting...",
-      "successTitle": "Your review has been received",
-      "successBody": "It will appear after moderation. Thank you for sharing.",
-      "writeAnother": "Write another review",
-      "errorRating": "Please select a rating.",
-      "errorLength": "Please enter at least 10 characters.",
-      "errorConsent": "Please agree to the collection and use of your personal information.",
-      "errorGeneric": "Failed to submit your review. Please try again later.",
+      "title": "كتابة رأي",
+      "name": "الاسم",
+      "namePlaceholder": "الاسم أو الاسم المستعار",
+      "country": "الدولة (اختياري)",
+      "countryPlaceholder": "مثال: السعودية",
+      "treatment": "العلاج",
+      "treatmentPlaceholder": "اختر العلاج",
+      "rating": "التقييم",
+      "content": "نص الرأي",
+      "contentPlaceholder": "شاركنا تجربتك مع العلاج بحرية (10 أحرف على الأقل)",
+      "consent": "أوافق على جمع بياناتي الشخصية واستخدامها.",
+      "consentLink": "سياسة الخصوصية",
+      "submit": "إرسال الرأي",
+      "submitting": "جارٍ الإرسال...",
+      "successTitle": "تم استلام رأيك",
+      "successBody": "سيُنشر بعد المراجعة. شكرًا لك على مشاركة رأيك القيّم.",
+      "writeAnother": "كتابة رأي آخر",
+      "errorRating": "يُرجى اختيار التقييم.",
+      "errorLength": "يُرجى كتابة 10 أحرف على الأقل.",
+      "errorConsent": "يُرجى الموافقة على جمع بياناتك الشخصية واستخدامها.",
+      "errorGeneric": "تعذّر إرسال رأيك. يُرجى المحاولة مرة أخرى بعد قليل.",
       "treatmentOptions": {
-        "lifting": "Lifting",
-        "antiaging": "Anti-aging",
-        "laser": "Laser",
-        "signature": "Signature",
-        "botox": "Botox",
-        "filler": "Filler",
-        "skinbooster": "Skin Booster",
-        "other": "Other"
+        "lifting": "الشد",
+        "antiaging": "مكافحة الشيخوخة",
+        "laser": "الليزر",
+        "signature": "برنامج Signature",
+        "botox": "البوتوكس",
+        "filler": "الفيلر",
+        "skinbooster": "حقن البشرة",
+        "other": "أخرى"
       }
     }
   },
@@ -6444,7 +6444,7 @@
       "keywords": [
         "Ultherapy كوريا",
         "Ulthera سيول",
-        "Ultherapy Prime",
+        "سعر ألثيرابي",
         "سعر Ultherapy في كوريا",
         "شد HIFU سيول",
         "عيادة جلدية غانغنام",
@@ -6466,8 +6466,8 @@
     }
   },
   "langSupport": {
-    "badge": "EN·日本語·中文 OK",
-    "badgeAria": "Multilingual consultations available",
+    "badge": "استشارات EN·日本語·中文",
+    "badgeAria": "تتوفر استشارات بلغات أجنبية",
     "contactNote": "الاستشارات الحضورية والهاتفية متاحة بالإنجليزية واليابانية والصينية — أما عبر الدردشة المباشرة فاكتب بالعربية وسنرد عليك بالعربية."
   }
 }

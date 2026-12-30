@@ -2156,7 +2156,7 @@
           "layerDeepBox": "深層",
           "layerSmasBox": "SMAS層",
           "fineWrinklesPores": "細皺紋、毛孔",
-          "collagenRegen": "Collagen regeneration",
+          "collagenRegen": "膠原蛋白再生",
           "liftingEffect": "提升效果",
           "bodyDoubleChin": "身材、雙下巴",
           "legacyHifu": "傳統HIFU",
@@ -5911,7 +5911,7 @@
       "close": "關閉",
       "namePlaceholder": "姓名",
       "passwordPlaceholder": "密碼（可選）",
-      "departmentSelect": "Select treatment",
+      "departmentSelect": "選擇諮詢項目",
       "submit": "提交",
       "submitting": "正在發送...",
       "consentRequired": "[必需的]",
@@ -5940,7 +5940,7 @@
     "moreInfoLink": "醫療問答",
     "moreInfoSuffix": "。",
     "consultationTitle": "預約 {name} 諮詢",
-    "consultationDesc": "Get a one-on-one tailored consultation with our medical experts.",
+    "consultationDesc": "由專業醫療團隊為您提供一對一客製諮詢。",
     "ctaReserve": "預約諮詢",
     "ctaCall": "致電我們",
     "related": "相關治療"
@@ -5970,7 +5970,7 @@
   "beforeAfter": {
     "ui": {
       "title": "真實治療案例",
-      "description": "See real changes from LIV's clients",
+      "description": "查看LIV客人的真實變化",
       "consent": "* 所有病例均在患者同意的情況下發布。",
       "viewMore": "看更多案例"
     }

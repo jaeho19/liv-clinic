@@ -21,16 +21,16 @@ const MAX_TEXT = 2000;
 /** 홈페이지 11개 언어의 이름과 자주 쓰는 다른 표기 */
 const TREATMENT_NAMES: Record<TreatmentPageId, RegExp> = {
   ulthera: /울[쎄쎼세테]라|율쎄라|ulthera|ウルセラ|超声刀|音波拉[提皮]|อัลเทอราพี|ультерапи/i,
-  thermage: /[써서]마지|thermage|サーマ(?:クール|ジ)|热玛吉|熱瑪吉|[鳳凤]凰[電电]波|เทอร์มาจ|термаж|nhiệt flx/i,
+  thermage: /[써서]마지|thermage|サーマ(?:クール|ジ)|热玛吉|熱瑪吉|[鳳凤]凰[電电]波|เทอร์มาจ|термаж|nhiệt flx|ثيرماج/i,
   density: /덴[서써]티|\bdensity\b|デンシティ/i,
   // 「온다」는 「친구가 온다」처럼 흔한 말이라 시술을 가리키는 자리에서만 본다
   onda: /(?:^|[,.·?!/]\s*)온다|온다\s*(?:리프팅|시술|쿨웨이브|레이저|상담|예약|가격|마취|회복|효과|부작용|주의|통증)|온다(?:가|는|란|를)?\s*(?:뭐|무엇|어떤|알려|설명|궁금)|\bonda\b|オンダ/i,
   shurink: /[슈쉬]링크|shurink|シュリンク/i,
-  thread: /실\s*리프팅|thread\s*lift|糸リフト|[线線]雕|埋[线線]|nâng sợi chỉ|ร้อยไหม|нитев|lifting par fils|утсан лифт|شدّ? بالخيوط/i,
-  aptos: /압토[스즈]|아프토스|나미카|aptos|namica|アプトス|аптос/i,
-  botox: /보톡스|톡신|botox|botulinum|ボトックス|肉毒/i,
-  filler: /필러|\bfillers?\b|フィラー|玻尿酸|acide hyaluronique/i,
-  skinbooster: /스킨\s*부스터|리쥬란|쥬베룩|리투오|리바이브|skin\s*booster|rejuran|juvelook|スキンブースター|水光[针針]|tăng cường da|บูสเตอร์ผิว|усилитель кожи/i,
+  thread: /실\s*리프팅|thread\s*lift|糸リフト|[线線]雕|埋[线線]|nâng sợi chỉ|ร้อยไหม|нитев|căng chỉ|lifting par fils|fils tenseurs|утсан лифт|شدّ? بالخيوط/i,
+  aptos: /압토[스즈]|아프토스|나미카|aptos|namica|アプトス|аптос|أبتوس/i,
+  botox: /보톡스|톡신|botox|botulinum|ボトックス|肉毒|โบท็อกซ์|ботокс|بوتوكس/i,
+  filler: /필러|\bfillers?\b|フィラー|玻尿酸|acide hyaluronique|chất làm đầy|ฟิลเลอร์|филлер|فيلر/i,
+  skinbooster: /스킨\s*부스터|리쥬란|쥬베룩|리투오|리바이브|skin\s*booster|rejuran|juvelook|スキンブースター|水光[针針]|tăng cường da|tiêm dưỡng da|บูสเตอร์ผิว|สกินบูสเตอร์|усилитель кожи|скин\s*бустер|حقن البشرة/i,
   skincare: /스킨\s*케어|물톡스|플라필|울블랑|ulblanc|skin\s*care|スキンケア|皮[肤膚]管理|chăm sóc da|ดูแลผิว|уход за кожей|soins de la peau|арьс арчилгаа|العناية بالبشرة/i,
   hilowave: /힐로\s*우?\s*웨이브|hilo\s*wave/i,
   pigmentation: /색소\s*(?:치료|레이저)|(?:기미|잡티)\s*(?:레이저|치료|제거)|피콜로|pigmentation|色素治[疗療]|sắc tố|ผิวคล้ำ|пигментац|التصبغات/i,
