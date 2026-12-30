@@ -909,7 +909,7 @@
           "skinLayers": {
             "epidermis": "biểu bì",
             "upperDermis": "hạ bì nông",
-            "lowerDermis": "hạ bì",
+            "lowerDermis": "hạ bì sâu",
             "smas": "Lớp SMAS",
             "note": "Độ dày các lớp được vẽ phóng đại để dễ hình dung"
           },
@@ -1014,7 +1014,7 @@
                 ]
               },
               "ds-7-3_0": {
-                "target": "hạ bì",
+                "target": "hạ bì sâu",
                 "applications": [
                   "Má",
                   "Trán",
@@ -1068,7 +1068,7 @@
                 "description": "Hiệu quả cho nếp nhăn và kết cấu da. Áp dụng cho các vùng da mỏng manh như vùng mắt và miệng"
               },
               "3_0": {
-                "title": "3.0mm - Hạ bì",
+                "title": "3.0mm - Hạ bì sâu",
                 "description": "Cảm ứng collagen và cải thiện độ đàn hồi tổng thể. Áp dụng cho các vùng lớn hơn như má và trán"
               },
               "4_5": {
@@ -3919,7 +3919,7 @@
         "description": "Điều trị có chọn lọc các mạch máu giãn nở và mẩn đỏ để làm đều màu da.",
         "detail": {
           "hero": {
-            "subtitle": "Bước sóng kép xử lý đồng thời vết đỏ và mạch máu",
+            "subtitle": "Bước sóng 1064nm xử lý đồng thời vết đỏ và mạch máu",
             "description": "Bước sóng 1064nm Nd: YAG của Clarity II cải thiện hiệu quả tình trạng mẩn đỏ, giãn mao mạch và bệnh trứng cá đỏ"
           },
           "rednessTypes": {
@@ -3950,20 +3950,11 @@
             ]
           },
           "dualWavelength": {
-            "title": "Nguyên lý bước sóng kép",
-            "subtitle": "Bước sóng 755nm và 1064nm xử lý có chọn lọc từ mạch nông đến mạch sâu",
+            "title": "Nguyên lý bước sóng 1064nm",
+            "subtitle": "Bước sóng 1064nm tiếp cận các mạch máu sâu ở lớp hạ bì và điều trị có chọn lọc",
             "epidermis": "biểu bì",
-            "dermis": "hạ bì",
-            "shallow755": "755nm - Mục tiêu tàu nông",
-            "deep1064": "1064nm - Mục tiêu tàu sâu",
-            "alexandrite": {
-              "title": "Alexandrite 755nm",
-              "points": [
-                "Nhắm vào các mạch nông gần biểu bì",
-                "Hiệu quả trong điều trị giãn mao mạch",
-                "Tỷ lệ hấp thụ huyết sắc tố cao"
-              ]
-            },
+            "dermis": "hạ bì",
+            "deep1064": "1064nm - Mục tiêu mạch máu sâu",
             "ndyag": {
               "title": "1064nm Nd:YAG",
               "points": [

@@ -276,6 +276,10 @@ export function skinBlock({ add }, layers, layer = 'block') {
 const O = at([0, BLK.y1, ZT]);
 const [ex, ed] = [at([1, BLK.y1, ZT]), at([0, BLK.y1, ZT - 1])];
 export const FRONT = [ex[0] - O[0], ex[1] - O[1], ed[0] - O[0], ed[1] - O[1], O[0], O[1]];
+/** 블록 윗면의 좌표계 — 이 행렬을 건 그룹 안에 (x, y)로 그리면 살갗에 붙는다 */
+const T0 = at([0, 0, ZT]);
+const [tx, ty] = [at([1, 0, ZT]), at([0, 1, ZT])];
+export const TOP = [tx[0] - T0[0], tx[1] - T0[1], ty[0] - T0[0], ty[1] - T0[1], T0[0], T0[1]];
 /** x 로 1, z 로 1 움직일 때 화면에서 움직이는 거리 */
 export const AX = [ex[0] - O[0], ex[1] - O[1]];
 export const AZ = [O[0] - ed[0], O[1] - ed[1]];
@@ -300,6 +304,7 @@ export const css = (tokens, used = null) => {
     set('steel', '#efeae7', '#fbf8f6', ['#b9aca5', '#cabfba', '#d9d0cb', '#e9e3df'], [cta, '#8d7469', '#b8a59b']),
     set('amber', '#dfa55c', '#f0c283', ['#b47a35', '#c58a43', '#d39a52', '#e3ad68'], ['#7c4a17', '#9a6428', '#a8641c']),
     set('shell', '#ffffff', '#ffffff', ['#d6c8c0', '#e3d8d2', '#eee6e1', '#f7f2ee'], [cta, '#8d7469', '#c9b7ad']),
+    set('glass', '#fff8ec', '#fffdf8', ['#efdcbd', '#f5e6cc', '#faf0de', '#fff8ec'], [cta, '#a88467', '#d8bd98']),
     `.grain{fill:none;stroke:${mix(cta, '#ffffff', 0.17)};stroke-width:.7}.letters{fill:${walnut}}`,
     `.frame{fill:#d9cac1;stroke:#8d7469;stroke-width:.8}.window{fill:${walnut}}.glint{fill:${mix(walnut, lamp, 0.55)}}`,
     `.tip{fill:${lamp};stroke:${ink};stroke-width:1}.glass{fill:#fffaf3;stroke:#8a6233;stroke-width:1}`,

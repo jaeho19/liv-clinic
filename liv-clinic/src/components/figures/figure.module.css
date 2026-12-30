@@ -13,7 +13,7 @@
 .figure[data-motion='off'] * {
   animation: none !important;
 }
-.dot, .ring, .arc, .fiber, .tighten, .heatPulse, .column, .energy, .cold, .cell, .wobble, .pull {
+.dot, .ring, .arc, .fiber, .tighten, .heatPulse, .column, .energy, .cold, .cell, .wobble, .pull, .bloom, .snap, .ripple, .seek {
   transform-box: fill-box;
 }
 
@@ -38,6 +38,10 @@
 }
 .tool[data-raised='false'][data-turn='1'] {
   animation: hopB 0.95s ease-in-out, pressB var(--beat) var(--arrive) ease-in-out infinite;
+}
+/* 살갗을 따라 미끄러질 때는 들지도 누르지도 않는다 */
+.tool[data-raised='false'][data-glide='true'] {
+  animation: none;
 }
 @keyframes hopA {
   0% { transform: translateY(var(--from)); }
@@ -334,6 +338,159 @@
   0% { transform: translateY(5px); opacity: 0; }
   30%, 66% { transform: translateY(0); opacity: 1; }
   92%, 100% { transform: translateY(-3px); opacity: 0; }
+}
+
+/* ── 레이저 ── 유리 통에 불이 켜지면 빛이 닿는 깊이까지 내려간다 */
+.shaft {
+  opacity: 0.8;
+  animation: shaft var(--beat) var(--arrive) ease-out infinite backwards;
+}
+@keyframes shaft {
+  0% { opacity: 0; }
+  7%, 34% { opacity: 1; }
+  62%, 100% { opacity: 0.22; }
+}
+.ray {
+  opacity: 0.45;
+  animation: rain 0.9s var(--late, 0s) linear infinite, appear 0.4s var(--arrive) backwards;
+}
+@keyframes rain {
+  to { stroke-dashoffset: -18; }
+}
+.bloom,
+.snap,
+.ripple {
+  transform-origin: center;
+}
+.bloom {
+  opacity: 0.85;
+  animation: bloom var(--beat) var(--arrive) ease-out infinite backwards;
+}
+@keyframes bloom {
+  0%, 12% { transform: scale(0.4); opacity: 0; }
+  32% { transform: scale(1.12); opacity: 1; }
+  50% { transform: scale(1); opacity: 0.9; }
+  82%, 100% { transform: scale(0.85); opacity: 0.3; }
+}
+.snap {
+  opacity: 0.6;
+  animation: snap var(--beat) var(--arrive) ease-out infinite backwards;
+}
+@keyframes snap {
+  0%, 11% { transform: scale(0.5); opacity: 0; }
+  14% { transform: scale(1.15); opacity: 1; }
+  24%, 100% { transform: scale(0.9); opacity: 0; }
+}
+.ripple {
+  opacity: 0;
+  animation: ripple var(--beat) var(--arrive) ease-out infinite;
+}
+@keyframes ripple {
+  0%, 26% { transform: scale(0.8); opacity: 0; }
+  32% { opacity: 0.9; }
+  66%, 100% { transform: scale(2.6); opacity: 0; }
+}
+/* 털을 따라 털뿌리로 내려가는 열 */
+.conduct {
+  stroke-dasharray: 1 2;
+  animation: conduct var(--beat) var(--arrive) ease-in-out infinite backwards;
+}
+@keyframes conduct {
+  0%, 5% { stroke-dashoffset: 1; opacity: 1; }
+  28%, 62% { stroke-dashoffset: 0; opacity: 1; }
+  92% { stroke-dashoffset: 0; opacity: 0; }
+  100% { stroke-dashoffset: 1; opacity: 0; }
+}
+.ember {
+  transition: fill 0.6s 0.9s;
+}
+.absorb {
+  opacity: 0.8;
+  animation: absorb var(--beat) var(--arrive) ease-out infinite backwards;
+}
+@keyframes absorb {
+  0%, 10% { opacity: 0; }
+  24%, 46% { opacity: 1; }
+  88%, 100% { opacity: 0.12; }
+}
+/* 피와 림프의 흐름 — 점 간격(9)만큼 가면 처음과 같다 */
+.flow {
+  animation: flow 1.1s linear infinite;
+}
+@keyframes flow {
+  to { stroke-dashoffset: -9; }
+}
+
+/* ── 위치 추적 ── */
+.follow {
+  transition: transform 0.55s cubic-bezier(0.45, 0, 0.2, 1) 0.18s;
+}
+.tick {
+  transition: stroke 0.2s var(--late, 0s);
+}
+.spot {
+  transition: opacity 0.18s;
+}
+.zap {
+  opacity: 0;
+  animation: zap 1s var(--arrive) ease-out backwards;
+}
+@keyframes zap {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.seek {
+  transform-origin: center;
+  animation: seek 1.1s ease-in-out infinite;
+}
+@keyframes seek {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+/* ── 토닝 ── */
+.soft {
+  opacity: 0.8;
+  animation: soft 0.8s ease-in-out infinite;
+}
+@keyframes soft {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+.fresh {
+  animation: appear 0.45s ease-out backwards;
+}
+.fade {
+  transition: opacity 1.2s 0.6s;
+}
+.bit {
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) var(--late, 0s);
+}
+.pore {
+  transition: transform 1.6s ease-in-out;
+}
+.narrow {
+  animation: narrow 5s calc(0.4s + var(--late, 0s)) ease-in-out infinite backwards;
+}
+@keyframes narrow {
+  0%, 8% { transform: scaleX(1); }
+  40%, 86% { transform: scaleX(0.6); }
+  100% { transform: scaleX(1); }
+}
+
+/* ── 나노초와 피코초 ── */
+.piece {
+  transition: transform var(--for, 0.5s) cubic-bezier(0.2, 0.7, 0.3, 1) var(--late, 0s);
+}
+.drain {
+  opacity: 0.5;
+  animation: drain 2.6s var(--late, 0s) ease-in infinite;
+}
+@keyframes drain {
+  0% { transform: translateX(0); opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(26px); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

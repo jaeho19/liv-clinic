@@ -3921,7 +3921,7 @@
         "description": "확장된 혈관과 홍조를 선택적으로 치료하여 균일한 피부톤을 만들어 드립니다.",
         "detail": {
           "hero": {
-            "subtitle": "듀얼 파장으로 홍조와 혈관을 동시에",
+            "subtitle": "1064nm 파장으로 홍조와 혈관을 동시에",
             "description": "클라리티 II의 1064nm Nd:YAG 파장이 홍조, 모세혈관 확장, 주사비를 효과적으로 개선합니다"
           },
           "rednessTypes": {
@@ -3952,20 +3952,11 @@
             ]
           },
           "dualWavelength": {
-            "title": "듀얼 파장의 원리",
-            "subtitle": "755nm와 1064nm 두 파장이 얕은 혈관부터 깊은 혈관까지 선택적으로 치료",
+            "title": "1064nm 파장의 원리",
+            "subtitle": "1064nm 파장이 진피층의 깊은 혈관까지 도달해 선택적으로 치료",
             "epidermis": "표피",
-            "dermis": "진피",
-            "shallow755": "755nm - 얕은 혈관 타겟",
-            "deep1064": "1064nm - 깊은 혈관 타겟",
-            "alexandrite": {
-              "title": "755nm 알렉산드라이트",
-              "points": [
-                "표피 가까이의 얕은 혈관 타겟",
-                "모세혈관 확장 치료에 효과적",
-                "헤모글로빈 흡수율 높음"
-              ]
-            },
+            "dermis": "진피",
+            "deep1064": "1064nm - 깊은 혈관 타겟",
             "ndyag": {
               "title": "1064nm Nd:YAG",
               "points": [

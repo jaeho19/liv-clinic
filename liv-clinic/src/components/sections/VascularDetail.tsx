@@ -1,13 +1,13 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { motion } from 'framer-motion';
 import { LASER_CATEGORIES } from '@/lib/constants';
 import { PriceTable } from '@/components/ui';
 import { DeviceStage, LinkRows, RowList, SectionHeading, TreatmentCta, TreatmentFaq, TreatmentHero } from '@/components/treatment';
 import InternationalNotice from './InternationalNotice';
 import TreatmentSummary from './TreatmentSummary';
 import RelatedColumns from './RelatedColumns';
+import VascularWavelengths from './VascularWavelengths';
 
 interface RednessType {
   type: string;
@@ -22,54 +22,6 @@ interface Protocol {
   interval: string;
   treatment: string;
 }
-
-/** 755nm 는 가는 점선, 1064nm 는 굵은 실선. 그림 아래 범례도 같은 선을 쓴다. */
-const BEAMS = {
-  shallow: { strokeWidth: 2, strokeDasharray: '5 4' },
-  deep: { strokeWidth: 3.5 },
-} as const;
-
-const VESSELS = [
-  { x: 48, y: 104, rx: 30, ry: 8, beam: 'shallow' },
-  { x: 160, y: 108, rx: 26, ry: 7, beam: 'shallow' },
-  { x: 268, y: 103, rx: 32, ry: 8, beam: 'shallow' },
-  { x: 104, y: 168, rx: 38, ry: 11, beam: 'deep' },
-  { x: 214, y: 176, rx: 42, ry: 12, beam: 'deep' },
-] as const;
-
-// 얕은 혈관과 깊은 혈관에 닿는 두 파장. 점선이 사라지지 않게 등장은 투명도로만 한다.
-const DualWavelengthDiagram = ({ epidermis, dermis }: { epidermis: string; dermis: string }) => (
-  /* 아랍어 페이지에서도 textAnchor 가 같은 쪽을 가리키게 방향을 고정한다 */
-  <svg viewBox="0 0 360 220" className="h-auto w-full" direction="ltr">
-    <rect x="0" y="40" width="360" height="42" fill="#f5e6df" />
-    <rect x="0" y="82" width="360" height="138" fill="#e8d4c8" />
-    <text x="350" y="65" className="text-xs font-medium" fill="#3b2a23" textAnchor="end">{epidermis}</text>
-    <text x="350" y="208" className="text-xs font-medium" fill="#3b2a23" textAnchor="end">{dermis}</text>
-
-    {VESSELS.map((vessel, i) => (
-      <g key={vessel.x}>
-        <ellipse cx={vessel.x} cy={vessel.y} rx={vessel.rx} ry={vessel.ry} fill="#b4988d" />
-        <motion.g
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 + i * 0.15 }}
-        >
-          <line x1={vessel.x} y1="6" x2={vessel.x} y2={vessel.y} stroke="#a8641c" {...BEAMS[vessel.beam]} />
-          <circle cx={vessel.x} cy={vessel.y} r={vessel.beam === 'deep' ? 8 : 6} fill="#f3b562" stroke="#a8641c" strokeWidth="1.5" />
-        </motion.g>
-      </g>
-    ))}
-  </svg>
-);
-
-const Points = ({ items }: { items: string[] }) => (
-  <ul>
-    {items.map((item) => (
-      <li key={item} className="py-0.5">{item}</li>
-    ))}
-  </ul>
-);
 
 export default function VascularDetail() {
   const t = useTranslations('treatments');
@@ -124,34 +76,11 @@ export default function VascularDetail() {
         </div>
       </section>
 
-      {/* 듀얼 파장의 원리 */}
+      {/* 1064nm 파장의 원리 */}
       <section className="section-gap-lg bg-background">
         <div className="container-custom">
           <SectionHeading title={d('dualWavelength.title')} lead={d('dualWavelength.subtitle')} />
-          <div className="mt-8 grid items-center gap-8 md:mt-12 lg:grid-cols-2 lg:gap-16">
-            <figure>
-              <DualWavelengthDiagram epidermis={d('dualWavelength.epidermis')} dermis={d('dualWavelength.dermis')} />
-              <figcaption className="mt-4 flex flex-wrap gap-x-8 gap-y-2 text-small text-mono">
-                {([
-                  { beam: 'shallow', label: d('dualWavelength.shallow755') },
-                  { beam: 'deep', label: d('dualWavelength.deep1064') },
-                ] as const).map((item) => (
-                  <span key={item.beam} className="inline-flex items-center gap-2">
-                    <svg viewBox="0 0 32 8" className="h-2 w-8 shrink-0" aria-hidden="true">
-                      <line x1="0" y1="4" x2="32" y2="4" stroke="#a8641c" {...BEAMS[item.beam]} />
-                    </svg>
-                    {item.label}
-                  </span>
-                ))}
-              </figcaption>
-            </figure>
-            <RowList
-              rows={(['alexandrite', 'ndyag'] as const).map((key) => ({
-                title: d(`dualWavelength.${key}.title`),
-                body: <Points items={raw(`dualWavelength.${key}.points`) as string[]} />,
-              }))}
-            />
-          </div>
+          <VascularWavelengths />
         </div>
       </section>
 

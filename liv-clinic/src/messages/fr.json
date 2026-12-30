@@ -3919,7 +3919,7 @@
         "description": "Traitement sélectif des vaisseaux sanguins dilatés et des rougeurs pour un teint uniforme.",
         "detail": {
           "hero": {
-            "subtitle": "Une double longueur d'onde traite simultanément les rougeurs et les vaisseaux",
+            "subtitle": "La longueur d'onde 1064 nm traite simultanément les rougeurs et les vaisseaux",
             "description": "La longueur d'onde 1064 nm Nd:YAG du Clarity II améliore efficacement les rougeurs, la dilatation capillaire et la rosacée"
           },
           "rednessTypes": {
@@ -3950,26 +3950,17 @@
             ]
           },
           "dualWavelength": {
-            "title": "Principe de la double longueur d'onde",
-            "subtitle": "Les longueurs d'onde 755 nm et 1064 nm traitent sélectivement des vaisseaux superficiels aux vaisseaux profonds",
+            "title": "Principe de la longueur d'onde 1064 nm",
+            "subtitle": "La longueur d'onde 1064 nm atteint les vaisseaux profonds du derme et les traite sélectivement",
             "epidermis": "Épiderme",
-            "dermis": "Derme",
-            "shallow755": "755 nm — Cible vaisseaux superficiels",
-            "deep1064": "1064 nm — Cible vaisseaux profonds",
-            "alexandrite": {
-              "title": "Alexandrite 755 nm",
-              "points": [
-                "Targets shallow vessels near epidermis",
-                "Effective for capillary dilation treatment",
-                "High hemoglobin absorption rate"
-              ]
-            },
+            "dermis": "Derme",
+            "deep1064": "1064 nm — Cible vaisseaux profonds",
             "ndyag": {
               "title": "Nd:YAG 1064 nm",
               "points": [
-                "Reaches deep vessels in dermis",
-                "Effective for chronic redness and rosacea",
-                "Safe for darker skin types"
+                "Atteint les vaisseaux profonds du derme",
+                "Efficace pour les rougeurs chroniques et la rosacée",
+                "Sans danger pour les peaux foncées également"
               ]
             }
           },
@@ -4117,16 +4108,16 @@
             "effectsTitle": "3 effets du laser toning",
             "effects": [
               {
-                "title": "Melanin Breakdown",
-                "desc": "Gradually breaks down pigments in the skin"
+                "title": "Fragmentation de la mélanine",
+                "desc": "Fragmente progressivement les pigments dans la peau"
               },
               {
-                "title": "Collagen Production",
-                "desc": "Stimulates dermis to improve skin elasticity"
+                "title": "Production de collagène",
+                "desc": "Stimule le derme pour améliorer l'élasticité de la peau"
               },
               {
-                "title": "Pore Reduction",
-                "desc": "Controls sebaceous gland function and tightens pores"
+                "title": "Réduction des pores",
+                "desc": "Régule les glandes sébacées et resserre les pores"
               }
             ]
           },
@@ -4399,16 +4390,16 @@
           },
           "intellitrakFeatures": [
             {
-              "title": "Real-Time Tracking",
-              "desc": "Detects handpiece movement in real-time to track treatment position"
+              "title": "Suivi en temps réel",
+              "desc": "Détecte en temps réel les mouvements de la pièce à main pour repérer la position du tir"
             },
             {
-              "title": "Uniform Coverage",
-              "desc": "Delivers uniform energy across the entire treatment area without overlap or gaps"
+              "title": "Couverture uniforme",
+              "desc": "Énergie uniforme sur toute la zone traitée, sans chevauchement ni zone manquée"
             },
             {
-              "title": "Burn Prevention",
-              "desc": "Prevents over-treatment by avoiding duplicate exposure to the same area"
+              "title": "Prévention des brûlures",
+              "desc": "Évite les tirs répétés au même endroit et minimise le risque de brûlure et de surtraitement"
             }
           ],
           "processSteps": [

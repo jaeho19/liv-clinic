@@ -3919,7 +3919,7 @@
         "description": "选择性治疗扩张的血管和发红，打造均匀肤色。",
         "detail": {
           "hero": {
-            "subtitle": "双波长同时解决红血丝和血管问题",
+            "subtitle": "1064nm波长同时解决红血丝和血管问题",
             "description": "Clarity II的1064nm Nd:YAG波长有效改善红血丝、毛细血管扩张、酒糟鼻"
           },
           "rednessTypes": {
@@ -3950,20 +3950,11 @@
             ]
           },
           "dualWavelength": {
-            "title": "双波长原理",
-            "subtitle": "755nm和1064nm两种波长选择性治疗从浅层到深层的血管",
+            "title": "1064nm波长原理",
+            "subtitle": "1064nm波长可到达真皮层的深层血管，进行选择性治疗",
             "epidermis": "表皮",
-            "dermis": "真皮",
-            "shallow755": "755nm - 靶向浅层血管",
-            "deep1064": "1064nm - 靶向深层血管",
-            "alexandrite": {
-              "title": "755nm 亚历山大",
-              "points": [
-                "靶向表皮附近的浅层血管",
-                "对毛细血管扩张治疗有效",
-                "血红蛋白吸收率高"
-              ]
-            },
+            "dermis": "真皮",
+            "deep1064": "1064nm - 靶向深层血管",
             "ndyag": {
               "title": "1064nm Nd:YAG",
               "points": [

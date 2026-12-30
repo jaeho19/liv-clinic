@@ -117,6 +117,33 @@ export function needle(list, x, y = BLK.y1) {
   return null;
 }
 
+/** 레이저(제모, 혈관, 토닝, 색소가 함께 쓴다) — 살갗에 대는 고리와 유리 통, 그 위의 둥근 몸통. 옆에는 냉각 가스가 나오는 관. */
+export function laser(list, x, y = HEAD_Y) {
+  const { slab, cylinder } = list;
+  const c = [x, y];
+  cylinder('tool', 'tool.foot-ring', 'dark', c, 12.4, ZT, 2, { ...O, seg: 48, bevel: 0.3 });
+  cylinder('tool', 'tool.glass', 'glass', c, 10.4, ZT + 2, 8.4, { ...O, seg: 48 });
+  const collar = plan(x - 12.8, y - 12.6, 32.4, 25.2, 10);
+  slab('tool', 'tool.collar', 'steel', collar, ZT + 10.4, 3.2, { ...O, seg: 9, bevel: 0.4 });
+  const round = plan(x - 12, y - 12, 24, 24, 12);
+  cylinder('tool', 'tool.body', 'shell', c, 12, ZT + 13.6, 10.4, { ...O, seg: 48, bevel: 1.2, inner: L(k.sideSeam(round, ZT + 16.4, P, 12) + k.sideSeam(round, ZT + 21, P, 12), { tone: 'lo' }) });
+  cylinder('tool', 'tool.band', 'brass', c, 9.8, ZT + 24, 1.4, { ...O, seg: 40 });
+  cylinder('tool', 'tool.shoulder', 'shell', c, 9.2, ZT + 25.4, 3.4, { ...O, seg: 40, bevel: 0.6 });
+  const n = [x + 15.6, y];
+  cylinder('tool', 'tool.cool-nozzle', 'steel', n, 1.5, ZT + 5.2, 5.2, { ...O, seg: 18 });
+  cylinder('tool', 'tool.cool-valve', 'brass', n, 2.7, ZT + 13.6, 5, { ...O, seg: 24, bevel: 0.5, over: L(k.knurl(n[0], n[1], 2.7, ZT + 13.2, ZT + 19, 12, P), { tone: 'lo' }) });
+  cylinder('tool', 'tool.cool-line', 'dark', n, 1.3, ZT + 18.6, 4.4, { ...O, seg: 18, bevel: 0.3 });
+  neck(list, x, y, O, 7);
+  // 유리 통의 앞면 — 빛이 나갈 때 화면 코드가 여기에 불을 켠다
+  const rim = (z) => Array.from({ length: 96 }, (_, i) => at([x + 10.4 * Math.cos((i * Math.PI) / 48), y + 10.4 * Math.sin((i * Math.PI) / 48), z]));
+  const [low, high] = [rim(ZT + 2), rim(ZT + 10.4)];
+  const ends = [Math.min, Math.max].map((pick) => low.findIndex((p) => p[0] === pick(...low.map((q) => q[0]))));
+  const front = [];
+  for (let i = ends[1]; ; i = (i + 1) % 96) { front.push(i); if (i === ends[0]) break; }
+  const lower = front.reduce((s, i) => s + low[i][1], 0) / front.length > at([x, y, ZT + 2])[1] ? front : Array.from({ length: 97 - front.length + 1 }, (_, n2) => (ends[0] + n2) % 96);
+  return poly([...lower.map((i) => low[i]), ...[...lower].reverse().map((i) => high[i])]);
+}
+
 // ── 블록 왼쪽 ────────────────────────────────────────────────
 
 const STRIP = plan(-82.6, 23, 12, 5, 0.6);

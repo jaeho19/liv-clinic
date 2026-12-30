@@ -101,7 +101,7 @@ const FILES = {
   arm: file(FIGURE[FIRST].markup('arm')),
   'arm-long': file(FIGURE.thread.markup('arm')),
   cartridge: file(FIGURE.shurink.markup('cartridge')),
-  ...Object.fromEntries(Object.entries(FIGURE).flatMap(([name, { markup }]) => [[`skin-${name}`, file(markup('block'))], [`tool-${name}`, file(markup('tool'))]])),
+  ...Object.fromEntries(Object.entries(FIGURE).flatMap(([name, { markup, spec }]) => [[`skin-${name}`, file(markup('block'))], [`tool-${spec.toolFile ?? name}`, file(markup('tool'))]])),
 };
 const srcOf = (name) => `${IMAGES}/${name}-${VERSION}.svg`;
 
@@ -127,6 +127,9 @@ export const VIEW = { width: ${B.W}, height: ${B.H} } as const;
 /** 이 행렬을 건 그룹 안에 (x, 깊이)로 그리면 블록 앞면에 붙는다 */
 export const FRONT = 'matrix(${B.FRONT.map(round).join(' ')})';
 
+/** 이 행렬을 건 그룹 안에 (x, y)로 그리면 살갗(블록 윗면)에 붙는다 */
+export const TOP = 'matrix(${B.TOP.map(round).join(' ')})';
+
 /** 가로대를 따라 x 로 1 옮길 때 화면에서 움직이는 거리(그림 크기에 대한 %) */
 export const RAIL = [${round((B.AX[0] / B.W) * 100)}, ${round((B.AX[1] / B.H) * 100)}] as const;
 /** 깊이 1 이 화면에서 차지하는 높이(좌표) */
@@ -146,9 +149,9 @@ const forScreen = (value) =>
       : typeof value === 'string' && /^M/.test(value) ? relative(value) : value;
 
 const dataOf = (name) => {
-  const { names, lamp, x, data, markup } = FIGURE[name];
+  const { names, lamp, x, data, markup, spec } = FIGURE[name];
   const cursor = markup('cursor');
-  const model = { skin: srcOf(`skin-${name}`), tool: srcOf(`tool-${name}`), ...(name === 'thread' ? { arm: srcOf('arm-long') } : {}), ...(name === 'shurink' ? { cartridge: srcOf('cartridge') } : {}), x, lamp: lamp && relative(lamp), names: names.map(pct) };
+  const model = { skin: srcOf(`skin-${name}`), tool: srcOf(`tool-${spec.toolFile ?? name}`), ...(name === 'thread' ? { arm: srcOf('arm-long') } : {}), ...(name === 'shurink' ? { cartridge: srcOf('cartridge') } : {}), x, lamp: lamp && relative(lamp), names: names.map(pct) };
   return [
     HEAD,
     `/** 그림 파일, 기구를 그려 둔 자리(x), 표시창의 불, 층 이름을 두는 자리(위에서 아래로, %) */\nexport const MODEL = ${JSON.stringify(model, null, 2)} as const;\n`,

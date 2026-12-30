@@ -3919,7 +3919,7 @@
         "description": "علاج انتقائي للأوعية الدموية المتمدّدة والاحمرار للحصول على لون بشرة موحّد.",
         "detail": {
           "hero": {
-            "subtitle": "طول موجي مزدوج يعالج الاحمرار والأوعية في آن واحد",
+            "subtitle": "الطول الموجي 1064 نانومتر يعالج الاحمرار والأوعية في آن واحد",
             "description": "يعالج الطول الموجي 1064 نانومتر Nd:YAG في Clarity II الاحمرار وتوسّع الشعيرات والوردية بفاعلية"
           },
           "rednessTypes": {
@@ -3950,26 +3950,17 @@
             ]
           },
           "dualWavelength": {
-            "title": "مبدأ الطول الموجي المزدوج",
-            "subtitle": "يعالج الطولان الموجيان 755 نانومتر و 1064 نانومتر الأوعية السطحية والعميقة انتقائياً",
+            "title": "مبدأ الطول الموجي 1064 نانومتر",
+            "subtitle": "يصل الطول الموجي 1064 نانومتر إلى الأوعية العميقة في الأدمة ويعالجها انتقائياً",
             "epidermis": "البشرة",
-            "dermis": "الأدمة",
-            "shallow755": "755 نانومتر — استهداف الأوعية السطحية",
-            "deep1064": "1064 نانومتر — استهداف الأوعية العميقة",
-            "alexandrite": {
-              "title": "Alexandrite 755 نانومتر",
-              "points": [
-                "Targets shallow vessels near epidermis",
-                "Effective for capillary dilation treatment",
-                "High hemoglobin absorption rate"
-              ]
-            },
+            "dermis": "الأدمة",
+            "deep1064": "1064 نانومتر — استهداف الأوعية العميقة",
             "ndyag": {
               "title": "Nd:YAG 1064 نانومتر",
               "points": [
-                "Reaches deep vessels in dermis",
-                "Effective for chronic redness and rosacea",
-                "Safe for darker skin types"
+                "يصل إلى الأوعية العميقة في الأدمة",
+                "فعّال في علاج الاحمرار المزمن والوردية",
+                "آمن أيضًا للبشرة الداكنة"
               ]
             }
           },
@@ -4117,16 +4108,16 @@
             "effectsTitle": "3 تأثيرات لـ Laser Toning",
             "effects": [
               {
-                "title": "Melanin Breakdown",
-                "desc": "Gradually breaks down pigments in the skin"
+                "title": "تفتيت الميلانين",
+                "desc": "تفتيت تدريجي للصبغات داخل البشرة"
               },
               {
-                "title": "Collagen Production",
-                "desc": "Stimulates dermis to improve skin elasticity"
+                "title": "إنتاج الكولاجين",
+                "desc": "تحفيز الأدمة لتحسين مرونة البشرة"
               },
               {
-                "title": "Pore Reduction",
-                "desc": "Controls sebaceous gland function and tightens pores"
+                "title": "تصغير المسام",
+                "desc": "تنظيم الغدد الدهنية وشدّ المسام"
               }
             ]
           },
@@ -4399,16 +4390,16 @@
           },
           "intellitrakFeatures": [
             {
-              "title": "Real-Time Tracking",
-              "desc": "Detects handpiece movement in real-time to track treatment position"
+              "title": "تتبّع في الوقت الفعلي",
+              "desc": "يرصد حركة القبضة في الوقت الفعلي لتحديد موضع النبضة"
             },
             {
-              "title": "Uniform Coverage",
-              "desc": "Delivers uniform energy across the entire treatment area without overlap or gaps"
+              "title": "تغطية متجانسة",
+              "desc": "طاقة موحّدة على كامل المنطقة المعالَجة دون تداخل أو فجوات"
             },
             {
-              "title": "Burn Prevention",
-              "desc": "Prevents over-treatment by avoiding duplicate exposure to the same area"
+              "title": "الوقاية من الحروق",
+              "desc": "يمنع تكرار النبضات في الموضع نفسه لتقليل خطر الحروق والإفراط في العلاج"
             }
           ],
           "processSteps": [

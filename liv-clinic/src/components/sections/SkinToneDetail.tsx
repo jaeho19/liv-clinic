@@ -1,12 +1,12 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { motion } from 'framer-motion';
 import { PriceTable } from '@/components/ui';
-import { RowList, SectionHeading, TreatmentCta, TreatmentFaq, TreatmentHero } from '@/components/treatment';
+import { SectionHeading, TreatmentCta, TreatmentFaq, TreatmentHero } from '@/components/treatment';
 import InternationalNotice from './InternationalNotice';
 import TreatmentSummary from './TreatmentSummary';
 import RelatedColumns from './RelatedColumns';
+import ToningPrinciple from './ToningPrinciple';
 
 interface SkinConcern {
   title: string;
@@ -32,61 +32,12 @@ interface Equipment {
 }
 
 interface IllustrationLabels {
-  epidermis: string;
-  dermis: string;
-  deepDermis: string;
-  laserHead: string;
-  mechanismDesc: string;
   before: string;
   after: string;
   beforeDesc: string;
   afterDesc: string;
   laserToning: string;
 }
-
-/** 멜라닌이 놓인 자리 — 표피·진피·심부진피 */
-const MELANIN = [
-  { x: 38, y: 66, r: 4 }, { x: 82, y: 60, r: 5 }, { x: 126, y: 68, r: 3.5 }, { x: 170, y: 62, r: 4 }, { x: 214, y: 66, r: 3.5 },
-  { x: 60, y: 108, r: 6 }, { x: 104, y: 126, r: 5 }, { x: 148, y: 112, r: 7 }, { x: 192, y: 130, r: 4.5 },
-  { x: 38, y: 184, r: 5 }, { x: 126, y: 194, r: 6 }, { x: 214, y: 180, r: 5 },
-];
-
-// 저출력 레이저가 넓은 범위에 고르게 닿는 그림
-const ToningDiagram = ({ labels }: { labels: IllustrationLabels }) => (
-  /* 아랍어 페이지에서도 textAnchor 가 같은 쪽을 가리키게 방향을 고정한다 */
-  <svg viewBox="0 0 360 222" className="h-auto w-full" direction="ltr">
-    <rect x="0" y="46" width="360" height="40" fill="#f5e6df" />
-    <rect x="0" y="86" width="360" height="74" fill="#e8d4c8" />
-    <rect x="0" y="160" width="360" height="62" fill="#d4b8a8" />
-
-    {[
-      { y: 70, text: labels.epidermis },
-      { y: 127, text: labels.dermis },
-      { y: 195, text: labels.deepDermis },
-    ].map((layer) => (
-      <text key={layer.y} x="350" y={layer.y} className="text-xs font-medium" fill="#3b2a23" textAnchor="end">{layer.text}</text>
-    ))}
-
-    {[16, 60, 104, 148, 192, 236].map((x, i) => (
-      <motion.line
-        key={x}
-        x1={x} y1="26" x2={x} y2="212"
-        stroke="#a8641c"
-        strokeWidth="1.5"
-        initial={{ pathLength: 0 }}
-        whileInView={{ pathLength: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.9, delay: i * 0.1, ease: 'easeOut' }}
-      />
-    ))}
-    {MELANIN.map((spot) => (
-      <circle key={`${spot.x}-${spot.y}`} cx={spot.x} cy={spot.y} r={spot.r} fill="#f3b562" stroke="#a8641c" />
-    ))}
-
-    <rect x="0" y="2" width="252" height="24" rx="4" fill="#8a6656" />
-    <text x="126" y="18" className="text-xs font-medium" fill="#fff" textAnchor="middle">{labels.laserHead}</text>
-  </svg>
-);
 
 /** 번역 문구 안의 <strong> 을 살린다 */
 const Rich = ({ html }: { html: string }) => <span dangerouslySetInnerHTML={{ __html: html }} />;
@@ -102,7 +53,6 @@ export default function SkinToneDetail() {
 
   const heroDescription = raw('hero.description') as string;
   const concerns = raw('concernsSection.concerns') as SkinConcern[];
-  const effects = raw('toningSection.effects') as { title: string; desc: string }[];
   const toning = raw('equipmentSection.toning') as Equipment;
   // 토닝에 쓰는 두 장비 — 이름과 값은 색소·레이저 센터 페이지가 이미 쓰는 번역 키에서 가져온다
   const cards = t.raw('laser.pigmentation.detail.equipmentCards') as Record<'lucas' | 'clarity', { name: string; nameEn: string }>;
@@ -173,16 +123,7 @@ export default function SkinToneDetail() {
             <p><Rich html={raw('toningSection.description2') as string} /></p>
           </div>
 
-          <div className="mt-10 grid items-center gap-8 md:mt-14 lg:grid-cols-2 lg:gap-16">
-            <figure>
-              <ToningDiagram labels={labels} />
-              <figcaption className="mt-3 text-small text-mono">{labels.mechanismDesc}</figcaption>
-            </figure>
-            <div>
-              <h3 className="mb-4 text-xl font-bold text-secondary md:text-2xl">{d('toningSection.effectsTitle')}</h3>
-              <RowList rows={effects.map((effect) => ({ title: effect.title, body: effect.desc }))} />
-            </div>
-          </div>
+          <ToningPrinciple />
         </div>
       </section>
 

@@ -3919,7 +3919,7 @@
         "description": "Selectively treating dilated blood vessels and redness for an even skin tone.",
         "detail": {
           "hero": {
-            "subtitle": "Dual wavelength treats redness and vessels simultaneously",
+            "subtitle": "The 1064nm wavelength treats redness and vessels simultaneously",
             "description": "Clarity II's 1064nm Nd:YAG wavelength effectively improves redness, capillary dilation, and rosacea"
           },
           "rednessTypes": {
@@ -3950,20 +3950,11 @@
             ]
           },
           "dualWavelength": {
-            "title": "Dual Wavelength Principle",
-            "subtitle": "755nm and 1064nm wavelengths selectively treat from shallow to deep vessels",
+            "title": "How the 1064nm Wavelength Works",
+            "subtitle": "The 1064nm wavelength reaches deep vessels in the dermis and treats them selectively",
             "epidermis": "Epidermis",
-            "dermis": "Dermis",
-            "shallow755": "755nm - Shallow Vessel Target",
-            "deep1064": "1064nm - Deep Vessel Target",
-            "alexandrite": {
-              "title": "755nm Alexandrite",
-              "points": [
-                "Targets shallow vessels near epidermis",
-                "Effective for capillary dilation treatment",
-                "High hemoglobin absorption rate"
-              ]
-            },
+            "dermis": "Dermis",
+            "deep1064": "1064nm - Deep Vessel Target",
             "ndyag": {
               "title": "1064nm Nd:YAG",
               "points": [

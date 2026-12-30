@@ -3919,7 +3919,7 @@
         "description": "Өргөссөн судас болон улайлтыг сонгомлоор эмчилж жигд арьсны өнгийг бий болгоно.",
         "detail": {
           "hero": {
-            "subtitle": "Давхар долгионы урт нь улайлт болон судсыг зэрэг эмчилнэ",
+            "subtitle": "1064 нм долгионы урт нь улайлт болон судсыг зэрэг эмчилнэ",
             "description": "Clarity II-ийн 1064 нм Nd:YAG долгионы урт нь улайлт, хялгасан судасны өргөсөл, розацеаг үр дүнтэй сайжруулна"
           },
           "rednessTypes": {
@@ -3950,26 +3950,17 @@
             ]
           },
           "dualWavelength": {
-            "title": "Давхар долгионы уртын зарчим",
-            "subtitle": "755 нм болон 1064 нм долгионы урт нь өнгөц судаснаас гүн судас хүртэл сонгомлоор эмчилнэ",
+            "title": "1064 нм долгионы уртын зарчим",
+            "subtitle": "1064 нм долгион дермисийн гүн судсанд хүрч, сонгомлоор эмчилнэ",
             "epidermis": "Эпидермис",
-            "dermis": "Дермис",
-            "shallow755": "755 нм — Өнгөц судасны зорилт",
-            "deep1064": "1064 нм — Гүн судасны зорилт",
-            "alexandrite": {
-              "title": "755 нм Alexandrite",
-              "points": [
-                "Targets shallow vessels near epidermis",
-                "Effective for capillary dilation treatment",
-                "High hemoglobin absorption rate"
-              ]
-            },
+            "dermis": "Дермис",
+            "deep1064": "1064 нм — Гүн судасны зорилт",
             "ndyag": {
               "title": "1064 нм Nd:YAG",
               "points": [
-                "Reaches deep vessels in dermis",
-                "Effective for chronic redness and rosacea",
-                "Safe for darker skin types"
+                "Дермисийн гүн судсанд хүрнэ",
+                "Архаг улайлт, розацеагийн эмчилгээнд үр дүнтэй",
+                "Бараан арьсанд ч аюулгүй"
               ]
             }
           },
@@ -4117,16 +4108,16 @@
             "effectsTitle": "Laser Toning-ийн 3 нөлөө",
             "effects": [
               {
-                "title": "Melanin Breakdown",
-                "desc": "Gradually breaks down pigments in the skin"
+                "title": "Меланин задлах",
+                "desc": "Арьсан дахь пигментийг аажмаар задлана"
               },
               {
-                "title": "Collagen Production",
-                "desc": "Stimulates dermis to improve skin elasticity"
+                "title": "Коллаген үүсгэх",
+                "desc": "Дермисийг идэвхжүүлж арьсны уян хатан чанарыг сайжруулна"
               },
               {
-                "title": "Pore Reduction",
-                "desc": "Controls sebaceous gland function and tightens pores"
+                "title": "Нүх сүв багасгах",
+                "desc": "Тосны булчирхайн үйл ажиллагааг зохицуулж нүх сүвийг чангална"
               }
             ]
           },
@@ -4399,16 +4390,16 @@
           },
           "intellitrakFeatures": [
             {
-              "title": "Real-Time Tracking",
-              "desc": "Detects handpiece movement in real-time to track treatment position"
+              "title": "Бодит цагийн хяналт",
+              "desc": "Бариулын хөдөлгөөнийг бодит цагт мэдэрч, туяа тусах байрлалыг тодорхойлно"
             },
             {
-              "title": "Uniform Coverage",
-              "desc": "Delivers uniform energy across the entire treatment area without overlap or gaps"
+              "title": "Жигд хамрах хүрээ",
+              "desc": "Давхцал, алгассан хэсэггүйгээр эмчилгээний бүх талбайд жигд энерги хүргэнэ"
             },
             {
-              "title": "Burn Prevention",
-              "desc": "Prevents over-treatment by avoiding duplicate exposure to the same area"
+              "title": "Түлэгдэлтээс сэргийлэх",
+              "desc": "Нэг хэсэгт давтан туяа тусахаас сэргийлж, түлэгдэх болон хэт эмчлэх эрсдэлийг багасгана"
             }
           ],
           "processSteps": [

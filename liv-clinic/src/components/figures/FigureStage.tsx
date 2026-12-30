@@ -4,7 +4,7 @@ import css from './figure.module.css';
 import type { FigureTour } from './useFigureTour';
 
 /** 그림을 담는 칸. 목록을 내려 읽는 동안 따라오고, 오른쪽 아래에 멈춤 단추가 있다. */
-export default function FigureStage({ tour, note, className = '', children }: { tour: FigureTour; note: string; className?: string; children: ReactNode }) {
+export default function FigureStage({ tour, note, className = '', children }: { tour: FigureTour; note: ReactNode; className?: string; children: ReactNode }) {
   const t = useTranslations('common');
   const { attach, motion, mode, toggle } = tour;
   const still = mode === 'still';

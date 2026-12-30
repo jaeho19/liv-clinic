@@ -6,6 +6,7 @@ import { PriceTable } from '@/components/ui';
 import { ComparisonTable, LinkRows, PhotoBand, SectionHeading, TreatmentCta, TreatmentFaq, TreatmentHero } from '@/components/treatment';
 import InternationalNotice from './InternationalNotice';
 import TreatmentSummary from './TreatmentSummary';
+import PicoNano from './PicoNano';
 import RelatedColumns from './RelatedColumns';
 
 // 글은 모두 번역 파일에서 온다. 여기 있는 것은 주소와 순서뿐이다.
@@ -30,25 +31,6 @@ type Card = {
   sessions: string;
 };
 type Stage = { stage: string; title: string; equipment: string; description: string };
-
-// 색소 알갱이가 나뉘는 크기 차이. 자리는 고정해 둔다(서버와 화면이 같은 값을 그리게).
-const FINE_DOTS = Array.from({ length: 24 }, (_, i) => ({ x: 20 + (i % 8) * 23 + ((i * 7) % 9), y: 22 + Math.floor(i / 8) * 28 + ((i * 5) % 11) }));
-
-function Particles({ fine = false }: { fine?: boolean }) {
-  return (
-    <svg viewBox="0 0 210 110" aria-hidden="true" className="h-auto w-full max-w-[260px]">
-      {fine ? (
-        FINE_DOTS.map((dot) => <circle key={`${dot.x}-${dot.y}`} cx={dot.x} cy={dot.y} r="4" fill="#a8641c" />)
-      ) : (
-        <>
-          <circle cx="42" cy="58" r="24" fill="#a8641c" />
-          <circle cx="105" cy="48" r="21" fill="#a8641c" />
-          <circle cx="166" cy="60" r="27" fill="#a8641c" />
-        </>
-      )}
-    </svg>
-  );
-}
 
 export default function PigmentationDetail() {
   const t = useTranslations('treatments');
@@ -175,24 +157,8 @@ export default function PigmentationDetail() {
       <section className="section-gap-lg bg-background">
         <div className="container-custom">
           <SectionHeading title={pico('title')} lead={pico('subtitle')} />
-          <div className="mt-8 grid gap-10 md:mt-12 lg:grid-cols-[5fr_7fr] lg:items-center lg:gap-16">
-            <div className="grid grid-cols-2 gap-6">
-              {([
-                { name: pico('nanosecond'), unit: pico('nanosecondUnit'), size: pico('largeParticles'), discharge: pico('slowDischarge'), fine: false },
-                { name: pico('picosecond'), unit: pico('picosecondUnit'), size: pico('fineParticles'), discharge: pico('fastDischarge'), fine: true },
-              ]).map((side) => (
-                <figure key={side.name} className="border-t border-secondary/25 pt-4">
-                  <p className="text-lg font-bold text-secondary">{side.name}</p>
-                  <p className="text-small text-mono-light">{side.unit}</p>
-                  <div className="my-5"><Particles fine={side.fine} /></div>
-                  <figcaption className="text-body text-mono">
-                    <span className="block font-bold text-secondary">{side.size}</span>
-                    {side.discharge}
-                  </figcaption>
-                </figure>
-              ))}
-              <p className="col-span-2 border-t border-secondary/25 pt-4 text-lg font-bold text-primary-ink">{pico('timesFaster')}</p>
-            </div>
+          <PicoNano />
+          <div className="mt-12 md:mt-16">
             <ComparisonTable
               highlight={2}
               headers={[compare('item'), pico('nanosecond'), pico('picosecond')]}
