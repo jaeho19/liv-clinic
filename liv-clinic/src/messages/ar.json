@@ -265,7 +265,9 @@
     "tryAnother": "جرب كلمة بحث أخرى",
     "relatedTreatments": "علاجات ذات صلة",
     "close": "إغلاق",
-    "closeMenu": "إغلاق القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "pauseMotion": "إيقاف الحركة",
+    "playMotion": "تشغيل الحركة",
     "viewLarger": "عرض أكبر: {label}",
     "language": "اللغة",
     "backToTop": "العودة إلى الأعلى",
@@ -908,7 +910,8 @@
             "epidermis": "البشرة",
             "upperDermis": "الأدمة العلوية",
             "lowerDermis": "الأدمة السفلية",
-            "smas": "طبقة SMAS"
+            "smas": "طبقة SMAS",
+            "note": "رُسمت الطبقات أسمك من الواقع لتسهيل التوضيح"
           },
           "timeline": {
             "items": [

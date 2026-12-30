@@ -1,7 +1,6 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { motion } from 'framer-motion';
 import { Link } from '@/i18n/routing';
 import {
   ComparisonTable, Figures, InfoColumns, PhotoBand, ProcessSteps, RelatedTreatments, RowList, SectionHeading, TreatmentCta, TreatmentFaq,
@@ -11,66 +10,9 @@ import { TREATMENTS } from '@/lib/constants';
 import { getLocalizedTreatment } from '@/lib/treatmentsI18n';
 import { useLocalizedMedicalQA } from '@/hooks/useLocalizedMedicalQA';
 import InternationalNotice from './InternationalNotice';
+import OndaMechanism from './OndaMechanism';
 import TreatmentSummary from './TreatmentSummary';
 import RelatedColumns from './RelatedColumns';
-
-type EnergyLayer = { label: string; value: string; desc: string };
-
-/** 위에서 내려오는 마이크로웨이브 한 토막. 층마다 이어 그려 한 줄로 보인다. */
-const Beam = ({ order, className = 'h-full' }: { order: number; className?: string }) => (
-  <motion.span
-    className={`absolute end-10 top-0 w-0.5 origin-top bg-[#a8641c] ${className}`}
-    initial={{ scaleY: 0 }}
-    whileInView={{ scaleY: 1 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.35, delay: order * 0.35, ease: 'linear' }}
-  />
-);
-
-/** 에너지가 닿는 자리. 피하지방층의 점이 진피층보다 크다(약 80%와 약 20%). */
-const HeatPoint = ({ order, className }: { order: number; className: string }) => (
-  <motion.span
-    className={`absolute top-1/2 rounded-full border-[1.5px] border-[#a8641c] bg-[#f3b562] ${className}`}
-    initial={{ opacity: 0 }}
-    whileInView={{ opacity: 1 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.4, delay: order * 0.35 }}
-  />
-);
-
-/**
- * 에너지가 두 층에 나뉘는 그림. 색은 울쎄라 페이지의 피부 단면과 같다.
- * 층 안의 글이 언어마다 길이가 크게 달라(프랑스어는 한국어의 세 배) SVG 글자 대신 줄이 바뀌는 글로 둔다.
- */
-const EnergySplitDiagram = ({ dermis, fat }: { dermis: EnergyLayer; fat: EnergyLayer }) => (
-  <div className="text-[#3b2a23]">
-    {/* 표피 — 접촉 냉각으로 보호하는 층 */}
-    <div className="relative flex h-10 items-center gap-6 bg-[#f5e6df] px-5 md:px-7">
-      {[0, 1, 2, 3, 4].map((i) => (
-        <span key={i} className="h-2 w-2 rounded-full border border-[#b4988d] bg-white" />
-      ))}
-      <Beam order={0} />
-    </div>
-    <div className="relative bg-[#e8d4c8] py-5 pe-20 ps-5 md:py-6 md:ps-7">
-      <p className="text-lg font-bold">{`${dermis.label} · ${dermis.value}`}</p>
-      <p className="mt-0.5 text-small">{dermis.desc}</p>
-      <Beam order={1} />
-      <HeatPoint order={2} className="end-9 h-2.5 w-2.5 -translate-y-1/2" />
-    </div>
-    <div className="relative bg-[#d4b8a8] pb-6 pe-20 ps-5 pt-6 md:pb-8 md:ps-7 md:pt-8">
-      <p className="text-lg font-bold">{`${fat.label} · ${fat.value}`}</p>
-      <p className="mt-0.5 text-small">{fat.desc}</p>
-      {/* 지방세포 */}
-      <div className="mt-6 flex gap-4 md:mt-8 md:gap-5">
-        {[0, 1, 2, 3].map((i) => (
-          <span key={i} className="h-9 w-9 rounded-full border border-[#8a6656] bg-[#e8d4c8] md:h-11 md:w-11" />
-        ))}
-      </div>
-      <Beam order={2} className="h-1/2" />
-      <HeatPoint order={3} className="end-[1.6875rem] h-7 w-7 -translate-y-1/2" />
-    </div>
-  </div>
-);
 
 type ComparisonRow = Record<'feature' | 'onda' | 'hifu' | 'rf', string>;
 
@@ -90,8 +32,6 @@ export default function OndaDetail() {
   const d = (key: string) => t(`lifting.onda.detail.${key}`);
   const raw = (key: string) => t.raw(`lifting.onda.detail.${key}`) as string;
 
-  const mechanismSteps = t.raw('lifting.onda.detail.mechanism.steps') as { title: string; desc: string }[];
-  const energySplit = t.raw('lifting.onda.detail.mechanism.energySplit') as Record<'dermis' | 'fat', EnergyLayer>;
   const comparisonColumns = t.raw('lifting.onda.detail.positioning.comparison.columns') as Record<'onda' | 'hifu' | 'rf', string>;
   const comparisonRows = Object.values(t.raw('lifting.onda.detail.positioning.comparison.rows') as Record<string, ComparisonRow>);
   const areaTimes = t.raw('lifting.onda.detail.durationByArea.items') as { area: string; time: string }[];
@@ -140,28 +80,7 @@ export default function OndaDetail() {
             <Rich html={raw('about.description')} />
           </p>
 
-          <div className="mt-14 grid gap-8 md:mt-20 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <SectionHeading title={d('mechanism.title')} eyebrow={d('mechanism.sectionLabel')} lead={d('mechanism.subtitle')} size="h2" className="mb-6 md:mb-8" />
-              <EnergySplitDiagram dermis={energySplit.dermis} fat={energySplit.fat} />
-              <p className="mt-5 text-small text-mono">
-                <span className="block font-bold text-secondary">{d('mechanism.cooling.title')}</span>
-                {d('mechanism.cooling.desc')}
-              </p>
-            </div>
-            <RowList
-              className="self-end"
-              rows={mechanismSteps.map((step, i) => ({
-                title: (
-                  <span className="flex items-baseline gap-3">
-                    <span className="font-serif text-2xl font-normal text-primary-ink lining-nums">{i + 1}</span>
-                    {step.title}
-                  </span>
-                ),
-                body: step.desc,
-              }))}
-            />
-          </div>
+          <OndaMechanism />
         </div>
       </section>
 

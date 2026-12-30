@@ -265,7 +265,9 @@
     "tryAnother": "Please try a different search term",
     "relatedTreatments": "Related Treatments",
     "close": "Close",
-    "closeMenu": "Close menu",
+    "closeMenu": "Close menu",
+    "pauseMotion": "Pause animation",
+    "playMotion": "Play animation",
     "viewLarger": "View larger: {label}",
     "language": "Language",
     "backToTop": "Back to Top",
@@ -908,7 +910,8 @@
             "epidermis": "Epidermis",
             "upperDermis": "Upper Dermis",
             "lowerDermis": "Lower Dermis",
-            "smas": "SMAS Layer"
+            "smas": "SMAS Layer",
+            "note": "Layer thicknesses are exaggerated for clarity"
           },
           "timeline": {
             "items": [

@@ -1,8 +1,6 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { motion } from 'framer-motion';
-import Image from 'next/image';
 import { getLocalizedTreatment } from '@/lib/treatmentsI18n';
 import { Link } from '@/i18n/routing';
 import { StickyCtaBar, PriceTable } from '@/components/ui';
@@ -17,69 +15,7 @@ import TreatmentGuideLinks from './TreatmentGuideLinks';
 import TreatmentReferences from './TreatmentReferences';
 import TreatmentSummary from './TreatmentSummary';
 import RelatedColumns from './RelatedColumns';
-
-// 피부 단면 그림. 눈금은 왼쪽 바깥, 층 이름은 층 안 오른쪽에 둔다.
-// 바늘 선은 피부 겉에서 내려와 그 깊이의 눈금 높이에서 초점과 만난다.
-const DEPTHS = [
-  { label: '1.5mm', x: 85, y: 70, r: 7 },
-  { label: '3.0mm', x: 120, y: 140, r: 8 },
-  { label: '4.5mm', x: 155, y: 200, r: 9 },
-];
-
-const SkinLayerDiagram = ({ labels }: { labels: { epidermis: string; upperDermis: string; lowerDermis: string; smas: string } }) => (
-  /* 아랍어 페이지에서도 textAnchor 가 같은 쪽을 가리키게 방향을 고정한다 */
-  <svg viewBox="-16 20 376 260" className="h-auto w-full" direction="ltr">
-    <rect x="55" y="30" width="300" height="40" fill="#f5e6df" />
-    <rect x="55" y="70" width="300" height="70" fill="#e8d4c8" />
-    <rect x="55" y="140" width="300" height="60" fill="#d4b8a8" />
-    <rect x="55" y="200" width="300" height="70" fill="#b4988d" />
-
-    {[
-      { y: 54, text: labels.epidermis },
-      { y: 109, text: labels.upperDermis },
-      { y: 174, text: labels.lowerDermis },
-      { y: 239, text: labels.smas },
-    ].map((layer) => (
-      <text key={layer.y} x="343" y={layer.y} className="text-xs font-medium" fill="#3b2a23" textAnchor="end">{layer.text}</text>
-    ))}
-
-    {DEPTHS.map((depth, i) => (
-      <g key={depth.label}>
-        <line x1="44" y1={depth.y} x2={depth.x} y2={depth.y} stroke="#8a6656" strokeWidth="1" strokeDasharray="2 3" />
-        <text x="40" y={depth.y + 4} className="text-xs font-medium" fill="#8a6656" textAnchor="end">{depth.label}</text>
-        <motion.line
-          x1={depth.x} y1="30" x2={depth.x} y2={depth.y}
-          stroke="#a8641c"
-          strokeWidth="2"
-          initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 + i * 0.3, delay: i * 0.3, ease: 'easeOut' }}
-        />
-        <motion.circle
-          cx={depth.x} cy={depth.y} r={depth.r}
-          fill="#f3b562"
-          stroke="#a8641c"
-          strokeWidth="1.5"
-          initial={{ scale: 0.4, opacity: 0 }}
-          whileInView={{ scale: 1, opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4, delay: 0.5 + i * 0.6 }}
-        />
-      </g>
-    ))}
-  </svg>
-);
-
-/** 트랜스듀서 여섯 가지. 닿는 층과 쓰는 부위는 번역 파일(detail.transducers.items)에 있다. */
-const TRANSDUCERS = [
-  { id: 'ds-10-1_5', name: 'DS 10-1.5', depth: '1.5mm', frequency: '10 MHz', image: '/images/lifting/ulthera/transducers/ds-10-1.5.jpg', group: 'shallow' },
-  { id: 'ds-10-1_5-n', name: 'DS 10-1.5N', depth: '1.5mm', frequency: '10 MHz', image: '/images/lifting/ulthera/transducers/ds-10-1.5-n.jpg', group: 'shallow' },
-  { id: 'ds-7-3_0-n', name: 'DS 7-3.0N', depth: '3.0mm', frequency: '7 MHz', image: '/images/lifting/ulthera/transducers/ds-7-3.0-n.jpg', group: 'shallow' },
-  { id: 'ds-7-3_0', name: 'DS 7-3.0', depth: '3.0mm', frequency: '7 MHz', image: '/images/lifting/ulthera/transducers/ds-7-3.0.jpg', group: 'deep' },
-  { id: 'ds-4-4_5', name: 'DS 4-4.5', depth: '4.5mm', frequency: '4 MHz', image: '/images/lifting/ulthera/transducers/ds-4-4.5.jpg', group: 'deep' },
-  { id: 'ds-7-4_5', name: 'DS 7-4.5', depth: '4.5mm', frequency: '7 MHz', image: '/images/lifting/ulthera/transducers/ds-7-4.5.jpg', group: 'deep' },
-] as const;
+import UltheraDepths from './UltheraDepths';
 
 interface TimelineItem {
   time: string;
@@ -109,7 +45,6 @@ export default function UltheraDetail() {
   const timelineItems = t.raw('lifting.ulthera.detail.timeline.items') as TimelineItem[];
   const comparisonHeaders = t.raw('lifting.ulthera.detail.comparison.headers') as ComparisonRow;
   const comparisonRows = t.raw('lifting.ulthera.detail.comparison.rows') as ComparisonRow[];
-  const transducerItems = t.raw('lifting.ulthera.detail.transducers.items') as Record<string, { target: string; applications: string[] }>;
   const faqs = [...treatment.faqs, ...(t.raw('lifting.ulthera.detail.faq.extended') as { q: string; a: string }[])];
   const facts = [
     { label: d('treatmentInfo.labels.duration'), value: treatment.duration },
@@ -149,7 +84,7 @@ export default function UltheraDetail() {
         <TreatmentGuideLinks treatmentId="ulthera" />
       </PriceTable>
 
-      {/* 울쎄라란? — 깊이 그림과 층별 설명 */}
+      {/* 울쎄라란? — 깊이를 고르는 모형, 층별 설명, 트랜스듀서 */}
       <section className="section-gap-lg bg-white">
         <div className="container-custom">
           <SectionHeading title={d('about.title')} eyebrow={d('about.sectionLabel')} />
@@ -157,66 +92,7 @@ export default function UltheraDetail() {
             <Rich html={d('about.description')} />
           </p>
 
-          <div className="mt-10 grid items-center gap-8 md:mt-14 lg:grid-cols-2 lg:gap-16">
-            <SkinLayerDiagram
-              labels={{
-                epidermis: d('skinLayers.epidermis'),
-                upperDermis: d('skinLayers.upperDermis'),
-                lowerDermis: d('skinLayers.lowerDermis'),
-                smas: d('skinLayers.smas'),
-              }}
-            />
-            <div>
-              <p className="mb-4 text-xl font-bold text-secondary md:text-2xl">{d('about.depthTargeting')}</p>
-              <RowList
-                rows={(['1_5', '3_0', '4_5'] as const).map((key) => ({
-                  title: d(`about.depths.${key}.title`),
-                  body: d(`about.depths.${key}.description`),
-                }))}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 트랜스듀서 — 눌러야 보이던 층과 부위를 펼쳐 한 표로 */}
-      <section className="bg-white pb-16 md:pb-28">
-        <div className="container-custom grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
-          <div>
-            <SectionHeading title={d('transducers.title')} lead={d('transducers.subtitle')} />
-            <DeviceStage
-              src="/images/lifting/ulthera/transducers/handset.jpg"
-              alt="Ultherapy Handset"
-              whiteBackground
-              floor={false}
-              sizes="(min-width: 1024px) 460px, 100vw"
-              className="mt-6 aspect-[3/2] rounded-2xl md:mt-8"
-            />
-          </div>
-          <div>
-            {(['shallow', 'deep'] as const).map((group) => (
-              <div key={group} className="mb-8 last:mb-0">
-                <h3 className="mb-3 font-bold text-primary-ink">{d(`transducers.${group}`)}</h3>
-                <ul>
-                  {TRANSDUCERS.filter((item) => item.group === group).map((item) => (
-                    <li key={item.id} className="grid grid-cols-[72px_1fr] items-center gap-x-4 gap-y-0.5 border-t border-border py-3 last:border-b sm:grid-cols-[72px_9rem_1fr] sm:gap-6">
-                      <span className="relative row-span-2 block h-[58px] overflow-hidden rounded-lg bg-linen sm:row-span-1">
-                        <Image src={item.image} alt="" fill sizes="72px" className="object-contain p-1.5 mix-blend-multiply" />
-                      </span>
-                      <span dir="ltr" className="flex flex-wrap items-baseline gap-x-3 text-start sm:block">
-                        <span className="font-bold text-secondary sm:block">{item.name}</span>
-                        <span className="text-small text-mono-light sm:block">{item.depth}, {item.frequency}</span>
-                      </span>
-                      <span className="col-start-2 text-small text-mono sm:col-start-3">
-                        <span className="block font-bold text-secondary">{transducerItems[item.id]?.target}</span>
-                        {transducerItems[item.id]?.applications.join(' · ')}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <UltheraDepths />
         </div>
       </section>
 

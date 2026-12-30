@@ -265,7 +265,9 @@
     "tryAnother": "別の検索ワードをお試しください",
     "relatedTreatments": "関連施術",
     "close": "閉じる",
-    "closeMenu": "メニューを閉じる",
+    "closeMenu": "メニューを閉じる",
+    "pauseMotion": "アニメーションを停止",
+    "playMotion": "アニメーションを再生",
     "viewLarger": "{label} を拡大表示",
     "language": "言語",
     "backToTop": "トップへ",
@@ -908,7 +910,8 @@
             "epidermis": "表皮",
             "upperDermis": "真皮上層",
             "lowerDermis": "真皮下層",
-            "smas": "SMAS層"
+            "smas": "SMAS層",
+            "note": "層の厚さは、わかりやすいように実際より厚く描いています"
           },
           "timeline": {
             "items": [

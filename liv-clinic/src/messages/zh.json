@@ -265,7 +265,9 @@
     "tryAnother": "请尝试其他搜索词",
     "relatedTreatments": "相关项目",
     "close": "关闭",
-    "closeMenu": "关闭菜单",
+    "closeMenu": "关闭菜单",
+    "pauseMotion": "暂停动画",
+    "playMotion": "播放动画",
     "viewLarger": "放大查看：{label}",
     "language": "语言",
     "backToTop": "返回顶部",
@@ -908,7 +910,8 @@
             "epidermis": "表皮",
             "upperDermis": "真皮上层",
             "lowerDermis": "真皮下层",
-            "smas": "SMAS层"
+            "smas": "SMAS层",
+            "note": "为便于理解，图中各层厚度有所夸大"
           },
           "timeline": {
             "items": [

@@ -1,0 +1,345 @@
+/*
+ * 시술 그림의 움직임. 투명도와 자리, 크기만 바꾼다.
+ * 움직이지 않을 때(off)는 애니메이션을 모두 끄고 바탕 모양이 보인다 — 바탕 모양만으로 그림이 읽혀야 한다.
+ */
+.figure {
+  /* 한 박자, 그리고 기구가 옮겨 가 내려앉기까지 걸리는 시간 */
+  --beat: 2.8s;
+  --arrive: 0.95s;
+}
+.figure[data-motion='hold'] * {
+  animation-play-state: paused !important;
+}
+.figure[data-motion='off'] * {
+  animation: none !important;
+}
+.dot, .ring, .arc, .fiber, .tighten, .heatPulse, .column, .energy, .cold, .cell, .wobble, .pull {
+  transform-box: fill-box;
+}
+
+/* ── 기구 ── 들어 올려 옮기고 내려놓은 다음, 박자마다 살짝 눌린다 */
+.travel {
+  transition: transform 0.55s cubic-bezier(0.45, 0, 0.2, 1) 0.18s;
+}
+.tool {
+  transform: translateY(var(--to));
+}
+.tool[data-turn='0'] {
+  animation: hopA 0.95s ease-in-out;
+}
+.tool[data-turn='1'] {
+  animation: hopB 0.95s ease-in-out;
+}
+.tool[data-raised='false'] {
+  animation: pressA var(--beat) var(--arrive) ease-in-out infinite;
+}
+.tool[data-raised='false'][data-turn='0'] {
+  animation: hopA 0.95s ease-in-out, pressA var(--beat) var(--arrive) ease-in-out infinite;
+}
+.tool[data-raised='false'][data-turn='1'] {
+  animation: hopB 0.95s ease-in-out, pressB var(--beat) var(--arrive) ease-in-out infinite;
+}
+@keyframes hopA {
+  0% { transform: translateY(var(--from)); }
+  22%, 74% { transform: translateY(var(--up)); }
+  100% { transform: translateY(var(--to)); }
+}
+@keyframes hopB {
+  0% { transform: translateY(var(--from)); }
+  22%, 74% { transform: translateY(var(--up)); }
+  100% { transform: translateY(var(--to)); }
+}
+@keyframes pressA {
+  0%, 48%, 100% { transform: translateY(0); }
+  9%, 34% { transform: translateY(0.4%); }
+}
+@keyframes pressB {
+  0%, 48%, 100% { transform: translateY(0); }
+  9%, 34% { transform: translateY(0.4%); }
+}
+/* 카트리지 — 기구가 들려 있는 동안 빠지고 새것이 끼워진다 */
+.cartridge[data-turn='0'] {
+  animation: swapA 0.95s ease-in-out;
+}
+.cartridge[data-turn='1'] {
+  animation: swapB 0.95s ease-in-out;
+}
+@keyframes swapA {
+  0%, 18% { transform: none; opacity: 1; }
+  44% { transform: translate(-5.5%, 0.5%); opacity: 0; }
+  45% { transform: translate(5.5%, 3.4%); opacity: 0; }
+  76%, 100% { transform: none; opacity: 1; }
+}
+@keyframes swapB {
+  0%, 18% { transform: none; opacity: 1; }
+  44% { transform: translate(-5.5%, 0.5%); opacity: 0; }
+  45% { transform: translate(5.5%, 3.4%); opacity: 0; }
+  76%, 100% { transform: none; opacity: 1; }
+}
+/* 표시창의 불 */
+.lamp {
+  opacity: 0.85;
+  transition: opacity 0.4s;
+}
+.lamp[data-raised='true'] {
+  opacity: 0;
+}
+.lamp[data-raised='false'] {
+  animation: lampA var(--beat) var(--arrive) linear infinite backwards;
+}
+.lamp[data-raised='false'][data-turn='1'] {
+  animation-name: lampB;
+}
+@keyframes lampA {
+  0%, 100% { opacity: 0.1; }
+  5%, 36% { opacity: 1; }
+  55% { opacity: 0.1; }
+}
+@keyframes lampB {
+  0%, 100% { opacity: 0.1; }
+  5%, 36% { opacity: 1; }
+  55% { opacity: 0.1; }
+}
+.cursor {
+  transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) 0.1s;
+}
+
+/* ── 집속 초음파 ── */
+.beam {
+  opacity: 0.45;
+}
+.arc,
+.ring {
+  opacity: 0;
+}
+.dot,
+.ring {
+  transform-origin: center;
+}
+.arc {
+  transform-origin: center top;
+}
+.focus .beam {
+  animation: beam var(--beat) var(--arrive) linear infinite backwards;
+}
+.focus .arc {
+  animation: arc var(--beat) calc(var(--arrive) + var(--late)) linear infinite;
+}
+.focus .dot {
+  animation: appear 0.25s calc(var(--arrive) + 0.95s) backwards, swell var(--beat) var(--arrive) ease-out infinite;
+}
+.focus .ring {
+  animation: ring var(--beat) var(--arrive) ease-out infinite;
+}
+@keyframes beam {
+  0% { opacity: 0; }
+  10%, 44% { opacity: 0.6; }
+  70%, 100% { opacity: 0.14; }
+}
+@keyframes arc {
+  0% { transform: translateY(0) scaleX(1); opacity: 0; }
+  5% { opacity: 0.9; }
+  32% { opacity: 0.9; }
+  37%, 100% { transform: translateY(var(--d)) scaleX(0.12); opacity: 0; }
+}
+@keyframes appear {
+  from { opacity: 0; }
+}
+@keyframes swell {
+  0%, 33% { transform: scale(1); }
+  42% { transform: scale(1.45); }
+  70%, 100% { transform: scale(1); }
+}
+@keyframes ring {
+  0%, 36% { transform: scale(1); opacity: 0; }
+  40% { opacity: 1; }
+  78%, 100% { transform: scale(2.7); opacity: 0; }
+}
+/* 1초에 일곱 샷 — 왼쪽부터 잇달아 맺힌다 */
+.rapid .beam {
+  animation: flash var(--beat) calc(var(--arrive) + var(--at)) linear infinite backwards;
+}
+.rapid .arc {
+  animation: dart var(--beat) calc(var(--arrive) + var(--at)) linear infinite;
+}
+.rapid .dot {
+  animation: land var(--beat) calc(var(--arrive) + var(--at)) ease-out infinite backwards;
+}
+.rapid .ring {
+  animation: spark var(--beat) calc(var(--arrive) + var(--at)) ease-out infinite;
+}
+@keyframes flash {
+  0% { opacity: 0; }
+  2% { opacity: 0.9; }
+  14% { opacity: 0.35; }
+  60%, 100% { opacity: 0; }
+}
+@keyframes dart {
+  0% { transform: translateY(0) scaleX(1); opacity: 1; }
+  5% { transform: translateY(var(--d)) scaleX(0.2); opacity: 1; }
+  6%, 100% { transform: translateY(var(--d)) scaleX(0.2); opacity: 0; }
+}
+@keyframes land {
+  0%, 4% { transform: scale(0.4); opacity: 0; }
+  7% { transform: scale(1.7); opacity: 1; }
+  16%, 62% { transform: scale(1); opacity: 1; }
+  64%, 100% { transform: scale(1); opacity: 0; }
+}
+@keyframes spark {
+  0%, 5% { transform: scale(1); opacity: 0; }
+  7% { opacity: 1; }
+  24%, 100% { transform: scale(3); opacity: 0; }
+}
+
+/* ── 고주파 ── 넓은 면으로 들어가 진피를 고르게 데운다 */
+.heat {
+  transition: opacity 0.7s 0.5s;
+}
+.heatPulse {
+  transform-origin: center;
+  animation: glow var(--beat) ease-in-out infinite;
+}
+@keyframes glow {
+  0%, 100% { opacity: 0.72; }
+  45% { opacity: 1; }
+}
+.sheet {
+  opacity: 0;
+  animation: sink var(--beat) calc(var(--arrive) + var(--late)) linear infinite;
+}
+@keyframes sink {
+  0% { transform: translateY(1px); opacity: 0; }
+  8% { opacity: 0.95; }
+  30% { opacity: 0.6; }
+  46%, 100% { transform: translateY(40px); opacity: 0; }
+}
+.fiber,
+.tighten {
+  transform-origin: center;
+}
+.fiber {
+  transition: transform 1.3s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.9s;
+}
+.tighten {
+  animation: tighten var(--beat) calc(var(--arrive) + var(--late, 0s)) ease-in-out infinite;
+}
+@keyframes tighten {
+  0%, 100% { transform: scale(1, 1); }
+  40% { transform: scale(0.88, 1.14); }
+}
+/* 새 콜라겐이 자라 나온다 */
+.grow {
+  stroke-dasharray: 1;
+  animation: grow 5.2s var(--late, 0s) ease-in-out infinite backwards;
+}
+@keyframes grow {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  34%, 88% { stroke-dashoffset: 0; opacity: 1; }
+  99% { stroke-dashoffset: 0; opacity: 0; }
+  100% { stroke-dashoffset: 1; opacity: 0; }
+}
+.column {
+  transform-origin: center bottom;
+  transition: transform 1.4s cubic-bezier(0.3, 0.6, 0.3, 1) 0.6s;
+}
+
+/* ── 마이크로웨이브 ── */
+.stream {
+  animation: stream 0.62s linear infinite;
+}
+@keyframes stream {
+  to { transform: translateY(9px); }
+}
+.waves {
+  animation: appear 0.4s var(--arrive) backwards;
+}
+.energy {
+  transform-origin: center;
+  animation: land var(--beat) calc(var(--arrive) + var(--late)) ease-out infinite backwards;
+}
+.cold {
+  transform-origin: center;
+  animation: cold 1.6s var(--late) ease-in-out infinite;
+}
+@keyframes cold {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.45); }
+}
+.cell {
+  transform-origin: center;
+  transition: transform 2.6s ease-in-out var(--late, 0s), opacity 2.6s ease-in-out var(--late, 0s), fill 0.7s, stroke 0.7s;
+}
+.wobble {
+  transform-origin: center;
+  animation: wobble 1.5s var(--late, 0s) ease-in-out infinite;
+}
+@keyframes wobble {
+  0%, 100% { transform: scale(1, 1); }
+  30% { transform: scale(1.09, 0.92); }
+  65% { transform: scale(0.93, 1.07); }
+}
+.eater {
+  animation: eat 6.4s var(--late, 0s) ease-in-out infinite backwards;
+}
+@keyframes eat {
+  0% { transform: translate(var(--fx), var(--fy)); opacity: 0; }
+  10% { opacity: 1; }
+  34%, 58% { transform: translate(0, 0); }
+  90% { opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)); opacity: 0; }
+}
+
+/* ── 실 ── 관이 들어갔다 빠지면 실이 남고 돌기가 걸린다 */
+.cannula {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+.insert .cannula {
+  animation: cannula 2.1s var(--arrive) ease-in-out both;
+}
+@keyframes cannula {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  44%, 56% { stroke-dashoffset: 0; opacity: 1; }
+  98% { stroke-dashoffset: 1; opacity: 1; }
+  100% { stroke-dashoffset: 1; opacity: 0; }
+}
+.insert .strand {
+  stroke-dasharray: 1 2;
+  animation: draw 0.93s var(--arrive) ease-in-out backwards;
+}
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.insert .cogs {
+  animation: appear 0.5s calc(var(--arrive) + 1.7s) ease-out backwards;
+}
+.strand,
+.cogs {
+  transition: opacity 1.2s, stroke-dasharray 0.6s;
+}
+.pull {
+  transform-origin: center top;
+  animation: pull var(--beat) 0.5s ease-in-out infinite;
+}
+@keyframes pull {
+  0%, 100% { transform: scaleY(1); }
+  36%, 66% { transform: scaleY(0.94); }
+}
+.arrow {
+  animation: arrow var(--beat) 0.5s ease-in-out infinite backwards;
+}
+@keyframes arrow {
+  0% { transform: translateY(5px); opacity: 0; }
+  30%, 66% { transform: translateY(0); opacity: 1; }
+  92%, 100% { transform: translateY(-3px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figure *,
+  .figure {
+    animation: none !important;
+    transition: none !important;
+  }
+}

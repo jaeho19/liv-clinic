@@ -1,7 +1,6 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { PriceTable } from '@/components/ui';
@@ -17,55 +16,7 @@ import TreatmentGuideLinks from './TreatmentGuideLinks';
 import TreatmentReferences from './TreatmentReferences';
 import TreatmentSummary from './TreatmentSummary';
 import RelatedColumns from './RelatedColumns';
-
-const LAYERS = [
-  { key: 'epidermis', y: 80, height: 36, fill: '#f5e6df' },
-  { key: 'dermis', y: 116, height: 84, fill: '#e8d4c8' },
-  { key: 'subcutaneous', y: 200, height: 60, fill: '#d4b8a8' },
-  { key: 'fascia', y: 260, height: 50, fill: '#b4988d' },
-] as const;
-
-/** 진피층의 콜라겐 결 */
-const FIBERS = [140, 158, 176];
-
-/** 고주파가 진피층을 데우는 그림. 온도 눈금은 왼쪽 바깥, 층 이름은 층 안 오른쪽에 둔다. */
-const RfDiagram = ({ skinLayers }: { skinLayers: Record<string, string> }) => (
-  /* 아랍어 페이지에서도 textAnchor 가 같은 쪽을 가리키게 방향을 고정한다 */
-  <svg viewBox="-16 4 376 316" className="mx-auto h-auto w-full max-w-xl lg:max-w-none" direction="ltr">
-    <rect x="115" y="14" width="90" height="44" rx="10" fill="#8a6656" />
-    <rect x="128" y="58" width="64" height="20" rx="4" fill="#3b2a23" />
-
-    {LAYERS.map((layer) => (
-      <g key={layer.key}>
-        <rect x="55" y={layer.y} width="300" height={layer.height} fill={layer.fill} />
-        <text x="343" y={layer.y + layer.height / 2 + 4} className="text-xs font-medium" fill="#3b2a23" textAnchor="end">{skinLayers[layer.key]}</text>
-      </g>
-    ))}
-
-    <motion.g initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
-      <path d="M128 80 L192 80 L214 128 L106 128 Z" fill="#f3b562" fillOpacity="0.35" />
-      <ellipse cx="160" cy="158" rx="82" ry="34" fill="#f3b562" fillOpacity="0.45" />
-      <ellipse cx="160" cy="158" rx="54" ry="22" fill="#f3b562" fillOpacity="0.65" />
-    </motion.g>
-    {FIBERS.map((y, i) => (
-      <motion.path
-        key={y}
-        d={`M92 ${y} q17 -8 34 0 t34 0 t34 0 t34 0`}
-        fill="none"
-        stroke="#a8641c"
-        strokeWidth="2"
-        strokeLinecap="round"
-        initial={{ pathLength: 0 }}
-        whileInView={{ pathLength: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.9, delay: 0.4 + i * 0.2, ease: 'easeOut' }}
-      />
-    ))}
-
-    <line x1="44" y1="158" x2="80" y2="158" stroke="#8a6656" strokeWidth="1" strokeDasharray="2 3" />
-    <text x="40" y="162" className="text-xs font-medium" fill="#8a6656" textAnchor="end">65-75°C</text>
-  </svg>
-);
+import ThermagePrinciple from './ThermagePrinciple';
 
 interface TimelineItem {
   time: string;
@@ -92,8 +43,6 @@ export default function ThermageDetail() {
   const d = (key: string) => t(`lifting.thermage.detail.${key}`);
   const raw = (key: string) => t.raw(`lifting.thermage.detail.${key}`) as string;
 
-  const skinLayers = t.raw('lifting.thermage.detail.skinLayers') as Record<string, string>;
-  const rfSteps = t.raw('lifting.thermage.detail.about.rfPrinciple.steps') as { num: string; title: string; desc: string }[];
   const tipItems = t.raw('lifting.thermage.detail.tips.items') as { shots: string; area: string; desc: string }[];
   const eyeBenefits = t.raw('lifting.thermage.detail.tipsSection.eye.benefits') as string[];
   const comparisonHeaders = t.raw('lifting.thermage.detail.comparison.headers') as ComparisonRow;
@@ -135,18 +84,7 @@ export default function ThermageDetail() {
           <SectionHeading title={d('about.title')} eyebrow={d('about.sectionLabel')} />
           <p className="mt-4 max-w-3xl text-body leading-relaxed text-mono md:text-lg">{d('about.description')}</p>
 
-          <div className="mt-10 grid items-center gap-8 md:mt-14 lg:grid-cols-2 lg:gap-16">
-            <RfDiagram skinLayers={skinLayers} />
-            <div>
-              <p className="mb-4 text-xl font-bold text-secondary md:text-2xl">{d('about.rfPrinciple.title')}</p>
-              <RowList
-                rows={rfSteps.map((step) => ({
-                  title: <span className="flex gap-3"><span className="font-serif text-primary-ink lining-nums">{step.num}</span><span>{step.title}</span></span>,
-                  body: step.desc,
-                }))}
-              />
-            </div>
-          </div>
+          <ThermagePrinciple />
         </div>
       </section>
 

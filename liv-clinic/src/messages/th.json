@@ -265,7 +265,9 @@
     "tryAnother": "โปรดลองใช้คำค้นหาอื่น",
     "relatedTreatments": "การรักษาที่เกี่ยวข้อง",
     "close": "ปิด",
-    "closeMenu": "ปิดเมนู",
+    "closeMenu": "ปิดเมนู",
+    "pauseMotion": "หยุดภาพเคลื่อนไหว",
+    "playMotion": "เล่นภาพเคลื่อนไหว",
     "viewLarger": "ดูภาพขยาย: {label}",
     "language": "ภาษา",
     "backToTop": "กลับไปด้านบน",
@@ -906,9 +908,10 @@
         "detail": {
           "skinLayers": {
             "epidermis": "หนังกำพร้า",
-            "upperDermis": "ชั้นหนังแท้",
+            "upperDermis": "ชั้นหนังแท้ตอนบน",
             "lowerDermis": "ชั้นหนังแท้ตอนล่าง",
-            "smas": "เลเยอร์ SMAS"
+            "smas": "เลเยอร์ SMAS",
+            "note": "ภาพนี้วาดความหนาของแต่ละชั้นให้หนากว่าจริงเพื่อให้เข้าใจง่าย"
           },
           "timeline": {
             "items": [

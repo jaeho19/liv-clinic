@@ -265,7 +265,9 @@
     "tryAnother": "Vui lòng thử cụm từ tìm kiếm khác",
     "relatedTreatments": "Phương pháp điều trị liên quan",
     "close": "Đóng",
-    "closeMenu": "Đóng trình đơn",
+    "closeMenu": "Đóng trình đơn",
+    "pauseMotion": "Tạm dừng hình động",
+    "playMotion": "Phát hình động",
     "viewLarger": "Xem ảnh lớn hơn: {label}",
     "language": "Ngôn ngữ",
     "backToTop": "Quay lại đầu trang",
@@ -906,9 +908,10 @@
         "detail": {
           "skinLayers": {
             "epidermis": "biểu bì",
-            "upperDermis": "Thượng bì",
+            "upperDermis": "hạ bì nông",
             "lowerDermis": "hạ bì",
-            "smas": "Lớp SMAS"
+            "smas": "Lớp SMAS",
+            "note": "Độ dày các lớp được vẽ phóng đại để dễ hình dung"
           },
           "timeline": {
             "items": [
@@ -2149,7 +2152,7 @@
           "layerDermis": "hạ bì",
           "layerFascia": "cân",
           "layerEpidermisBox": "Lớp biểu bì",
-          "layerDermisBox": "Lớp da",
+          "layerDermisBox": "Lớp hạ bì",
           "layerDeepBox": "Lớp sâu",
           "layerSmasBox": "Lớp SMAS",
           "fineWrinklesPores": "Nếp nhăn, lỗ chân lông",

@@ -1,11 +1,10 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { motion } from 'framer-motion';
 import { Link } from '@/i18n/routing';
 import { PriceTable } from '@/components/ui';
 import {
-  ComparisonTable, DeviceStage, EffectTimeline, InfoColumns, ProcessSteps, RelatedTreatments, RowList, SectionHeading,
+  ComparisonTable, DeviceStage, EffectTimeline, InfoColumns, ProcessSteps, RelatedTreatments, SectionHeading,
   TreatmentCta, TreatmentFaq, TreatmentHero,
 } from '@/components/treatment';
 import { TREATMENTS } from '@/lib/constants';
@@ -16,6 +15,7 @@ import TreatmentGuideLinks from './TreatmentGuideLinks';
 import TreatmentReferences from './TreatmentReferences';
 import TreatmentSummary from './TreatmentSummary';
 import RelatedColumns from './RelatedColumns';
+import ThreadBenefits from './ThreadBenefits';
 
 type ThreadKey = 'pdo' | 'plla' | 'pcl';
 type ThreadType = { name: string; fullName: string; absorptionPeriod: string; note: string };
@@ -25,72 +25,6 @@ type ComparisonRow = Record<'item' | 'laser' | 'thread', string>;
 
 /** 번역 제목에 옛 강조색 <span> 이 섞여 있다. 제목은 한 색으로 쓰므로 태그를 걷어 낸다. */
 const plain = (html: string) => html.replace(/<[^>]+>/g, '');
-
-// 실 세 가닥. 피부 겉의 점(삽입점)에서 피하지방을 지나 SMAS 위까지 내려간다. 오른쪽은 층 이름 자리로 비운다.
-const SKIN_TOP = 36;
-const THREADS = [46, 106, 166].map((x) => {
-  const [p0, p1, p2] = [[x, SKIN_TOP], [x + 44, 130], [x + 8, 216]];
-  const point = (t: number, axis: 0 | 1) => (1 - t) ** 2 * p0[axis] + 2 * (1 - t) * t * p1[axis] + t ** 2 * p2[axis];
-  const slope = (t: number, axis: 0 | 1) => 2 * (1 - t) * (p1[axis] - p0[axis]) + 2 * t * (p2[axis] - p1[axis]);
-  // 돌기(코그)는 실에서 삽입점 쪽으로 비스듬히 선다. 서버와 브라우저의 끝자리가 갈리지 않게 반올림한다.
-  const cogs = [0.4, 0.52, 0.64, 0.76, 0.88].map((t) => {
-    const [cx, cy, back] = [point(t, 0), point(t, 1), Math.atan2(slope(t, 1), slope(t, 0)) + Math.PI];
-    return [-0.65, 0.65]
-      .map((turn) => `M${cx.toFixed(1)} ${cy.toFixed(1)}L${(cx + 13 * Math.cos(back + turn)).toFixed(1)} ${(cy + 13 * Math.sin(back + turn)).toFixed(1)}`)
-      .join('');
-  });
-  return { x, d: `M${p0} Q${p1} ${p2}`, cogs: cogs.join('') };
-});
-
-const ThreadDiagram = ({ labels }: { labels: Record<'epidermis' | 'dermis' | 'subcutaneous' | 'smas', string> }) => (
-  /* 아랍어 페이지에서도 textAnchor 가 같은 쪽을 가리키게 방향을 고정한다 */
-  <svg viewBox="0 0 340 262" className="h-auto w-full max-w-xl" direction="ltr">
-    <rect y={SKIN_TOP} width="340" height="28" fill="#f5e6df" />
-    <rect y="64" width="340" height="56" fill="#e8d4c8" />
-    <rect y="120" width="340" height="88" fill="#d4b8a8" />
-    <rect y="208" width="340" height="54" fill="#b4988d" />
-
-    {[
-      { y: 54, text: labels.epidermis },
-      { y: 96, text: labels.dermis },
-      { y: 168, text: labels.subcutaneous },
-      { y: 239, text: labels.smas },
-    ].map((layer) => (
-      <text key={layer.y} x="328" y={layer.y} className="text-xs font-medium" fill="#3b2a23" textAnchor="end">{layer.text}</text>
-    ))}
-
-    {THREADS.map((thread, i) => (
-      <g key={thread.x} fill="none" stroke="#a8641c" strokeLinecap="round" strokeLinejoin="round">
-        <motion.path
-          d={thread.d}
-          strokeWidth="3"
-          initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9, delay: i * 0.25, ease: 'easeOut' }}
-        />
-        <motion.path
-          d={thread.cogs}
-          strokeWidth="2"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4, delay: 0.8 + i * 0.25 }}
-        />
-        {/* 당겨 올리는 방향 */}
-        <motion.path
-          d={`M${thread.x} 23V5M${thread.x - 6} 11L${thread.x} 5L${thread.x + 6} 11`}
-          strokeWidth="2"
-          initial={{ opacity: 0, y: 6 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 1.4 }}
-        />
-        <circle cx={thread.x} cy={SKIN_TOP} r="5.5" fill="#f3b562" strokeWidth="1.5" />
-      </g>
-    ))}
-  </svg>
-);
 
 export default function ThreadDetail() {
   const t = useTranslations('treatments');
@@ -138,10 +72,7 @@ export default function ThreadDetail() {
       <section className="section-gap-lg bg-white">
         <div className="container-custom">
           <SectionHeading title={title('advantages.title')} eyebrow={d('advantages.sectionLabel')} lead={d('advantages.description')} />
-          <div className="mt-10 grid items-center gap-8 md:mt-14 lg:grid-cols-2 lg:gap-16">
-            <ThreadDiagram labels={raw('skinLayers')} />
-            <RowList rows={treatment.benefits.map((benefit) => ({ title: benefit.title, body: benefit.desc }))} />
-          </div>
+          <ThreadBenefits benefits={treatment.benefits} />
         </div>
       </section>
 

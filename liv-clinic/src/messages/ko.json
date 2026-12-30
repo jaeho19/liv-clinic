@@ -265,7 +265,9 @@
     "tryAnother": "다른 검색어로 시도해보세요",
     "relatedTreatments": "관련 시술",
     "close": "닫기",
-    "closeMenu": "메뉴 닫기",
+    "closeMenu": "메뉴 닫기",
+    "pauseMotion": "그림 움직임 멈추기",
+    "playMotion": "그림 움직이기",
     "viewLarger": "{label} 확대 보기",
     "language": "언어",
     "backToTop": "맨 위로",
@@ -910,7 +912,8 @@
             "epidermis": "표피",
             "upperDermis": "진피 상층",
             "lowerDermis": "진피 하층",
-            "smas": "SMAS층"
+            "smas": "SMAS층",
+            "note": "층 두께는 알아보기 쉽게 늘려 그렸습니다"
           },
           "timeline": {
             "items": [

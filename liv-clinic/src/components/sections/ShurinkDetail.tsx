@@ -1,7 +1,6 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { PriceTable } from '@/components/ui';
@@ -14,70 +13,7 @@ import { useLocalizedMedicalQA } from '@/hooks/useLocalizedMedicalQA';
 import InternationalNotice from './InternationalNotice';
 import TreatmentSummary from './TreatmentSummary';
 import RelatedColumns from './RelatedColumns';
-
-/** 피부 네 층의 색(위에서부터 표피·진피·SMAS·심부) — 원리 그림과 카트리지 그림이 같이 쓴다 */
-const LAYER_COLORS = ['#f5e6df', '#e8d4c8', '#d4b8a8', '#b4988d'];
-
-const LAYERS = [
-  { y: 80, height: 40 },
-  { y: 120, height: 70 },
-  { y: 190, height: 60 },
-  { y: 250, height: 60 },
-];
-
-/** 고속 연사 — 핸드피스가 SMAS층에 열응고점을 줄지어 만든다 */
-const SHOTS = [90, 120, 150, 180, 210];
-
-const HifuDiagram = ({ labels }: { labels: string[] }) => (
-  /* 아랍어 페이지에서도 textAnchor 가 같은 쪽을 가리키게 방향을 고정한다 */
-  <svg viewBox="40 4 330 316" className="mx-auto h-auto w-full max-w-xl lg:max-w-none" direction="ltr">
-    <rect x="70" y="14" width="160" height="44" rx="10" fill="#8a6656" />
-    <rect x="80" y="58" width="140" height="20" rx="4" fill="#3b2a23" />
-
-    {LAYERS.map((layer, i) => (
-      <g key={layer.y}>
-        <rect x="55" y={layer.y} width="300" height={layer.height} fill={LAYER_COLORS[i]} />
-        <text x="343" y={layer.y + layer.height / 2 + 4} className="text-xs font-medium" fill="#3b2a23" textAnchor="end">{labels[i]}</text>
-      </g>
-    ))}
-
-    {SHOTS.map((x, i) => (
-      <motion.g
-        key={x}
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.25, delay: 0.2 + i * 0.14 }}
-      >
-        <path d={`M${x - 12} 80 L${x} 220 L${x + 12} 80 Z`} fill="#f3b562" fillOpacity="0.45" />
-        <line x1={x} y1="80" x2={x} y2="220" stroke="#a8641c" strokeWidth="1.5" />
-        <circle cx={x} cy="220" r="8" fill="#f3b562" stroke="#a8641c" strokeWidth="1.5" />
-      </motion.g>
-    ))}
-  </svg>
-);
-
-/** 카트리지 네 가지. 닿는 층(layer)은 위에서 몇 번째 층인지, 이름과 쓰임은 번역 파일(ui)에 있다. */
-const CARTRIDGES = [
-  { depth: '1.5mm', layer: 0, name: 'layerEpidermisBox', use: 'fineWrinklesPores' },
-  { depth: '3.0mm', layer: 1, name: 'layerDermisBox', use: 'collagenRegen' },
-  { depth: '4.5mm', layer: 2, name: 'layerSmasBox', use: 'liftingEffect' },
-  { depth: '6.0/9.0mm', layer: 3, name: 'layerDeepBox', use: 'bodyDoubleChin' },
-] as const;
-
-/** 카트리지마다 어느 층까지 닿는지 보여 주는 작은 피부 단면 */
-const DepthMark = ({ layer }: { layer: number }) => {
-  const y = layer * 14 + 9;
-  return (
-    <svg viewBox="0 0 72 58" className="h-[58px] w-[72px] rounded-lg" aria-hidden="true">
-      {LAYER_COLORS.map((color, i) => (
-        <rect key={color} y={i === 0 ? 0 : i * 14 + 2} width="72" height={i === 0 ? 16 : 14} fill={color} />
-      ))}
-      <line x1="36" y1="0" x2="36" y2={y} stroke="#a8641c" strokeWidth="2" />
-      <circle cx="36" cy={y} r="4.5" fill="#f3b562" stroke="#a8641c" strokeWidth="1.5" />
-    </svg>
-  );
-};
+import ShurinkDepths from './ShurinkDepths';
 
 /** 1초 동안의 샷 수를 점으로 견준다 */
 const SPEEDS = [
@@ -99,7 +35,6 @@ export default function ShurinkDetail() {
   const ui = (key: string) => t(`lifting.shurink.ui.${key}`);
   const raw = (key: string) => t.raw(`lifting.shurink.detail.${key}`) as string;
 
-  const principleSteps = t.raw('lifting.shurink.detail.about.hifuPrinciple.steps') as { title: string; desc: string }[];
   const comparisonRows = t.raw('lifting.shurink.detail.comparison.rows') as { item: string; ulthera: string; shurink: string }[];
   const facts = [
     { label: d('treatmentInfo.labels.duration'), value: treatment.duration },
@@ -130,7 +65,7 @@ export default function ShurinkDetail() {
 
       <PriceTable treatmentId="shurink" />
 
-      {/* 슈링크란? — HIFU 원리 그림과 세 단계 */}
+      {/* 슈링크란? — HIFU 원리 세 단계와 카트리지 네 가지를 한 모형으로 */}
       <section className="section-gap-lg bg-white">
         <div className="container-custom">
           <SectionHeading title={d('about.title')} eyebrow={d('about.sectionLabel')} />
@@ -138,37 +73,7 @@ export default function ShurinkDetail() {
             <Rich html={raw('about.description')} />
           </p>
 
-          <div className="mt-10 grid items-center gap-8 md:mt-14 lg:grid-cols-2 lg:gap-16">
-            <HifuDiagram labels={[ui('layerEpidermis'), ui('layerDermis'), 'SMAS', ui('layerFascia')]} />
-            <div>
-              <p className="mb-4 text-xl font-bold text-secondary md:text-2xl">{d('about.hifuPrinciple.title')}</p>
-              <RowList
-                rows={principleSteps.map((step, i) => ({
-                  title: <span className="flex gap-3"><span className="font-serif text-primary-ink lining-nums">{i + 1}</span><span>{step.title}</span></span>,
-                  body: step.desc,
-                }))}
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 카트리지 — 그림 속에만 있던 깊이·층·쓰임을 한 줄씩 */}
-      <section className="section-gap-lg bg-background">
-        <div className="container-custom grid gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
-          <SectionHeading title={d('cartridgeSection.titlePlain')} lead={d('cartridgeSection.subtitle')} />
-          <ul>
-            {CARTRIDGES.map((item) => (
-              <li key={item.depth} className="grid grid-cols-[72px_1fr] items-center gap-x-4 gap-y-0.5 border-t border-secondary/15 py-4 last:border-b sm:grid-cols-[72px_10rem_1fr] sm:gap-6">
-                <span className="row-span-2 sm:row-span-1"><DepthMark layer={item.layer} /></span>
-                <span dir="ltr" className="text-start text-xl text-secondary rtl:text-end md:text-2xl">{item.depth}</span>
-                <span className="col-start-2 text-body text-mono sm:col-start-3">
-                  <span className="block font-bold text-secondary">{ui(item.name)}</span>
-                  {ui(item.use)}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <ShurinkDepths />
         </div>
       </section>
 

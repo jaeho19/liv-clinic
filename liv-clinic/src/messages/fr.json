@@ -265,7 +265,9 @@
     "tryAnother": "Essayez une autre recherche",
     "relatedTreatments": "Traitements associés",
     "close": "Fermer",
-    "closeMenu": "Fermer le menu",
+    "closeMenu": "Fermer le menu",
+    "pauseMotion": "Mettre l’animation en pause",
+    "playMotion": "Lancer l’animation",
     "viewLarger": "Agrandir : {label}",
     "language": "Langue",
     "backToTop": "Retour en haut",
@@ -908,7 +910,8 @@
             "epidermis": "Épiderme",
             "upperDermis": "Derme supérieur",
             "lowerDermis": "Derme inférieur",
-            "smas": "Couche SMAS"
+            "smas": "Couche SMAS",
+            "note": "L’épaisseur des couches est exagérée pour plus de clarté"
           },
           "timeline": {
             "items": [
