@@ -1,0 +1,24 @@
+[
+  { "file": "ar.json", "find": "| LIV Clinic\"", "replace": "| مستشفى ليف للتجميل\"", "all": true, "expect": 2 },
+  { "file": "ar.json", "find": "في LIV Clinic\"", "replace": "في مستشفى ليف للتجميل\"" },
+
+  { "file": "fr.json", "find": "| LIV Clinic\"", "replace": "| LIV Chirurgie Esthétique\"", "all": true, "expect": 2 },
+  { "file": "fr.json", "find": "à LIV Clinic\"", "replace": "chez LIV Chirurgie Esthétique\"" },
+
+  { "file": "mn.json", "find": "| LIV Clinic\"", "replace": "| LIV Гоо Заслын Эмнэлэг\"", "all": true, "expect": 2 },
+  { "file": "mn.json", "find": "LIV Clinic-ийн", "replace": "LIV Гоо Заслын Эмнэлгийн" },
+
+  { "file": "th.json", "find": "| LIV Clinic\"", "replace": "| ศัลยกรรมความงาม LIV\"", "all": true, "expect": 2 },
+  { "file": "th.json", "find": "ที่ LIV Clinic\"", "replace": "ที่ ศัลยกรรมความงาม LIV\"" },
+  { "file": "th.json", "find": "\"ล็อบบี้ LIV Clinic\"", "replace": "\"ล็อบบี้ ศัลยกรรมความงาม LIV\"" },
+  { "file": "th.json", "find": "\"sectionLabel\": \"LIV Clinic\"", "replace": "\"sectionLabel\": \"LIV Plastic Surgery\"" },
+
+  { "file": "vi.json", "find": "LIV Clinic", "replace": "Phẫu thuật Thẩm mỹ LIV", "all": true, "expect": 16 },
+
+  { "file": "ru.json", "find": "в LIV Clinic\"", "replace": "в клинике LIV Plastic Surgery\"" },
+
+  { "file": "ko.json", "find": "\"sectionLabel\": \"LIV Clinic\"", "replace": "\"sectionLabel\": \"LIV Plastic Surgery\"" },
+  { "file": "ja.json", "find": "\"sectionLabel\": \"LIV Clinic\"", "replace": "\"sectionLabel\": \"LIV Plastic Surgery\"" },
+  { "file": "zh.json", "find": "\"sectionLabel\": \"LIV Clinic\"", "replace": "\"sectionLabel\": \"LIV Plastic Surgery\"" },
+  { "file": "zh-TW.json", "find": "\"sectionLabel\": \"LIV Clinic\"", "replace": "\"sectionLabel\": \"LIV Plastic Surgery\"" }
+]
