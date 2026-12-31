@@ -7,12 +7,14 @@ import {
   GIFT_CODE_VALID_DAYS,
   RESUBMIT_AFTER_DAYS,
   REVERSED_SCALE_VERSION,
+  SAME_SCALE_OLD_VERSION,
   SURVEY_PUBLIC_PATH,
   SURVEY_SHARE_PATH,
   SURVEY_VERSION,
   isNegativeScore,
   isPositiveScore,
   reverseScore,
+  scaleChoices,
 } from '../questions';
 import { SURVEY_COPY, fillCopy } from '../copy';
 import { surveySubmissionSchema, toSurveyResponseInsert, visibleParts } from '../schema';
@@ -41,12 +43,12 @@ describe('관리자 기간', () => {
 
 const base = {
   locale: 'ko',
-  version: 3,
+  version: 4,
   first_visit: true,
   treatments: ['botox'],
-  ratings: { desk_kind: 1, nurse_pain: 2 },
+  ratings: { desk_kind: 5, nurse_pain: 4 },
   skipped_parts: [],
-  recommend: 1,
+  recommend: 5,
 };
 
 describe('문항 구조', () => {
@@ -55,9 +57,10 @@ describe('문항 구조', () => {
     expect(SURVEY_PUBLIC_PATH).toBe('/ko/survey');
   });
 
-  it('문항 버전 3(매우 그렇다 = 1점), 옛 방향은 버전 2, 같은 휴대폰 재응답은 90일 뒤', () => {
-    expect(SURVEY_VERSION).toBe(3);
-    expect(REVERSED_SCALE_VERSION).toBe(2);
+  it('문항 버전 4(매우 그렇다 = 5점), 반대 방향은 버전 3, 같은 방향의 옛 버전은 2, 같은 휴대폰 재응답은 90일 뒤', () => {
+    expect(SURVEY_VERSION).toBe(4);
+    expect(REVERSED_SCALE_VERSION).toBe(3);
+    expect(SAME_SCALE_OLD_VERSION).toBe(2);
     expect(RESUBMIT_AFTER_DAYS).toBe(90);
     for (const locale of SURVEY_LOCALES) {
       expect(SURVEY_COPY[locale].recommend.scale).toHaveLength(5);
@@ -65,20 +68,40 @@ describe('문항 구조', () => {
     }
   });
 
-  it('5단계는 1점 = 매우 그렇다 … 5점 = 전혀 아니다 — 화면 번호, 저장 점수, 관리자 화면 문구가 같다', () => {
-    // 설문 화면은 이 배열 순서대로 1번~5번 단추를 놓고, 관리자 「응답 하나씩 보기」는 점수 - 1 번째 문구를 쓴다
-    expect(SURVEY_COPY.ko.scale).toEqual(['매우 그렇다', '그렇다', '보통이다', '아니다', '전혀 아니다']);
-    expect(SURVEY_COPY.ko.recommend.scale).toEqual(['꼭 추천함', '추천함', '보통', '추천 안 함', '전혀 추천 안 함']);
-    expect(SURVEY_COPY.en.scale[0]).toBe('Strongly agree');
-    expect(SURVEY_COPY.en.scale[4]).toBe('Strongly disagree');
-    expect(SURVEY_COPY.ja.scale[0]).toBe('とてもそう思う');
-    expect(SURVEY_COPY.zh.scale[0]).toBe('非常同意');
-    expect(SURVEY_COPY['zh-TW'].recommend.scale[0]).toBe('一定會');
-    // 1~2점이 긍정, 4~5점이 부정 — 숫자가 작을수록 좋다
-    expect([1, 2, 3, 4, 5].map(isPositiveScore)).toEqual([true, true, false, false, false]);
-    expect([1, 2, 3, 4, 5].map(isNegativeScore)).toEqual([false, false, false, true, true]);
-    // 옛 방향(매우 그렇다 = 5점) ↔ 지금 방향
-    expect([5, 4, 3, 2, 1].map(reverseScore)).toEqual([1, 2, 3, 4, 5]);
+  it('5단계는 5점 = 매우 그렇다 … 1점 = 전혀 아니다 — 화면은 5번부터 1번 순서로 놓고 단추 번호가 곧 저장 점수다', () => {
+    expect(scaleChoices(SURVEY_COPY.ko.scale)).toEqual([
+      { score: 5, label: '매우 그렇다' },
+      { score: 4, label: '그렇다' },
+      { score: 3, label: '보통이다' },
+      { score: 2, label: '아니다' },
+      { score: 1, label: '전혀 아니다' },
+    ]);
+    expect(scaleChoices(SURVEY_COPY.ko.recommend.scale).map((c) => `${c.score} ${c.label}`)).toEqual([
+      '5 꼭 추천함',
+      '4 추천함',
+      '3 보통',
+      '2 추천 안 함',
+      '1 전혀 추천 안 함',
+    ]);
+    for (const locale of SURVEY_LOCALES) {
+      // 언어가 달라도 첫 단추가 5점(가장 긍정), 마지막 단추가 1점이다
+      expect(scaleChoices(SURVEY_COPY[locale].scale).map((c) => c.score)).toEqual([5, 4, 3, 2, 1]);
+      expect(scaleChoices(SURVEY_COPY[locale].scale)[0].label).toBe(SURVEY_COPY[locale].scale[4]);
+      expect(scaleChoices(SURVEY_COPY[locale].recommend.scale)[4].label).toBe(SURVEY_COPY[locale].recommend.scale[0]);
+    }
+    // 관리자 「응답 하나씩 보기」는 점수 - 1 번째 문구를 쓴다 — 문구 배열은 1점~5점 순서여야 한다
+    expect(SURVEY_COPY.ko.scale).toEqual(['전혀 아니다', '아니다', '보통이다', '그렇다', '매우 그렇다']);
+    expect(SURVEY_COPY.ko.recommend.scale).toEqual(['전혀 추천 안 함', '추천 안 함', '보통', '추천함', '꼭 추천함']);
+    expect(SURVEY_COPY.en.scale[4]).toBe('Strongly agree');
+    expect(SURVEY_COPY.en.scale[0]).toBe('Strongly disagree');
+    expect(SURVEY_COPY.ja.scale[4]).toBe('とてもそう思う');
+    expect(SURVEY_COPY.zh.scale[4]).toBe('非常同意');
+    expect(SURVEY_COPY['zh-TW'].recommend.scale[4]).toBe('一定會');
+    // 4~5점이 긍정, 1~2점이 부정 — 숫자가 클수록 좋다
+    expect([1, 2, 3, 4, 5].map(isPositiveScore)).toEqual([false, false, false, true, true]);
+    expect([1, 2, 3, 4, 5].map(isNegativeScore)).toEqual([true, true, false, false, false]);
+    // 반대 방향(매우 그렇다 = 1점) ↔ 지금 방향
+    expect([1, 2, 3, 4, 5].map(reverseScore)).toEqual([5, 4, 3, 2, 1]);
     expect(reverseScore(reverseScore(4))).toBe(4);
   });
 
@@ -163,29 +186,41 @@ describe('제출 검증', () => {
     expect(surveySubmissionSchema.safeParse(base).success).toBe(true);
   });
 
-  it('설문 화면이 실제로 보내는 모양(빈 기타 칸·허니팟 포함)을 받는다 — 버전 3은 보낸 점수 그대로 저장', () => {
-    // 2026-12-30 로컬 화면에서 1번(매우 그렇다)~5번 단추를 눌러 잡은 요청
+  it('설문 화면이 실제로 보내는 모양(빈 기타 칸·허니팟 포함)을 받는다 — 버전 4는 보낸 점수 그대로 저장', () => {
+    // 첫 단추(5 매우 그렇다)부터 마지막 단추(1 전혀 아니다)까지 차례로 누른 요청
+    const sent = {
+      locale: 'ko', version: 4, first_visit: true, treatments: ['botox'], treatment_other: '',
+      ratings: { desk_kind: 5, desk_flow: 4, counsel_fit: 3, counsel_cost: 2, doctor_explain: 1 },
+      skipped_parts: [], recommend: 5, comment: '', website: '',
+    };
+    const row = toSurveyResponseInsert(surveySubmissionSchema.parse(sent));
+    expect(row).toMatchObject({ survey_version: 4, treatment_other: null, skipped_parts: [], recommend: 5, first_visit: true, comment: null });
+    expect(row.ratings).toEqual({ desk_kind: 5, desk_flow: 4, counsel_fit: 3, counsel_cost: 2, doctor_explain: 1 });
+    expect('website' in row).toBe(false);
+  });
+
+  it('배포 전에 열어 둔 버전 3 화면(매우 그렇다 = 1점)이 낸 응답은 뒤집어 버전 4로 저장 — 2026-12-30 로컬 화면에서 잡은 요청', () => {
     const sent = {
       locale: 'ko', version: 3, first_visit: true, treatments: ['botox'], treatment_other: '',
       ratings: { desk_kind: 1, desk_flow: 2, counsel_fit: 3, counsel_cost: 4, doctor_explain: 5 },
       skipped_parts: [], recommend: 1, comment: '', website: '',
     };
     const row = toSurveyResponseInsert(surveySubmissionSchema.parse(sent));
-    expect(row).toMatchObject({ survey_version: 3, treatment_other: null, skipped_parts: [], recommend: 1, first_visit: true, comment: null });
-    expect(row.ratings).toEqual({ desk_kind: 1, desk_flow: 2, counsel_fit: 3, counsel_cost: 4, doctor_explain: 5 });
+    expect(row).toMatchObject({ survey_version: 4, treatment_other: null, skipped_parts: [], recommend: 5, first_visit: true, comment: null });
+    expect(row.ratings).toEqual({ desk_kind: 5, desk_flow: 4, counsel_fit: 3, counsel_cost: 2, doctor_explain: 1 });
     expect('website' in row).toBe(false);
   });
 
-  it('배포 전에 열어 둔 버전 2 화면(매우 그렇다 = 5점)이 낸 응답은 뒤집어 버전 3으로 저장 — 2026-11-18 로컬 미리보기에서 잡은 요청', () => {
+  it('오래 열어 둔 버전 2 화면(매우 그렇다 = 5점, 지금과 같은 방향)이 낸 응답은 점수 그대로 버전 4로 저장 — 2026-11-18 로컬 미리보기에서 잡은 요청', () => {
     const sent = {
       locale: 'ko', version: 2, first_visit: false, treatments: ['lifting_device', 'skincare'], treatment_other: '',
       ratings: { desk_kind: 5, desk_flow: 4, doctor_explain: 5, doctor_risk: 3, nurse_kind: 5, nurse_pain: 4, skin_kind: 5, skin_care: 5, facility_clean: 4 },
       skipped_parts: ['counselor'], recommend: 4, comment: '원장님 설명이 자세해서 좋았어요.', website: '',
     };
     const row = toSurveyResponseInsert(surveySubmissionSchema.parse(sent));
-    expect(row).toMatchObject({ survey_version: 3, treatment_other: null, skipped_parts: ['counselor'], recommend: 2, first_visit: false });
+    expect(row).toMatchObject({ survey_version: 4, treatment_other: null, skipped_parts: ['counselor'], recommend: 4, first_visit: false });
     expect(row.ratings).toEqual({
-      desk_kind: 1, desk_flow: 2, doctor_explain: 1, doctor_risk: 3, nurse_kind: 1, nurse_pain: 2, skin_kind: 1, skin_care: 1, facility_clean: 2,
+      desk_kind: 5, desk_flow: 4, doctor_explain: 5, doctor_risk: 3, nurse_kind: 5, nurse_pain: 4, skin_kind: 5, skin_care: 5, facility_clean: 4,
     });
     expect('website' in row).toBe(false);
   });
@@ -209,7 +244,7 @@ describe('제출 검증', () => {
     expect(surveySubmissionSchema.safeParse({ ...base, locale: 'vi' }).success).toBe(false);
     // 버전 1(종합 0~10점) 화면이 열린 채 남아 있다가 내도 받지 않는다 — 척도가 다르다
     expect(surveySubmissionSchema.safeParse({ ...base, version: 1, recommend: 9 }).success).toBe(false);
-    expect(surveySubmissionSchema.safeParse({ ...base, version: 4 }).success).toBe(false);
+    expect(surveySubmissionSchema.safeParse({ ...base, version: 5 }).success).toBe(false);
   });
 
   it('「상담만 받음」은 다른 시술과 같이 고를 수 없고, 같은 시술 두 번도 거절', () => {
@@ -306,22 +341,22 @@ function response(over: Partial<SurveyResponseLike>): SurveyResponseLike {
 }
 
 describe('결과 계산', () => {
-  it('추천하는 분 = 종합 평가 1~2점 비율, 평균과 1~2점, 3점, 4~5점 수', () => {
+  it('추천하는 분 = 종합 평가 4~5점 비율, 평균과 4~5점, 3점, 1~2점 수', () => {
     expect(positiveShareOf([])).toBeNull();
     expect(positiveShareOf([5, 4, 3, 2, 1])).toBe(0.4);
-    expect(positiveShareOf([1, 1, 2, 5])).toBe(0.75);
+    expect(positiveShareOf([5, 5, 4, 1])).toBe(0.75);
     // 꼭 추천함 1명, 추천함 1명, 보통 1명, 전혀 추천 안 함 1명
-    const s = summarizeSurvey([response({ recommend: 1 }), response({ recommend: 2 }), response({ recommend: 3 }), response({ recommend: 5 })]);
-    expect(s).toMatchObject({ recommendAvg: 2.8, recommendPositive: 0.5, positive: 2, neutral: 1, negative: 1 });
+    const s = summarizeSurvey([response({ recommend: 5 }), response({ recommend: 4 }), response({ recommend: 3 }), response({ recommend: 1 })]);
+    expect(s).toMatchObject({ recommendAvg: 3.3, recommendPositive: 0.5, positive: 2, neutral: 1, negative: 1 });
   });
 
-  it('점수 방향을 뒤집어도 뜻이 같다 — 옛 방향(매우 그렇다 = 5점) 응답을 뒤집으면 추천 수와 아쉽게 답한 비율이 그대로다', () => {
-    // 옛 방향으로 받은 응답: 종합 5·5·4·2, 간호사 친절 5·4·1
+  it('점수 방향을 뒤집어도 뜻이 같다 — 반대 방향(매우 그렇다 = 1점) 응답을 뒤집으면 추천 수와 아쉽게 답한 비율이 그대로다', () => {
+    // 2026-12-30 방향으로 받은 응답: 종합 1, 1, 2, 4점, 간호사 친절 1, 2, 5점
     const old = [
-      { recommend: 5, ratings: { nurse_kind: 5 } },
-      { recommend: 5, ratings: { nurse_kind: 4 } },
-      { recommend: 4, ratings: { nurse_kind: 1 } },
-      { recommend: 2, ratings: {} },
+      { recommend: 1, ratings: { nurse_kind: 1 } },
+      { recommend: 1, ratings: { nurse_kind: 2 } },
+      { recommend: 2, ratings: { nurse_kind: 5 } },
+      { recommend: 4, ratings: {} },
     ];
     const flipped = old.map((r) =>
       response({
@@ -330,11 +365,11 @@ describe('결과 계산', () => {
       }),
     );
     const s = summarizeSurvey(flipped);
-    // 옛 계산: 4~5점 3명, 2점 1명, 평균 4.0 → 새 계산: 1~2점 3명, 4점 1명, 평균 6 - 4.0 = 2.0
-    expect(s).toMatchObject({ recommendAvg: 2, recommendPositive: 0.75, positive: 3, neutral: 0, negative: 1 });
+    // 12/30 계산: 1~2점 3명, 4점 1명, 평균 2.0 → 지금 계산: 4~5점 3명, 2점 1명, 평균 6 - 2.0 = 4.0
+    expect(s).toMatchObject({ recommendAvg: 4, recommendPositive: 0.75, positive: 3, neutral: 0, negative: 1 });
     const nurseKind = s.questions.find((q) => q.id === 'nurse_kind')!;
-    // 옛 계산: 평균 3.3, 1~2점(아니다 이하) 1/3 → 새 계산: 평균 2.7, 4~5점 1/3
-    expect(nurseKind.avg).toBe(2.7);
+    // 12/30 계산: 평균 2.7, 4~5점(아니다 이하) 1/3 → 지금 계산: 평균 3.3, 1~2점 1/3
+    expect(nurseKind.avg).toBe(3.3);
     expect(nurseKind.negativeShare).toBeCloseTo(1 / 3);
   });
 
@@ -353,12 +388,12 @@ describe('결과 계산', () => {
     expect(desk.avg).toBe(3.7); // (4+2+5)/3
     const nursePain = summary.questions.find((q) => q.id === 'nurse_pain')!;
     expect(nursePain).toMatchObject({ avg: 3, n: 1, negativeShare: 0 });
-    // 간호사 친절: 5점(전혀 아니다) 1명, 1점(매우 그렇다) 1명 → 아쉽게 답한 비율 절반
+    // 간호사 친절: 5점(매우 그렇다) 1명, 1점(전혀 아니다) 1명 → 아쉽게 답한 비율 절반
     const nurseKind = summary.questions.find((q) => q.id === 'nurse_kind')!;
     expect(nurseKind.negativeShare).toBe(0.5);
-    // 데스크 친절: 4점, 2점, 5점 → 4~5점이 3명 중 2명
+    // 데스크 친절: 4점, 2점, 5점 → 1~2점이 3명 중 1명
     const deskKind = summary.questions.find((q) => q.id === 'desk_kind')!;
-    expect(deskKind.negativeShare).toBeCloseTo(2 / 3);
+    expect(deskKind.negativeShare).toBeCloseTo(1 / 3);
   });
 
   it('달은 서울 기준, 시술별 수와 의견(최신순)', () => {
@@ -370,7 +405,7 @@ describe('결과 계산', () => {
     expect(summary.months.map((m) => [m.month, m.count])).toEqual([['2026-10', 1], ['2026-11', 2]]);
     expect(seoulMonth('2026-10-31T15:30:00Z')).toBe('2026-11');
     expect(summary.treatments[0]).toEqual({ id: 'botox', count: 3, recommendAvg: 3.7 }); // (2+4+5)/3
-    // 11월: 종합 2점(추천함)과 5점(전혀 추천 안 함) → 평균 3.5, 추천하는 분 절반
+    // 11월: 종합 2점(추천 안 함)과 5점(꼭 추천함) → 평균 3.5, 추천하는 분 절반
     expect(summary.months.at(-1)).toMatchObject({ month: '2026-11', recommendAvg: 3.5, recommendPositive: 0.5 });
     expect(summary.comments.map((c) => c.comment)).toEqual(['친절했어요', '대기가 길었어요']);
     expect(summary.firstVisitShare).toBe(1);
@@ -397,8 +432,8 @@ describe('엑셀(CSV)', () => {
     ]);
     expect(csv.startsWith('﻿제출 시각,')).toBe(true);
     const [header, line] = csv.slice(1).split('\r\n');
-    expect(header).toContain('데스크 코디네이터: 친절하게 맞아 줌 (1 매우 그렇다 ~ 5 전혀 아니다)');
-    expect(header).toContain('"종합 평가(추천, 1 꼭 추천함 ~ 5 전혀 추천 안 함)"');
+    expect(header).toContain('데스크 코디네이터: 친절하게 맞아 줌 (5 매우 그렇다 ~ 1 전혀 아니다)');
+    expect(header).toContain('"종합 평가(추천, 5 꼭 추천함 ~ 1 전혀 추천 안 함)"');
     expect(line.startsWith('2026-11-19 00:05,ko,처음,"보톡스, 기타",리쥬란,5,')).toBe(true);
     expect(line).toContain('피부관리사');
     expect(line).toContain(`"'=HYPERLINK(""x"")\n좋아요, 감사"`);

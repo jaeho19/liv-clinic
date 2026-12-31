@@ -9,17 +9,26 @@
  * 순수 데이터 모듈이라 서버·클라이언트 어디서나 import 할 수 있다.
  */
 
-// 3 = 2026-12-30 점수 방향을 설문 화면의 번호와 같게 바꿈(매우 그렇다 = 1점 … 전혀 아니다 = 5점, 사용자 요청).
-//     그때까지 쌓인 버전 2 응답은 supabase/migrations/055 가 뒤집어 버전 3으로 올렸다.
-// 2 = 2026-11-18 종합 평가(추천)를 0~10점에서 1~5점으로 바꿈(매우 그렇다 = 5점이던 때).
+// 4 = 2026-12-31 점수 방향을 처음대로 되돌림(매우 그렇다 = 5점 … 전혀 아니다 = 1점, 사용자 요청).
+//     설문 화면은 「5 매우 그렇다」부터 「1 전혀 아니다」 순서로 단추를 놓는다.
+//     버전 3 응답은 supabase/migrations/056 이 다시 뒤집어 버전 4로 올렸다.
+// 3 = 2026-12-30 하루 동안 쓴 방향(매우 그렇다 = 1점 … 전혀 아니다 = 5점).
+//     그때까지 쌓인 버전 2 응답은 055 가 뒤집어 버전 3으로 올렸었다.
+// 2 = 2026-11-18 종합 평가(추천)를 0~10점에서 1~5점으로 바꿈(매우 그렇다 = 5점, 지금과 같은 방향).
 // 1(0~10점)은 시험 응답뿐이라 관리자 화면에서 뺀다.
-export const SURVEY_VERSION = 3;
+export const SURVEY_VERSION = 4;
 
 /**
- * 매우 그렇다 = 5점으로 보내던 버전. 배포 전에 열어 둔 설문 화면이 이 버전으로 낼 수 있어
+ * 매우 그렇다 = 1점으로 보내던 버전(2026-12-30~31). 배포 전에 열어 둔 설문 화면이 이 버전으로 낼 수 있어
  * 서버가 받아서 지금 방향으로 뒤집어 저장한다(schema.ts toSurveyResponseInsert).
  */
-export const REVERSED_SCALE_VERSION = 2;
+export const REVERSED_SCALE_VERSION = 3;
+
+/**
+ * 지금과 점수 방향이 같은 옛 버전(매우 그렇다 = 5점). 오래 열어 둔 화면이 이 버전으로 내면
+ * 점수를 그대로 두고 지금 버전으로 저장한다.
+ */
+export const SAME_SCALE_OLD_VERSION = 2;
 
 /** 같은 휴대폰에서 다시 응답할 수 있기까지의 날 수(2026-11-18 3일 → 2026-11-24 사용자 요청으로 90일). */
 export const RESUBMIT_AFTER_DAYS = 90;
@@ -50,7 +59,7 @@ export type TreatmentId = (typeof TREATMENT_IDS)[number];
 /** 「상담만 받음」은 다른 시술과 같이 고를 수 없다. */
 export const CONSULT_ONLY: TreatmentId = 'consult_only';
 
-/** 평가 문항(3~13번). 5단계: 1 매우 그렇다 ~ 5 전혀 아니다(설문 화면의 단추 번호 = 저장하는 점수). */
+/** 평가 문항(3~13번). 5단계: 5 매우 그렇다 ~ 1 전혀 아니다(설문 화면의 단추 번호 = 저장하는 점수). */
 export const RATING_QUESTION_IDS = [
   'desk_kind',
   'desk_flow',
@@ -67,25 +76,42 @@ export const RATING_QUESTION_IDS = [
 export type RatingQuestionId = (typeof RATING_QUESTION_IDS)[number];
 
 /**
- * 5단계 점수 읽는 법 — 파트별 평가와 종합 평가(추천)가 같다(사용자 요청 2026-12-30).
- * 1점 = 매우 그렇다(꼭 추천함) … 5점 = 전혀 아니다(전혀 추천 안 함). 설문 화면의 단추 번호가 곧 점수이고,
- * 숫자가 작을수록 좋다. 관리자 화면의 평균도 1점에 가까울수록 좋은 값이다.
+ * 5단계 점수 읽는 법 — 파트별 평가와 종합 평가(추천)가 같다(사용자 요청 2026-12-31).
+ * 5점 = 매우 그렇다(꼭 추천함) … 1점 = 전혀 아니다(전혀 추천 안 함). 설문 화면의 단추 번호가 곧 점수이고,
+ * 숫자가 클수록 좋다. 관리자 화면의 평균도 5점에 가까울수록 좋은 값이다.
  */
 export const SCALE_MAX = 5;
 
-/** 1~2점 — 그렇다 이상(종합 평가는 추천함 이상) */
+/** 4~5점 — 그렇다 이상(종합 평가는 추천함 이상) */
 export function isPositiveScore(score: number): boolean {
-  return score <= 2;
-}
-
-/** 4~5점 — 아니다 이하(종합 평가는 추천 안 함 이하) */
-export function isNegativeScore(score: number): boolean {
   return score >= 4;
 }
 
-/** 옛 방향(매우 그렇다 = 5점)의 점수를 지금 방향(매우 그렇다 = 1점)으로 바꾼다. 두 번 하면 원래 값이다. */
+/** 1~2점 — 아니다 이하(종합 평가는 추천 안 함 이하) */
+export function isNegativeScore(score: number): boolean {
+  return score <= 2;
+}
+
+/** 반대 방향(매우 그렇다 = 1점)의 점수를 지금 방향(매우 그렇다 = 5점)으로 바꾼다. 두 번 하면 원래 값이다. */
 export function reverseScore(score: number): number {
   return SCALE_MAX + 1 - score;
+}
+
+/** 설문 화면에 단추를 놓는 순서 — 「5 매우 그렇다」부터 「1 전혀 아니다」까지(사용자 요청 2026-12-31). */
+const SCALE_DISPLAY_SCORES = [5, 4, 3, 2, 1] as const;
+
+export interface ScaleChoice {
+  /** 단추에 적는 번호이자 저장하는 점수 */
+  score: number;
+  label: string;
+}
+
+/**
+ * 5단계 단추 다섯 개(파트별 평가와 종합 평가가 함께 쓴다). labels 는 copy.ts 의 1점~5점 순서 문구.
+ * 화면에는 5점짜리 문구부터 놓고, 단추에 적힌 번호를 그대로 점수로 보낸다.
+ */
+export function scaleChoices(labels: readonly string[]): ScaleChoice[] {
+  return SCALE_DISPLAY_SCORES.map((score) => ({ score, label: labels[score - 1] }));
 }
 
 export const PART_IDS = ['desk', 'counselor', 'doctor', 'nurse', 'skincare', 'facility'] as const;

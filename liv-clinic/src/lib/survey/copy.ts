@@ -34,14 +34,14 @@ export interface SurveyCopy {
     items: Record<TreatmentId, TreatmentCopy>;
     otherPlaceholder: string;
   };
-  /** 1점~5점 순서. 1점 = 매우 그렇다 … 5점 = 전혀 아니다 — 화면에 놓이는 순서이자 저장하는 점수다 */
+  /** 1점~5점 순서. 1점 = 전혀 아니다 … 5점 = 매우 그렇다 — 화면에는 5점짜리 문구부터 놓는다(questions.ts scaleChoices) */
   scale: readonly [string, string, string, string, string];
   parts: Record<PartId, { title: string; subtitle: string }>;
   questions: Record<RatingQuestionId, string>;
   skipPart: string;
   skippedNote: string;
   unskipPart: string;
-  /** 종합 평가(추천) 1점~5점 순서. 1점 = 꼭 추천함 … 5점 = 전혀 추천 안 함 */
+  /** 종합 평가(추천) 1점~5점 순서. 1점 = 전혀 추천 안 함 … 5점 = 꼭 추천함 */
   recommend: { question: string; scale: readonly [string, string, string, string, string] };
   comment: { question: string; placeholder: string; privacy: string };
   submit: string;
@@ -96,7 +96,7 @@ const ko: SurveyCopy = {
     },
     otherPlaceholder: '시술 이름을 적어 주세요',
   },
-  scale: ['매우 그렇다', '그렇다', '보통이다', '아니다', '전혀 아니다'],
+  scale: ['전혀 아니다', '아니다', '보통이다', '그렇다', '매우 그렇다'],
   parts: {
     desk: { title: '데스크 코디네이터', subtitle: '예약·접수·수납' },
     counselor: { title: '상담실장', subtitle: '상담·비용 안내' },
@@ -123,7 +123,7 @@ const ko: SurveyCopy = {
   unskipPart: '다시 답하기',
   recommend: {
     question: '가족이나 지인에게 리브성형외과를 추천하시겠습니까?',
-    scale: ['꼭 추천함', '추천함', '보통', '추천 안 함', '전혀 추천 안 함'],
+    scale: ['전혀 추천 안 함', '추천 안 함', '보통', '추천함', '꼭 추천함'],
   },
   comment: {
     question: '좋았던 점, 아쉬웠던 점, 칭찬하고 싶은 직원이 있다면 적어 주세요.',
@@ -188,7 +188,7 @@ const en: SurveyCopy = {
     },
     otherPlaceholder: 'Name of the treatment',
   },
-  scale: ['Strongly agree', 'Agree', 'Neutral', 'Disagree', 'Strongly disagree'],
+  scale: ['Strongly disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly agree'],
   parts: {
     desk: { title: 'Front desk coordinator', subtitle: 'Booking, check-in & payment' },
     counselor: { title: 'Consultation manager', subtitle: 'Consultation & pricing' },
@@ -215,7 +215,7 @@ const en: SurveyCopy = {
   unskipPart: 'Answer this section',
   recommend: {
     question: 'How likely are you to recommend LIV Plastic Surgery to family or friends?',
-    scale: ['Definitely yes', 'Probably yes', 'Not sure', 'Probably not', 'Definitely not'],
+    scale: ['Definitely not', 'Probably not', 'Not sure', 'Probably yes', 'Definitely yes'],
   },
   comment: {
     question: 'Tell us what you liked, what could be better, or any staff member you would like to thank.',
@@ -280,7 +280,7 @@ const ja: SurveyCopy = {
     },
     otherPlaceholder: '施術名をご記入ください',
   },
-  scale: ['とてもそう思う', 'そう思う', 'どちらともいえない', 'そう思わない', 'まったくそう思わない'],
+  scale: ['まったくそう思わない', 'そう思わない', 'どちらともいえない', 'そう思う', 'とてもそう思う'],
   parts: {
     desk: { title: '受付コーディネーター', subtitle: '予約・受付・会計' },
     counselor: { title: 'カウンセラー', subtitle: 'カウンセリング・費用案内' },
@@ -307,7 +307,7 @@ const ja: SurveyCopy = {
   unskipPart: '回答する',
   recommend: {
     question: 'ご家族やご友人にLIV美容クリニックを勧めたいと思いますか？',
-    scale: ['ぜひ勧めたい', '勧めたい', 'どちらともいえない', '勧めない', 'まったく勧めない'],
+    scale: ['まったく勧めない', '勧めない', 'どちらともいえない', '勧めたい', 'ぜひ勧めたい'],
   },
   comment: {
     question: '良かった点、改善してほしい点、褒めたいスタッフがいればご記入ください。',
@@ -372,7 +372,7 @@ const zh: SurveyCopy = {
     },
     otherPlaceholder: '请填写项目名称',
   },
-  scale: ['非常同意', '同意', '一般', '不同意', '非常不同意'],
+  scale: ['非常不同意', '不同意', '一般', '同意', '非常同意'],
   parts: {
     desk: { title: '前台协调员', subtitle: '预约·接待·结账' },
     counselor: { title: '咨询师', subtitle: '咨询·费用说明' },
@@ -399,7 +399,7 @@ const zh: SurveyCopy = {
   unskipPart: '重新作答',
   recommend: {
     question: '您会向家人或朋友推荐LIV整形外科吗？',
-    scale: ['一定会', '会', '一般', '不会', '完全不会'],
+    scale: ['完全不会', '不会', '一般', '会', '一定会'],
   },
   comment: {
     question: '请写下您满意的地方、希望改进的地方，或想表扬的员工。',
@@ -464,7 +464,7 @@ const zhTW: SurveyCopy = {
     },
     otherPlaceholder: '請填寫療程名稱',
   },
-  scale: ['非常同意', '同意', '普通', '不同意', '非常不同意'],
+  scale: ['非常不同意', '不同意', '普通', '同意', '非常同意'],
   parts: {
     desk: { title: '櫃台協調員', subtitle: '預約・報到・結帳' },
     counselor: { title: '諮詢師', subtitle: '諮詢・費用說明' },
@@ -491,7 +491,7 @@ const zhTW: SurveyCopy = {
   unskipPart: '重新作答',
   recommend: {
     question: '您會向家人或朋友推薦LIV整形外科嗎？',
-    scale: ['一定會', '會', '普通', '不會', '完全不會'],
+    scale: ['完全不會', '不會', '普通', '會', '一定會'],
   },
   comment: {
     question: '請寫下您滿意的地方、希望改進的地方，或想表揚的員工。',

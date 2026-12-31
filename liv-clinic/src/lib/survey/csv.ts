@@ -9,12 +9,12 @@ import { readRatings, type SurveyResponseLike } from './summary';
 /**
  * 관리자 「엑셀 내려받기」 — 엑셀이 한글을 깨뜨리지 않도록 BOM 을 붙인 CSV.
  * 자유 의견은 손님이 쓴 글이라 =·+·-·@ 로 시작하면 앞에 ' 를 붙여 수식으로 실행되지 않게 한다.
- * 점수는 설문 화면의 번호와 같다(1 = 매우 그렇다 … 5 = 전혀 아니다). 2026-12-30 전에 내려받은 파일은
- * 5 = 매우 그렇다였으므로, 섞어 보지 않도록 점수 열 제목마다 방향을 적는다.
+ * 점수는 설문 화면의 번호와 같다(5 = 매우 그렇다 … 1 = 전혀 아니다). 2026-12-30~31 사이에 내려받은 파일은
+ * 1 = 매우 그렇다였으므로, 섞어 보지 않도록 점수 열 제목마다 방향을 적는다.
  */
 
-const SCALE_NOTE = '1 매우 그렇다 ~ 5 전혀 아니다';
-const OVERALL_NOTE = '1 꼭 추천함 ~ 5 전혀 추천 안 함';
+const SCALE_NOTE = '5 매우 그렇다 ~ 1 전혀 아니다';
+const OVERALL_NOTE = '5 꼭 추천함 ~ 1 전혀 추천 안 함';
 
 const PART_LABEL: Record<string, string> = Object.fromEntries(
   SURVEY_PARTS.map((part) => [part.id, part.adminLabel]),

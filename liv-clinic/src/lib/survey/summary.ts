@@ -13,10 +13,10 @@ import {
 /**
  * 관리자 화면 「만족도 설문」의 숫자 계산 — 순수 함수(테스트: __tests__/survey.test.ts).
  *
- * 점수는 설문 화면의 단추 번호와 같다(문항 버전 3): 1점 = 매우 그렇다 … 5점 = 전혀 아니다.
- * 그래서 평균은 1점에 가까울수록 좋다.
+ * 점수는 설문 화면의 단추 번호와 같다(문항 버전 4): 5점 = 매우 그렇다 … 1점 = 전혀 아니다.
+ * 그래서 평균은 5점에 가까울수록 좋다.
  *
- * - 종합 평가 = 「가족이나 지인에게 추천하시겠습니까?」 1~5점(1점 꼭 추천함). 추천 비율 = 1~2점을 준 분의 비율.
+ * - 종합 평가 = 「가족이나 지인에게 추천하시겠습니까?」 1~5점(5점 꼭 추천함). 추천 비율 = 4~5점을 준 분의 비율.
  * - 파트 점수 = 그 파트 문항 점수(1~5)를 모두 모은 평균. 넘긴 파트·보이지 않은 파트는 빠진다.
  * - 달은 서울 시각 기준.
  */
@@ -50,7 +50,7 @@ export interface PartStat extends ScoreStat {
 export interface QuestionStat extends ScoreStat {
   id: RatingQuestionId;
   part: PartId;
-  /** 4~5점(아니다 이하)을 준 비율 0~1 */
+  /** 1~2점(아니다 이하)을 준 비율 0~1 */
   negativeShare: number | null;
 }
 
@@ -58,7 +58,7 @@ export interface MonthStat {
   month: string;
   count: number;
   recommendAvg: number | null;
-  /** 1~2점(추천함 이상) 비율 0~1 */
+  /** 4~5점(추천함 이상) 비율 0~1 */
   recommendPositive: number | null;
   parts: Record<PartId, number | null>;
 }
@@ -80,11 +80,11 @@ export interface SurveyComment {
 
 export interface SurveySummary {
   count: number;
-  /** 종합 평가 평균(1~5, 1점에 가까울수록 좋다) */
+  /** 종합 평가 평균(1~5, 5점에 가까울수록 좋다) */
   recommendAvg: number | null;
-  /** 1~2점(추천함 이상) 비율 0~1 */
+  /** 4~5점(추천함 이상) 비율 0~1 */
   recommendPositive: number | null;
-  /** 종합 평가 응답 수: 1~2점(추천함 이상), 3점(보통), 4~5점(추천 안 함 이하) */
+  /** 종합 평가 응답 수: 4~5점(추천함 이상), 3점(보통), 1~2점(추천 안 함 이하) */
   positive: number;
   neutral: number;
   negative: number;
@@ -119,7 +119,7 @@ export function readRatings(raw: unknown): Partial<Record<RatingQuestionId, numb
   return out;
 }
 
-/** 1~2점(추천하겠다)을 준 비율 0~1. 응답이 없으면 null */
+/** 4~5점(추천하겠다)을 준 비율 0~1. 응답이 없으면 null */
 export function positiveShareOf(scores: number[]): number | null {
   if (scores.length === 0) return null;
   return scores.filter(isPositiveScore).length / scores.length;
