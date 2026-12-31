@@ -8,6 +8,7 @@
 // 끝 코드: 전부 통과 0, 하나라도 실패 1.
 //
 // 계획서: docs/superpowers/plans/2026-12-15-ai-search-visibility.md
+// B1~B6 은 2026-12-31 검색과 홈페이지 최적화에서 더했다(docs/05-handoff/search-site-optimization-new-session.md).
 
 const args = process.argv.slice(2);
 const BASE = (args.find((a) => /^https?:\/\//.test(a)) ?? 'https://liv-clinic.net').replace(/\/$/, '');
@@ -214,6 +215,94 @@ const TASKS = {
   async A9() {
     const r = await get('/ko');
     check('A9', 'naver-site-verification 태그', /<meta[^>]+name=["']naver-site-verification["'][^>]+content=["'][^"']{8,}["']/i.test(r.html));
+  },
+  // ── 2026-12-31 검색과 홈페이지 최적화(계획: docs/05-handoff/search-site-optimization-new-session.md) ──
+
+  // B1 사이트맵: 칼럼과 가이드의 수정일, 한글 주소 인코딩
+  async B1() {
+    const sm = await get('/sitemap.xml');
+    const urls = [...sm.html.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => ({
+      loc: m[1].match(/<loc>(.*?)<\/loc>/)?.[1] ?? '',
+      lastmod: m[1].match(/<lastmod>(.*?)<\/lastmod>/)?.[1],
+    }));
+    check('B1', '사이트맵을 읽었다', sm.status === 200 && urls.length > 600, `주소 ${urls.length}개`);
+    const guides = urls.filter((u) => /\/guides\/[^/]+$/.test(u.loc));
+    const dated = guides.filter((u) => /^\d{4}-\d{2}-\d{2}$/.test(u.lastmod ?? ''));
+    check('B1', '칼럼과 가이드 글마다 수정일이 있다', guides.length > 0 && dated.length === guides.length, `${dated.length}/${guides.length}`);
+    const hubs = urls.filter((u) => /\/guides$/.test(u.loc));
+    check('B1', '칼럼 목록에도 수정일이 있다', hubs.length > 0 && hubs.every((u) => u.lastmod), `${hubs.filter((u) => u.lastmod).length}/${hubs.length}`);
+    const column = urls.find((u) => u.loc.endsWith('/ko/guides/skin-botox-resistance'));
+    check('B1', '스킨보톡스 칼럼의 수정일이 원고와 같다(2026-12-14)', column?.lastmod === '2026-12-14', String(column?.lastmod));
+    const undated = urls.filter((u) => /\/(ko|en)(\/pricing|\/lifting\/ulthera)?$/.test(u.loc));
+    check('B1', '날짜를 모르는 페이지에는 수정일을 넣지 않는다', undated.length === 6 && undated.every((u) => !u.lastmod), `${undated.filter((u) => u.lastmod).length}건에 수정일`);
+    const raw = urls.filter((u) => /[가-힣]/.test(u.loc));
+    check('B1', '사이트맵 주소에 인코딩하지 않은 한글이 없다', raw.length === 0, `${raw.length}건`);
+  },
+
+  // B2 칼럼과 가이드의 공개일, 수정일에 한국 시간대
+  async B2() {
+    const kst = /^\d{4}-\d{2}-\d{2}T00:00:00\+09:00$/;
+    for (const p of ['/ko/guides/skin-botox-resistance', '/en/guides/ultherapy-cost-seoul']) {
+      const r = await get(p);
+      const article = nodesOfType(r.ld, 'Article')[0] ?? {};
+      check('B2', `${p} 구조화 데이터의 공개일과 수정일`, kst.test(article.datePublished ?? '') && kst.test(article.dateModified ?? ''), `${article.datePublished} / ${article.dateModified}`);
+      const og = r.html.match(/<meta property="article:published_time" content="([^"]+)"/)?.[1];
+      check('B2', `${p} 공유 메타의 공개일`, kst.test(og ?? ''), String(og));
+    }
+  },
+
+  // B3 칼럼 목록, 상담 예약, 상담 준비 카드의 페이지 구조화 데이터
+  async B3() {
+    const crumbs = (node) => node?.breadcrumb?.itemListElement?.length ?? 0;
+    const hub = await get('/ko/guides');
+    const collection = nodesOfType(hub.ld, 'CollectionPage')[0];
+    check('B3', '칼럼 목록에 CollectionPage 와 경로 표시', !!collection && crumbs(collection) === 2, `경로 ${crumbs(collection)}칸`);
+    const list = nodesOfType(hub.ld, 'ItemList').find((l) => (l.itemListElement ?? []).some((i) => String(i.url ?? '').includes('/ko/guides/')));
+    const items = list?.itemListElement ?? [];
+    check('B3', '칼럼 목록에 글 목록(6편 이상, 화면의 카드와 같은 주소)', items.length >= 6 && list.numberOfItems === items.length && items.every((i) => hub.html.includes(`href="${new URL(i.url).pathname}"`)), `${items.length}편`);
+    const contact = await get('/ko/contact');
+    const contactPage = nodesOfType(contact.ld, 'ContactPage')[0];
+    check('B3', '상담 예약에 ContactPage 와 경로 표시', !!contactPage && crumbs(contactPage) === 2 && String(contactPage.url).endsWith('/ko/contact'));
+    const prep = await get('/ko/consult-prep');
+    const prepPage = nodesOfType(prep.ld, 'WebPage').find((x) => String(x.url ?? '').endsWith('/ko/consult-prep'));
+    check('B3', '상담 준비 카드에 WebPage 와 경로 표시', !!prepPage && crumbs(prepPage) === 2);
+  },
+
+  // B4 번역에 남아 있던 "LIV Clinic" 표기
+  async B4() {
+    for (const p of ['/vi/lifting/ulthera', '/vi/lifting/thread', '/th/lifting/ulthera', '/fr/lifting/thread', '/mn/lifting/ulthera', '/ar/lifting/thread', '/ru/laser/pigmentation', '/ko/lifting/ulthera']) {
+      const r = await get(p);
+      check('B4', `${p} 제목과 본문에 "LIV Clinic" 없음`, r.status === 200 && !/LIV Clinic/.test(title(r.html)) && !/LIV Clinic/.test(r.text), title(r.html).slice(0, 80));
+    }
+  },
+
+  // B5 한국어에만 있는 병원 기본 정보를 다른 언어 주소로 찾아오면 그 언어의 병원 소개로 보낸다
+  async B5() {
+    for (const locale of ['en', 'ja', 'zh', 'th', 'fr', 'mn']) {
+      let status = 0;
+      let location = '';
+      try {
+        const r = await fetch(BASE + `/${locale}/about/facts`, { headers: { 'User-Agent': UA, 'x-liv-check': '1' }, redirect: 'manual' });
+        status = r.status;
+        location = r.headers.get('location') ?? '';
+      } catch (e) {
+        location = String(e);
+      }
+      const target = location ? new URL(location, BASE).pathname : '';
+      check('B5', `/${locale}/about/facts → /${locale}/about`, [301, 308].includes(status) && target === `/${locale}/about`, `${status} ${location}`);
+    }
+    const ko = await get('/ko/about/facts');
+    check('B5', '/ko/about/facts 는 그대로 200', ko.status === 200, `status=${ko.status}`);
+  },
+
+  // B6 첫 화면에서 받지 않아야 할 것(서버 HTML 로 볼 수 있는 범위)
+  async B6() {
+    const ko = await get('/ko');
+    check('B6', '홈 서버 HTML 에 유튜브 표지 주소가 없다(화면 가까이 왔을 때 받는다)', ko.status === 200 && !ko.html.includes('maxresdefault.jpg'));
+    check('B6', '홈 서버 HTML 에 원장 소개 배경 사진이 없다', ko.status === 200 && !/background-image:[^"]*aptos/.test(ko.html));
+    check('B6', '홈 서버 HTML 에 지도 스크립트가 없다', ko.status === 200 && !ko.html.includes('oapi.map.naver.com'));
+    const ulthera = await get('/ko/lifting/ulthera');
+    check('B6', '시술 페이지 서버 HTML 에 팝업 그림이 없다', ulthera.status === 200 && !/storage\/v1\/object\/public\/popups/.test(ulthera.html));
   },
 };
 
