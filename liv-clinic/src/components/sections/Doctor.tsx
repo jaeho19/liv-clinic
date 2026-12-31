@@ -6,6 +6,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { AnimateOnScroll, Button } from '@/components/ui';
+import LazyBackground from '@/components/ui/LazyBackground';
 import { SOCIAL_LINKS } from '@/lib/constants';
 import { trackDoctorView, trackSocialClick } from '@/lib/analytics-events';
 import { optimizedImageUrl } from '@/lib/optimizedImageUrl';
@@ -151,9 +152,9 @@ export default function Doctor() {
                       transition={{ delay: index * 0.1 }}
                       whileHover={{ scale: 1.05 }}
                     >
-                      <div
+                      <LazyBackground
+                        src={optimizedImageUrl(item.src, 640)}
                         className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-110"
-                        style={{ backgroundImage: `url(${optimizedImageUrl(item.src, 640)})` }}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
                       <div className="absolute bottom-0 left-0 right-0 p-2">
@@ -208,10 +209,7 @@ export default function Doctor() {
                     aria-label={t('ui.playVideo')}
                   >
                     {/* Thumbnail Background */}
-                    <div
-                      className="absolute inset-0 bg-cover bg-center"
-                      style={{ backgroundImage: `url(${FEATURED_VIDEO.thumbnail})` }}
-                    />
+                    <LazyBackground src={FEATURED_VIDEO.thumbnail} className="absolute inset-0 bg-cover bg-center" />
                     {/* Fallback Gradient */}
                     <div className="absolute inset-0 bg-gradient-to-br from-secondary/60 to-secondary/80" />
 

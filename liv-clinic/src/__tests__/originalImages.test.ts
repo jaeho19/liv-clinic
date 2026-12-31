@@ -35,7 +35,18 @@ describe('공개 화면은 그림 원본을 그대로 내보내지 않는다', (
         .map((m) => `${f.name}: ${m[1]}`)
     );
     expect(raw.sort()).toEqual([
-      'components/sections/Doctor.tsx: ${FEATURED_VIDEO.thumbnail}', // 유튜브 표지
+      'components/ui/LazyBackground.tsx: ${src}', // 늦게 받는 상자 — 넘겨받은 주소를 그대로 그린다(넘기는 쪽은 아래 테스트가 본다)
+    ]);
+  });
+
+  it('늦게 받는 배경(LazyBackground)에 넘기는 주소도 optimizedImageUrl 을 거친다 — 유튜브 표지만 예외', () => {
+    const raw = files.flatMap((f) =>
+      [...code(f.body).matchAll(/<LazyBackground\s[^>]*?src=\{([^}]*)\}/g)]
+        .filter((m) => !m[1].startsWith('optimizedImageUrl('))
+        .map((m) => `${f.name}: ${m[1]}`)
+    );
+    expect(raw.sort()).toEqual([
+      'components/sections/Doctor.tsx: FEATURED_VIDEO.thumbnail', // 유튜브 표지
     ]);
   });
 });

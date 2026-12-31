@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
+import { watchNearViewport } from '@/lib/nearViewport';
 import { destroyMapSafely, naverMapScriptUrl, NAVER_MAP_SCRIPT_SELECTOR } from './naverMapSdk';
 
 interface NaverMapProps {
@@ -58,9 +59,12 @@ export default function NaverMap({
   const resolvedMarkerTitle = markerTitle ?? t('markerTitle');
   const resolvedInfoWindowText = infoWindowText ?? t('infoWindowSubway');
   const mapRef = useRef<HTMLDivElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<naver.maps.Map | null>(null);
   const retryTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
+  // 지도가 화면 가까이 올 때까지 SDK 를 받지 않는다(@/lib/nearViewport).
+  const [isNear, setIsNear] = useState(false);
   const [error, setError] = useState<string | false>(false);
 
   const initMap = useCallback(function initializeMap() {
@@ -119,8 +123,14 @@ export default function NaverMap({
     });
   }, [lat, lng, zoom, resolvedMarkerTitle, resolvedInfoWindowText]);
 
+  useEffect(() => {
+    if (isNear || !wrapperRef.current) return;
+    return watchNearViewport(wrapperRef.current, () => setIsNear(true));
+  }, [isNear]);
+
   // 스크립트 로딩
   useEffect(() => {
+    if (!isNear) return;
     const clientId = process.env.NEXT_PUBLIC_NAVER_MAP_CLIENT_ID;
 
     if (!clientId) {
@@ -238,7 +248,7 @@ export default function NaverMap({
       if (waitReadyId) clearInterval(waitReadyId);
       if (sdkTimeoutId) clearTimeout(sdkTimeoutId);
     };
-  }, [mapLanguage]);
+  }, [mapLanguage, isNear]);
 
   // 지도 초기화
   useEffect(() => {
@@ -276,7 +286,7 @@ export default function NaverMap({
   }
 
   return (
-    <div className={className}>
+    <div ref={wrapperRef} className={className}>
       {!isLoaded && (
         <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary/10 to-secondary/20 z-10">
           <div className="text-center">
