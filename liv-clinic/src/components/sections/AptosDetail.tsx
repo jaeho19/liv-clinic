@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { SectionHeading, TreatmentCta, TreatmentHero } from '@/components/treatment';
 import InternationalNotice from './InternationalNotice';
+import NamicaPhases from './NamicaPhases';
 import TreatmentSummary from './TreatmentSummary';
 import RelatedColumns from './RelatedColumns';
 
@@ -17,73 +18,6 @@ const plain = (html: string) => html.replace(/<[^>]+>/g, '');
 
 /** 번역 문구 안의 <strong> 을 살린다 */
 const Rich = ({ html }: { html: string }) => <span dangerouslySetInnerHTML={{ __html: html }} />;
-
-// 돌기가 있는 실 위에 크기가 다른 세 가지 히알루론산 캡슐이 붙어 있고, 둘레로 조금씩 풀려나오는 모습.
-// 좌표는 서버와 브라우저의 끝자리가 갈리지 않게 반올림한다.
-const threadY = (x: number) => 112 - 16 * Math.sin((x / 400) * 2 * Math.PI);
-const THREAD_PATH = `M${Array.from({ length: 41 }, (_, i) => `${i * 10} ${threadY(i * 10).toFixed(1)}`).join('L')}`;
-const COG_PATH = Array.from({ length: 15 }, (_, i) => 18 + i * 26)
-  .map((x) => `M${x + 9} ${(threadY(x) - 11).toFixed(1)}L${x} ${threadY(x).toFixed(1)}L${x + 9} ${(threadY(x) + 11).toFixed(1)}`)
-  .join('');
-const CAPSULES = [
-  { label: 'MICRO', x: 82, r: 32, at: [82], dots: 12 },
-  { label: 'SUB', x: 214, r: 19, at: [190, 238], dots: 8 },
-  { label: 'NANO', x: 331, r: 10, at: [300, 331, 362], dots: 6 },
-].map((group) => ({
-  ...group,
-  capsules: group.at.map((x) => ({ x, y: Number(threadY(x).toFixed(1)) })),
-  released: group.at.flatMap((x) =>
-    Array.from({ length: group.dots }, (_, i) => {
-      const angle = ((i + 0.5) / group.dots) * 2 * Math.PI;
-      const distance = group.r + (i % 2 ? 9 : 16);
-      return { x: (x + distance * Math.cos(angle)).toFixed(1), y: (threadY(x) + distance * Math.sin(angle)).toFixed(1) };
-    })
-  ),
-}));
-
-const NamicaDiagram = () => (
-  <svg viewBox="0 0 400 230" className="h-auto w-full max-w-xl" direction="ltr" aria-hidden="true">
-    <rect width="400" height="230" fill="#f5e6df" />
-    <rect y="176" width="400" height="54" fill="#e8d4c8" />
-    <g fill="none" stroke="#a8641c" strokeLinecap="round" strokeLinejoin="round">
-      <motion.path
-        d={THREAD_PATH}
-        strokeWidth="4"
-        initial={{ pathLength: 0 }}
-        whileInView={{ pathLength: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 1, ease: 'easeOut' }}
-      />
-      <motion.path
-        d={COG_PATH}
-        strokeWidth="2"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.4, delay: 0.7 }}
-      />
-    </g>
-    {CAPSULES.map((group, i) => (
-      <g key={group.label}>
-        {group.capsules.map((capsule) => (
-          <circle key={capsule.x} cx={capsule.x} cy={capsule.y} r={group.r} fill="#f3b562" stroke="#a8641c" strokeWidth="1.5" />
-        ))}
-        {/* 큰 입자부터 차례로 풀려나온다 */}
-        <motion.g
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.9 + i * 0.5 }}
-        >
-          {group.released.map((dot) => (
-            <circle key={`${dot.x} ${dot.y}`} cx={dot.x} cy={dot.y} r="2" fill="#a8641c" />
-          ))}
-        </motion.g>
-        <text x={group.x} y="207" className="text-xs font-medium" fill="#3b2a23" textAnchor="middle">{group.label}</text>
-      </g>
-    ))}
-  </svg>
-);
 
 /** 연수 사진. 폭의 비를 사진 비율에 맞춰, 자르지 않고도 높이가 나란하다. EXIF 로 돌아간 사진은 바로 선 크기를 적는다. */
 const GALLERY = [
@@ -171,7 +105,6 @@ export default function AptosDetail() {
 
   const namicaDescription = raw<string>('namicaSection.description');
   const namicaFeatures = raw<{ text: string }[]>('namicaSection.features');
-  const phaseEffects = raw<{ phase: string; period: string; description: string; detail: string }[]>('phaseEffects');
   const positioning = raw<{ code: string; desc: string }[]>('lineupSection.positioning');
   const products = raw<{ name: string; desc: string }[]>('lineupSection.products');
   const certifications = raw<{ label: string; value: string }[]>('certifications');
@@ -192,44 +125,30 @@ export default function AptosDetail() {
       {/* 한눈에 보기 — 이 페이지가 보여 주는 값을 한 문단으로(한국어만) */}
       <TreatmentSummary name={t('lifting.aptos.name')} intro={namicaDescription} facts={facts} />
 
-      {/* NAMICA 기술 — 실에 붙은 캡슐 그림과 네 가지 */}
+      {/* NAMICA 기술과 네 가지 특징 */}
       <section className="section-gap-lg bg-background">
-        <div className="container-custom">
-          <SectionHeading title={d('namicaSection.title')} />
-          <p className="mt-4 max-w-3xl text-body leading-relaxed text-mono md:text-lg">
-            <Rich html={namicaDescription} />
-          </p>
-          <div className="mt-10 grid items-center gap-8 md:mt-14 lg:grid-cols-2 lg:gap-16">
-            <figure>
-              <NamicaDiagram />
-              <figcaption className="mt-3 text-small text-mono-light">{d('namicaIllustration.subtitle')}</figcaption>
-            </figure>
-            <ul>
-              {namicaFeatures.map((feature) => (
-                <li key={feature.text} className="border-t border-secondary/15 py-4 text-lg font-bold text-secondary last:border-b md:py-5 md:text-xl">
-                  {feature.text}
-                </li>
-              ))}
-            </ul>
+        <div className="container-custom grid gap-8 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <SectionHeading title={d('namicaSection.title')} />
+            <p className="mt-4 text-body leading-relaxed text-mono md:text-lg">
+              <Rich html={namicaDescription} />
+            </p>
           </div>
+          <ul>
+            {namicaFeatures.map((feature) => (
+              <li key={feature.text} className="border-t border-secondary/15 py-4 text-lg font-bold text-secondary last:border-b md:py-5 md:text-xl">
+                {feature.text}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* 3단계 효과 — 공용 EffectTimeline 과 같은 모양. 단계마다 설명이 두 줄이라 여기서 그린다. */}
+      {/* 3단계 효과 — 크기가 다른 세 입자가 차례로 풀려나오는 그림 */}
       <section className="section-gap-lg bg-white">
         <div className="container-custom">
-          <SectionHeading title={d('phaseSection.title')} lead={d('phaseSection.description')} className="mb-8 md:mb-12" />
-          <ol className="relative grid gap-y-6 border-s border-secondary/25 ps-6 lg:grid-cols-3 lg:gap-10 lg:border-s-0 lg:border-t lg:ps-0 lg:pt-6">
-            {phaseEffects.map((effect) => (
-              <li key={effect.phase} className="relative">
-                <span aria-hidden="true" className="absolute -start-[29px] top-2 h-2.5 w-2.5 rounded-full bg-primary-ink lg:-top-[29px] lg:start-0" />
-                <span className="block text-small text-mono-light">{effect.period}</span>
-                <h3 className="mt-0.5 text-lg font-bold text-secondary md:text-xl">{effect.phase}</h3>
-                <p className="mt-2 text-body font-bold text-mono">{effect.description}</p>
-                <p className="mt-0.5 text-body text-mono">{effect.detail}</p>
-              </li>
-            ))}
-          </ol>
+          <SectionHeading title={d('phaseSection.title')} lead={d('phaseSection.description')} />
+          <NamicaPhases />
         </div>
       </section>
 

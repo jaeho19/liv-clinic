@@ -3012,7 +3012,8 @@
           },
           "fillerTypes": {
             "title": "部位別カスタムフィラー",
-            "subtitle": "施術部位と目的に応じて最適なフィラー硬度を選択します",
+            "subtitle": "施術部位と目的に応じて最適なフィラー硬度を選択します",
+            "figureNote": "同じ重さをかけたときの違いを表した図です",
             "types": [
               {
                 "type": "Soft",
@@ -4121,10 +4122,6 @@
               }
             ]
           },
-          "beforeAfterSection": {
-            "title": "肌トーン変化の過程",
-            "subtitle": "レーザートーニングを重ねながら変わる肌トーン"
-          },
           "equipmentSection": {
             "badge": "LIV 保有機器",
             "title": "レーザートーニング機器",
@@ -4224,12 +4221,7 @@
             "dermis": "真皮",
             "deepDermis": "深部真皮",
             "laserHead": "1064nm Nd:YAG 低出力照射",
-            "mechanismDesc": "低出力繰り返し照射でメラニンを徐々に分解",
-            "before": "Before",
-            "after": "After",
-            "beforeDesc": "不均一な肌トーン",
-            "afterDesc": "クリアで均一な肌トーン",
-            "laserToning": "レーザートーニング"
+            "mechanismDesc": "低出力繰り返し照射でメラニンを徐々に分解"
           },
           "cta": {
             "title": "クリアで明るい肌トーンを取り戻しましょう",

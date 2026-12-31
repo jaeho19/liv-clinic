@@ -2,6 +2,7 @@
 // 층 이름과 깊이와 온도와 비율은 페이지에 적힌 것만 쓴다. 이름은 번역 파일에 있고 여기에는 자리만 있다.
 import * as B from './bench.mjs';
 import * as T from './tools.mjs';
+import * as U from './subjects.mjs';
 
 const [LEFT, MIDDLE, RIGHT] = B.STOPS;
 /** 시술하지 않는 단계에서 기구가 물러나는 거리 — 맨 오른쪽 자리에서 더 */
@@ -98,6 +99,29 @@ function thermage() {
   };
 }
 
+// ── 덴서티: 표피, 진피, 피하지방, SMAS ───────────────────────────────────
+function density() {
+  const layers = [
+    { to: 13, fill: EPIDERMIS, kind: 'cells', ink: 0.3 },
+    { to: 47, fill: '#efdacd', kind: 'bundle', live: true },
+    { to: 68, fill: '#e3c5ad', kind: 'fat', size: 3.9 },
+    { to: 84, fill: '#c2a396', kind: 'sheet', ink: 0.55 },
+  ];
+  return {
+    layers,
+    tool: 'density',
+    side: () => ({}),
+    data: () => ({
+      STOPS: B.STOPS,
+      DERMIS: { top: 13, low: 47, clip: B.bandOf(layers, 1) },
+      FIBERS: strands(16, 44.5, { rows: 4, length: 30, gap: 5, seed: 37 }),
+      NEW_FIBERS: strands(19.4, 41, { rows: 3, length: 25, gap: 8, seed: 59 }),
+      /** 에너지가 닿는 자리 — 같은 간격, 같은 크기. 기구가 서는 자리마다 여섯 */
+      SPOTS: B.STOPS.map((x) => [-10.33, 0, 10.33].flatMap((dx) => [23.5, 36.5].map((d) => [round(x + dx), d]))),
+    }),
+  };
+}
+
 // ── 온다: 표피(접촉 냉각), 진피층 약 20%, 피하지방층 약 80% ──────────────────
 function onda() {
   const layers = [
@@ -122,6 +146,20 @@ function onda() {
   };
 }
 
+/** 삽입점에서 피하지방을 지나 SMAS 바로 위까지 내려가는 실. 오른쪽으로 한 번 부풀었다 돌아온다. */
+function suture(size = 1) {
+  const [p0, p1, p2] = [[0, 0], [24, 32], [6, 62]].map((p) => p.map((v) => v * size));
+  const point = (t) => [0, 1].map((i) => (1 - t) ** 2 * p0[i] + 2 * (1 - t) * t * p1[i] + t ** 2 * p2[i]);
+  const slope = (t) => { const [a, b] = [0, 1].map((i) => 2 * (1 - t) * (p1[i] - p0[i]) + 2 * t * (p2[i] - p1[i])); return Math.atan2(b, a); };
+  const cogs = [0.34, 0.45, 0.56, 0.67, 0.78, 0.89].map((t) => {
+    const [cx, cy] = point(t);
+    const back = slope(t) + Math.PI;
+    // 돌기는 실에서 삽입점 쪽으로 비스듬히 선다
+    return [-0.6, 0.6].map((turn) => B.poly([[cx, cy], [cx + 5.4 * Math.cos(back + turn), cy + 5.4 * Math.sin(back + turn)]], false)).join('');
+  });
+  return { path: B.poly(B.steps(0, 1, 0.05).map(point), false), cogs: cogs.join('') };
+}
+
 // ── 실리프팅: 표피, 진피, 피하지방, SMAS ─────────────────────────────────
 function thread() {
   const layers = [
@@ -130,19 +168,7 @@ function thread() {
     { to: 64, fill: '#e6cab0', kind: 'fat', size: 4.5 },
     { to: 84, fill: '#c2a396', kind: 'sheet', ink: 0.55 },
   ];
-  // 삽입점에서 피하지방을 지나 SMAS 바로 위까지 내려가는 실. 오른쪽으로 한 번 부풀었다 돌아온다.
-  const threads = [LEFT - 8, MIDDLE - 6, RIGHT - 4].map((x) => {
-    const [p0, p1, p2] = [[0, 0], [24, 32], [6, 62]];
-    const point = (t) => [0, 1].map((i) => (1 - t) ** 2 * p0[i] + 2 * (1 - t) * t * p1[i] + t ** 2 * p2[i]);
-    const slope = (t) => { const [a, b] = [0, 1].map((i) => 2 * (1 - t) * (p1[i] - p0[i]) + 2 * t * (p2[i] - p1[i])); return Math.atan2(b, a); };
-    const cogs = [0.34, 0.45, 0.56, 0.67, 0.78, 0.89].map((t) => {
-      const [cx, cy] = point(t);
-      const back = slope(t) + Math.PI;
-      // 돌기는 실에서 삽입점 쪽으로 비스듬히 선다
-      return [-0.6, 0.6].map((turn) => B.poly([[cx, cy], [cx + 5.4 * Math.cos(back + turn), cy + 5.4 * Math.sin(back + turn)]], false)).join('');
-    });
-    return { x, path: B.poly(B.steps(0, 1, 0.05).map(point), false), cogs: cogs.join('') };
-  });
+  const threads = [LEFT - 8, MIDDLE - 6, RIGHT - 4].map((x) => ({ x, ...suture() }));
   const r = B.random(41);
   /** 실을 따라 새로 생기는 콜라겐 */
   const collagen = [0.2, 0.32, 0.44, 0.56, 0.68, 0.8, 0.92].flatMap((t, i) => {
@@ -278,12 +304,128 @@ function skintone() {
   };
 }
 
-export const FIGURES = { ulthera, shurink, thermage, onda, thread, laser, pigment, skintone };
+// ── 여섯 시술 비교 ────────────────────────────────────────────
+// 표피, 진피, 피하지방, SMAS, 심부층. 1.5mm 와 3.0mm 는 진피의 위와 아래, 4.5mm 는 SMAS, 6.0mm 와 9.0mm 는 심부층에 놓는다(두 HIFU 페이지에 적힌 대로).
+const DEEP_AT = { 1.5: 17, 3: 28, 4.5: 60, 6: 70.5, 9: 79 };
 
-/** 부품을 모두 만든다. 그림 파일은 겹(layer)별로 나뉜다. */
-export function assemble(name) {
-  const spec = FIGURES[name]();
-  const list = B.partsList();
+function lineup() {
+  const layers = [
+    { to: 10, fill: EPIDERMIS, kind: 'cells', ink: 0.3 },
+    { to: 34, fill: '#ecd7ca', kind: 'bundle', ink: 0.3 },
+    { to: 54, fill: '#e6cab0', kind: 'fat', size: 4 },
+    { to: 66, fill: '#c9ab9d', kind: 'sheet', ink: 0.5 },
+    { to: 84, fill: '#b4978b', kind: 'bundle', ink: 0.4 },
+  ];
+  const drawn = [['ulthera', T.hifu], ['thermage', T.radio], ['onda', T.wave], ['density', T.density], ['shurink', (list, x) => { T.cartridge(list, x); return T.shooter(list, x); }], ['thread', (list, x) => T.needle(list, x)]];
+  return {
+    view: B.LINEUP,
+    layers,
+    files: { bench: 'lineup-bench', block: 'lineup-skin', arm: 'lineup-arms', ...Object.fromEntries(drawn.map(([id]) => [`tool-${id}`, `lineup-${id}`])) },
+    compose(list) {
+      B.bench(list);
+      B.tray(list);
+      const names = B.skinBlock(list, layers);
+      const lamps = drawn.map(([id, tool], i) => {
+        const layer = `tool-${id}`;
+        const x = B.SET.stops[i];
+        const lamp = tool({ ...list, slab: (_, ...rest) => list.slab(layer, ...rest), cylinder: (_, ...rest) => list.cylinder(layer, ...rest) }, x);
+        T.arm(list, x, id === 'thread' ? B.BLK.y1 : undefined);
+        return lamp;
+      });
+      const mids = layers.map((it, i) => ((i ? layers[i - 1].to : 0) + it.to) / 2);
+      return {
+        data: {
+          ...stageOf(),
+          /** 시술마다 기구가 서는 자리(x)와 표시창 */
+          PLACES: drawn.map(([id], i) => ({ id, x: B.SET.stops[i], lamp: lamps[i] })),
+          NAMES: names.map((p) => ({ label: p })),
+          PAN: pan(mids),
+          DERMIS: { top: 10, low: 34, clip: B.bandOf(layers, 1) },
+          FAT: { top: 34, low: 54 },
+          FOCI: { ulthera: [1.5, 3, 4.5].map((mm) => DEEP_AT[mm]), shurink: [1.5, 3, 4.5, 6, 9].map((mm) => DEEP_AT[mm]) },
+          ENERGY: { dermis: [[-6, 22], [6, 22]], fat: [[-15, 40], [-5, 39.4], [5, 40], [15, 39.4], [-10, 48.4], [0, 47.8], [10, 48.4], [20, 47.8]].map(([x, d]) => [x - 2.5, d]) },
+          THREAD: suture(52 / 62),
+        },
+      };
+    },
+  };
+}
+
+/** 긴 그림의 좌표계 — 짧은 받침의 것은 stage.ts 에 있다 */
+const stageOf = () => {
+  const { front, alongX, down } = B.faces();
+  return { VIEW: { width: B.SET.w, height: B.SET.h }, FRONT: `matrix(${front.map((v) => Number(v.toFixed(4))).join(' ')})`, RAIL: [(alongX[0] / B.SET.w) * 100, (alongX[1] / B.SET.h) * 100].map((v) => Number(v.toFixed(4))), DEPTH: Number(down[1].toFixed(4)) };
+};
+
+/**
+ * 휴대폰에서는 긴 그림을 ZOOM 배로 키워 두고, 고른 시술이 보이게 블록이 놓인 방향을 따라 옮긴다.
+ * 그 방향으로 옮기면 층의 높이가 화면에서 그대로라 층 이름은 오른쪽 끝에 붙박아 둘 수 있다.
+ */
+const ZOOM = 1.95;
+/** 층 이름을 두는 자리(창 너비에 대한 비율) — 블록은 그 앞에서 옅어진다 */
+const GUTTER = 0.75;
+function pan(mids) {
+  const { front, alongX } = B.faces();
+  const { w } = B.SET;
+  const slope = alongX[1] / alongX[0];
+  const open = w / ZOOM;
+  const [left, right] = [B.at([B.SET.base.x, B.SET.base.y + B.SET.base.d, 0])[0] - 8, B.at([B.BLK.x1, B.BLK.y1, 0])[0] - open * (GUTTER - 0.06)];
+  const shifts = B.SET.stops.map((x) => Math.min(Math.max(B.at([x, B.BLK.y1, 0])[0] - open * 0.4, left), right));
+  // 창의 위아래 — 가로대 위 손잡이와 받침 앞쪽 바닥이 들어오게
+  const line = ([x, y]) => y - slope * x;
+  const top = line(B.at([0, -41, B.RAIL_Z + 16])) - 4;
+  const low = line(B.at([0, B.SET.base.y + B.SET.base.d, -16])) + slope * open + 8;
+  const frontAt = front[5] - slope * front[4];
+  const pct = (v, of) => Number(((v / of) * 100).toFixed(2));
+  return {
+    zoom: ZOOM,
+    gutter: GUTTER * 100,
+    /** 창의 세로(가로에 대한 %) */
+    tall: pct(low - top, open),
+    /** 시술마다 옮기는 거리(창의 가로에 대한 %) */
+    shifts: shifts.map((x) => [pct(-x, open), pct(-(slope * x + top), open)]),
+    /** 층 이름의 높이(창의 세로에 대한 %) */
+    names: mids.map((d) => pct(frontAt + slope * open * GUTTER + d * B.faces().down[1] - top, low - top)),
+  };
+}
+
+// ── 압토스 나미카: 크기가 다른 세 입자 ────────────────────────────────
+function namica() {
+  return {
+    view: B.LOW,
+    files: { bench: 'namica-bench' },
+    compose(list) {
+      const flat = { ...list, slab: (_, ...rest) => list.slab('bench', ...rest), cylinder: (_, ...rest) => list.cylinder('bench', ...rest), add: (_, ...rest) => list.add('bench', ...rest) };
+      B.floor(flat);
+      B.tray(flat);
+      const names = U.suture(flat);
+      U.jars(flat);
+      return { data: { VIEW: { width: B.SET.w, height: B.SET.h }, NAMES: names.map((p) => ({ label: p })), ...U.jarShape(), PARTICLES: U.particles() } };
+    },
+  };
+}
+
+// ── 필러: 같은 무게로 누른 세 가지 젤 ─────────────────────────────────
+function filler() {
+  return {
+    view: B.LOW,
+    files: { bench: 'filler-bench', tool: 'filler-weight' },
+    compose(list) {
+      const flat = { ...list, slab: (_, ...rest) => list.slab('bench', ...rest), cylinder: (_, ...rest) => list.cylinder('bench', ...rest) };
+      B.floor(flat);
+      B.tray(flat);
+      U.gauge(flat);
+      U.weight(list);
+      const { alongX } = B.faces();
+      return { data: { VIEW: { width: B.SET.w, height: B.SET.h }, ...U.gelShape(), ACROSS: U.GELS.map((x) => [(alongX[0] * x * 100) / B.SET.w, (alongX[1] * x * 100) / B.SET.h].map((v) => Number(v.toFixed(3)))) } };
+    },
+  };
+}
+
+export const FIGURES = { ulthera, shurink, thermage, onda, density, thread, laser, pigment, skintone, lineup, namica, filler };
+
+/** 기구 하나와 피부 블록 하나 */
+function single(spec, list, name) {
   const x = (spec.stops ?? B.STOPS)[0];
   B.bench(list);
   B.tray(list);
@@ -292,5 +434,14 @@ export function assemble(name) {
   spec.extra?.(list);
   const lamp = T[spec.tool](list, x, spec.toolY);
   T.arm(list, x, spec.toolY);
-  return { spec, list, names, lamp, x, data: spec.data({ side, names }) };
+  return { names, lamp, x, files: { block: `skin-${name}`, tool: `tool-${spec.toolFile ?? name}` }, data: spec.data({ side, names }) };
+}
+
+/** 부품을 모두 만든다. 그림 파일은 겹(layer)별로 나뉜다. draw 는 그 그림의 받침과 카메라가 걸려 있는 동안 불린다. */
+export function assemble(name, draw = (made) => made) {
+  const spec = FIGURES[name]();
+  return B.using(spec.view ?? B.STAND, () => {
+    const list = B.partsList();
+    return draw({ spec, list, files: spec.files, ...(spec.compose ? spec.compose(list) : single(spec, list, name)) });
+  });
 }

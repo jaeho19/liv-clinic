@@ -25,7 +25,7 @@ const hurt = (i: number) => (i * 7) % 10 < 4;
 const PREY = CELLS.map((cell, i) => ({ cell, i })).filter(({ cell, i }) => hurt(i) && cell[1] > 46 && cell[1] < 74 && Math.abs(cell[0]) < 46).filter((_, n) => n % 2 === 0).slice(0, 4);
 
 /** 물결 한 줄기. 한 파장(9)만큼 내려가면 처음과 같은 모양이라 끊김 없이 흐른다. */
-const STREAM = `M0 -9${Array.from({ length: 21 }, (_, i) => `q${i % 2 ? -2.6 : 2.6} 2.25 0 4.5`).join('')}`;
+export const STREAM = `M0 -9${Array.from({ length: 21 }, (_, i) => `q${i % 2 ? -2.6 : 2.6} 2.25 0 4.5`).join('')}`;
 const EATER = 'M-7 -1.6C-7.4 -5.4 -3.6 -7.8 -0.4 -6.8C2.6 -8.4 7 -5.6 6.6 -2C8.6 0.8 7 5 3.8 5.4C1.6 8 -3 7.4 -4.4 4.8C-7.6 4.6 -8.6 1.2 -7 -1.6Z';
 
 /** 마이크로웨이브 — 물결이 진피를 지나 피하지방까지 내려간다. 점 하나가 에너지의 약 10%라 진피에 둘, 피하지방에 여덟이다. */

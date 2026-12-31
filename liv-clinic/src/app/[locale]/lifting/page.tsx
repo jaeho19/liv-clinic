@@ -2,6 +2,7 @@ import { use } from 'react';
 import { useTranslations } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/routing';
+import LiftingComparison from '@/components/sections/LiftingComparison';
 import { PhotoBand, SectionHeading, TreatmentCta, TreatmentHero } from '@/components/treatment';
 import TreatmentIndex, { type IndexItem } from '@/components/treatment/TreatmentIndex';
 import { routing } from '@/i18n/routing';
@@ -19,17 +20,6 @@ const LINEUP: { id: string; picture: IndexItem['picture'] }[] = [
   { id: 'thread', picture: { src: '/images/treatments/thread.png', fit: 'paper' } },
 ];
 
-const COMPARED = ['ulthera', 'thermage', 'onda', 'density', 'shurink', 'thread'] as const;
-/** 비교표의 칸. key 는 compare.data, label 은 compare.table 의 번역 키 */
-const COMPARE_COLUMNS = [
-  { key: 'technology', label: 'technology' },
-  { key: 'duration', label: 'duration' },
-  { key: 'anesthesia', label: 'anesthesia' },
-  { key: 'recovery', label: 'downtime' },
-  { key: 'results', label: 'results' },
-  { key: 'price', label: 'price' },
-] as const;
-
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -37,50 +27,6 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   return buildLocalizedMetadata(locale, 'lifting', '/lifting');
-}
-
-/** 여섯 시술 비교 — 견주는 칸이 여섯이라 공용 ComparisonTable(다섯 칸까지)을 못 쓴다. 좁은 화면은 시술마다 값을 두세 칸으로 펼친다. */
-function LiftingComparison() {
-  const t = useTranslations('liftingPage');
-  return (
-    <table className="w-full border-collapse text-start max-lg:block">
-      <thead className="max-lg:hidden">
-        <tr className="align-bottom text-small text-mono-light">
-          <th scope="col" className="py-3 pe-2 text-start font-bold xl:pe-4">{t('compare.table.treatment')}</th>
-          {COMPARE_COLUMNS.map(({ key, label }) => (
-            <th key={key} scope="col" className="px-2 py-3 text-start font-bold xl:px-3">{t(`compare.table.${label}`)}</th>
-          ))}
-          <td />
-        </tr>
-      </thead>
-      <tbody className="max-lg:block">
-        {COMPARED.map((id) => {
-          const name = t(`treatments.${id}.name`);
-          const nameEn = t(`treatments.${id}.nameEn`);
-          return (
-            <tr key={id} className="border-t border-secondary/15 last:border-b max-lg:grid max-lg:grid-cols-2 max-lg:gap-x-6 max-lg:gap-y-3 max-lg:py-5 md:max-lg:grid-cols-3">
-              <th scope="row" className="text-start max-lg:col-span-full max-lg:row-start-1 max-lg:pe-28 lg:py-5 lg:pe-2 xl:pe-4">
-                <span className="block text-lg font-bold text-secondary">{name}</span>
-                {nameEn.toLowerCase() !== name.toLowerCase() && <span className="block font-serif text-base font-normal text-primary-ink">{nameEn}</span>}
-              </th>
-              {COMPARE_COLUMNS.map(({ key, label }) => (
-                <td key={key} className="text-mono lg:px-2 lg:py-5 lg:max-xl:text-sm xl:px-3">
-                  <span className="block text-small text-mono-light lg:hidden">{t(`compare.table.${label}`)}</span>
-                  {t(`compare.data.${id}.${key}`)}
-                </td>
-              ))}
-              <td className="text-end max-lg:col-span-full max-lg:row-start-1 max-lg:self-start lg:py-5 lg:ps-2">
-                <Link href={`/lifting/${id}`} className="inline-flex items-center whitespace-nowrap text-small font-bold text-primary-ink underline-offset-4 hover:underline max-lg:-mt-2 max-lg:min-h-11">
-                  <span className="sr-only">{name} — </span>
-                  {t('compare.table.details')}
-                </Link>
-              </td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
-  );
 }
 
 export default function LiftingPage({

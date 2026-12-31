@@ -3012,7 +3012,8 @@
           },
           "fillerTypes": {
             "title": "Filler مخصص لكل منطقة",
-            "subtitle": "اختيار قوام الفيلر الأمثل وفق منطقة العلاج وهدفه",
+            "subtitle": "اختيار قوام الفيلر الأمثل وفق منطقة العلاج وهدفه",
+            "figureNote": "رسم توضيحي: كيف يستجيب كل نوع تحت الوزن نفسه",
             "types": [
               {
                 "type": "Soft",
@@ -4121,10 +4122,6 @@
               }
             ]
           },
-          "beforeAfterSection": {
-            "title": "تحوّل لون البشرة",
-            "subtitle": "تغيّر لون البشرة مع تكرار جلسات Laser Toning"
-          },
           "equipmentSection": {
             "badge": "معدات LIV",
             "title": "أجهزة Laser Toning",
@@ -4224,12 +4221,7 @@
             "dermis": "الأدمة",
             "deepDermis": "الأدمة العميقة",
             "laserHead": "Nd:YAG 1064 نانومتر منخفض الطاقة",
-            "mechanismDesc": "تفتيت تدريجي للميلانين عبر إشعاع متكرر منخفض الطاقة",
-            "before": "قبل",
-            "after": "بعد",
-            "beforeDesc": "لون بشرة غير موحّد",
-            "afterDesc": "لون بشرة صافٍ وموحّد",
-            "laserToning": "Laser Toning"
+            "mechanismDesc": "تفتيت تدريجي للميلانين عبر إشعاع متكرر منخفض الطاقة"
           },
           "cta": {
             "title": "استعد لون بشرتك الصافي والمشرق",

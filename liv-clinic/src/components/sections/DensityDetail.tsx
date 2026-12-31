@@ -1,7 +1,6 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { motion } from 'framer-motion';
 import { Link } from '@/i18n/routing';
 import { PriceTable } from '@/components/ui';
 import {
@@ -11,61 +10,10 @@ import {
 import { TREATMENTS } from '@/lib/constants';
 import { getLocalizedTreatment } from '@/lib/treatmentsI18n';
 import { useLocalizedMedicalQA } from '@/hooks/useLocalizedMedicalQA';
+import DensityPrinciple from './DensityPrinciple';
 import InternationalNotice from './InternationalNotice';
 import TreatmentSummary from './TreatmentSummary';
 import RelatedColumns from './RelatedColumns';
-
-type LayerLabels = Record<'epidermis' | 'dermis' | 'subcutaneous' | 'smas', string>;
-
-// 고주파가 닿는 자리. 진피층에 같은 간격으로 고르게 놓는다.
-const HEAT_POINTS = [90, 130, 170, 210, 250];
-
-// 피부 단면 그림. 색과 크기는 울쎄라 페이지의 깊이 그림과 같다.
-const HeatLayerDiagram = ({ labels }: { labels: LayerLabels }) => (
-  /* 아랍어 페이지에서도 textAnchor 가 같은 쪽을 가리키게 방향을 고정한다 */
-  <svg viewBox="-16 20 376 260" className="h-auto w-full" direction="ltr">
-    <rect x="55" y="30" width="300" height="40" fill="#f5e6df" />
-    <rect x="55" y="70" width="300" height="70" fill="#e8d4c8" />
-    <rect x="55" y="140" width="300" height="60" fill="#d4b8a8" />
-    <rect x="55" y="200" width="300" height="70" fill="#b4988d" />
-
-    {[
-      { y: 54, text: labels.epidermis },
-      { y: 109, text: labels.dermis },
-      { y: 174, text: labels.subcutaneous },
-      { y: 239, text: labels.smas },
-    ].map((layer) => (
-      <text key={layer.y} x="343" y={layer.y} className="text-xs font-medium" fill="#3b2a23" textAnchor="end">{layer.text}</text>
-    ))}
-
-    <path d="M50 71 H44 V139 H50" fill="none" stroke="#8a6656" strokeWidth="1" />
-    <text x="36" y="109" className="text-xs font-medium" fill="#8a6656" textAnchor="end">RF</text>
-
-    {HEAT_POINTS.map((x, i) => (
-      <g key={x}>
-        <motion.line
-          x1={x} y1="30" x2={x} y2="105"
-          stroke="#a8641c"
-          strokeWidth="2"
-          initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: i * 0.12, ease: 'easeOut' }}
-        />
-        <motion.circle
-          cx={x} cy="105" r="8"
-          fill="#f3b562"
-          stroke="#a8641c"
-          strokeWidth="1.5"
-          initial={{ scale: 0.4, opacity: 0 }}
-          whileInView={{ scale: 1, opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4, delay: 0.5 + i * 0.12 }}
-        />
-      </g>
-    ))}
-  </svg>
-);
 
 interface TimelineItem {
   time: string;
@@ -89,7 +37,6 @@ export default function DensityDetail() {
   const d = (key: string) => t(`lifting.density.detail.${key}`);
   const raw = (key: string) => t.raw(`lifting.density.detail.${key}`) as string;
 
-  const layerLabels = t.raw('lifting.density.detail.illustrations.diagram') as LayerLabels;
   const timelineItems = t.raw('lifting.density.detail.timeline.items') as TimelineItem[];
   const comparisonHeaders = t.raw('lifting.density.detail.comparison.headers') as ComparisonRow;
   const comparisonRows = t.raw('lifting.density.detail.comparison.rows') as ComparisonRow[];
@@ -129,23 +76,7 @@ export default function DensityDetail() {
             <Rich html={raw('about.description')} />
           </p>
 
-          <div className="mt-10 grid items-center gap-8 md:mt-14 lg:grid-cols-2 lg:gap-16">
-            <figure>
-              <HeatLayerDiagram labels={layerLabels} />
-              <figcaption className="mt-3 pl-[19%] text-small text-mono">
-                <span className="font-bold text-secondary">{d('hero.stats.layers.value')}</span> {d('hero.stats.layers.label')}
-              </figcaption>
-            </figure>
-            <div>
-              <p className="mb-4 text-xl font-bold text-secondary md:text-2xl">{d('about.rfPrinciple.title')}</p>
-              <RowList
-                rows={(['rf', 'uniform', 'synergy'] as const).map((key) => ({
-                  title: d(`about.rfPrinciple.cards.${key}.title`),
-                  body: d(`about.rfPrinciple.cards.${key}.desc`),
-                }))}
-              />
-            </div>
-          </div>
+          <DensityPrinciple />
         </div>
       </section>
 

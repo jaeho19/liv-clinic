@@ -92,6 +92,24 @@ export function radio(list, x, y = HEAD_Y) {
   return q(-6, 6, 5, 10.4);
 }
 
+/** 고주파(덴서티) — 모서리가 둥근 네모난 끝, 그 위의 냉각 통과 곧은 몸통 */
+export function density(list, x, y = HEAD_Y) {
+  const { slab, cylinder } = list;
+  slab('tool', 'tool.electrode', 'steel', plan(x - 14, y - 11.4, 28, 22.8, 5), ZT, 1.4, { ...O, seg: 5, bevel: 0.2 });
+  const frame = plan(x - 15, y - 12.4, 30, 24.8, 5.6);
+  slab('tool', 'tool.frame', 'dark', frame, ZT + 1.4, 3.2, { ...O, seg: 6, tone: 'hi' });
+  const chamber = plan(x - 13.2, y - 10.6, 26.4, 21.2, 5);
+  slab('tool', 'tool.chamber', 'glass', chamber, ZT + 4.6, 4.6, { ...O, seg: 6, bevel: 0.2 });
+  slab('tool', 'tool.collar', 'brass', plan(x - 14.2, y - 11.6, 28.4, 23.2, 5.4), ZT + 9.2, 1.8, { ...O, seg: 6, bevel: 0.2 });
+  const body = plan(x - 13.4, y - 10.8, 26.8, 21.6, 5);
+  const zb = ZT + 11;
+  const q = pane(x, body.y + body.d, zb);
+  slab('tool', 'tool.body', 'shell', body, zb, 11, { ...O, bevel: 1, seg: 6, inner: L(k.sideSeam(body, zb + 2.4, P, 6), { tone: 'lo' }), over: windowOn(q, [-6, 6, 4.2, 8.2]) });
+  cylinder('tool', 'tool.shoulder', 'shell', [x, y], 9.4, ZT + 22, 6.8, { ...O, seg: 40, bevel: 1.2 });
+  neck(list, x, y, O, 7.6);
+  return q(-6, 6, 4.2, 8.2);
+}
+
 /** 마이크로웨이브(온다) — 둥근 냉각판이 피부에 닿는다 */
 export function wave(list, x, y = HEAD_Y) {
   const { cylinder } = list;

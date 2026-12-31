@@ -7,6 +7,7 @@ import {
   InfoColumns, ProcessSteps, RelatedTreatments, RowList, SectionHeading, TreatmentCta, TreatmentFaq, TreatmentHero,
 } from '@/components/treatment';
 import AreaPicker, { type PickerArea } from '@/components/treatment/AreaPicker';
+import FillerTypes from './FillerTypes';
 import { GuidePriceSection } from './GuidePriceTable';
 import InternationalNotice from './InternationalNotice';
 import RelatedColumns from './RelatedColumns';
@@ -54,7 +55,6 @@ export default function FillerDetail() {
   const benefits = raw<{ title: string; desc: string }[]>('benefits.items');
   const faceAreas = raw<Area[]>('targetAreas.areas');
   const bodyAreas = raw<Area[]>('bodyAreas.areas');
-  const types = raw<{ type: string; areas: string; desc: string }[]>('fillerTypes.types');
 
   const toPicker = (area: Area, points: Record<number, readonly Point[]>): PickerArea => ({ ...area, id: String(area.id), points: points[area.id] });
 
@@ -115,24 +115,8 @@ export default function FillerDetail() {
       {/* 부위별 경도와 녹일 수 있다는 점 */}
       <section className="section-gap-lg bg-background">
         <div className="container-custom">
-          <div className="grid gap-6 lg:grid-cols-[4fr_8fr] lg:gap-16">
-            <SectionHeading title={d('fillerTypes.title')} lead={d('fillerTypes.subtitle')} />
-            <ul>
-              {types.map((item, i) => (
-                <li key={item.type} className="grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 border-t border-secondary/15 py-5 last:border-b sm:grid-cols-[8rem_7rem_1fr_1fr] md:py-6">
-                  <h3 className="text-lg font-bold text-secondary md:text-xl">{item.type}</h3>
-                  {/* 뒤로 갈수록 단단하다 */}
-                  <span aria-hidden="true" className="flex gap-1">
-                    {types.map((_, bar) => (
-                      <span key={bar} className={`h-2 w-7 rounded-full ${bar <= i ? 'bg-primary-ink' : 'bg-secondary/15'}`} />
-                    ))}
-                  </span>
-                  <span className="col-span-2 text-body font-bold text-mono sm:col-span-1">{item.areas}</span>
-                  <span className="col-span-2 text-body text-mono sm:col-span-1">{item.desc}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <SectionHeading title={d('fillerTypes.title')} lead={d('fillerTypes.subtitle')} />
+          <FillerTypes />
 
           <div className="mt-14 grid gap-6 md:mt-24 lg:grid-cols-[4fr_8fr] lg:gap-16">
             <SectionHeading title={d('safety.title')} lead={d('safety.subtitle')} />

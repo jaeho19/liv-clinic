@@ -3012,7 +3012,8 @@
           },
           "fillerTypes": {
             "title": "部位定製填充劑",
-            "subtitle": "根據治療部位和目的選擇最佳填充劑硬度",
+            "subtitle": "根據治療部位和目的選擇最佳填充劑硬度",
+            "figureNote": "示意圖：施加相同重量時的差異",
             "types": [
               {
                 "type": "柔軟型",
@@ -4121,10 +4122,6 @@
               }
             ]
           },
-          "beforeAfterSection": {
-            "title": "膚色變化過程",
-            "subtitle": "隨著激光嫩膚的重複進行而變化的膚色"
-          },
           "equipmentSection": {
             "badge": "LIV 設備",
             "title": "激光嫩膚設備",
@@ -4224,12 +4221,7 @@
             "dermis": "真皮",
             "deepDermis": "深層真皮",
             "laserHead": "1064nm Nd:YAG 低能量照射",
-            "mechanismDesc": "低能量重複照射逐步分解黑色素",
-            "before": "Before",
-            "after": "After",
-            "beforeDesc": "不均勻膚色",
-            "afterDesc": "明亮均勻膚色",
-            "laserToning": "激光嫩膚"
+            "mechanismDesc": "低能量重複照射逐步分解黑色素"
           },
           "cta": {
             "title": "找回明亮透徹的膚色",

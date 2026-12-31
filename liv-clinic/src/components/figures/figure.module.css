@@ -13,7 +13,7 @@
 .figure[data-motion='off'] * {
   animation: none !important;
 }
-.dot, .ring, .arc, .fiber, .tighten, .heatPulse, .column, .energy, .cold, .cell, .wobble, .pull, .bloom, .snap, .ripple, .seek {
+.dot, .ring, .arc, .fiber, .tighten, .heatPulse, .column, .energy, .cold, .cell, .wobble, .pull, .bloom, .snap, .ripple, .seek, .rise {
   transform-box: fill-box;
 }
 
@@ -491,6 +491,66 @@
   0% { transform: translateX(0); opacity: 1; }
   80% { opacity: 1; }
   100% { transform: translateX(26px); opacity: 0; }
+}
+
+/* ── 나미카 ── 녹은 히알루론산이 통에서 실로 올라간다 */
+.rise {
+  animation: rise 2.4s var(--late, 0s) ease-out infinite backwards;
+}
+@keyframes rise {
+  0% { transform: translateY(16px) scale(0.5); opacity: 0; }
+  25%, 60% { opacity: 1; }
+  100% { transform: translateY(-14px) scale(1); opacity: 0; }
+}
+
+/* ── 필러 ── 추를 들어 올리면 젤이 돌아오고, 내려놓으면 다시 눌린다. 젤 윗면과 추 바닥이 늘 붙도록 둘의 박자가 같다 */
+.squash {
+  animation: squash 3.3s 0.4s ease-in-out infinite;
+}
+.press {
+  animation: press 3.3s 0.4s ease-in-out infinite;
+}
+@keyframes squash {
+  0%, 6%, 74%, 100% { transform: scale(var(--sx), var(--sy)); }
+  22%, 50% { transform: scale(1, 1); }
+  63% { transform: scale(calc(var(--sx) + 0.02), calc(var(--sy) - 0.035)); }
+}
+@keyframes press {
+  0%, 6%, 74%, 100% { transform: translateY(var(--drop)); }
+  22% { transform: translateY(0); }
+  32%, 40% { transform: translateY(-4%); }
+  50% { transform: translateY(0); }
+  63% { transform: translateY(calc(var(--drop) + var(--more))); }
+}
+
+/* ── 여섯 시술 비교 ── */
+.lineup {
+  position: relative;
+  container-type: inline-size;
+}
+.dip {
+  transform: translateY(-2.4%);
+  transition: transform 0.7s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.dip[data-on='true'] {
+  transform: translateY(0);
+}
+.strip {
+  position: relative;
+  width: 100%;
+}
+/* 휴대폰 — 그림을 키워 두고 고른 시술 쪽으로 옮긴다. 오른쪽 끝은 층 이름 자리라 옅어진다 */
+@media (max-width: 639.98px) {
+  .pane {
+    overflow: hidden;
+    height: calc(var(--tall) * 1cqw);
+    mask-image: linear-gradient(to right, #000 66%, transparent 73.5%);
+  }
+  .strip {
+    width: calc(var(--zoom) * 100cqw);
+    transform: translate(var(--x), var(--y));
+    transition: transform 0.9s cubic-bezier(0.45, 0, 0.2, 1);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -3012,7 +3012,8 @@
           },
           "fillerTypes": {
             "title": "Chất làm đầy phù hợp từng vùng",
-            "subtitle": "Lựa chọn độ cứng tối ưu của chất làm đầy dựa trên vùng điều trị và mục đích",
+            "subtitle": "Lựa chọn độ cứng tối ưu của chất làm đầy dựa trên vùng điều trị và mục đích",
+            "figureNote": "Hình minh họa sự khác biệt khi chịu cùng một trọng lượng",
             "types": [
               {
                 "type": "Mềm mại",
@@ -4121,10 +4122,6 @@
               }
             ]
           },
-          "beforeAfterSection": {
-            "title": "Chuyển đổi tông màu da",
-            "subtitle": "Tông da thay đổi qua các buổi laser toning lặp lại"
-          },
           "equipmentSection": {
             "badge": "Thiết bị LIV",
             "title": "Thiết bị laser toning",
@@ -4224,12 +4221,7 @@
             "dermis": "trung bì",
             "deepDermis": "Lớp trung bì sâu",
             "laserHead": "1064nm Nd:YAG Công suất thấp",
-            "mechanismDesc": "Sự phân hủy melanin dần dần thông qua chiếu xạ năng lượng thấp lặp đi lặp lại",
-            "before": "Trước",
-            "after": "Sau",
-            "beforeDesc": "Màu da không đều",
-            "afterDesc": "Da trong sáng, đều màu",
-            "laserToning": "Laser toning"
+            "mechanismDesc": "Sự phân hủy melanin dần dần thông qua chiếu xạ năng lượng thấp lặp đi lặp lại"
           },
           "cta": {
             "title": "Phục hồi làn da trong trẻo, tươi sáng của bạn",

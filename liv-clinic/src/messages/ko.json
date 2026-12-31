@@ -3014,7 +3014,8 @@
           },
           "fillerTypes": {
             "title": "부위별 맞춤 필러",
-            "subtitle": "시술 부위와 목적에 따라 최적의 필러 경도를 선택합니다",
+            "subtitle": "시술 부위와 목적에 따라 최적의 필러 경도를 선택합니다",
+            "figureNote": "같은 무게로 눌렀을 때의 차이를 나타낸 그림입니다",
             "types": [
               {
                 "type": "Soft",
@@ -4123,10 +4124,6 @@
               }
             ]
           },
-          "beforeAfterSection": {
-            "title": "피부톤 변화 과정",
-            "subtitle": "레이저 토닝을 반복하면서 달라지는 피부톤"
-          },
           "equipmentSection": {
             "badge": "LIV 보유 장비",
             "title": "레이저 토닝 장비",
@@ -4226,12 +4223,7 @@
             "dermis": "진피",
             "deepDermis": "심부진피",
             "laserHead": "1064nm Nd:YAG 저출력 조사",
-            "mechanismDesc": "저출력 반복 조사로 멜라닌을 점진적으로 분해",
-            "before": "Before",
-            "after": "After",
-            "beforeDesc": "불균일한 피부톤",
-            "afterDesc": "맑고 균일한 피부톤",
-            "laserToning": "레이저 토닝"
+            "mechanismDesc": "저출력 반복 조사로 멜라닌을 점진적으로 분해"
           },
           "cta": {
             "title": "맑고 환한 피부톤을 되찾으세요",

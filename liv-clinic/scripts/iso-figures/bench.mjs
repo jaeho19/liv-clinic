@@ -2,8 +2,6 @@
 // 그리는 도구는 kit/iso-kit.mjs(MIT, kit/LICENSE). 세계 단위로 짓고 한 카메라로 옮겨 그린다: x 는 오른쪽 아래, y 는 왼쪽 아래, z 는 위.
 import * as k from './kit/iso-kit.mjs';
 
-export const W = 640;
-export const H = 570;
 /** 피부 블록의 높이. 깊이(d)는 모두 살갗에서 아래로 잰 세계 단위다. */
 export const DEEP = 84;
 
@@ -13,18 +11,64 @@ const TRAY_H = 10;
 export const Z0 = TRAY_H;
 export const ZT = Z0 + DEEP;
 const zAt = (d) => ZT - d;
-export const BLK = { x0: -60, x1: 60, y0: -28, y1: 28 };
-const BASE = { x: -96, y: -51, w: 172, d: 97, r: 9 };
-const TRAY = { x: -66, y: -34, w: 132, d: 68, r: 3 };
 export const RAIL_Z = ZT + 39;
-const RAIL = { x: -76, y: -44, w: 130, d: 6, r: 0.8 };
-const COLUMN = [-84, -41];
 /** 핸드피스가 놓이는 자리의 y */
 export const HEAD_Y = 14;
 /** 핸드피스가 서는 자리(x). 가로대 윗면의 점과 같다. */
 export const STOPS = [-36, -5, 26];
 
-export const P = { origin: [300, 420], scale: 1.93, azimuth: 60, elevation: 27 };
+/** 시술 한 가지를 보여 주는 받침과 카메라 */
+export const STAND = {
+  P: { origin: [300, 420], scale: 1.93, azimuth: 60, elevation: 27 },
+  BLK: { x0: -60, x1: 60, y0: -28, y1: 28 },
+  SET: {
+    w: 640, h: 570,
+    base: { x: -96, y: -51, w: 172, d: 97, r: 9 },
+    tray: { x: -66, y: -34, w: 132, d: 68, r: 3 },
+    rail: { x: -76, y: -44, w: 130, d: 6, r: 0.8 },
+    column: [-84, -41],
+    prop: null,
+    feet: [-76, 56],
+    screws: [[-88, 38], [68, 38], [68, -43]],
+    stops: STOPS,
+    plate: 8,
+  },
+};
+export const P = { ...STAND.P };
+/** 피부 블록의 앞뒤와 양옆 */
+export const BLK = { ...STAND.BLK };
+/** 받침의 크기와 부품 자리, 그림의 크기 */
+export const SET = { ...STAND.SET };
+/** 여섯 시술을 나란히 놓는 긴 받침. 길이가 화면에서 덜 내려가게 카메라를 더 앞으로 돌린다. */
+export const LINEUP = {
+  P: { origin: [476, 389], scale: 1.66, azimuth: 74, elevation: 27 },
+  BLK: { x0: -186, x1: 186, y0: -28, y1: 28 },
+  SET: {
+    w: 1040, h: 552,
+    base: { x: -222, y: -51, w: 424, d: 97, r: 9 },
+    tray: { x: -192, y: -34, w: 384, d: 68, r: 3 },
+    rail: { x: -202, y: -44, w: 386, d: 6, r: 0.8 },
+    column: [-210, -41],
+    /** 블록 뒤에서 긴 가로대를 받치는 기둥 */
+    prop: [124, -41],
+    feet: [-202, -10, 182],
+    screws: [[-214, 38], [194, 38], [194, -43]],
+    stops: [-155, -93, -31, 31, 93, 155],
+    plate: -24,
+  },
+};
+/** 가로대가 없는 낮은 받침 — 피부 블록이 아닌 것을 올려놓는다 */
+export const LOW = {
+  P: { ...STAND.P, origin: [344, 380], scale: 2.5 },
+  BLK: STAND.BLK,
+  SET: { ...STAND.SET, h: 566 },
+};
+/** draw 를 하는 동안만 다른 받침과 카메라로 그린다 */
+export function using(view, draw) {
+  const wear = (v) => { Object.assign(P, v.P); Object.assign(BLK, v.BLK); Object.assign(SET, v.SET); };
+  wear(view);
+  try { return draw(); } finally { wear(STAND); }
+}
 export const at = (p) => k.iso(p, P);
 
 const S = (paths, style) => k.solidSvg(paths, style);
@@ -65,10 +109,26 @@ const PLATE_LETTERS = [
   [1060, 'M666 625Q669 625 669 619Q669 613 666 613Q631 613 601 586Q571 559 552 508L357 1Q356 -3 346 -3Q337 -3 335 1L82 542Q65 578 47 596Q29 613 3 613Q0 613 0 619Q0 625 3 625Q16 625 24 624Q33 623 45 623Q58 622 79 622Q127 622 157 623Q188 623 209 624Q229 625 245 625Q248 625 248 619Q248 613 245 613Q203 613 189 592Q174 571 193 532L386 114L345 45L525 512Q542 557 527 585Q512 613 461 613Q458 613 458 619Q458 625 461 625Q488 625 513 624Q538 622 578 622Q606 622 624 624Q641 625 666 625Z'],
 ];
 
-/** 받침 — 바닥판, 뒤쪽 기둥, 가로대. 어느 시술 페이지에서나 같다. */
-export function bench({ slab, cylinder }) {
-  const layer = 'bench';
-  for (const [x, y] of [[-76, -32], [56, -32], [-76, 26], [56, 26]]) {
+/** 뒤쪽 기둥 — 조임쇠가 감싸는 자리에서 나눠 그린다 */
+function column({ slab, cylinder }, [cx, cy], layer) {
+  slab(layer, 'stand.column-flange', 'steel', plan(cx - 9, cy - 8, 18, 14, 2.4), 0, 4, { over: [[-6, -5.4], [6, -5.4]].map(([a, b]) => screw(cx + a, cy + b, 4, 1.4)).join('') });
+  cylinder(layer, 'stand.column-collar', 'steel', [cx, cy], 5, 4, 5);
+  cylinder(layer, 'stand.column', 'steel', [cx, cy], 3.4, 9, RAIL_Z - 2 - 9, { crease: 'none' });
+  const clamp = plan(cx - 7.6, cy - 7.4, 15.6, 14.8, 2.4);
+  slab(layer, 'stand.clamp', 'steel', clamp, RAIL_Z - 2, 12.4, {
+    bevel: 0.7,
+    inner: L(k.sideSeam(clamp, RAIL_Z + 7.6, P, 4), { tone: 'lo' }),
+  });
+  slab(layer, 'stand.clamp-stem', 'dark', plan(cx - 1.3, clamp.y + clamp.d, 2.6, 2, 0.5), RAIL_Z + 1.6, 2.6, { bevel: 0, seg: 2 });
+  slab(layer, 'stand.clamp-wing', 'brass', plan(cx - 4.6, clamp.y + clamp.d + 2, 9.2, 2.2, 1), RAIL_Z + 0.4, 5, { bevel: 0.3, seg: 3 });
+  cylinder(layer, 'stand.column-top', 'steel', [cx, cy], 3.4, RAIL_Z + 10.4, 5, { crease: 'none' });
+  cylinder(layer, 'stand.column-cap', 'dark', [cx, cy], 4.4, RAIL_Z + 15.4, 2.6, { bevel: 0.6 });
+}
+
+/** 나무 바닥판과 발 */
+export function floor({ slab, cylinder }, layer = 'bench') {
+  const BASE = SET.base;
+  for (const [x, y] of [-32, 26].flatMap((y) => SET.feet.map((x) => [x, y]))) {
     cylinder(layer, 'stand.foot-pad', 'dark', [x, y], 7, -BASE_H - FOOT, 1.6);
     cylinder(layer, 'stand.foot', 'dark', [x, y], 5.4, -BASE_H - FOOT + 1.6, FOOT - 1.6);
   }
@@ -84,23 +144,23 @@ export function bench({ slab, cylinder }) {
     inner: L(k.sideSeam(BASE, -BASE_H + 3, P, 8), { tone: 'lo' }),
     over: `<path class="grain" d="${grain}"/>${L(k.planOutline(inset, 0, P), { tone: 'lo' })}`,
   });
-  for (const [x, y] of [[-88, 38], [68, 38], [68, -43]]) {
+  for (const [x, y] of SET.screws) {
     cylinder(layer, 'stand.base-screw', 'brass', [x, y], 2.6, 0, 0.8, { seg: 20, over: L(k.lineOnTop([x - 1.8, y - 1], [x + 1.8, y + 1], 0.8, P), { tone: 'hi' }) });
   }
-  // 기둥 — 조임쇠가 감싸는 자리에서 나눠 그린다
-  const [cx, cy] = COLUMN;
-  slab(layer, 'stand.column-flange', 'steel', plan(cx - 9, cy - 8, 18, 14, 2.4), 0, 4, { over: [[-6, -5.4], [6, -5.4]].map(([a, b]) => screw(cx + a, cy + b, 4, 1.4)).join('') });
-  cylinder(layer, 'stand.column-collar', 'steel', [cx, cy], 5, 4, 5);
-  cylinder(layer, 'stand.column', 'steel', [cx, cy], 3.4, 9, RAIL_Z - 2 - 9, { crease: 'none' });
-  const clamp = plan(cx - 7.6, cy - 7.4, 15.6, 14.8, 2.4);
-  slab(layer, 'stand.clamp', 'steel', clamp, RAIL_Z - 2, 12.4, {
-    bevel: 0.7,
-    inner: L(k.sideSeam(clamp, RAIL_Z + 7.6, P, 4), { tone: 'lo' }),
-  });
-  slab(layer, 'stand.clamp-stem', 'dark', plan(cx - 1.3, clamp.y + clamp.d, 2.6, 2, 0.5), RAIL_Z + 1.6, 2.6, { bevel: 0, seg: 2 });
-  slab(layer, 'stand.clamp-wing', 'brass', plan(cx - 4.6, clamp.y + clamp.d + 2, 9.2, 2.2, 1), RAIL_Z + 0.4, 5, { bevel: 0.3, seg: 3 });
-  cylinder(layer, 'stand.column-top', 'steel', [cx, cy], 3.4, RAIL_Z + 10.4, 5, { crease: 'none' });
-  cylinder(layer, 'stand.column-cap', 'dark', [cx, cy], 4.4, RAIL_Z + 15.4, 2.6, { bevel: 0.6 });
+}
+
+/** 받침 — 바닥판, 뒤쪽 기둥, 가로대. 어느 시술 페이지에서나 같다. */
+export function bench(list, layer = 'bench') {
+  const { slab, cylinder } = list;
+  const RAIL = SET.rail;
+  floor(list, layer);
+  column(list, SET.column, layer);
+  if (SET.prop) {
+    const [x, y] = SET.prop;
+    slab(layer, 'stand.prop-flange', 'steel', plan(x - 9, y - 8, 18, 14, 2.4), 0, 4);
+    cylinder(layer, 'stand.prop', 'steel', [x, y], 3.4, 4, RAIL_Z - 2 - 4, { crease: 'none' });
+    slab(layer, 'stand.prop-saddle', 'dark', plan(x - 6, y - 4.4, 12, 8.8, 1.6), RAIL_Z - 2, 2, { bevel: 0.3, seg: 3 });
+  }
 
   // 가로대 — 윗면의 홈, 핸드피스가 서는 자리마다 멈춤 표시
   const mid = RAIL.y + RAIL.d / 2;
@@ -108,7 +168,7 @@ export function bench({ slab, cylinder }) {
     bevel: 0.4,
     seg: 3,
     inner: L(k.sideSeam(RAIL, RAIL_Z + 2.6, P, 3), { tone: 'lo' }),
-    over: D(STOPS.map((x) => at([x, mid, RAIL_Z + 8])), { size: 1.5, tone: 'hi' }),
+    over: D(SET.stops.map((x) => at([x, mid, RAIL_Z + 8])), { size: 1.5, tone: 'hi' }),
   });
   const stop = plan(RAIL.x + RAIL.w, RAIL.y - 1.8, 5, RAIL.d + 3.6, 1.2);
   slab(layer, 'stand.rail-stop', 'dark', stop, RAIL_Z - 1.6, 11.2, { bevel: 0.6, over: D([[2.5, 2], [2.5, stop.d - 2]].map(([a, b]) => at([stop.x + a, stop.y + b, RAIL_Z + 9.6])), { size: 0.8, tone: 'hi' }) });
@@ -116,11 +176,12 @@ export function bench({ slab, cylinder }) {
 
 /** 블록을 받치는 쟁반과 이름판. 왼쪽의 자보다 앞에 있어서 블록과 같은 그림에 그린다. */
 export function tray({ slab }, layer = 'block') {
+  const TRAY = SET.tray;
   slab(layer, 'stand.plinth', 'dark', TRAY, 0, TRAY_H - 4, { bevel: 0.6, inner: L(k.sideSeam(TRAY, 1.4, P, 4), { tone: 'lo' }) });
   slab(layer, 'stand.plinth-band', 'brass', k.insetPlan(TRAY, 1.6), TRAY_H - 4, 1.2, { bevel: 0, seg: 3 });
   slab(layer, 'stand.tray', 'dark', k.insetPlan(TRAY, 1), TRAY_H - 2.8, 2.8, { bevel: 0.5, seg: 3, over: L(k.planOutline(k.insetPlan(TRAY, 3.4), TRAY_H, P, 3), { tone: 'lo' }) });
   // 이름판은 쟁반보다 앞에 있다
-  const plate = plan(8, 34.6, 48, 9.6, 1.4);
+  const plate = plan(SET.plate, 34.6, 48, 9.6, 1.4);
   const letter = 5.2 / 625;
   const letters = PLATE_LETTERS.map(([x, d]) => `<path transform="${k.topMatrix([plate.x + 24 + (x - 860) * letter, plate.y + 7.4], 1, P, 'x')} scale(${letter.toFixed(5)} ${(-letter).toFixed(5)})" d="${d}"/>`).join('');
   slab(layer, 'stand.name-plate', 'brass', plate, 0, 1, {
@@ -132,15 +193,15 @@ export function tray({ slab }, layer = 'block') {
 
 // ── 피부 블록 ───────────────────────────────────────────────
 
-const WF = BLK.x1 - BLK.x0;
-const DF = BLK.y1 - BLK.y0;
-/** 앞면(y = y1)과 옆면(x = x1)을 이어진 한 줄 u 로 본다: u 0…WF 는 앞면, 그 뒤는 옆면 */
-const wall = (u, z) => (u <= WF ? [BLK.x0 + u, BLK.y1, z] : [BLK.x1, BLK.y1 - (u - WF), z]);
+const frontWidth = () => BLK.x1 - BLK.x0;
+const sideWidth = () => BLK.y1 - BLK.y0;
+/** 앞면(y = y1)과 옆면(x = x1)을 이어진 한 줄 u 로 본다: 앞면의 폭까지는 앞면, 그 뒤는 옆면 */
+const wall = (u, z) => (u <= frontWidth() ? [BLK.x0 + u, BLK.y1, z] : [BLK.x1, BLK.y1 - (u - frontWidth()), z]);
 
 /** 층 경계 — 표피와 진피 사이는 잔물결, 아래로 갈수록 느슨하다. 자와 만나는 왼쪽 끝과 뒤쪽 끝에서는 눈금 높이와 같다. */
 const edgeOf = (d, index) => (u) => {
   if (d === 0 || d >= DEEP) return zAt(d);
-  const settle = Math.min(1, u / 14, (WF + DF - u) / 10);
+  const settle = Math.min(1, u / 14, (frontWidth() + sideWidth() - u) / 10);
   const [amp, period] = index === 1 ? [1.35, 7.1] : [1.2, 34 + index * 8];
   return zAt(d) + settle * amp * Math.sin((u / period) * Math.PI * 2 + index);
 };
@@ -166,6 +227,7 @@ export function fatCells(top, low, from, to, seed = 5, size = 5.2) {
  * live: 앞면의 결을 화면 코드가 움직이며 그리는 층 — 옆면에만 결을 넣는다.
  */
 export function skinBlock({ add }, layers, layer = 'block') {
+  const [WF, DF] = [frontWidth(), sideWidth()];
   const out = [];
   const tops = [0, ...layers.map((l) => l.to)];
   for (const [from, to, side] of [[0, WF, false], [WF, WF + DF, true]]) {
@@ -273,24 +335,27 @@ export function skinBlock({ add }, layers, layer = 'block') {
  * 블록 앞면의 좌표계. 화면 코드가 이 행렬을 건 그룹 안에 (x, 깊이 d)로 그리면 앞면에 그대로 붙는다.
  * 자와 온도계의 앞면도 같은 평면이다.
  */
-const O = at([0, BLK.y1, ZT]);
-const [ex, ed] = [at([1, BLK.y1, ZT]), at([0, BLK.y1, ZT - 1])];
-export const FRONT = [ex[0] - O[0], ex[1] - O[1], ed[0] - O[0], ed[1] - O[1], O[0], O[1]];
-/** 블록 윗면의 좌표계 — 이 행렬을 건 그룹 안에 (x, y)로 그리면 살갗에 붙는다 */
-const T0 = at([0, 0, ZT]);
-const [tx, ty] = [at([1, 0, ZT]), at([0, 1, ZT])];
-export const TOP = [tx[0] - T0[0], tx[1] - T0[1], ty[0] - T0[0], ty[1] - T0[1], T0[0], T0[1]];
-/** x 로 1, z 로 1 움직일 때 화면에서 움직이는 거리 */
-export const AX = [ex[0] - O[0], ex[1] - O[1]];
-export const AZ = [O[0] - ed[0], O[1] - ed[1]];
+export function faces() {
+  const [O, X, D1] = [[0, BLK.y1, ZT], [1, BLK.y1, ZT], [0, BLK.y1, ZT - 1]].map(at);
+  const [T, TX, TY] = [[0, 0, ZT], [1, 0, ZT], [0, 1, ZT]].map(at);
+  const from = (o, p) => [p[0] - o[0], p[1] - o[1]];
+  return {
+    front: [...from(O, X), ...from(O, D1), ...O],
+    /** 블록 윗면의 좌표계 — 이 행렬을 건 그룹 안에 (x, y)로 그리면 살갗에 붙는다 */
+    top: [...from(T, TX), ...from(T, TY), ...T],
+    /** x 로 1, 깊이로 1 움직일 때 화면에서 움직이는 거리 */
+    alongX: from(O, X),
+    down: from(O, D1),
+  };
+}
 /** 앞면에서 층 하나의 모양(위아래 경계의 물결까지) — 그 층을 벗어나면 안 되는 효과를 자를 때 쓴다 */
 export const bandOf = (layers, i) => {
   const [top, low] = [edgeOf(i ? layers[i - 1].to : 0, i), edgeOf(layers[i].to, i + 1)];
-  const us = steps(0, WF, 1.6);
+  const us = steps(0, frontWidth(), 1.6);
   return poly([...us.map((u) => [BLK.x0 + u, ZT - top(u)]), ...[...us].reverse().map((u) => [BLK.x0 + u, ZT - low(u)])]);
 };
 
-export const halo = () => k.haloOf(BASE, -BASE_H - FOOT, BASE_H, P);
+export const halo = () => k.haloOf(SET.base, -BASE_H - FOOT, BASE_H, P);
 
 /** 그림 파일에 넣는 색. 사이트 색 토큰(globals.css)에서 가져온 것은 tokens 로 받는다. used 를 주면 그 그림에 나오는 재질만 넣는다. */
 export const css = (tokens, used = null) => {

@@ -3012,7 +3012,8 @@
           },
           "fillerTypes": {
             "title": "Filler personnalisé selon la zone",
-            "subtitle": "Sélection de la fermeté optimale du filler selon la zone et l'objectif du traitement",
+            "subtitle": "Sélection de la fermeté optimale du filler selon la zone et l'objectif du traitement",
+            "figureNote": "Illustration : réaction de chaque type sous un même poids",
             "types": [
               {
                 "type": "Soft",
@@ -4121,10 +4122,6 @@
               }
             ]
           },
-          "beforeAfterSection": {
-            "title": "Transformation du teint",
-            "subtitle": "Évolution du teint au fil des séances de laser toning"
-          },
           "equipmentSection": {
             "badge": "Équipement LIV",
             "title": "Équipement de laser toning",
@@ -4224,12 +4221,7 @@
             "dermis": "Derme",
             "deepDermis": "Derme profond",
             "laserHead": "Nd:YAG 1064 nm faible puissance",
-            "mechanismDesc": "Décomposition progressive de la mélanine par irradiation répétée à faible puissance",
-            "before": "Avant",
-            "after": "Après",
-            "beforeDesc": "Teint irrégulier",
-            "afterDesc": "Teint clair et uniforme",
-            "laserToning": "Laser toning"
+            "mechanismDesc": "Décomposition progressive de la mélanine par irradiation répétée à faible puissance"
           },
           "cta": {
             "title": "Retrouvez un teint clair et lumineux",

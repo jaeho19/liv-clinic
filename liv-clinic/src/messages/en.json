@@ -3012,7 +3012,8 @@
           },
           "fillerTypes": {
             "title": "Customized Filler by Area",
-            "subtitle": "Selecting optimal filler firmness based on treatment area and purpose",
+            "subtitle": "Selecting optimal filler firmness based on treatment area and purpose",
+            "figureNote": "Illustration of how each type gives under the same weight",
             "types": [
               {
                 "type": "Soft",
@@ -4121,10 +4122,6 @@
               }
             ]
           },
-          "beforeAfterSection": {
-            "title": "Skin Tone Transformation",
-            "subtitle": "How skin tone changes over repeated laser toning sessions"
-          },
           "equipmentSection": {
             "badge": "LIV Equipment",
             "title": "Laser Toning Equipment",
@@ -4224,12 +4221,7 @@
             "dermis": "Dermis",
             "deepDermis": "Deep Dermis",
             "laserHead": "1064nm Nd:YAG Low Power",
-            "mechanismDesc": "Gradual melanin breakdown through repeated low-power irradiation",
-            "before": "Before",
-            "after": "After",
-            "beforeDesc": "Uneven Skin Tone",
-            "afterDesc": "Clear, Even Skin Tone",
-            "laserToning": "Laser Toning"
+            "mechanismDesc": "Gradual melanin breakdown through repeated low-power irradiation"
           },
           "cta": {
             "title": "Restore Your Clear, Bright Skin Tone",

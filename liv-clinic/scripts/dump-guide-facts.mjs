@@ -109,7 +109,7 @@ async function main() {
     if (Array.isArray(obj)) return obj.forEach((v, i) => flatten(v, `${prefix}[${i}]`, sink));
     if (typeof obj === 'object') for (const [k, v] of Object.entries(obj)) flatten(v, prefix ? `${prefix}.${k}` : k, sink);
   };
-  const SKIP = new Set(['hero', 'cta', 'breadcrumb', 'faq', 'illustrationLabels', 'wavelengthIllustration', 'intellitrakIllustration', 'beforeAfterSection', 'categoryName', 'otherCategories', 'equipmentCards']);
+  const SKIP = new Set(['hero', 'cta', 'breadcrumb', 'faq', 'illustrationLabels', 'wavelengthIllustration', 'intellitrakIllustration', 'categoryName', 'otherCategories', 'equipmentCards']);
   for (const key of laserKeys) {
     for (const l of LOCALES) {
       const detail = get(msg[l], `treatments.laser.${key}.detail`);

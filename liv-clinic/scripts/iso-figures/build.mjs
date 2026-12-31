@@ -24,47 +24,45 @@ const TOKENS = { cta: token('cta'), walnut: token('walnut'), ink: token('primary
 // ── 앞뒤 순서 ─────────────────────────────────────────────────
 // 그림은 아래에서 위로 겹친다: 받침, 블록(왼쪽의 자나 온도계까지), 화면 코드, 기구, 팔.
 const ORDER = ['bench', 'block', 'cursor', 'cartridge', 'tool', 'arm'];
+/** 나란히 놓은 기구는 'tool-ulthera' 처럼 시술마다 겹이 따로 있다 */
+const tier = (layer) => ORDER.indexOf(layer.split('-')[0]);
 /** 받침과 짧은 팔은 이 그림의 것을 다른 그림도 함께 쓴다 */
 const FIRST = 'ulthera';
 const orderFile = (name) => path.join(ROOT, `scripts/iso-figures/order/${name}.json`);
 const readOrder = (name) => JSON.parse(readFileSync(orderFile(name), 'utf8'));
+
+/** 이름이 같은 부품에 번호를 붙인다 */
+const numbered = (parts) => {
+  const seen = new Map();
+  for (const part of parts) { const n = seen.get(part.name) ?? 0; seen.set(part.name, n + 1); if (n) part.name = `${part.name}#${n + 1}`; }
+};
 
 const audited = process.argv.find((arg) => arg.startsWith('--audit='))?.slice(8);
 if (audited) {
   const dir = process.env.ANATOMY_DIR;
   if (!dir) throw new Error('ANATOMY_DIR 에 anatomy 폴더를 적어 주세요.');
   const A = await import(pathToFileURL(path.join(dir, 'kit/audit.mjs')).href);
-  const { spec, list, x } = assemble(audited);
-  // 기구가 팔 속으로 오르내리는 움직임은 넣지 않는다 — 목이 팔을 지나는 것이 맞는 모양이다
-  const MOVES = { head: [B.STOPS[2] + PARK - x, 0, 0], cursor: [0, 0, -(spec.travel ?? 0)] };
-  const R = A.recorder(B.P, { order: ['head', 'cursor'], spring: { stagger: 0.035 } });
-  for (const part of list.parts) {
-    const shapes = part.shapes.map(([kind, ...a]) => R.solid(kind === 'slab' ? A.slab(a[0], a[1], a[2], { name: part.name }) : A.cylinder(a[0], a[1], a[2], a[3], a[4], { name: part.name })));
-    R.put({ piece: part.piece ?? 'still', name: part.name, move: MOVES[part.piece] ?? [0, 0, 0], at: [0, 0, 0], svg: part.svg, shapes, part });
-  }
-  A.settle(R, B.P);
-  // 한 겹 안에서는 잰 순서대로, 겹끼리는 ORDER 대로 — 그 순서가 어느 자리에서도 맞는지 검사한다
-  const shared = audited === FIRST ? [] : readOrder(FIRST);
-  const rank = (item) => { const at = shared.indexOf(item.part.name); return ['bench', 'arm'].includes(item.part.layer) && at >= 0 ? at : item.key; };
-  const names = new Map();
-  for (const part of list.parts) { const n = names.get(part.name) ?? 0; names.set(part.name, n + 1); if (n) part.name = `${part.name}#${n + 1}`; }
-  const ranked = [...R.items].sort((a, b) => ORDER.indexOf(a.part.layer) - ORDER.indexOf(b.part.layer) || rank(a) - rank(b));
-  ranked.forEach((item, i) => { item.key = ORDER.indexOf(item.part.layer) * 1e5 + i * 1e3; });
-  mkdirSync(path.dirname(orderFile(audited)), { recursive: true });
-  writeFileSync(orderFile(audited), `${JSON.stringify(ranked.map((item) => item.part.name))}\n`);
-  A.auditOrExit(R, B.P, { argv: ['--audit'] });
+  assemble(audited, ({ spec, list, x }) => {
+    // 기구가 팔 속으로 오르내리는 움직임은 넣지 않는다 — 목이 팔을 지나는 것이 맞는 모양이다
+    const MOVES = { head: [spec.compose ? 0 : B.STOPS[2] + PARK - x, 0, 0], cursor: [0, 0, -(spec.travel ?? 0)] };
+    const R = A.recorder(B.P, { order: ['head', 'cursor'], spring: { stagger: 0.035 } });
+    for (const part of list.parts) {
+      const shapes = part.shapes.map(([kind, ...a]) => R.solid(kind === 'slab' ? A.slab(a[0], a[1], a[2], { name: part.name }) : A.cylinder(a[0], a[1], a[2], a[3], a[4], { name: part.name })));
+      R.put({ piece: part.piece ?? 'still', name: part.name, move: MOVES[part.piece] ?? [0, 0, 0], at: [0, 0, 0], svg: part.svg, shapes, part });
+    }
+    A.settle(R, B.P);
+    // 한 겹 안에서는 잰 순서대로, 겹끼리는 ORDER 대로 — 그 순서가 어느 자리에서도 맞는지 검사한다
+    const shared = audited === FIRST || spec.compose ? [] : readOrder(FIRST);
+    const rank = (item) => { const at = shared.indexOf(item.part.name); return ['bench', 'arm'].includes(item.part.layer) && at >= 0 ? at : item.key; };
+    numbered(list.parts);
+    const ranked = [...R.items].sort((a, b) => tier(a.part.layer) - tier(b.part.layer) || rank(a) - rank(b));
+    ranked.forEach((item, i) => { item.key = tier(item.part.layer) * 1e5 + i * 1e3; });
+    mkdirSync(path.dirname(orderFile(audited)), { recursive: true });
+    writeFileSync(orderFile(audited), `${JSON.stringify(ranked.map((item) => item.part.name))}\n`);
+    A.auditOrExit(R, B.P, { argv: ['--audit'] });
+  });
   process.exit();
 }
-
-const FIGURE = Object.fromEntries(Object.keys(FIGURES).map((name) => {
-  const made = assemble(name);
-  const seen = new Map();
-  for (const part of made.list.parts) { const n = seen.get(part.name) ?? 0; seen.set(part.name, n + 1); if (n) part.name = `${part.name}#${n + 1}`; }
-  const order = readOrder(name);
-  const parts = new Map(made.list.parts.map((part) => [part.name, part]));
-  if (order.length !== parts.size || order.some((part) => !parts.has(part))) throw new Error(`${name}: 부품이 바뀌었습니다. --audit=${name} 으로 순서를 다시 재 주세요.`);
-  return [name, { ...made, markup: (layer) => order.map((part) => parts.get(part)).filter((part) => part.layer === layer).map((part) => part.svg).join('') }];
-}));
 
 // ── 줄이기 ───────────────────────────────────────────────────
 const SHORT = [
@@ -93,19 +91,15 @@ const relative = (d) => {
 const shorten = (svg) => SHORT.reduce((text, [from, to]) => text.replace(from, to), svg).replace(/ d="([^"]+)"/g, (_, d) => ` d="${relative(d)}"`);
 const materials = (body) => new Set([...body.matchAll(/class="m-(\w+)"/g)].map(([, name]) => name));
 const file = (body, defs = '') =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${B.W} ${B.H}" width="${B.W}" height="${B.H}">${defs}<style>${B.css(TOKENS, materials(body))}</style>${shorten(body)}</svg>\n`;
-
-const shadow = `<path d="${B.halo()}" fill="${TOKENS.cta}" opacity=".3" filter="url(#b)" transform="translate(0 6)"/>`;
-const FILES = {
-  bench: file(shadow + FIGURE[FIRST].markup('bench'), '<filter id="b" x="-10%" y="-20%" width="120%" height="150%"><feGaussianBlur stdDeviation="9"/></filter>'),
-  arm: file(FIGURE[FIRST].markup('arm')),
-  'arm-long': file(FIGURE.thread.markup('arm')),
-  cartridge: file(FIGURE.shurink.markup('cartridge')),
-  ...Object.fromEntries(Object.entries(FIGURE).flatMap(([name, { markup, spec }]) => [[`skin-${name}`, file(markup('block'))], [`tool-${spec.toolFile ?? name}`, file(markup('tool'))]])),
-};
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${B.SET.w} ${B.SET.h}" width="${B.SET.w}" height="${B.SET.h}">${defs}<style>${B.css(TOKENS, materials(body))}</style>${shorten(body)}</svg>\n`;
+/** 받침은 바닥 그림자와 함께 */
+const standing = (body) => file(
+  `<path d="${B.halo()}" fill="${TOKENS.cta}" opacity=".3" filter="url(#b)" transform="translate(0 6)"/>${body}`,
+  '<filter id="b" x="-10%" y="-20%" width="120%" height="150%"><feGaussianBlur stdDeviation="9"/></filter>',
+);
 const srcOf = (name) => `${IMAGES}/${name}-${VERSION}.svg`;
 
-const pct = ([x, y]) => [Number(((x / B.W) * 100).toFixed(3)), Number(((y / B.H) * 100).toFixed(3))];
+const pct = ([x, y]) => [Number(((x / B.SET.w) * 100).toFixed(3)), Number(((y / B.SET.h) * 100).toFixed(3))];
 /** 화면 코드에 바로 들어가는 조각은 그림 파일의 <style> 을 못 쓴다 — 색을 속성으로 적는다 */
 const painted = (svg) => {
   const rules = new Map([...B.css(TOKENS).matchAll(/([^{}]+)\{([^}]*)\}/g)].map(([, selector, body]) => [selector, body]));
@@ -120,22 +114,23 @@ const HEAD = '// scripts/iso-figures/build.mjs 가 만든다. 직접 고치지 �
 const literal = (value) => (Array.isArray(value) && typeof value[0] === 'object' ? `[\n${value.map((item) => `  ${JSON.stringify(item)},`).join('\n')}\n]` : JSON.stringify(value));
 const round = (v) => Number(v.toFixed(4));
 
+const { front, top, alongX, down } = B.faces();
 const stage = `${HEAD}
 /** 그림의 좌표계 */
-export const VIEW = { width: ${B.W}, height: ${B.H} } as const;
+export const VIEW = { width: ${B.SET.w}, height: ${B.SET.h} } as const;
 
 /** 이 행렬을 건 그룹 안에 (x, 깊이)로 그리면 블록 앞면에 붙는다 */
-export const FRONT = 'matrix(${B.FRONT.map(round).join(' ')})';
+export const FRONT = 'matrix(${front.map(round).join(' ')})';
 
 /** 이 행렬을 건 그룹 안에 (x, y)로 그리면 살갗(블록 윗면)에 붙는다 */
-export const TOP = 'matrix(${B.TOP.map(round).join(' ')})';
+export const TOP = 'matrix(${top.map(round).join(' ')})';
 
 /** 가로대를 따라 x 로 1 옮길 때 화면에서 움직이는 거리(그림 크기에 대한 %) */
-export const RAIL = [${round((B.AX[0] / B.W) * 100)}, ${round((B.AX[1] / B.H) * 100)}] as const;
+export const RAIL = [${round((alongX[0] / B.SET.w) * 100)}, ${round((alongX[1] / B.SET.h) * 100)}] as const;
 /** 깊이 1 이 화면에서 차지하는 높이(좌표) */
-export const DEPTH = ${round(-B.AZ[1])};
+export const DEPTH = ${round(down[1])};
 /** 기구를 다 들어 올렸을 때의 높이(그림 높이에 대한 %)와 쉬는 자리(x) */
-export const LIFT = ${round(((LIFT * -B.AZ[1]) / B.H) * 100)};
+export const LIFT = ${round(((LIFT * down[1]) / B.SET.h) * 100)};
 export const PARKED = ${B.STOPS[2] + PARK};
 
 export const BENCH = '${srcOf('bench')}';
@@ -148,23 +143,34 @@ const forScreen = (value) =>
     : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([key, v]) => [key, key === 'label' ? pct(v) : forScreen(v)]))
       : typeof value === 'string' && /^M/.test(value) ? relative(value) : value;
 
-const dataOf = (name) => {
-  const { names, lamp, x, data, markup, spec } = FIGURE[name];
+/** 그림 하나에서 나오는 파일들 */
+const outputs = (name) => assemble(name, ({ spec, list, names, lamp, x, data, files }) => {
+  numbered(list.parts);
+  const order = readOrder(name);
+  const parts = new Map(list.parts.map((part) => [part.name, part]));
+  if (order.length !== parts.size || order.some((part) => !parts.has(part))) throw new Error(`${name}: 부품이 바뀌었습니다. --audit=${name} 으로 순서를 다시 재 주세요.`);
+  const markup = (layer) => order.map((part) => parts.get(part)).filter((part) => part.layer === layer).map((part) => part.svg).join('');
+  const draw = (layer) => (layer === 'bench' ? standing : file)(markup(layer));
+
+  // 피부 블록 하나짜리 그림은 받침과 짧은 팔을 첫 그림의 것으로 함께 쓴다
+  const own = { ...files, ...(name === FIRST ? { bench: 'bench', arm: 'arm' } : {}), ...(name === 'thread' ? { arm: 'arm-long' } : {}), ...(name === 'shurink' ? { cartridge: 'cartridge' } : {}) };
+  const pictures = Object.fromEntries(Object.entries(own).map(([layer, title]) => [`public${srcOf(title)}`, draw(layer)]));
   const cursor = markup('cursor');
-  const model = { skin: srcOf(`skin-${name}`), tool: srcOf(`tool-${spec.toolFile ?? name}`), ...(name === 'thread' ? { arm: srcOf('arm-long') } : {}), ...(name === 'shurink' ? { cartridge: srcOf('cartridge') } : {}), x, lamp: lamp && relative(lamp), names: names.map(pct) };
-  return [
+  const model = spec.compose
+    ? `/** 그림 파일 */\nexport const FILES = ${JSON.stringify(Object.fromEntries(Object.entries(files).map(([layer, title]) => [layer.replace(/^tool-/, ''), srcOf(title)])), null, 2)} as const;\n`
+    : `/** 그림 파일, 기구를 그려 둔 자리(x), 표시창의 불, 층 이름을 두는 자리(위에서 아래로, %) */\nexport const MODEL = ${JSON.stringify({
+      skin: srcOf(files.block), tool: srcOf(files.tool), ...(own.arm && name !== FIRST ? { arm: srcOf(own.arm) } : {}), ...(own.cartridge ? { cartridge: srcOf(own.cartridge) } : {}), x, lamp: lamp && relative(lamp), names: names.map(pct),
+    }, null, 2)} as const;\n`;
+  const code = [
     HEAD,
-    `/** 그림 파일, 기구를 그려 둔 자리(x), 표시창의 불, 층 이름을 두는 자리(위에서 아래로, %) */\nexport const MODEL = ${JSON.stringify(model, null, 2)} as const;\n`,
+    model,
     ...Object.entries(data).map(([key, value]) => `export const ${key} = ${literal(forScreen(value))} as const;\n`),
     ...(cursor ? [`/** 자를 타는 바늘. 첫 자리의 깊이에 그려 두었다. */\nexport const CURSOR = ${JSON.stringify(painted(shorten(cursor)))};\n`] : []),
   ].join('\n');
-};
+  return { [`${OUT}/${name}.ts`]: code, ...pictures };
+});
 
-const targets = {
-  [`${OUT}/stage.ts`]: stage,
-  ...Object.fromEntries(Object.keys(FIGURE).map((name) => [`${OUT}/${name}.ts`, dataOf(name)])),
-  ...Object.fromEntries(Object.entries(FILES).map(([name, body]) => [`public${srcOf(name)}`, body])),
-};
+const targets = { [`${OUT}/stage.ts`]: stage, ...Object.assign({}, ...Object.keys(FIGURES).map(outputs)) };
 if (process.argv.includes('--check')) {
   const eol = (s) => s.replace(/\r\n/g, '\n');
   const stale = Object.entries(targets).filter(([f, body]) => !existsSync(path.join(ROOT, f)) || eol(readFileSync(path.join(ROOT, f), 'utf8')) !== eol(body)).map(([f]) => f);

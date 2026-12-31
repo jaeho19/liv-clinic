@@ -2,7 +2,11 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import * as density from '@/components/figures/generated/density';
+import * as filler from '@/components/figures/generated/filler';
 import * as laser from '@/components/figures/generated/laser';
+import * as lineup from '@/components/figures/generated/lineup';
+import * as namica from '@/components/figures/generated/namica';
 import * as onda from '@/components/figures/generated/onda';
 import * as pigment from '@/components/figures/generated/pigment';
 import * as shurink from '@/components/figures/generated/shurink';
@@ -11,7 +15,11 @@ import { ARM, BENCH } from '@/components/figures/generated/stage';
 import * as thermage from '@/components/figures/generated/thermage';
 import * as thread from '@/components/figures/generated/thread';
 import * as ulthera from '@/components/figures/generated/ulthera';
+import { DENSITY_DWELL, DENSITY_ROWS } from '@/components/figures/DensityFigure';
+import { FILLER_DWELL, FILLER_ROWS, PRESSED } from '@/components/figures/FillerFigure';
 import { SWEEP_DWELL, SWEEP_ROWS, WAVES } from '@/components/figures/LaserLight';
+import { LINEUP, LINEUP_DWELL, LINEUP_ROWS } from '@/components/figures/LineupFigure';
+import { NAMICA_DWELL, NAMICA_ROWS } from '@/components/figures/NamicaFigure';
 import { ONDA_DWELL, ONDA_ROWS } from '@/components/figures/OndaFigure';
 import { PICO_DWELL, PICO_ROWS } from '@/components/figures/PicoFigure';
 import { THERMAGE_DWELL, THERMAGE_ROWS } from '@/components/figures/ThermageFigure';
@@ -84,13 +92,38 @@ describe('시술 그림과 페이지의 글', () => {
     covers(TONING_ROWS, TONING_DWELL, lasers.skintone.detail.toningSection.effects.length);
     covers(PICO_ROWS, PICO_DWELL, 2);
   });
+
+  it('리프팅 비교 — 여섯 시술이 표와 같은 차례로 서고, 닿는 자리의 수가 각 시술의 그림과 같다', () => {
+    const { data } = ko.liftingPage.compare;
+    expect(LINEUP).toEqual(Object.keys(data));
+    covers(LINEUP_ROWS, LINEUP_DWELL, LINEUP.length);
+    expect(lineup.FOCI.ulthera).toHaveLength(ulthera.STOPS.length);
+    expect(lineup.FOCI.shurink).toHaveLength(shurink.STOPS.length);
+    expect([lineup.ENERGY.dermis.length, lineup.ENERGY.fat.length]).toEqual([onda.ENERGY.dermis.length, onda.ENERGY.fat.length]);
+    // 고주파라고 적은 둘만 진피의 열로 그린다
+    expect(LINEUP.filter((id) => data[id].technology === 'RF')).toEqual(['thermage', 'density']);
+  });
+
+  it('덴서티 두 줄, 나미카 세 단계, 필러 세 가지 경도마다 장면이 있다', () => {
+    covers(DENSITY_ROWS, DENSITY_DWELL, 2);
+    covers(NAMICA_ROWS, NAMICA_DWELL, lifting.aptos.detail.phaseEffects.length);
+    covers(FILLER_ROWS, FILLER_DWELL, ko.treatments.antiaging.filler.detail.fillerTypes.types.length);
+  });
+
+  it('나미카의 입자는 갈수록 작아지고, 필러는 갈수록 덜 눌린다', () => {
+    const radii = namica.PARTICLES.map((jar) => jar[0][2]);
+    expect([...radii].sort((a, b) => b - a)).toEqual(radii);
+    const left = PRESSED.map((gel) => gel.tall);
+    expect([...left].sort((a, b) => a - b)).toEqual(left);
+  });
 });
 
 describe('그림 파일', () => {
   it('쓰는 그림이 모두 있고 쓰지 않는 그림은 없다', () => {
-    const models = [ulthera, shurink, thermage, onda, thread, laser, pigment, skintone].flatMap(({ MODEL }) => [MODEL.skin, MODEL.tool]);
+    const models = [ulthera, shurink, thermage, onda, density, thread, laser, pigment, skintone].flatMap(({ MODEL }) => [MODEL.skin, MODEL.tool]);
+    const sets = [lineup, namica, filler].flatMap(({ FILES }) => Object.values(FILES));
     // 레이저 네 페이지는 기구 그림 하나를 함께 쓴다
-    const used = [...new Set([BENCH, ARM, thread.MODEL.arm, shurink.MODEL.cartridge, ...models])].map((src) => path.basename(src));
+    const used = [...new Set([BENCH, ARM, thread.MODEL.arm, shurink.MODEL.cartridge, ...models, ...sets])].map((src) => path.basename(src));
     expect(readdirSync(path.join(root, 'public/images/lifting/figures')).sort()).toEqual(used.sort());
     expect(existsSync(path.join(root, 'public', BENCH))).toBe(true);
   });

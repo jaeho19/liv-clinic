@@ -31,14 +31,6 @@ interface Equipment {
   targets: string[];
 }
 
-interface IllustrationLabels {
-  before: string;
-  after: string;
-  beforeDesc: string;
-  afterDesc: string;
-  laserToning: string;
-}
-
 /** 번역 문구 안의 <strong> 을 살린다 */
 const Rich = ({ html }: { html: string }) => <span dangerouslySetInnerHTML={{ __html: html }} />;
 
@@ -63,7 +55,6 @@ export default function SkinToneDetail() {
   ];
   const steps = raw('protocolSection.steps') as TreatmentStep[];
   const advantages = raw('advantagesSection.items') as { title: string; desc: string }[];
-  const labels = raw('illustrationLabels') as IllustrationLabels;
 
   return (
     <>
@@ -127,44 +118,8 @@ export default function SkinToneDetail() {
         </div>
       </section>
 
-      {/* 피부톤이 달라지는 과정 — 사진이 아니라 설명 그림 */}
-      <section className="section-gap-lg bg-white">
-        <div className="container-custom grid items-center gap-8 lg:grid-cols-[4fr_8fr] lg:gap-16">
-          <SectionHeading title={d('beforeAfterSection.title')} lead={d('beforeAfterSection.subtitle')} />
-          <div className="grid grid-cols-[1fr_minmax(4.5rem,auto)_1fr] items-center gap-3 text-center md:gap-10">
-            <div>
-              <svg viewBox="0 0 160 160" className="mx-auto h-auto w-full max-w-[220px]" aria-hidden="true">
-                <circle cx="80" cy="80" r="78" fill="#e8d4c8" />
-                <g fill="#b4988d">
-                  <ellipse cx="52" cy="56" rx="17" ry="11" opacity="0.55" />
-                  <ellipse cx="108" cy="48" rx="12" ry="9" opacity="0.4" />
-                  <ellipse cx="100" cy="94" rx="21" ry="13" opacity="0.6" />
-                  <ellipse cx="46" cy="104" rx="12" ry="10" opacity="0.45" />
-                  <ellipse cx="78" cy="130" rx="13" ry="7" opacity="0.35" />
-                </g>
-              </svg>
-              <p className="mt-4 text-lg font-bold text-secondary">{labels.before}</p>
-              <p className="text-small text-mono">{labels.beforeDesc}</p>
-            </div>
-            <div className="max-w-[6.5rem] text-small font-bold text-primary-ink md:max-w-none md:text-body">
-              <p>{labels.laserToning}</p>
-              <svg viewBox="0 0 80 16" className="mx-auto my-2 h-4 w-14 rtl:-scale-x-100 md:w-20" fill="none" stroke="#a8641c" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M2 8h76M71 2l7 6-7 6" />
-              </svg>
-            </div>
-            <div>
-              <svg viewBox="0 0 160 160" className="mx-auto h-auto w-full max-w-[220px]" aria-hidden="true">
-                <circle cx="80" cy="80" r="78" fill="#f5e6df" />
-              </svg>
-              <p className="mt-4 text-lg font-bold text-secondary">{labels.after}</p>
-              <p className="text-small text-mono">{labels.afterDesc}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 쓰는 장비 둘 */}
-      <section className="section-gap-lg bg-background">
+      {/* 쓰는 장비 둘 — 토닝의 원리와 이어지는 이야기라 바탕을 잇고 위쪽 여백을 뺀다 */}
+      <section className="section-gap-lg bg-background pt-0!">
         <div className="container-custom">
           <SectionHeading title={d('equipmentSection.title')} eyebrow={d('equipmentSection.badge')} lead={d('equipmentSection.subtitle')} />
           <div className="mt-8 grid gap-10 md:mt-12 md:grid-cols-2 lg:gap-16">

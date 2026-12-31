@@ -113,7 +113,6 @@ export const TREATMENT_HEADING_KEYS = [
   'laserPage.categories.skintone.title',
   'treatments.laser.skintone.detail.concernsSection.title',
   'treatments.laser.skintone.detail.toningSection.title',
-  'treatments.laser.skintone.detail.beforeAfterSection.title',
   'treatments.laser.skintone.detail.equipmentSection.title',
   'treatments.laser.skintone.detail.protocolSection.title',
   'treatments.laser.skintone.detail.advantagesSection.title',

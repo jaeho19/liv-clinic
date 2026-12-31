@@ -25,6 +25,24 @@ export const THREAD_REST = 3;
 
 const standAt = (frame: number) => { const { insert } = SCENES[frame]; return insert === undefined ? PARKED : THREADS[insert].x; };
 
+/** 실 한 가닥. entering 이면 관이 먼저 들어갔다 빠지고, pull 이면 돌기가 걸려 위로 당긴다. */
+export const Strand = ({ item, entering = false, pull = false, thread = 1, melting = false }: { item: { path: string; cogs: string }; entering?: boolean; pull?: boolean; thread?: number; melting?: boolean }) => (
+  <>
+    <g className={pull ? css.pull : undefined}>
+      <path d={item.path} pathLength={1} stroke="#8f4f10" strokeWidth="1.6" className={css.strand} style={{ opacity: thread, strokeDasharray: melting ? '0.035 0.02' : undefined }} />
+      <path d={item.cogs} stroke="#8f4f10" strokeWidth="1.05" className={css.cogs} style={{ opacity: melting ? thread * 0.6 : thread }} />
+    </g>
+    {entering && (
+      <>
+        <path d={item.path} pathLength={1} stroke="#6b4a3f" strokeWidth="3" className={css.cannula} />
+        <path d={item.path} pathLength={1} stroke="#f3eeeb" strokeWidth="2" className={css.cannula} />
+      </>
+    )}
+    <circle r="2.3" fill="#f3b562" stroke="#8f4f10" strokeWidth="0.7" />
+    {pull && <path d="M0 -5.5V-15M-3 -12L0 -15.4L3 -12" stroke="#8f4f10" strokeWidth="1.15" className={css.arrow} />}
+  </>
+);
+
 /** 실 — 관이 들어갔다 빠지면 실이 남고, 돌기가 걸려 위로 당긴다. 실이 녹는 동안 둘레에 콜라겐이 자란다. */
 export default function ThreadFigure({ tour, layers }: { tour: FigureTour; layers: readonly string[] }) {
   const { insert, pull = false, thread = 1, melting = false, collagen = false } = SCENES[tour.frame];
@@ -44,18 +62,7 @@ export default function ThreadFigure({ tour, layers }: { tour: FigureTour; layer
                 ))}
               </g>
             )}
-            <g className={pull ? css.pull : undefined}>
-              <path d={item.path} pathLength={1} stroke="#8f4f10" strokeWidth="1.6" className={css.strand} style={{ opacity: thread, strokeDasharray: melting ? '0.035 0.02' : undefined }} />
-              <path d={item.cogs} stroke="#8f4f10" strokeWidth="1.05" className={css.cogs} style={{ opacity: melting ? thread * 0.6 : thread }} />
-            </g>
-            {entering && (
-              <>
-                <path d={item.path} pathLength={1} stroke="#6b4a3f" strokeWidth="3" className={css.cannula} />
-                <path d={item.path} pathLength={1} stroke="#f3eeeb" strokeWidth="2" className={css.cannula} />
-              </>
-            )}
-            <circle r="2.3" fill="#f3b562" stroke="#8f4f10" strokeWidth="0.7" />
-            {pull && <path d="M0 -5.5V-15M-3 -12L0 -15.4L3 -12" stroke="#8f4f10" strokeWidth="1.15" className={css.arrow} />}
+            <Strand item={item} entering={entering} pull={pull} thread={thread} melting={melting} />
           </g>
         );
       })}
