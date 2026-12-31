@@ -15,7 +15,7 @@
     "build:guides": "tsx scripts/compile-guides.mjs",
     "build:figures": "node scripts/iso-figures/build.mjs",
     "prebuild": "tsx scripts/compile-concern-rules.mjs && tsx scripts/compile-guides.mjs && npm run verify:i18n && npm run verify:assets",
-    "test:rules": "node --test scripts/__tests__/compile-concern-rules.test.mjs scripts/__tests__/netlify-ignore.test.mjs scripts/__tests__/verify-public-assets.test.mjs"
+    "test:rules": "node --test scripts/__tests__/compile-concern-rules.test.mjs scripts/__tests__/face-zones.test.mjs scripts/__tests__/netlify-ignore.test.mjs scripts/__tests__/verify-public-assets.test.mjs"
   },
   "dependencies": {
     "@a2a-js/sdk": "^1.3.0",

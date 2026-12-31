@@ -1,0 +1,857 @@
+/* 홈 첫 화면: 얼굴 분석 영상과 부위별 안내. 색은 globals.css 의 호두색, 리넨, 등불색을 쓴다.
+   영상과 그림의 바탕(scripts/face-scan/matte.py)이 호두색이라 화면 바탕도 같은 계열로 잇는다. */
+
+/* ── 휴대폰(기본): 화면 하나 안에서 제자리로 바뀐다 ───────────────────────── */
+.root {
+  --ink: var(--color-linen);
+  --ink-soft: color-mix(in srgb, var(--color-linen) 72%, transparent);
+  --rule: color-mix(in srgb, var(--color-linen) 26%, transparent);
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  position: relative;
+  isolation: isolate;
+  scroll-margin-top: 64px;
+  /* 헤더 80 + 띠 56 을 뺀 나머지 화면. 주소창 때문에 화면이 짧은 휴대폰(아이폰 사파리 664px)에서는
+     부위 버튼이 하단 상담바 바로 위에 오도록 줄인다 */
+  min-height: max(548px, min(640px, calc(100svh - 92px)), calc(100svh - 136px));
+  display: flex;
+  color: var(--ink);
+  background: var(--color-walnut);
+}
+/* 제목 글꼴과 크기. 정하지 않은 언어(태국어, 아랍어)는 사이트 기본 글꼴을 쓴다 */
+.root:lang(ko) {
+  --heading-font: 'Gowun Batang Home', 'Gowun Batang', 'AppleMyungjo', 'Batang', serif;
+  --heading-spacing: -0.045em;
+  --heading-scale: 1;
+  /* 다른 언어에 쓰면 일본어와 중국어 문장이 줄을 바꾸지 못한다 */
+  word-break: keep-all;
+}
+.root:is(:lang(en), :lang(fr), :lang(vi), :lang(ru), :lang(mn)) {
+  --heading-font: var(--font-serif);
+  --heading-spacing: -0.02em;
+}
+.root:is(:lang(ru), :lang(mn)) .title {
+  --heading-scale: 0.66;
+}
+.root:lang(ja) {
+  --heading-font: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', var(--font-sans);
+}
+.root:lang(zh) {
+  --heading-font: 'Songti SC', 'Noto Serif SC', var(--font-sans);
+}
+.root:lang(zh-TW) {
+  --heading-font: 'Songti TC', 'Noto Serif TC', var(--font-sans);
+}
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  background: #180e0a;
+}
+/* 얼굴 뒤에 번지는 빛. 영상 속 배경(scripts/face-scan/matte.py 의 backdrop)과 같은 자리에 같은 밝기로 그려
+   영상의 네모난 가장자리가 보이지 않게 한다. --media-top 과 --media-height 는 .media 의 자리와 맞춘다 */
+.stage::before {
+  --media-top: 0cqh;
+  --media-height: calc(0.53 * min(100cqh, 230cqh - 920px));
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    calc(0.92 * var(--media-height)) calc(1.05 * var(--media-height)) at var(--face-x, 50%)
+      calc(var(--media-top) + 0.36 * var(--media-height)),
+    #4b2a1f 0,
+    #47281e 10%,
+    #3f241a 20%,
+    #351e16 30%,
+    #2b1812 40%,
+    #23140e 50%,
+    #1d110c 60%,
+    #190e0a 80%,
+    #180e0a 100%
+  );
+}
+/* 목 아래는 흐려져 사라진다. 그 자리에 글이 온다 */
+.visual {
+  position: absolute;
+  inset: 0 0 auto;
+  /* 세로가 짧은 휴대폰에서는 글이 차지하는 몫이 커지므로 영상을 더 작게 그린다 */
+  height: min(100%, calc(230% - 920px));
+  mask-image: linear-gradient(#000 38%, transparent 49%);
+}
+/* 영상과 그림이 놓이는 자리. 4:5 */
+.media {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 53%;
+  aspect-ratio: 4 / 5;
+  max-width: none;
+  transform: translateX(-50%);
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s;
+  /* 네모난 가장자리가 보이지 않게 바탕으로 풀어 준다 */
+  mask-image: linear-gradient(to right, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+.media[data-on='true'] {
+  opacity: 1;
+}
+/* 3D 얼굴. 방문자가 좌우로 끌어 돌린다. 손가락을 위아래로 밀면 화면이 넘어간다 */
+.live {
+  touch-action: pan-y;
+  pointer-events: none;
+}
+.live[data-ready='true'] {
+  pointer-events: auto;
+  cursor: grab;
+}
+.live[data-ready='true']:active {
+  cursor: grabbing;
+}
+/* 영상이 지금 어느 단계인지: 기준점, 여러 방향, 시뮬레이션, 비교.
+   휴대폰에서는 얼굴 오른쪽의 빈 자리에 세로로 둔다. 가로로 두면 머리 위쪽을 덮는다 */
+.steps {
+  position: absolute;
+  /* 영상 모서리의 꺾쇠 표시 아래에서 시작한다 */
+  top: 36px;
+  inset-inline-end: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  color: var(--ink-soft);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.4s,
+    visibility 0.4s;
+}
+.root[data-zone='intro'] .steps[data-on='true'] {
+  opacity: 1;
+  visibility: visible;
+}
+.steps li {
+  position: relative;
+  padding-inline-start: 16px;
+  opacity: 0.55;
+  transition:
+    opacity 0.3s,
+    color 0.3s;
+}
+.steps li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 50%;
+  width: 10px;
+  height: 1px;
+  background: currentColor;
+}
+.steps li[data-on='true'] {
+  opacity: 1;
+  color: var(--color-lamp);
+}
+/* 얼굴을 끌어서 돌려 볼 수 있다는 안내이자, 누르면 한 번 돌려 보이는 버튼.
+   휴대폰에서는 단계 표시 아래, 얼굴 오른쪽의 빈 자리에 둔다. 손가락으로 누르기 쉽게 44px 보다 크다 */
+.turn {
+  position: absolute;
+  top: 128px;
+  inset-inline-end: 10px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 60px;
+  min-height: 56px;
+  padding: 6px 7px;
+  border: 1px solid color-mix(in srgb, var(--color-linen) 40%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-walnut) 55%, transparent);
+  backdrop-filter: blur(6px);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--color-linen);
+  cursor: pointer;
+  transition:
+    opacity 0.4s,
+    visibility 0.4s,
+    background-color 0.3s,
+    color 0.3s;
+}
+.turn svg {
+  width: 20px;
+  height: 20px;
+  color: var(--color-lamp);
+}
+/* 글은 두 줄로 접는다 */
+.turn span {
+  max-width: 4.6em;
+}
+.turn:hover {
+  background: var(--color-linen);
+  color: var(--color-walnut);
+}
+.root:not([data-zone='intro']) .turn {
+  opacity: 0;
+  visibility: hidden;
+}
+.labels {
+  display: none;
+}
+/* 아주 짧은 휴대폰(주소창이 큰 브라우저, 작은 아이폰): 글이 위로 올라와 오른쪽 버튼에 닿으므로 버튼을 왼쪽 표시 아래로 옮긴다 */
+@media (max-width: 820px) and (max-height: 700px) {
+  .turn {
+    top: 54px;
+    inset-inline: 12px auto;
+  }
+}
+/* 외국어는 하단 채팅 막대가 두 줄(약 148px)이라 부위 버튼을 그 위로 올리고 안내문을 막대 뒤로 보낸다 */
+@media (max-width: 820px), (max-height: 559px) {
+  .root:not(:lang(ko)) {
+    min-height: max(480px, calc(100svh - 170px));
+  }
+  .root:not(:lang(ko)) .visual {
+    height: min(100%, calc(122% - 193px));
+  }
+  .root:not(:lang(ko)) .flow {
+    padding-bottom: 122px;
+  }
+  .root:not(:lang(ko)) .pickCompact button {
+    padding: 0 6px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 380px) {
+  .root:not(:lang(ko)) .pickCompact {
+    gap: 4px;
+  }
+  .root:not(:lang(ko)) .pickCompact button {
+    padding: 0 4px;
+    font-size: 13px;
+  }
+}
+/* 짧은 휴대폰: 글이 얼굴을 덮지 않게 설명 문장을 접는다 */
+@media (max-width: 820px) and (max-height: 780px) {
+  .root:lang(ko) .lead {
+    display: none;
+  }
+}
+/* 외국어 짧은 휴대폰: 얼굴과 부위 버튼이 먼저 보이게 글을 줄인다. 부위를 고르면 FaceMap 이 띠를 화면 밖으로
+   밀어 올리므로(80px) 그만큼 늘려도 버튼은 화면의 같은 자리에 있다 */
+@media (max-width: 820px) and (max-height: 780px), (max-height: 559px) {
+  .root:not(:lang(ko)) .lead,
+  .root:not(:lang(ko)) .ask {
+    display: none;
+  }
+  .root:not(:lang(ko)) .treatments {
+    margin-top: 8px;
+  }
+  .root:not(:lang(ko)):not([data-zone='intro']) {
+    min-height: max(560px, calc(100svh - 90px));
+  }
+}
+
+.flow {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+  /* 하단 상담바(약 72px) 위. 세로가 짧은 휴대폰에서는 이 구역이 화면 아래로 넘치므로(.root 의 min-height) 넘친 만큼 더 띄운다 */
+  padding: 0 16px calc(88px + max(0px, 684px - 100svh, min(776px - 100svh, 44px)));
+  pointer-events: none;
+}
+.flow a,
+.flow button {
+  pointer-events: auto;
+}
+/* 모든 칸을 한자리에 겹쳐 두어 부위를 바꿔도 화면 길이가 그대로다 */
+.panels {
+  display: grid;
+  align-items: end;
+}
+.panel {
+  position: relative;
+  grid-area: 1 / 1;
+  min-width: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.35s,
+    visibility 0.35s;
+  outline: none;
+}
+.panel[data-on='true'] {
+  visibility: visible;
+  opacity: 1;
+}
+/* 첫 문장 위의 작은 표시. 휴대폰에서는 글이 얼굴을 덜 가리게 영상 왼쪽 위에 따로 둔다(.badgeStage) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  width: fit-content;
+  margin-bottom: 8px;
+  padding: 3px 12px 3px 10px;
+  border: 1px solid color-mix(in srgb, var(--color-lamp) 55%, transparent);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-lamp);
+}
+.panel .badge {
+  display: none;
+}
+.badgeStage {
+  position: absolute;
+  top: 14px;
+  inset-inline-start: 16px;
+  margin: 0;
+  background: color-mix(in srgb, var(--color-walnut) 55%, transparent);
+  backdrop-filter: blur(6px);
+}
+.badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-lamp);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-lamp) 24%, transparent);
+}
+/* 프로그램 이름 뒤에 무엇을 하는 프로그램인지 */
+.badge span {
+  padding-inline-start: 9px;
+  border-inline-start: 1px solid color-mix(in srgb, var(--color-lamp) 45%, transparent);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--color-linen);
+}
+/* 굵은 한글 글꼴은 늦게 온다. 보통 굵기로 두어야 첫 화면이 한 번에 뜬다 */
+.h1 {
+  font-size: 13px;
+  font-weight: 400;
+  margin-bottom: 6px;
+  color: var(--ink-soft);
+}
+.title,
+.zoneName {
+  font-family: var(--heading-font, inherit);
+  font-weight: 400;
+  letter-spacing: var(--heading-spacing, normal);
+  line-height: 1.16;
+  color: var(--ink);
+}
+.title {
+  font-size: calc(clamp(34px, 10.2vw, 52px) * var(--heading-scale, 0.8));
+}
+.title span {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.title i {
+  display: block;
+  font-style: normal;
+  animation: rise 1s var(--ease) both;
+  animation-delay: calc(var(--i) * 0.12s);
+}
+@keyframes rise {
+  from {
+    transform: translateY(40%);
+  }
+}
+.lead {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+/* 무엇을 바탕으로 만든 프로그램인지 */
+.credit {
+  margin-top: 10px;
+  padding-inline-start: 10px;
+  border-inline-start: 1px solid var(--color-lamp);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.pickLabel {
+  font-weight: 600;
+  font-size: 16px;
+}
+.pickLabelCompact {
+  margin-top: 16px;
+}
+.pickWide {
+  display: none;
+}
+.pickCompact {
+  display: flex;
+  gap: 6px;
+}
+.pickCompact button,
+.pickWide div button,
+.next {
+  min-height: 46px;
+  border: 1px solid color-mix(in srgb, var(--color-linen) 46%, transparent);
+  border-radius: 23px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    color 0.3s;
+}
+.pickCompact button {
+  flex: 1 1 auto;
+  padding: 0 8px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.pickCompact button[aria-pressed='true'],
+.pickWide div button:hover,
+.next:hover {
+  background: var(--color-linen);
+  border-color: var(--color-linen);
+  color: var(--color-walnut);
+}
+.root button:focus-visible,
+.root a:focus-visible {
+  outline: 2px solid var(--color-lamp);
+  outline-offset: 3px;
+}
+/* 몇 번째 부위인지. 휴대폰에서는 자리가 좁아 감춘다 */
+.step {
+  display: none;
+}
+.zoneName {
+  font-size: calc(32px * var(--heading-scale, 0.8));
+}
+.ask {
+  margin: 4px 0 10px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.treatments {
+  border-top: 1px solid var(--rule);
+}
+.treatments li {
+  border-bottom: 1px solid var(--rule);
+}
+.treatments a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+  padding: 5px 0;
+  overflow-wrap: anywhere;
+}
+.treatments b {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.treatments span {
+  grid-column: 1;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.treatments svg {
+  grid-area: 1 / 2 / 3;
+  align-self: center;
+  width: 20px;
+  color: var(--color-lamp);
+}
+/* 휴대폰에서는 부위 이름과 같은 줄 오른쪽에 둔다 */
+.prep {
+  position: absolute;
+  top: -4px;
+  inset-inline-end: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-lamp);
+  text-underline-offset: 4px;
+}
+.next {
+  display: none;
+}
+
+/* ── PC: 영상은 화면에 붙어 있고 왼쪽 글이 스크롤로 바뀐다 ─────────────────── */
+@media (min-width: 821px) and (min-height: 560px) {
+  .root {
+    --stage-height: calc(100svh - 64px);
+    /* 영상 가운데 */
+    --face-x: 67%;
+    display: block;
+    min-height: 0;
+  }
+  .stage {
+    position: sticky;
+    inset: auto;
+    top: 64px;
+    height: var(--stage-height);
+  }
+  .stage::before {
+    --media-top: 4cqh;
+    --media-height: 88cqh;
+  }
+  /* 아랍어: 글이 오른쪽, 영상이 왼쪽 */
+  .root:dir(rtl) {
+    --face-x: 33%;
+  }
+  /* 자리와 크기는 zones.ts 의 MEDIA_BOX 와 맞춘다 */
+  .media {
+    left: var(--face-x);
+    top: 4%;
+    height: 88%;
+    mask-image:
+      linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%),
+      linear-gradient(to bottom, transparent 0, #000 6%, #000 86%, transparent 100%);
+    mask-composite: intersect;
+  }
+  .visual {
+    height: 100%;
+    mask-image: none;
+  }
+  /* 맨 위에서는 띠 때문에 영상 화면이 80px 아래로 내려가 있고, 그 아래 72px 은 상담바에 가린다 */
+  .steps {
+    top: auto;
+    inset-inline: auto;
+    left: var(--face-x);
+    bottom: 164px;
+    flex-direction: row;
+    gap: 22px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    transform: translateX(-50%);
+  }
+  .steps li {
+    min-width: 56px;
+    padding: 10px 0 0;
+    text-align: center;
+  }
+  .steps li::before {
+    inset: 0 0 auto;
+    width: auto;
+  }
+  /* 영상의 오른쪽 위 모서리. 영상 폭은 화면 높이의 0.704배다(MEDIA_BOX) */
+  .turn {
+    top: calc(4% + 26px);
+    inset-inline: auto;
+    left: calc(var(--face-x) + 0.352 * var(--stage-height) - 26px);
+    flex-direction: row;
+    gap: 6px;
+    min-width: 0;
+    min-height: 36px;
+    padding: 0 12px 0 8px;
+    border-radius: 999px;
+    font-size: 13px;
+    line-height: inherit;
+    transform: translateX(-100%);
+  }
+  .turn svg {
+    width: 18px;
+    height: 18px;
+  }
+  .turn span {
+    max-width: none;
+  }
+  .labels {
+    display: block;
+    direction: ltr;
+    transition:
+      opacity 0.4s,
+      visibility 0.4s;
+  }
+  .root:not([data-zone='intro']) .labels,
+  .root[data-turning='true'] .labels {
+    visibility: hidden;
+    opacity: 0;
+  }
+  .labels button {
+    position: absolute;
+    left: calc(var(--face-x) + var(--x) * var(--stage-height));
+    top: calc(var(--y) * 100%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transform: translate(-6px, -50%);
+  }
+  .labels button[data-side='left'] {
+    flex-direction: row-reverse;
+    transform: translate(calc(6px - 100%), -50%);
+  }
+  .labels button::before {
+    content: '';
+    flex: none;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--color-lamp);
+    box-shadow:
+      0 0 0 5px color-mix(in srgb, var(--color-lamp) 28%, transparent),
+      0 1px 6px rgb(0 0 0 / 0.3);
+    transition: box-shadow 0.3s;
+  }
+  .labels button:hover::before {
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--color-lamp) 28%, transparent);
+  }
+  .labels span {
+    padding: 4px 12px;
+    border: 1px solid color-mix(in srgb, var(--color-linen) 38%, transparent);
+    border-radius: 15px;
+    background: color-mix(in srgb, var(--color-walnut) 78%, transparent);
+    color: var(--color-linen);
+    backdrop-filter: blur(6px);
+    transition:
+      background-color 0.3s,
+      color 0.3s;
+  }
+  .labels button:hover span {
+    background: var(--color-linen);
+    color: var(--color-walnut);
+  }
+  .flow {
+    --side: max(32px, calc((100vw - 1280px) / 2 + 32px));
+    --side-start: var(--side);
+    display: block;
+    margin-top: calc(var(--stage-height) * -1);
+    padding: 0 var(--side) 0 var(--side-start);
+  }
+  /* 첫 칸 바로 아래의 페이스 스튜디오. 붙어 있는 영상을 덮으며 지나가고, 다 지나가면 부위 칸에서 얼굴이 다시 보인다 */
+  .studio {
+    margin-inline: calc(var(--side-start) * -1) calc(var(--side) * -1);
+    scroll-margin-top: 64px;
+    pointer-events: auto;
+  }
+  /* 아랍어: 글이 오른쪽에 있어 오른쪽 연락 버튼(폭 48 + 여백 24)을 피한다 */
+  .root:dir(rtl) .flow {
+    --side-start: max(92px, calc((100vw - 1280px) / 2 + 32px));
+    padding: 0 var(--side-start) 0 var(--side);
+  }
+  .panels {
+    display: block;
+  }
+  .panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 460px;
+    min-height: 100svh;
+    padding: 80px 0 96px;
+    visibility: visible;
+    opacity: 0.14;
+    transform: translateY(20px);
+    transition:
+      opacity 0.6s var(--ease),
+      transform 0.8s var(--ease);
+  }
+  .panel[data-on='true'] {
+    opacity: 1;
+    transform: none;
+  }
+  .intro {
+    max-width: 640px;
+    /* 헤더 80 + 띠 64 를 뺀 나머지 화면 */
+    min-height: calc(100svh - 144px);
+    padding: 24px 0 112px;
+  }
+  .h1 {
+    font-size: 15px;
+    margin-bottom: 18px;
+  }
+  .title {
+    font-size: calc(clamp(40px, 5.4vw, 80px) * var(--heading-scale, 0.8));
+  }
+  .lead {
+    max-width: 27em;
+    margin-top: 20px;
+    font-size: clamp(16px, 1.25vw, 18px);
+  }
+  .panel .badge {
+    display: inline-flex;
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+  .badgeStage {
+    display: none;
+  }
+  .credit {
+    max-width: 34em;
+    margin-top: 18px;
+    padding-inline-start: 14px;
+    font-size: 14px;
+  }
+  .pickLabelCompact,
+  .pickCompact {
+    display: none;
+  }
+  .pickWide {
+    display: block;
+    margin-top: 32px;
+  }
+  .pickWide div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0 6px;
+  }
+  /* 외국어: 맨 아래 글이 왼쪽 아래 채팅 버튼에 닿지 않게 */
+  .root:not(:lang(ko)) .intro {
+    padding-bottom: 152px;
+  }
+  .pickWide div button,
+  .next {
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: 24px;
+    font-size: 16px;
+  }
+  .skip {
+    min-height: 44px;
+    font-size: 15px;
+    color: var(--ink-soft);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+  .step {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-lamp);
+  }
+  .zoneName {
+    font-size: calc(clamp(38px, 4.4vw, 68px) * var(--heading-scale, 0.8));
+  }
+  .ask {
+    margin: 16px 0 26px;
+    font-size: clamp(17px, 1.3vw, 19px);
+  }
+  .treatments a {
+    padding: 14px 0;
+    transition: padding 0.35s var(--ease);
+  }
+  .treatments a:hover {
+    padding-inline-start: 10px;
+  }
+  .treatments b {
+    font-size: 19px;
+  }
+  .treatments span {
+    font-size: 16px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-top: 24px;
+  }
+  .prep {
+    position: static;
+    font-size: 16px;
+  }
+  .next {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* 낮은 PC 화면(노트북): '다음 내용으로'를 물음 옆으로 올려 하단 상담바에 가리지 않게 한다 */
+@media (min-width: 821px) and (min-height: 560px) and (max-height: 780px) {
+  .pickWide {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 20px;
+    margin-top: 20px;
+  }
+  .pickWide div {
+    grid-row: 2;
+    grid-column: 1 / 3;
+    margin: 2px 0 0;
+  }
+  .skip {
+    text-align: start;
+  }
+}
+/* 외국어 낮은 PC 화면(노트북): 왼쪽 아래 채팅 버튼 위에 글이 다 들어오게 줄인다 */
+@media (min-width: 821px) and (min-height: 560px) and (max-height: 780px) {
+  .root:not(:lang(ko)) .intro {
+    justify-content: flex-start;
+    padding-top: 20px;
+  }
+  .root:not(:lang(ko)) .h1 {
+    margin-bottom: 8px;
+  }
+  .root:not(:lang(ko)) .title {
+    font-size: calc(clamp(40px, 5.4vw, 80px) * var(--heading-scale, 0.8) * 0.82);
+  }
+  .root:not(:lang(ko)) .lead {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .root:not(:lang(ko)) .pickWide {
+    margin-top: 8px;
+  }
+  /* 왼쪽 아래 채팅 버튼에 반쯤 가리는 '피부결' 이름표. 같은 버튼이 글 쪽에 있다 */
+  .root:dir(rtl) .labels button:last-child {
+    display: none;
+  }
+  .root:not(:lang(ko)) .panel:not(.intro) {
+    padding: 72px 0 148px;
+  }
+  .root:not(:lang(ko)) .zoneName {
+    font-size: 36px;
+  }
+  .root:not(:lang(ko)) .ask {
+    margin: 6px 0 12px;
+    font-size: 16px;
+  }
+  .root:not(:lang(ko)) .treatments a {
+    padding-block: 7px;
+  }
+  .root:not(:lang(ko)) .treatments b {
+    font-size: 17px;
+  }
+  .root:not(:lang(ko)) .treatments span {
+    font-size: 15px;
+  }
+  .root:not(:lang(ko)) .actions {
+    margin-top: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title i {
+    animation: none;
+  }
+  .panel,
+  .media {
+    transition: none;
+  }
+}

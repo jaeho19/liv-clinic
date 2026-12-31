@@ -122,7 +122,8 @@ const TASKS = {
     check('A1', '기본 정보 페이지에 답례품 문구 없음', f.status === 200 && !f.text.includes('답례품'));
     const ko = await get('/ko');
     check('A1', '홈에 "Since 2024" 없음', !/Since 2024/i.test(ko.text));
-    check('A1', '홈에 "Since 2025" 있음', /Since 2025/i.test(ko.text));
+    // 한국어 첫 화면(페이스 스튜디오, 2026-12-31)에는 이 작은 글자가 없다. 예전 첫 화면을 쓰는 영어 홈에서 본다
+    check('A1', '영어 홈에 "Since 2025" 있음', /Since 2025/i.test((await get('/en')).text));
     const year = new Date().getFullYear();
     check('A1', `맨 아래 연도가 올해(© ${year})`, ko.text.includes(`© ${year}`), (ko.text.match(/© ?\d{4}/) ?? [''])[0]);
     const clinic = nodesOfType(ko.ld, 'MedicalClinic')[0] ?? {};

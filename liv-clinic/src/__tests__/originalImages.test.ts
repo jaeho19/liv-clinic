@@ -23,6 +23,7 @@ describe('공개 화면은 그림 원본을 그대로 내보내지 않는다', (
     expect(used.sort()).toEqual([
       'app/(viewer)/[locale]/events/[eventId]/poster/page.tsx', // 포스터 크게 보기 — 원본이어야 한다
       'components/reviews/ReviewsList.tsx', // 유튜브 표지 — 우리 전송량이 아니다
+      'components/sections/FaceMap/FaceMap.tsx', // 얼굴 분석 그림 — PC와 휴대폰 크기로 미리 만든 WebP(scripts/face-scan)
     ]);
   });
 
@@ -64,7 +65,7 @@ describe('첫 화면 영상', () => {
   });
 
   it('AV1 영상은 500KB 이하다', () => {
-    const file = /HERO_VIDEO_AV1 = '([^'?]+)/.exec(hero)?.[1] ?? '';
+    const file = /SPACE_VIDEO_AV1 = '([^'?]+)/.exec(readFileSync(path.join(src, 'lib/spaceVideo.ts'), 'utf8'))?.[1] ?? '';
     expect(readFileSync(path.resolve(src, `../public${file}`)).length).toBeLessThanOrEqual(500 * 1024);
   });
 });

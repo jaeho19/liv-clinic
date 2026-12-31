@@ -229,6 +229,21 @@ export function trackCTAClick(
   });
 }
 
+/** 얼굴 지도에서 본 부위. 한 번 방문에 부위마다 한 번만 보낸다. */
+export function trackFaceZone(zoneId: string, method: 'button' | 'scroll') {
+  trackEvent('face_zone_select', { zone_id: zoneId, method });
+}
+
+/** 얼굴 지도가 분석 영상으로 보였는지, 정지 그림이면 왜 그런지. */
+export function trackFaceMapMode(mode: 'video' | 'still', reason?: string) {
+  trackEvent('face_map_mode', { mode, ...(reason && { reason }) });
+}
+
+/** 방문자가 3D 얼굴을 처음 돌려 봤을 때. 한 번 방문에 한 번만 보낸다. */
+export function trackFaceRotate(method: 'drag' | 'button' | 'key') {
+  trackEvent('face_map_rotate', { method });
+}
+
 /** 홈 고민별 진입 카드 클릭 (정보구조 개선 §5) */
 export function trackConcernClick(concernId: string, destination: string) {
   trackEvent('concern_card_click', {

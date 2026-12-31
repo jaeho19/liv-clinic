@@ -1,5 +1,5 @@
 """홈과 시술 페이지의 한국어 제목에 쓰는 글자만 고운바탕에서 뽑는다.
-  public/fonts/gowun-batang-home.woff2       홈 구역 제목(src/lib/homeHeadings.ts)
+  public/fonts/gowun-batang-home.woff2       홈 구역 제목과 얼굴 지도 제목(src/lib/homeHeadings.ts)
   public/fonts/gowun-batang-treatment.woff2  시술 페이지 제목(src/lib/treatmentHeadings.ts) 가운데 위 파일에 없는 글자
 한국어 제목 문구를 바꾸면 다시 실행한다(글자가 빠지면 src/__tests__/typography.test.ts 가 알려 준다).
 글자가 그대로인 파일은 다시 만들지 않는다. 다시 만든 홈 파일은 globals.css 의 ?v= 도 바꾼다(시술 쪽은 이 스크립트가 바꾼다).
@@ -46,7 +46,8 @@ def build(chars, out):
 
 
 # 제목에 숫자나 영문이 섞여도 같은 글꼴로 나오게 라틴 기본 글자를 홈 파일에 함께 넣는다
-home = ''.join(sorted(set(headings('src/lib/homeHeadings.ts')) | {chr(c) for c in range(0x20, 0x7F)}))
+home_literals = re.search(r"HOME_HEADING_LITERALS = '([^']*)'", read('src/lib/homeHeadings.ts')).group(1)
+home = ''.join(sorted(set(headings('src/lib/homeHeadings.ts')) | set(home_literals) | {chr(c) for c in range(0x20, 0x7F)}))
 literals = re.search(r"TREATMENT_HEADING_LITERALS = '([^']*)'", read('src/lib/treatmentHeadings.ts')).group(1)
 extra = ''.join(sorted(c for c in set(headings('src/lib/treatmentHeadings.ts') + literals) - set(home) if c.strip()))
 

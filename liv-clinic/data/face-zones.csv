@@ -1,0 +1,13 @@
+zone_id,display_order,treatment_id,name_ko,href,rule_concern,reason_ko,reviewed_by,reviewed_at
+forehead,1,botox,보톡스,/antiaging/botox,,이마와 미간에 생긴 표정 주름을 다룹니다,원장,2026-12-31
+eyes,1,thermage,써마지 FLX 아이 225샷,/lifting/thermage,,눈가 전용 팁으로 얇은 피부에 고주파를 전달합니다,원장,2026-12-31
+eyes,2,ulthera,울쎄라피 프라임 1.5mm,/lifting/ulthera,,눈가와 입가처럼 섬세한 부위에 쓰는 깊이입니다,원장,2026-12-31
+cheeks,1,aptos,압토스 실리프팅,/lifting/aptos,sagging,,원장,2026-12-31
+cheeks,2,ulthera,울쎄라피 프라임,/lifting/ulthera,sagging,,원장,2026-12-31
+cheeks,3,filler,필러,/antiaging/filler,,팔자주름과 앞광대 볼륨을 보완합니다,원장,2026-12-31
+jawline,1,aptos,압토스 실리프팅,/lifting/aptos,sagging,,원장,2026-12-31
+jawline,2,thread,실리프팅,/lifting/thread,sagging,,원장,2026-12-31
+jawline,3,ulthera,울쎄라피 프라임,/lifting/ulthera,sagging,,원장,2026-12-31
+texture,1,skinbooster,스킨부스터,/antiaging/skinbooster,texture,,원장,2026-12-31
+texture,2,skincare,피부관리,/antiaging/skincare,texture,,원장,2026-12-31
+texture,3,,포텐자,/about/equipment,,미세 바늘과 고주파를 함께 쓰는 장비입니다,원장,2026-12-31

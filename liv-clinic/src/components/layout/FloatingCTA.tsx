@@ -10,6 +10,7 @@ import { buildWhatsAppLink } from '@/lib/messengerLinks';
 import WeChatQRModal from '@/components/ui/WeChatQRModal';
 import ChannelIcon from '@/components/ui/ChannelIcon';
 import { usePathname, type Locale } from '@/i18n/routing';
+import { isPastFirstScreen, subscribeScroll } from '@/lib/firstScreen';
 import { pickLocalized } from '@/lib/i18nFallback';
 type ContactMethod = 'instagram' | 'youtube' | 'phone' | 'kakao' | 'line' | 'whatsapp' | 'wechat';
 
@@ -109,17 +110,6 @@ const BUTTON_ORDER_NON_KO: ContactMethod[] = [
   'whatsapp',
 ];
 
-function subscribeScroll(onChange: () => void) {
-  window.addEventListener('scroll', onChange, { passive: true });
-  window.addEventListener('resize', onChange);
-  return () => {
-    window.removeEventListener('scroll', onChange);
-    window.removeEventListener('resize', onChange);
-  };
-}
-
-/** 첫 화면을 거의 지났는가. true/false 만 돌려주므로 스크롤할 때마다 다시 그리지 않는다. */
-const getPastFirstScreen = () => window.scrollY > window.innerHeight * 0.7;
 const getServerPastFirstScreen = () => false;
 
 export default function FloatingCTA() {
@@ -128,7 +118,7 @@ export default function FloatingCTA() {
   // 홈 첫 화면에는 머리글의 상담예약과 하단 상담바가 이미 있다. 이 버튼들은 첫 화면을 지난 뒤에 보인다(PC만 —
   // 휴대폰에서는 떠 있지 않고 페이지 맨 아래에 놓인다).
   const isHome = usePathname() === '/';
-  const pastFirstScreen = useSyncExternalStore(subscribeScroll, getPastFirstScreen, getServerPastFirstScreen);
+  const pastFirstScreen = useSyncExternalStore(subscribeScroll, isPastFirstScreen, getServerPastFirstScreen);
   const waiting = isHome && !pastFirstScreen;
   const buttonOrder =
     locale === 'ko' ? BUTTON_ORDER_KO : locale === 'zh' ? BUTTON_ORDER_ZH : BUTTON_ORDER_NON_KO;

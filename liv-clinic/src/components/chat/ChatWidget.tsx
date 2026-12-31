@@ -14,6 +14,8 @@ import { OPEN_CHAT_EVENT, fetchVisitorMessages } from '@/lib/chat/chatApi';
 import { countOfflineReplies } from '@/lib/chat/unread';
 import { useChatSession } from '@/hooks/useChatSession';
 import { useUnreadIndicator } from '@/hooks/useUnreadIndicator';
+import { usePathname } from '@/i18n/routing';
+import { whenPastFirstScreen } from '@/lib/firstScreen';
 import { createClient } from '@/lib/supabase-browser';
 import type { VisitorLocale } from '@/lib/chat/chatApi';
 import ChatPanel from './ChatPanel';
@@ -51,6 +53,7 @@ function prefersReducedMotion(): boolean {
 
 export default function ChatWidget({ locale }: Props) {
   const t = useTranslations('chat');
+  const isHome = usePathname() === '/';
   const [open, setOpen] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
   // Reduced-motion visitors start with the pulse already off, so no keyframe ever runs.
@@ -139,6 +142,7 @@ export default function ChatWidget({ locale }: Props) {
   }, []);
 
   // 첫 방문 시 말풍선 툴팁 (세션당 1회만, localStorage 영구 저장)
+  // 홈 첫 화면에서는 부위 버튼을 가리므로 첫 화면을 지난 뒤에 띄운다
   useEffect(() => {
     if (typeof window === 'undefined') return;
     if (open) return;
@@ -151,26 +155,29 @@ export default function ChatWidget({ locale }: Props) {
     }
     if (seen) return;
 
-    const showTimer = setTimeout(() => {
-      setShowTooltip(true);
-      trackChatTeaserShown(locale);
-      // 티저를 실제로 노출한 순간 seen 기록 — 무시한 방문자 재노출·중복 발화 방지
-      try {
-        window.localStorage.setItem(TOOLTIP_STORAGE_KEY, '1');
-      } catch {
-        // ignore
-      }
-    }, TOOLTIP_APPEAR_MS);
-    const hideTimer = setTimeout(
-      () => setShowTooltip(false),
-      TOOLTIP_APPEAR_MS + TOOLTIP_AUTO_HIDE_MS,
-    );
-    hideTimerRef.current = hideTimer;
+    let showTimer: ReturnType<typeof setTimeout> | undefined;
+    let hideTimer: ReturnType<typeof setTimeout> | undefined;
+    const start = () => {
+      showTimer = setTimeout(() => {
+        setShowTooltip(true);
+        trackChatTeaserShown(locale);
+        // 티저를 실제로 노출한 순간 seen 기록 — 무시한 방문자 재노출·중복 발화 방지
+        try {
+          window.localStorage.setItem(TOOLTIP_STORAGE_KEY, '1');
+        } catch {
+          // ignore
+        }
+      }, TOOLTIP_APPEAR_MS);
+      hideTimer = setTimeout(() => setShowTooltip(false), TOOLTIP_APPEAR_MS + TOOLTIP_AUTO_HIDE_MS);
+      hideTimerRef.current = hideTimer;
+    };
+    const stopWaiting = isHome ? whenPastFirstScreen(start) : (start(), undefined);
     return () => {
+      stopWaiting?.();
       clearTimeout(showTimer);
       clearTimeout(hideTimer);
     };
-  }, [open, locale]);
+  }, [open, locale, isHome]);
 
   // 외부 컴포넌트(QuickConsultBar 등)에서 `liv:open-chat` 이벤트로 패널 열기.
   useEffect(() => {

@@ -6,13 +6,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { Link } from '@/i18n/routing';
 import { trackCTAClick } from '@/lib/analytics-events';
+import { SPACE_POSTER, SPACE_VIDEO_AV1, SPACE_VIDEO_MP4, SPACE_VIDEO_WEBM } from '@/lib/spaceVideo';
 
-// 병원 4K 홍보 영상에서 로비·대기실·복도·VIP 케어룸을 이은 8초. 끝이 처음으로 겹쳐 넘어가 이음매가 없다.
-// AV1 은 1920×1080 490KB. 못 읽는 기기(예전 아이폰 등)는 아래 두 영상(1280×720)으로 넘어간다.
-const HERO_VIDEO_AV1 = '/videos/hero-space-av1.webm';
-const HERO_VIDEO_WEBM = '/videos/hero-space.webm';
-const HERO_VIDEO = '/videos/hero-space.mp4';
-const HERO_POSTER = '/images/hero/hero-space.jpg'; // 영상의 첫 장면. 비디오 로드 전 표시할 포스터 이미지 (LCP candidate)
+// 영상 주소는 홈의 공간 영상 띠(SpaceBand)와 함께 쓴다. 첫 장면 그림은 비디오 로드 전에 보이는 LCP 후보다.
+const HERO_VIDEO_AV1 = SPACE_VIDEO_AV1;
+const HERO_VIDEO_WEBM = SPACE_VIDEO_WEBM;
+const HERO_VIDEO = SPACE_VIDEO_MP4;
+const HERO_POSTER = SPACE_POSTER;
 
 const slides = [
   { id: 1, titleKey: 'hero.slide1.title', subtitleKey: 'hero.slide1.subtitle' },

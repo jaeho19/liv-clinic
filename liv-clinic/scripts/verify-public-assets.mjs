@@ -2,7 +2,7 @@
 /**
  * verify-public-assets.mjs — 같은 이름으로 내용이 바뀐 그림 · 영상을 막는다.
  *
- * public/images 와 public/videos 는 브라우저가 1년 동안 다시 묻지 않는다(netlify.toml, immutable).
+ * public/images, public/videos, public/models 는 브라우저가 1년 동안 다시 묻지 않는다(netlify.toml, immutable).
  * 같은 이름으로 덮어쓰면 한 번이라도 본 방문자에게는 옛 그림이 1년까지 남는다.
  * 그래서 파일마다 내용의 지문을 public-assets.json 에 적어 두고, 이름은 같은데 지문이 다르면 빌드를 멈춘다.
  *
@@ -16,7 +16,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const FOLDERS = ['images', 'videos'];
+const FOLDERS = ['images', 'videos', 'models'];
 /** 글자로 된 파일은 이 PC(CRLF)와 Netlify(LF)의 줄바꿈이 다르다 — 줄바꿈을 맞춰 센다 */
 const TEXT = /\.(svg|html?|md|txt|json|css|js)$/i;
 
