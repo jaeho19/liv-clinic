@@ -14,6 +14,15 @@ import { GUIDE_UI } from './ui';
 type Signed = Pick<GuideDoc, 'locale' | 'reviewer'>;
 type Dated = Signed & Pick<GuideDoc, 'updated' | 'readingMinutes'>;
 
+/**
+ * 원고의 날짜(YYYY-MM-DD)를 한국 시간 기준 날짜·시각으로 적는다. 구조화 데이터와 공유 메타의 공개일·수정일에 쓴다.
+ * 시간대가 없는 날짜는 읽는 쪽(검색 로봇)의 시간대로 풀이되어 하루가 밀릴 수 있다.
+ * 원고에는 시각이 없으므로 그날 0시로 적는다. 이미 시각이 붙은 값은 그대로 둔다.
+ */
+export function guideDateTime(date: string): string {
+  return /^\d{4}-\d{2}-\d{2}$/.test(date) ? `${date}T00:00:00+09:00` : date;
+}
+
 /** 원장이 저자로 나가는 글인가: 한국어 칼럼은 전부, 외국인 가이드는 원장이 검수한 편만. */
 export function isDoctorAuthored(guide: Signed): boolean {
   return guide.locale === COLUMN_LOCALE || guide.reviewer === 'dr-kim';

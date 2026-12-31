@@ -38,8 +38,9 @@ const faq = ld.find((s) => s['@type'] === 'FAQPage');
 check('Article 있음', !!article);
 check('Article.author = 원장(Physician, /about/staff#dr-kim)', article?.author?.['@id']?.endsWith('/about/staff#dr-kim') && article.author['@type'].includes('Physician'), JSON.stringify(article?.author));
 check('Article.author.name = 김수영', article?.author?.name === '김수영', article?.author?.name);
-check('Article.datePublished', article?.datePublished === '2026-11-20' || /^\d{4}-\d{2}-\d{2}$/.test(article?.datePublished ?? ''), article?.datePublished);
-check('Article.dateModified', /^\d{4}-\d{2}-\d{2}$/.test(article?.dateModified ?? ''), article?.dateModified);
+// 날짜는 한국 시간대를 붙여 적는다(2026-12-31부터). 날짜만 있는 예전 꼴도 통과시킨다.
+check('Article.datePublished', /^\d{4}-\d{2}-\d{2}(T00:00:00\+09:00)?$/.test(article?.datePublished ?? ''), article?.datePublished);
+check('Article.dateModified', /^\d{4}-\d{2}-\d{2}(T00:00:00\+09:00)?$/.test(article?.dateModified ?? ''), article?.dateModified);
 check('Article.reviewedBy = 원장', article?.reviewedBy?.['@id']?.endsWith('#dr-kim'));
 check('Article.image = 공유용 JPEG', /-share\.jpg$/.test(article?.image ?? ''), article?.image);
 check('MedicalWebPage.reviewedBy · lastReviewed', webPage?.reviewedBy?.['@id']?.endsWith('#dr-kim') && !!webPage?.lastReviewed, JSON.stringify({ r: webPage?.reviewedBy, l: webPage?.lastReviewed }));

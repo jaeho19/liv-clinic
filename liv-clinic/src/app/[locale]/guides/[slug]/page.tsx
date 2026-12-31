@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { BASE_URL, generatePageMetadata, getSiteName, safeJsonLd } from '@/lib/seo';
 import { allGuideParams, getGuide, guideLocalesFor } from '@/lib/guides';
-import { isDoctorAuthored } from '@/lib/guides/byline';
+import { guideDateTime, isDoctorAuthored } from '@/lib/guides/byline';
 import { GUIDE_UI } from '@/lib/guides/ui';
 import { buildGuideSchemas } from '@/lib/guides/schema';
 import { guideOgImage } from '@/lib/guides/ogImage';
@@ -47,8 +47,8 @@ export async function generateMetadata({
     openGraph: {
       ...meta.openGraph,
       type: 'article',
-      publishedTime: guide.published ?? guide.updated,
-      modifiedTime: guide.updated,
+      publishedTime: guideDateTime(guide.published ?? guide.updated),
+      modifiedTime: guideDateTime(guide.updated),
       ...(doctor ? { authors: [`${BASE_URL}/${locale}/about/staff`] } : {}),
     },
   };

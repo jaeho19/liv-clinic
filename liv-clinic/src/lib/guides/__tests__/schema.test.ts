@@ -11,7 +11,7 @@ vi.mock('next-intl/server', () => ({
   getTranslations: async () => (key: string) => key,
 }));
 
-import { buildGuideSchemas } from '../schema';
+import { buildGuideHubSchemas, buildGuideSchemas } from '../schema';
 import { parseGuide } from '../markdown';
 import { BASE_URL } from '@/lib/seo';
 
@@ -51,5 +51,51 @@ describe('buildGuideSchemas — 대표 이미지', () => {
   it('대표 사진이 없는 글에는 넣지 않는다', async () => {
     const { page } = await webPageOf(source());
     expect(page).not.toHaveProperty('primaryImageOfPage');
+  });
+});
+
+describe('buildGuideSchemas — 공개일과 수정일', () => {
+  it('날짜에 한국 시간대를 붙여 적는다(시간대 없는 날짜는 하루가 밀려 읽힐 수 있다)', async () => {
+    const { page, article } = await webPageOf(source('published: 2026-12-10\n'));
+    expect(article.datePublished).toBe('2026-12-10T00:00:00+09:00');
+    expect(article.dateModified).toBe('2026-12-14T00:00:00+09:00');
+    expect(page.datePublished).toBe(article.datePublished);
+    expect(page.dateModified).toBe(article.dateModified);
+  });
+
+  it('공개일이 없으면 수정일을 공개일로 쓴다', async () => {
+    const { article } = await webPageOf(source());
+    expect(article.datePublished).toBe('2026-12-14T00:00:00+09:00');
+  });
+
+  it('원장 검수일(lastReviewed)은 날짜만 적는다', async () => {
+    const { page } = await webPageOf(source().replace('reviewer: clinic', 'reviewer: dr-kim'));
+    expect(page.lastReviewed).toBe('2026-12-14');
+  });
+});
+
+describe('buildGuideHubSchemas — 칼럼 목록', () => {
+  const guides = ['skin-botox-resistance', 'ulthera-results-timeline'].map((slug) => parseGuide(source(), { locale: 'ko', slug }));
+
+  it('목록 페이지라는 것과 사이트 안의 자리를 알린다', async () => {
+    const [page] = (await buildGuideHubSchemas('ko', guides)) as Schema[];
+    expect(page['@type']).toBe('CollectionPage');
+    expect(page.url).toBe(`${BASE_URL}/ko/guides`);
+    const crumbs = (page.breadcrumb as { itemListElement: { item: string }[] }).itemListElement;
+    expect(crumbs.map((c) => c.item)).toEqual([`${BASE_URL}/ko`, `${BASE_URL}/ko/guides`]);
+  });
+
+  it('글마다 순서와 제목과 주소를 싣는다', async () => {
+    const list = ((await buildGuideHubSchemas('ko', guides)) as Schema[])[1];
+    expect(list['@type']).toBe('ItemList');
+    expect(list.numberOfItems).toBe(2);
+    expect(list.itemListElement).toEqual([
+      { '@type': 'ListItem', position: 1, name: guides[0].title, url: `${BASE_URL}/ko/guides/skin-botox-resistance` },
+      { '@type': 'ListItem', position: 2, name: guides[1].title, url: `${BASE_URL}/ko/guides/ulthera-results-timeline` },
+    ]);
+  });
+
+  it('글이 없는 언어에는 목록을 내지 않는다', async () => {
+    expect(await buildGuideHubSchemas('ko', [])).toHaveLength(1);
   });
 });

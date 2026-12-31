@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
-import { generatePageMetadata, getSiteName } from '@/lib/seo';
+import { generatePageMetadata, getSiteName, safeJsonLd } from '@/lib/seo';
 import { hubLocales, listGuides } from '@/lib/guides';
 import { ARTICLE_LOCALES, isArticleLocale } from '@/lib/guides/types';
 import { GUIDE_UI } from '@/lib/guides/ui';
+import { buildGuideHubSchemas } from '@/lib/guides/schema';
 import GuideCard from '@/components/guides/GuideCard';
 
 export const revalidate = 3600;
@@ -37,8 +38,12 @@ export default async function GuidesHubPage({ params }: { params: Promise<{ loca
   setRequestLocale(locale);
   const ui = GUIDE_UI[locale];
   const guides = listGuides(locale);
+  const schemas = await buildGuideHubSchemas(locale, guides);
   return (
     <>
+      {schemas.map((schema, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }} />
+      ))}
       <section className="bg-gradient-to-b from-primary/10 to-background pt-28 pb-12 md:pt-32 md:pb-16">
         <div className="container-custom max-w-3xl">
           <p className="mb-3 font-serif text-h4 text-primary">{ui.hubEyebrow}</p>
