@@ -8,7 +8,7 @@
 // 끝 코드: 전부 통과 0, 하나라도 실패 1.
 //
 // 계획서: docs/superpowers/plans/2026-12-15-ai-search-visibility.md
-// B1~B6 은 2026-12-31 검색과 홈페이지 최적화에서 더했다(docs/05-handoff/search-site-optimization-new-session.md).
+// B1~B7 은 2026-12-31 검색과 홈페이지 최적화에서 더했다(docs/05-handoff/search-site-optimization-new-session.md).
 
 const args = process.argv.slice(2);
 const BASE = (args.find((a) => /^https?:\/\//.test(a)) ?? 'https://liv-clinic.net').replace(/\/$/, '');
@@ -304,6 +304,22 @@ const TASKS = {
     check('B6', '홈 서버 HTML 에 지도 스크립트가 없다', ko.status === 200 && !ko.html.includes('oapi.map.naver.com'));
     const ulthera = await get('/ko/lifting/ulthera');
     check('B6', '시술 페이지 서버 HTML 에 팝업 그림이 없다', ulthera.status === 200 && !/storage\/v1\/object\/public\/popups/.test(ulthera.html));
+  },
+
+  // B7 본문이 HTML 에 바로 실린다. 로딩 화면(loading.tsx)이 있으면 본문이 맨 뒤의 숨김 조각으로 밀리고 그 자리에 "Loading..."만 남는다.
+  async B7() {
+    for (const p of ['/ko', '/ko/pricing', '/ko/contact', '/ko/about', '/ko/events', '/ko/lifting/ulthera', '/ko/guides/skin-botox-resistance', '/en/guides/ultherapy-cost-seoul', '/ja', '/zh-TW/pricing']) {
+      const r = await get(p);
+      const main = r.html.indexOf('<main');
+      const beforeH1 = main > 0 ? r.html.slice(main, r.html.indexOf('<h1', main)) : '';
+      check('B7', `${p} 본문이 로딩 화면 없이 바로 실린다`, r.status === 200 && beforeH1 !== '' && !/<div hidden[^>]*id="S:/.test(beforeH1) && !r.text.includes('Loading...'), `status=${r.status}`);
+    }
+    for (const p of ['/ko/pricing', '/ko/contact', '/ko/about', '/ko/events']) {
+      const r = await get(p);
+      const main = r.html.indexOf('<main');
+      const head = r.html.slice(main, r.html.indexOf('</h1>', main));
+      check('B7', `${p} 큰 제목이 숨겨진 채 내려오지 않는다`, r.status === 200 && head.includes('<h1') && !/opacity:\s*0(?![.\d])/.test(head));
+    }
   },
 };
 

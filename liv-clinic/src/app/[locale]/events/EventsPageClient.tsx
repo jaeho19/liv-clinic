@@ -185,7 +185,8 @@ export default function EventsPageClient({
               </button>
             </div>
           ) : (
-            <AnimatePresence mode="wait">
+            // initial={false}: 처음 그릴 때는 등장 효과 없이 바로 보인다(서버 HTML 에서 숨기지 않는다). 탭을 바꿀 때만 효과가 걸린다.
+            <AnimatePresence mode="wait" initial={false}>
               {filteredEvents.length === 0 ? (
                 <motion.div
                   key="empty"
@@ -221,7 +222,7 @@ export default function EventsPageClient({
                 >
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {filteredEvents.map((event, index) => (
-                      <EventCard key={event.id} event={event} index={index} />
+                      <EventCard key={event.id} event={event} index={index} eager={index < 3} />
                     ))}
                   </div>
                 </motion.div>

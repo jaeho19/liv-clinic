@@ -15,9 +15,15 @@ interface EventCardProps {
   featured?: boolean;
   /** 진행 여부를 가를 한국 날짜. 저장해 두는 화면에서 넘긴다. */
   today?: string;
+  /**
+   * 첫 화면에 보이는 카드. 서버 HTML 에서 숨기지 않고(등장 효과 없음) 그림을 미루지 않는다.
+   * 등장 효과는 처음부터 투명으로 내려보내는데, 이벤트 목록의 첫 카드 그림이 그 화면에서 가장 큰 요소라
+   * 스크립트가 준비될 때까지 첫 화면 표시 시간이 늦어졌다(느린 4G 기준 5.0초, 2026-12-31 측정).
+   */
+  eager?: boolean;
 }
 
-export default function EventCard({ event, index = 0, featured = false, today }: EventCardProps) {
+export default function EventCard({ event, index = 0, featured = false, today, eager = false }: EventCardProps) {
   const t = useTranslations('events');
   const locale = useLocale() as Locale;
   const status: EventStatus = getEventStatus(event, today);
@@ -32,7 +38,7 @@ export default function EventCard({ event, index = 0, featured = false, today }:
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={eager ? false : { opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -66,6 +72,8 @@ export default function EventCard({ event, index = 0, featured = false, today }:
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
                 style={{ objectPosition: event.imagePosition || 'center top' }}
                 sizes={featured ? '(max-width: 768px) 100vw, 66vw' : '(max-width: 768px) 100vw, 33vw'}
+                loading={eager ? 'eager' : 'lazy'}
+                preload={eager && index === 0}
               />
             )}
 
