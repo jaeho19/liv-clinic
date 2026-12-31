@@ -130,7 +130,8 @@ const TASKS = {
     const llms = await get('/llms.txt');
     check('A1', 'llms.txt 에 한국어 기본 정보 주소', llms.html.includes('/ko/about/facts'));
     const en = await get('/en/about/facts');
-    check('A1', '기본 정보 페이지는 한국어만(/en/about/facts 는 404)', en.status === 404, `status=${en.status}`);
+    // 2026-12-31부터 404 대신 영어 병원 소개로 보낸다(B5). 어느 쪽이든 영어 주소에서 한국어 기본 정보가 나오면 안 된다.
+    check('A1', '기본 정보 페이지는 한국어만(/en/about/facts 에서 한국어 기본 정보가 나오지 않는다)', en.status === 404 || !en.text.includes('나루터로 80'), `status=${en.status}`);
   },
 
   // A2 의료진 논문·발표가 원문에 있음
