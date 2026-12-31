@@ -1,4 +1,5 @@
 import { LOCALES, type Locale } from '@/i18n/routing';
+import { localeOnlyPage } from './localeOnlyPages';
 
 /**
  * 옛 워드프레스 사이트(WPML `?lang=`, kboard 게시판, 팝업 경로)의 URL을 현재 사이트로 보내는 규칙.
@@ -139,6 +140,15 @@ export function resolveLegacyRequest(
 
   if (GONE_QUERY_KEYS.some((key) => params.has(key)) || GONE_PATH_RE.test(rest)) {
     return { kind: 'gone' };
+  }
+
+  // 한 언어에만 있는 페이지(localeOnlyPages.ts)를 다른 언어 주소로 찾아오면 그 언어의 대신할 페이지로 보낸다.
+  // 구글이 /en/about/facts 같은 주소를 스스로 만들어 긁었고 404 가 쌓였다(서치 콘솔 2026-12-27~29, 6건).
+  if (prefixLocale && !params.has('lang')) {
+    const only = localeOnlyPage(rest);
+    if (only && only.locale !== prefixLocale) {
+      return { kind: 'redirect', path: `/${prefixLocale}${only.fallback}`, query: 'utm-only' };
+    }
   }
 
   const langParam = params.get('lang');

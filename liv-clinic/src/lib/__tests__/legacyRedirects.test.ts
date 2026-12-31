@@ -252,3 +252,21 @@ describe('resolveLegacyRequest — WordPress remnants are gone (410)', () => {
     expect(resolveLegacyRequest('/notices', '')).toBeNull();
   });
 });
+
+describe('resolveLegacyRequest — 한 언어에만 있는 페이지', () => {
+  it('병원 기본 정보(한국어 전용)를 다른 언어 주소로 찾아오면 그 언어의 병원 소개로 보낸다(서치 콘솔 404, 2026-12)', () => {
+    for (const locale of ['en', 'ja', 'zh', 'th', 'fr', 'mn']) {
+      expect(resolveLegacyRequest(`/${locale}/about/facts`), locale).toEqual(redirect(`/${locale}/about`, 'utm-only'));
+    }
+    expect(resolveLegacyRequest('/en/about/facts/')).toEqual(redirect('/en/about', 'utm-only'));
+  });
+
+  it('한국어 주소는 그대로 둔다', () => {
+    expect(resolveLegacyRequest('/ko/about/facts')).toBeNull();
+  });
+
+  it('다른 병원 소개 페이지는 건드리지 않는다', () => {
+    expect(resolveLegacyRequest('/en/about')).toBeNull();
+    expect(resolveLegacyRequest('/en/about/staff')).toBeNull();
+  });
+});
