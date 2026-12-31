@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { buildSitemapPaths } from '@/lib/sitemapPaths';
+import { guideStore } from '@/lib/guides';
 import { getIndexableReviewLocales } from '@/lib/reviewIndexing';
 
 const { reviewRows } = vi.hoisted(() => ({ reviewRows: vi.fn() }));
@@ -72,6 +73,32 @@ describe('buildSitemapPaths', () => {
     expect(new Set(paths.map((p) => p.path)).size).toBe(paths.length);
     expect(paths.every((p) => p.path === '' || p.path.startsWith('/'))).toBe(true);
     expect(paths.every((p) => !p.path.endsWith('/'))).toBe(true);
+  });
+
+  it('칼럼과 가이드에는 원고에 적힌 수정일을 언어별로 싣는다', () => {
+    const guides = paths.filter((p) => p.path.startsWith('/guides/'));
+    expect(guides.length).toBeGreaterThan(0);
+    for (const g of guides) {
+      const slug = g.path.replace('/guides/', '');
+      for (const locale of g.locales!) {
+        expect(g.lastModified?.[locale], `${locale}${g.path}`).toBe(guideStore.getGuide(locale, slug)!.updated);
+        expect(g.lastModified?.[locale]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      }
+    }
+  });
+
+  it('허브의 수정일은 그 언어에서 가장 최근에 고친 글의 날짜다', () => {
+    const hub = byPath['/guides'];
+    for (const locale of hub.locales!) {
+      const latest = guideStore.listGuides(locale).map((g) => g.updated).sort().at(-1);
+      expect(hub.lastModified?.[locale], locale).toBe(latest);
+    }
+  });
+
+  it('날짜를 알 수 없는 페이지에는 수정일을 넣지 않는다', () => {
+    for (const p of ['', '/pricing', '/lifting/ulthera', '/about/facts']) {
+      expect(byPath[p].lastModified, p).toBeUndefined();
+    }
   });
 
   it('never lists /guides outside the article locales', () => {

@@ -8,6 +8,11 @@ export type SitemapPath = {
   changeFrequency: 'weekly' | 'monthly' | 'yearly';
   /** 지정하면 해당 로케일에만 존재하는 페이지(다른 로케일은 리다이렉트된다). */
   locales?: readonly string[];
+  /**
+   * 언어별 마지막 수정일(YYYY-MM-DD). 원고에 날짜가 적힌 글(칼럼·가이드)에만 넣는다.
+   * 날짜를 알 수 없는 페이지에 빌드 시각을 넣으면 매번 바뀌어 검색엔진이 수정일을 믿지 않게 된다.
+   */
+  lastModified?: Readonly<Record<string, string>>;
 };
 
 const STATIC_PATHS: SitemapPath[] = [
@@ -55,17 +60,39 @@ export function buildSitemapPaths(
 
   // 가이드·한국어 칼럼: 게시본이 있는 언어에만. 허브는 게시본이 1편 이상인 언어만.
   // 초안(draft)은 noindex라 사이트맵에 넣지 않는다.
+  // 수정일은 원고 머리말의 updated 를 그대로 쓴다. 허브는 그 언어에서 가장 최근에 고친 글의 날짜.
   const hubLocales = guideSource.hubLocales();
   const guides: SitemapPath[] = [
     ...(hubLocales.length > 0
-      ? [{ path: '/guides', priority: 0.8, changeFrequency: 'weekly' as const, locales: hubLocales }]
+      ? [
+          {
+            path: '/guides',
+            priority: 0.8,
+            changeFrequency: 'weekly' as const,
+            locales: hubLocales,
+            lastModified: Object.fromEntries(
+              hubLocales.map((locale) => [
+                locale,
+                guideSource
+                  .listGuides(locale)
+                  .map((g) => g.updated)
+                  .sort()
+                  .at(-1)!,
+              ]),
+            ),
+          },
+        ]
       : []),
-    ...guideSource.publishedGuideSlugs().map((slug) => ({
-      path: `/guides/${slug}`,
-      priority: 0.8,
-      changeFrequency: 'monthly' as const,
-      locales: guideSource.guideLocalesFor(slug),
-    })),
+    ...guideSource.publishedGuideSlugs().map((slug) => {
+      const locales = guideSource.guideLocalesFor(slug);
+      return {
+        path: `/guides/${slug}`,
+        priority: 0.8,
+        changeFrequency: 'monthly' as const,
+        locales,
+        lastModified: Object.fromEntries(locales.map((locale) => [locale, guideSource.getGuide(locale, slug)!.updated])),
+      };
+    }),
   ];
 
   // 정적 항목이 우선 — 같은 경로가 TREATMENTS에도 있으면 뒤 항목을 버린다
