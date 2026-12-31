@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { whenPastFirstScreen } from '../firstScreen';
 
@@ -54,5 +56,14 @@ describe('첫 화면을 지난 뒤에 부르기', () => {
     whenPastFirstScreen(callback)();
     scroll(900);
     expect(callback).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('페이지 전환 효과', () => {
+  it('완전히 투명한 상태에서 시작하지 않는다(LCP 가 늦게 잡힌다)', () => {
+    const css = readFileSync(path.resolve(__dirname, '../../app/globals.css'), 'utf8');
+    const name = /\.page-enter \{\s*animation: (\w+)/.exec(css)![1];
+    const from = new RegExp(`@keyframes ${name} \\{\\s*from \\{\\s*opacity: ([\\d.]+)`).exec(css)![1];
+    expect(Number(from)).toBeGreaterThan(0);
   });
 });

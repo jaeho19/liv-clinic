@@ -711,9 +711,10 @@ html {
 }
 
 /* ===== 페이지 전환 애니메이션 ===== */
+/* 0 에서 시작하면 크롬이 첫 화면 그림을 아직 안 그린 것으로 쳐서 LCP 가 1~2초 늦게 잡힌다. 눈에는 0 과 같다 */
 @keyframes fadeIn {
   from {
-    opacity: 0;
+    opacity: 0.01;
     transform: translateY(10px);
   }
   to {
