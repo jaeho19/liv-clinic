@@ -138,6 +138,7 @@ export type Database = {
           first_visit: boolean
           id: string
           locale: string
+          praise_staff: string | null
           ratings: Json
           recommend: number
           skipped_parts: string[]
@@ -151,6 +152,7 @@ export type Database = {
           first_visit: boolean
           id?: string
           locale: string
+          praise_staff?: string | null
           ratings?: Json
           recommend: number
           skipped_parts?: string[]
@@ -164,12 +166,37 @@ export type Database = {
           first_visit?: boolean
           id?: string
           locale?: string
+          praise_staff?: string | null
           ratings?: Json
           recommend?: number
           skipped_parts?: string[]
           survey_version?: number
           treatment_other?: string | null
           treatments?: string[]
+        }
+        Relationships: []
+      }
+      survey_weekly_reports: {
+        Row: {
+          attempts: number
+          claimed_at: string
+          sent_at: string | null
+          status: string
+          week_start: string
+        }
+        Insert: {
+          attempts?: number
+          claimed_at?: string
+          sent_at?: string | null
+          status?: string
+          week_start: string
+        }
+        Update: {
+          attempts?: number
+          claimed_at?: string
+          sent_at?: string | null
+          status?: string
+          week_start?: string
         }
         Relationships: []
       }

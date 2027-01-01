@@ -5,6 +5,7 @@ import {
   SURVEY_PARTS,
   TREATMENT_IDS,
   GIFT_CODE_VALID_DAYS,
+  PRAISE_STAFF_MAX,
   RESUBMIT_AFTER_DAYS,
   REVERSED_SCALE_VERSION,
   SAME_SCALE_OLD_VERSION,
@@ -105,9 +106,11 @@ describe('문항 구조', () => {
     expect(reverseScore(reverseScore(4))).toBe(4);
   });
 
-  it('대표원장 확정안: 평가 문항 11개 + 시작 2 + 추천 1 + 의견 1 = 15문항', () => {
+  it('대표원장 확정안 15문항(평가 11 + 시작 2 + 추천 1 + 의견 1)에 칭찬하고 싶은 직원 1을 더해 16문항 — 안내 문구의 숫자와 같다', () => {
     expect(RATING_QUESTION_IDS).toHaveLength(11);
-    expect(2 + RATING_QUESTION_IDS.length + 1 + 1).toBe(15);
+    const total = 2 + RATING_QUESTION_IDS.length + 1 + 1 + 1;
+    expect(total).toBe(16);
+    for (const locale of SURVEY_LOCALES) expect(SURVEY_COPY[locale].meta).toContain(String(total));
   });
 
   it('모든 평가 문항은 정확히 한 파트에 속하고, 파트마다 문항은 2개 이하', () => {
@@ -250,6 +253,16 @@ describe('제출 검증', () => {
   it('「상담만 받음」은 다른 시술과 같이 고를 수 없고, 같은 시술 두 번도 거절', () => {
     expect(surveySubmissionSchema.safeParse({ ...base, treatments: ['consult_only', 'botox'] }).success).toBe(false);
     expect(surveySubmissionSchema.safeParse({ ...base, treatments: ['botox', 'botox'] }).success).toBe(false);
+  });
+
+  it('칭찬하고 싶은 직원은 선택, 200자까지 — 이 칸이 없는 옛 화면의 응답도 받는다', () => {
+    expect('praise_staff' in base).toBe(false);
+    expect(toSurveyResponseInsert(surveySubmissionSchema.parse(base)).praise_staff).toBeNull();
+    const row = (praise_staff: string) => toSurveyResponseInsert(surveySubmissionSchema.parse({ ...base, praise_staff }));
+    expect(row('   ').praise_staff).toBeNull();
+    expect(row(' 상담실장님, 설명이 친절했어요 ').praise_staff).toBe('상담실장님, 설명이 친절했어요');
+    expect(surveySubmissionSchema.safeParse({ ...base, praise_staff: '가'.repeat(PRAISE_STAFF_MAX) }).success).toBe(true);
+    expect(surveySubmissionSchema.safeParse({ ...base, praise_staff: '가'.repeat(PRAISE_STAFF_MAX + 1) }).success).toBe(false);
   });
 
   it('자유 의견은 1000자까지', () => {
@@ -409,6 +422,16 @@ describe('결과 계산', () => {
     expect(summary.months.at(-1)).toMatchObject({ month: '2026-11', recommendAvg: 3.5, recommendPositive: 0.5 });
     expect(summary.comments.map((c) => c.comment)).toEqual(['친절했어요', '대기가 길었어요']);
     expect(summary.firstVisitShare).toBe(1);
+  });
+
+  it('칭찬하고 싶은 직원은 적은 글만 최신순으로 모은다(그 전 응답은 값이 없다)', () => {
+    const summary = summarizeSurvey([
+      response({ created_at: '2027-01-04T01:00:00Z', praise_staff: ' 상담실장님 ' }),
+      response({ created_at: '2027-01-05T01:00:00Z', praise_staff: '간호사 선생님', treatments: ['laser'] }),
+      response({ praise_staff: null }),
+      response({}),
+    ]);
+    expect(summary.praises.map((p) => [p.praise, p.treatments])).toEqual([['간호사 선생님', ['laser']], ['상담실장님', ['botox']]]);
   });
 
   it('ratings 에 이상한 값이 있어도 무시한다', () => {

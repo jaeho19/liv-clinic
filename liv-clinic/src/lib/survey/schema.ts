@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import {
   CONSULT_ONLY,
+  PRAISE_STAFF_MAX,
   RATING_QUESTION_IDS,
   REVERSED_SCALE_VERSION,
   SAME_SCALE_OLD_VERSION,
@@ -46,6 +47,8 @@ export const surveySubmissionSchema = z
     ratings: z.strictObject(ratingsShape),
     skipped_parts: z.array(z.enum(SKIPPABLE_PART_IDS)).max(SKIPPABLE_PART_IDS.length).default([]),
     recommend: z.number().int().min(1).max(5),
+    // 배포 전에 열어 둔 화면은 이 칸을 보내지 않는다 — 없어도 받는다
+    praise_staff: z.string().trim().max(PRAISE_STAFF_MAX).optional(),
     comment: z.string().trim().max(1000).optional(),
   })
   .superRefine((value, ctx) => {
@@ -69,6 +72,7 @@ export interface SurveyResponseInsert {
   ratings: Partial<Record<RatingQuestionId, number>>;
   skipped_parts: SkippablePartId[];
   recommend: number;
+  praise_staff: string | null;
   comment: string | null;
 }
 
@@ -118,6 +122,7 @@ export function toSurveyResponseInsert(input: SurveySubmission): SurveyResponseI
   }
 
   const other = input.treatment_other?.trim() ?? '';
+  const praise = input.praise_staff?.trim() ?? '';
   const comment = input.comment?.trim() ?? '';
 
   return {
@@ -129,6 +134,7 @@ export function toSurveyResponseInsert(input: SurveySubmission): SurveyResponseI
     ratings,
     skipped_parts: skipped,
     recommend: toStored(input.recommend),
+    praise_staff: praise.length > 0 ? praise : null,
     comment: comment.length > 0 ? comment : null,
   };
 }

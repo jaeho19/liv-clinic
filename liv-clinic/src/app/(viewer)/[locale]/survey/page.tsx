@@ -7,7 +7,7 @@ import { BASE_URL } from '@/lib/seo';
 import SurveyForm from './SurveyForm';
 
 /**
- * /{locale}/survey — 내원객 만족도 설문(익명, 15문항).
+ * /{locale}/survey — 내원객 만족도 설문(익명, 16문항).
  *
  * 시술 후 주의사항 카카오톡에 /ko/survey 주소를 함께 보낸다(대표원장 2026-11-18).
  * (viewer) 루트 레이아웃 아래라 헤더·푸터·팝업·채팅 위젯·분석 스크립트가 없다 — 설문에만 집중하게.

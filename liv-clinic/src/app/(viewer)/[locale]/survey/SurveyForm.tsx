@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from
 import {
   CONSULT_ONLY,
   GIFT_CODE_VALID_DAYS,
+  PRAISE_STAFF_MAX,
   RESUBMIT_AFTER_DAYS,
   SURVEY_PARTS,
   SURVEY_VERSION,
@@ -22,7 +23,7 @@ import { visibleParts } from '@/lib/survey/schema';
 import { formatGiftCode } from '@/lib/survey/giftCode';
 
 /**
- * 만족도 설문 화면. 한 페이지에 15문항을 카드로 나눠 보여 주고, 제출하면 답례품 번호 「티켓」을 띄운다.
+ * 만족도 설문 화면. 한 페이지에 16문항을 카드로 나눠 보여 주고, 제출하면 답례품 번호 「티켓」을 띄운다.
  * 같은 휴대폰에서 다시 열면 이미 응답한 화면과 받은 번호를 다시 보여 준다(localStorage — 막혀 있어도 설문은 된다).
  * 응답한 지 RESUBMIT_AFTER_DAYS(90)일이 지나야 다시 낼 수 있다 — 한 사람은 90일에 한 번만.
  */
@@ -90,6 +91,7 @@ export default function SurveyForm({ locale, copy, languages }: Props) {
   const [ratings, setRatings] = useState<Partial<Record<RatingQuestionId, number>>>({});
   const [skipped, setSkipped] = useState<SkippablePartId[]>([]);
   const [recommend, setRecommend] = useState<number | null>(null);
+  const [praiseStaff, setPraiseStaff] = useState('');
   const [comment, setComment] = useState('');
   const [website, setWebsite] = useState('');
   const [showErrors, setShowErrors] = useState(false);
@@ -166,6 +168,7 @@ export default function SurveyForm({ locale, copy, languages }: Props) {
           ratings,
           skipped_parts: skipped,
           recommend,
+          praise_staff: praiseStaff,
           comment,
           website,
         }),
@@ -394,6 +397,17 @@ export default function SurveyForm({ locale, copy, languages }: Props) {
               </Card>
 
               <Card index={shownParts.length + 3} title={copy.sections.comment} style={rise(shownParts.length + 3)}>
+                <Question id="q-praise_staff" label={copy.praise.question} hint={copy.praise.hint} badge={copy.optional} badgeMuted>
+                  <input
+                    type="text"
+                    value={praiseStaff}
+                    onChange={(e) => setPraiseStaff(e.target.value)}
+                    maxLength={PRAISE_STAFF_MAX}
+                    placeholder={copy.praise.placeholder}
+                    aria-label={copy.praise.question}
+                    className="h-12 w-full rounded-2xl border border-border bg-white px-4 text-[15px] outline-none transition-colors placeholder:text-mono-light focus:border-secondary"
+                  />
+                </Question>
                 <Question id="q-comment" label={copy.comment.question} badge={copy.optional} badgeMuted>
                   <textarea
                     value={comment}

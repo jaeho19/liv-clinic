@@ -32,6 +32,8 @@ export interface SurveyResponseLike {
   ratings: unknown;
   skipped_parts: string[];
   recommend: number;
+  /** 「칭찬하고 싶은 직원」에 적은 글(2027-01-01 문항 추가 — 그 전 응답은 null) */
+  praise_staff?: string | null;
   comment: string | null;
 }
 
@@ -78,6 +80,14 @@ export interface SurveyComment {
   first_visit: boolean;
 }
 
+/** 「칭찬하고 싶은 직원」에 적은 글 한 건 */
+export interface SurveyPraise {
+  created_at: string;
+  praise: string;
+  treatments: string[];
+  treatment_other: string | null;
+}
+
 export interface SurveySummary {
   count: number;
   /** 종합 평가 평균(1~5, 5점에 가까울수록 좋다) */
@@ -93,6 +103,7 @@ export interface SurveySummary {
   questions: QuestionStat[];
   months: MonthStat[];
   treatments: TreatmentStat[];
+  praises: SurveyPraise[];
   comments: SurveyComment[];
 }
 
@@ -130,7 +141,8 @@ export function seoulMonth(createdAt: string): string {
   return new Date(Date.parse(createdAt) + 9 * 60 * 60 * 1000).toISOString().slice(0, 7);
 }
 
-function partSkipped(response: SurveyResponseLike, partId: PartId): boolean {
+/** 「오늘 만나지 않았어요」나 「상담만 받음」으로 이 파트에 답하지 않은 응답인가 */
+export function partSkipped(response: SurveyResponseLike, partId: PartId): boolean {
   const part = SURVEY_PARTS.find((p) => p.id === partId)!;
   if (!isPartShown(part, response.treatments as TreatmentId[])) return true;
   return response.skipped_parts.includes(partId);
@@ -205,6 +217,16 @@ export function summarizeSurvey(responses: SurveyResponseLike[]): SurveySummary 
     .filter((t) => t.count > 0)
     .sort((a, b) => b.count - a.count);
 
+  const praises: SurveyPraise[] = responses
+    .filter((r) => typeof r.praise_staff === 'string' && r.praise_staff.trim().length > 0)
+    .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))
+    .map((r) => ({
+      created_at: r.created_at,
+      praise: r.praise_staff!.trim(),
+      treatments: r.treatments,
+      treatment_other: r.treatment_other,
+    }));
+
   const comments: SurveyComment[] = responses
     .filter((r) => typeof r.comment === 'string' && r.comment.trim().length > 0)
     .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))
@@ -229,6 +251,7 @@ export function summarizeSurvey(responses: SurveyResponseLike[]): SurveySummary 
     questions,
     months,
     treatments,
+    praises,
     comments,
   };
 }

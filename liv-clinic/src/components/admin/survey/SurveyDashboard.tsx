@@ -205,6 +205,26 @@ export default function SurveyDashboard({
         </div>
       </Card>
 
+      <Card title={`칭찬하고 싶은 직원 ${summary.praises.length}건`} note="손님이 적은 글 그대로, 최신순">
+        {summary.praises.length === 0 ? (
+          <p className="text-sm text-[#8a8a8a]">이 기간에 적어 주신 분이 없어요. 2027년 1월에 넣은 문항이라 그 전 응답에는 없어요.</p>
+        ) : (
+          <ul className="max-h-[360px] space-y-2 overflow-y-auto pe-1">
+            {summary.praises.map((p, i) => (
+              <li key={`${p.created_at}-${i}`} className="rounded-lg bg-[#faf8f7] px-3.5 py-2.5">
+                <p className="whitespace-pre-wrap text-sm leading-relaxed text-[#575756]">{p.praise}</p>
+                <p className="mt-1 text-xs text-[#8a8a8a]">
+                  <span className="tabular-nums">{seoulDateTime(p.created_at)}</span>{' '}
+                  {p.treatments
+                    .map((t) => (t === 'other' && p.treatment_other ? p.treatment_other : TREATMENT_ADMIN_LABELS[t as TreatmentId] ?? t))
+                    .join(', ')}
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
+
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <Card title="받은 시술별" note="한 분이 여러 시술을 고를 수 있어요">
           <table className="w-full text-sm">

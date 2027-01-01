@@ -3,6 +3,8 @@
  *
  * 2026-11-18 대표원장 답변으로 확정한 15문항(계획서 claude.ai/artifact/J8zNRAf51hunVkg7QqC1qz):
  *   1 첫 방문 · 2 받은 시술 · 3~13 파트별 평가(1~5점) · 14 종합 평가(추천, 1~5점) · 15 자유 의견
+ * 2027-01-01 사용자 요청으로 「칭찬하고 싶은 직원」(선택, 직원 포상용)을 더해 16문항이다. 자유 의견 바로 앞에 놓는다.
+ *   점수 척도가 그대로라 SURVEY_VERSION 은 올리지 않는다 — 올리면 관리자 화면에서 그 전 응답이 빠진다.
  * 화면 문구는 copy.ts, 저장 형식은 schema.ts, 결과 계산은 summary.ts 가 이 파일을 따른다.
  *
  * 문항을 바꾸면 SURVEY_VERSION 을 올린다 — 옛 응답과 새 응답을 관리자 화면에서 구분하기 위해서다.
@@ -181,6 +183,9 @@ export function isPartShown(part: SurveyPart, treatments: readonly TreatmentId[]
   const consultOnly = treatments.length === 1 && treatments[0] === CONSULT_ONLY;
   return !consultOnly;
 }
+
+/** 「칭찬하고 싶은 직원」 칸의 글자 수 한도(DB 057 의 CHECK 와 같다). */
+export const PRAISE_STAFF_MAX = 200;
 
 /** 공개 설문 주소. */
 export const SURVEY_PUBLIC_PATH = '/ko/survey';

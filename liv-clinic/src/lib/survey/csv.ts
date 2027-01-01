@@ -47,6 +47,7 @@ export function buildSurveyCsv(rows: SurveyResponseLike[]): string {
     '넘긴 파트',
     `종합 평가(추천, ${OVERALL_NOTE})`,
     '자유 의견',
+    '칭찬하고 싶은 직원',
   ];
 
   const lines = rows.map((row) => {
@@ -61,6 +62,7 @@ export function buildSurveyCsv(rows: SurveyResponseLike[]): string {
       row.skipped_parts.map((p) => PART_LABEL[p] ?? p).join(', '),
       row.recommend,
       row.comment,
+      row.praise_staff,
     ]
       .map(cell)
       .join(',');

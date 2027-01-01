@@ -34,11 +34,16 @@ describe('예약 함수', () => {
   const everyMin = (f: string) => Number(/schedule: '\*\/(\d+) \* \* \* \*'/.exec(readFileSync(path.join(dir, f), 'utf8'))?.[1]);
 
   it('한 번에 2초쯤 도는 chat-ops 는 15분보다 자주 돌지 않는다', () => {
-    expect(readdirSync(dir).sort()).toEqual(['chat-ops.mts', 'keepwarm.mts']);
+    expect(readdirSync(dir).sort()).toEqual(['chat-ops.mts', 'keepwarm.mts', 'survey-weekly-report.mts']);
     expect(everyMin('chat-ops.mts')).toBeGreaterThanOrEqual(15);
   });
 
   it('keepwarm 은 5분마다 — 6분을 쉬면 서버가 식어 첫 응답이 6초로 늘고, Slack 은 3초만 기다린다', () => {
     expect(everyMin('keepwarm.mts')).toBeLessThanOrEqual(5);
+  });
+
+  it('만족도 주간 보고는 월요일 오전 9시대(서울)에만 네 번 돈다 — 스케줄은 UTC', () => {
+    const source = readFileSync(path.join(dir, 'survey-weekly-report.mts'), 'utf8');
+    expect(source).toContain("schedule: '0,15,30,45 0 * * 1'");
   });
 });

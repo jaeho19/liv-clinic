@@ -43,6 +43,8 @@ export interface SurveyCopy {
   unskipPart: string;
   /** 종합 평가(추천) 1점~5점 순서. 1점 = 전혀 추천 안 함 … 5점 = 꼭 추천함 */
   recommend: { question: string; scale: readonly [string, string, string, string, string] };
+  /** 칭찬하고 싶은 직원(선택, 2027-01-01) — 직원 포상에 쓴다. 이름을 모르는 분이 많아 hint 로 대신 적을 것을 알려 준다 */
+  praise: { question: string; hint: string; placeholder: string };
   comment: { question: string; placeholder: string; privacy: string };
   submit: string;
   submitting: string;
@@ -68,7 +70,7 @@ const ko: SurveyCopy = {
   brand: '리브성형외과',
   title: '만족도 설문',
   intro: '리브성형외과를 찾아 주셔서 감사합니다. 더 나은 진료를 위해 솔직한 의견을 들려주세요.',
-  meta: '15문항 · 2분 · 이름과 연락처는 받지 않아요',
+  meta: '16문항 · 2분 · 이름과 연락처는 받지 않아요',
   giftLine: '응답을 마치시면 작은 답례품을 드립니다.',
   required: '필수',
   optional: '선택',
@@ -125,10 +127,15 @@ const ko: SurveyCopy = {
     question: '가족이나 지인에게 리브성형외과를 추천하시겠습니까?',
     scale: ['전혀 추천 안 함', '추천 안 함', '보통', '추천함', '꼭 추천함'],
   },
+  praise: {
+    question: '칭찬하고 싶은 직원이 있나요?',
+    hint: '이름을 모르시면 어떤 일을 도와드린 직원인지 적어 주세요.',
+    placeholder: '예: 상담실장 ○○○ 님, 설명이 친절했어요',
+  },
   comment: {
-    question: '좋았던 점, 아쉬웠던 점, 칭찬하고 싶은 직원이 있다면 적어 주세요.',
+    question: '좋았던 점과 아쉬웠던 점을 적어 주세요.',
     placeholder: '자유롭게 적어 주세요',
-    privacy: '이름·연락처는 적지 말아 주세요.',
+    privacy: '손님 본인의 이름과 연락처는 적지 말아 주세요.',
   },
   submit: '제출하기',
   submitting: '보내는 중…',
@@ -160,7 +167,7 @@ const en: SurveyCopy = {
   brand: 'LIV Plastic Surgery',
   title: 'Satisfaction Survey',
   intro: 'Thank you for visiting LIV Plastic Surgery. Please share your honest feedback so we can keep improving our care.',
-  meta: '15 questions · 2 minutes · No name or contact details',
+  meta: '16 questions · 2 minutes · No name or contact details',
   giftLine: 'A small thank-you gift awaits you when you finish.',
   required: 'Required',
   optional: 'Optional',
@@ -217,10 +224,15 @@ const en: SurveyCopy = {
     question: 'How likely are you to recommend LIV Plastic Surgery to family or friends?',
     scale: ['Definitely not', 'Probably not', 'Not sure', 'Probably yes', 'Definitely yes'],
   },
+  praise: {
+    question: 'Is there a staff member you would like to praise?',
+    hint: 'If you do not know their name, tell us how they helped you.',
+    placeholder: 'e.g. the consultation manager, for clear explanations',
+  },
   comment: {
-    question: 'Tell us what you liked, what could be better, or any staff member you would like to thank.',
+    question: 'Tell us what you liked and what could be better.',
     placeholder: 'Write freely',
-    privacy: 'Please do not include names or contact details.',
+    privacy: 'Please do not include your own name or contact details.',
   },
   submit: 'Submit',
   submitting: 'Sending…',
@@ -252,7 +264,7 @@ const ja: SurveyCopy = {
   brand: 'LIV美容クリニック',
   title: '満足度アンケート',
   intro: 'LIV美容クリニックにご来院いただきありがとうございます。より良い診療のため、率直なご意見をお聞かせください。',
-  meta: '全15問・約2分・お名前やご連絡先は伺いません',
+  meta: '全16問・約2分・お名前やご連絡先は伺いません',
   giftLine: '回答を終えた方に、ささやかなお礼の品をお渡しします。',
   required: '必須',
   optional: '任意',
@@ -309,10 +321,15 @@ const ja: SurveyCopy = {
     question: 'ご家族やご友人にLIV美容クリニックを勧めたいと思いますか？',
     scale: ['まったく勧めない', '勧めない', 'どちらともいえない', '勧めたい', 'ぜひ勧めたい'],
   },
+  praise: {
+    question: '褒めたいスタッフはいますか？',
+    hint: 'お名前がわからない場合は、どんなことをお手伝いしたスタッフかをお書きください。',
+    placeholder: '例：カウンセラーの○○さん、説明が丁寧でした',
+  },
   comment: {
-    question: '良かった点、改善してほしい点、褒めたいスタッフがいればご記入ください。',
+    question: '良かった点と改善してほしい点をご記入ください。',
     placeholder: 'ご自由にお書きください',
-    privacy: 'お名前やご連絡先は書かないでください。',
+    privacy: 'ご自身のお名前やご連絡先は書かないでください。',
   },
   submit: '送信する',
   submitting: '送信中…',
@@ -344,7 +361,7 @@ const zh: SurveyCopy = {
   brand: 'LIV整形外科',
   title: '满意度调查',
   intro: '感谢您光临LIV整形外科。为了提供更好的诊疗，请告诉我们您真实的想法。',
-  meta: '共15题 · 约2分钟 · 不收集姓名和联系方式',
+  meta: '共16题 · 约2分钟 · 不收集姓名和联系方式',
   giftLine: '完成问卷后，我们将送上一份小礼品。',
   required: '必答',
   optional: '选填',
@@ -401,10 +418,15 @@ const zh: SurveyCopy = {
     question: '您会向家人或朋友推荐LIV整形外科吗？',
     scale: ['完全不会', '不会', '一般', '会', '一定会'],
   },
+  praise: {
+    question: '有您想表扬的员工吗？',
+    hint: '如果不知道姓名，请写下这位员工为您做了什么。',
+    placeholder: '例如：咨询师○○○，讲解很亲切',
+  },
   comment: {
-    question: '请写下您满意的地方、希望改进的地方，或想表扬的员工。',
+    question: '请写下您满意的地方和希望改进的地方。',
     placeholder: '请随意填写',
-    privacy: '请勿填写姓名或联系方式。',
+    privacy: '请勿填写您本人的姓名或联系方式。',
   },
   submit: '提交',
   submitting: '提交中…',
@@ -436,7 +458,7 @@ const zhTW: SurveyCopy = {
   brand: 'LIV整形外科',
   title: '滿意度問卷',
   intro: '感謝您蒞臨LIV整形外科。為了提供更好的診療，請告訴我們您真實的想法。',
-  meta: '共15題 · 約2分鐘 · 不收集姓名與聯絡方式',
+  meta: '共16題 · 約2分鐘 · 不收集姓名與聯絡方式',
   giftLine: '完成問卷後，我們將送上一份小禮物。',
   required: '必填',
   optional: '選填',
@@ -493,10 +515,15 @@ const zhTW: SurveyCopy = {
     question: '您會向家人或朋友推薦LIV整形外科嗎？',
     scale: ['完全不會', '不會', '普通', '會', '一定會'],
   },
+  praise: {
+    question: '有您想表揚的員工嗎？',
+    hint: '如果不知道姓名，請寫下這位員工為您做了什麼。',
+    placeholder: '例如：諮詢師○○○，說明很親切',
+  },
   comment: {
-    question: '請寫下您滿意的地方、希望改進的地方，或想表揚的員工。',
+    question: '請寫下您滿意的地方和希望改進的地方。',
     placeholder: '請自由填寫',
-    privacy: '請勿填寫姓名或聯絡方式。',
+    privacy: '請勿填寫您本人的姓名或聯絡方式。',
   },
   submit: '送出',
   submitting: '送出中…',

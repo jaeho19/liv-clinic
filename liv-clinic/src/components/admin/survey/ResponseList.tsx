@@ -202,6 +202,13 @@ function ResponseDetail({ response }: { response: SurveyResponseLike }) {
       </div>
 
       <div>
+        <p className="text-xs text-[#8a8a8a]">칭찬하고 싶은 직원</p>
+        <p className="mt-0.5 whitespace-pre-wrap text-sm leading-relaxed text-[#575756]">
+          {response.praise_staff?.trim() ? response.praise_staff : '적지 않음'}
+        </p>
+      </div>
+
+      <div>
         <p className="text-xs text-[#8a8a8a]">자유 의견</p>
         <p className="mt-0.5 whitespace-pre-wrap text-sm leading-relaxed text-[#575756]">
           {response.comment?.trim() ? response.comment : '적지 않음'}
