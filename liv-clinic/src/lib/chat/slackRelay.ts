@@ -16,6 +16,8 @@ import {
   styledEventHint,
   styledFeedReplyCopy,
   styledMessengerClick,
+  styledMessengerLinked,
+  styledMessengerLinkFailed,
   styledNicknameCopy,
   styledReopenedNotice,
   styledRoomFirstNotice,
@@ -43,6 +45,7 @@ import { buildVisitorInfoLine, contactSummaryKo, type PriorSession } from '@/lib
 import { loadStaffDirectory, mentionOf, resolveStaffLabel, type StaffDirectory } from '@/lib/chat/slackStaff';
 import { ensureRoom, type RoomDeps } from '@/lib/chat/slackRooms';
 import { guestNickname } from '@/lib/chat/roomName';
+import { LINKED_CHANNEL_LABEL, parseLinkCommand, type MessengerLink } from '@/lib/chat/messengerLink';
 import { routeInbound } from '@/lib/chat/slackEvents';
 import {
   adminSessionUrl,
@@ -1001,6 +1004,8 @@ export async function handleRoomUnarchived(channel: string): Promise<void> {
 
 export type InboundOutcome =
   | 'delivered'
+  /** 「연결 위챗 小雨」 — 메신저 이름을 적어 두는 직원 메모였다. 손님에게 보내지 않았다 */
+  | 'linked'
   | 'session_not_found'
   | 'unknown_channel'
   | 'internal_note'
@@ -1129,13 +1134,55 @@ async function postTranslationCopy(
  * operator 메시지로 INSERT하므로 040 트리거가 unread_admin_count·awaiting_since를 리셋하고,
  * 어드민 상세(postgres_changes)와 방문자 위젯(broadcast)에 모두 반영된다.
  */
+/**
+ * 직원이 쓴 「연결 위챗 小雨」를 메신저 이름으로 적어 둔다 (messengerLink.ts · 059). throw 하지 않는다.
+ * 적었든 못 적었든 직원이 쓴 자리(방 본문 · 스레드)에 한 줄로 알린다 — 어느 쪽이든 그 글은 손님에게 가지 않는다.
+ */
+async function recordMessengerLink(admin: ChatAdminClient, session: RelaySessionRow, link: MessengerLink, args: RelayInboundArgs): Promise<void> {
+  let saved = false;
+  try {
+    const { error } = await admin
+      .from('chat_sessions')
+      .update({ linked_messenger_channel: link.channel, linked_messenger_name: link.name, linked_messenger_at: new Date().toISOString() })
+      .eq('id', session.id);
+    // 059 적용 전이면 칸이 없어 여기로 온다
+    if (error) console.warn('[slack relay] messenger link save failed:', error.code ?? 'unknown');
+    saved = !error;
+  } catch (e) {
+    console.warn('[slack relay] messenger link save threw:', e);
+  }
+  try {
+    const msg = saved ? styledMessengerLinked(LINKED_CHANNEL_LABEL[link.channel], link.name) : styledMessengerLinkFailed();
+    // #해외문의(스레드 방식 · 피드 줄의 스레드)에서는 글자만 — 피드 채널에는 이름표를 쓰지 않는다
+    const r =
+      args.channel === getSlackChannelId()
+        ? await postSlackMessage({ text: msg.plainText, channelId: args.channel, threadTs: args.threadTs })
+        : await postStyled(msg, { channelId: args.channel, threadTs: args.threadTs });
+    if (!r.ok) console.warn('[slack relay] messenger link notice failed:', r.error);
+  } catch (e) {
+    console.warn('[slack relay] messenger link notice threw:', e);
+  }
+}
+
 export async function relaySlackReplyToVisitor(args: RelayInboundArgs): Promise<InboundOutcome> {
   try {
     const admin = createChatAdminClient();
     const route = routeInbound(args, getSlackChannelId());
-    if (route.kind === 'skip') return route.reason;
-
     const plain = slackTextToPlain(args.text).slice(0, MAX_MESSAGE_CHARS);
+    // 「연결 위챗 小雨」 — 메신저에서 찾은 손님 이름을 적어 두는 직원 메모. 방 본문에 써도 스레드에 써도 손님에게 보내지 않는다.
+    const link = parseLinkCommand(plain);
+    if (route.kind === 'skip') {
+      // 방 안의 스레드(내부 메모)는 원래 손님에게 가지 않는다 — 메모가 「연결 …」이면 적어 두기만 한다
+      if (link && route.reason === 'internal_note') {
+        const room = await findSessionByRoom(admin, args.channel);
+        if (room && room !== LOOKUP_ERROR) {
+          await recordMessengerLink(admin, room, link, args);
+          return 'linked';
+        }
+      }
+      return route.reason;
+    }
+
     if (!plain) return 'empty_text';
 
     let lookup =
@@ -1151,6 +1198,11 @@ export async function relaySlackReplyToVisitor(args: RelayInboundArgs): Promise<
     if (lookup === LOOKUP_ERROR) return 'error';
     if (!lookup) return route.kind === 'room' ? 'unknown_channel' : 'session_not_found';
     const session: RelaySessionRow = lookup;
+
+    if (link) {
+      await recordMessengerLink(admin, session, link, args);
+      return 'linked';
+    }
 
     if (session.status !== 'open') {
       // 종료된 상담에 직원이 답하면 되살려서 전달한다 (09-01 §6.5-B). 손님은 돌아왔을 때 티저로 본다.
@@ -1230,7 +1282,7 @@ export async function relaySlackReplyToVisitor(args: RelayInboundArgs): Promise<
 
 /** 전달 실패를 같은 방/스레드에 알린다. 의도된 무시(내부 메모 등)와 무관한 채널에는 보내지 않는다. */
 export async function notifyDeliveryFailure(args: RelayInboundArgs, outcome: InboundOutcome): Promise<void> {
-  const silent: InboundOutcome[] = ['delivered', 'internal_note', 'legacy_top_level', 'unknown_channel'];
+  const silent: InboundOutcome[] = ['delivered', 'linked', 'internal_note', 'legacy_top_level', 'unknown_channel'];
   if (silent.includes(outcome)) return;
   // 답변 직원이 없으면 오늘과 동일하게 라우트의 console.warn만 남긴다.
   if (!(await hasResponders())) return;

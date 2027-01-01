@@ -110,6 +110,13 @@ describe('searchChatSessions — 손님 찾기', () => {
     expect(find('Sophie')).toEqual([]);
   });
 
+  it('직원이 메신저에서 찾아 적어 둔 이름(Slack 방의 「연결 위챗 小雨」)으로도 찾는다', () => {
+    const linked: SearchableSession = { ...ANON, linked_messenger_name: '小雨 Rain' };
+    expect(ids(find('小雨', [EMMA, linked])!)).toEqual([ANON.id]);
+    expect(find('rain', [EMMA, linked])![0].by).toBe('contact');
+    expect(find('小雨')).toEqual([]);
+  });
+
   it('손님 번호가 맞은 대화가 글자가 든 대화보다 먼저 나온다', () => {
     // 5316 이 손님 번호인 대화와, 전화번호에 5316 이 든 더 최근 대화
     const phone: SearchableSession = { ...ANON, created_at: '2026-12-30T00:00:00Z', visitor_messenger_handle: '+82 10 5316 0000' };

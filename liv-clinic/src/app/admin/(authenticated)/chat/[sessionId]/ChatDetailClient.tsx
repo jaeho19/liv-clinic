@@ -14,6 +14,7 @@ import {
 } from '@/lib/chat/chatApi';
 import { operatorSourceLabel } from '@/lib/chat/adminView';
 import { guestNumber } from '@/lib/chat/roomName';
+import type { StoredAiSummary } from '@/lib/chat/ai/summaryStore';
 import { trackChatClose } from '@/lib/analytics-events';
 
 interface SessionMeta {
@@ -52,6 +53,10 @@ interface Props {
   nickname?: string | null;
   /** 상담 요지 — AI가 답할 때마다 적은 한 줄, 시간 순 */
   aiNotes?: Array<{ at: string; note: string }>;
+  /** 직원이 메신저에서 찾아 적어 둔 손님 이름 — `WeChat 小雨` (Slack 방의 「연결 위챗 小雨」) */
+  linkedLabel?: string | null;
+  /** AI 응대 요약 — 대화가 멈출 때마다 1개, 시간 순. Slack 방에 올라간 것과 같은 내용이다 */
+  aiSummaries?: StoredAiSummary[];
 }
 
 const MAX_LEN = 1000;
@@ -82,6 +87,8 @@ export default function ChatDetailClient({
   staffChecks = [],
   nickname = null,
   aiNotes = [],
+  linkedLabel = null,
+  aiSummaries = [],
 }: Props) {
   const [nicknameCopied, setNicknameCopied] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
@@ -278,6 +285,8 @@ export default function ChatDetailClient({
                   </button>
                 </div>
               )}
+              {/* 직원이 메신저에서 찾아 적어 둔 이름 */}
+              {linkedLabel && <div className="text-xs text-emerald-700 mt-0.5 break-all">🔗 메신저에서 찾은 이름: {linkedLabel}</div>}
               {/* 메신저에 이 손님을 저장할 이름 — 휴대폰 대화 목록에서 누구인지 보이게 */}
               {nickname && (
                 <div className="text-xs text-gray-600 mt-0.5 break-all">
@@ -328,9 +337,30 @@ export default function ChatDetailClient({
                   </ul>
                 </div>
               )}
-              {/* 상담 요지 — 메신저로 넘어온 손님과 앞에서 무슨 이야기를 했는지 */}
-              {aiNotes.length > 0 && (
+              {/* AI 응대 요약 — 대화가 멈출 때마다 1개. 메신저로 넘어온 손님과 앞에서 무슨 이야기를 했는지 */}
+              {aiSummaries.length > 0 && (
                 <details className="text-xs text-gray-600 mt-1" open>
+                  <summary className="cursor-pointer font-medium text-[#6d4e42]">상담 요약 {aiSummaries.length}개</summary>
+                  <ul className="mt-0.5 space-y-1.5">
+                    {aiSummaries.map((s) => (
+                      <li key={s.at} className="break-words">
+                        <div className="text-gray-400">
+                          {formatTime(s.from)} 부터, 손님 글 {s.visitorMessages}개
+                        </div>
+                        {s.asked && <div>물은 것: {s.asked}</div>}
+                        {s.answered && <div>답한 것: {s.answered}</div>}
+                        {s.todo && <div className="text-[#d8452f]">직원이 할 일: {s.todo}</div>}
+                        {(s.notes ?? []).map((n) => (
+                          <div key={n}>{n}</div>
+                        ))}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+              {/* 상담 요지 — AI가 답할 때마다 적은 한 줄. 요약이 있으면 접어 둔다 */}
+              {aiNotes.length > 0 && (
+                <details className="text-xs text-gray-600 mt-1" open={aiSummaries.length === 0}>
                   <summary className="cursor-pointer font-medium text-[#6d4e42]">상담 요지 {aiNotes.length}줄</summary>
                   <ul className="mt-0.5 space-y-0.5">
                     {aiNotes.map((n) => (

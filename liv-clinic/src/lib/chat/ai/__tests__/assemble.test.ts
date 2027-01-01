@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { assembleReply, MAX_ASSEMBLED_CHARS, type AssembleArgs } from '../assemble';
+import { assembleReply, MAX_ASSEMBLED_CHARS, mentionsClinicMessenger, type AssembleArgs } from '../assemble';
 import { EMPTY_BOOKING, type BookingFields } from '../booking';
 import { getKnowledge, type PriceRow } from '../knowledge';
 
@@ -411,5 +411,94 @@ describe('assembleReply — 예상 결제 금액 (스펙 2026-12-18 §2.2)', () 
     expect(lines.filter((l) => l.startsWith('  → With the 5% chat-booking discount'))).toHaveLength(3);
     expect(lines[lines.length - 2]).toBe(CAVEAT);
     expect(lines[lines.length - 1]).toBe('OK?');
+  });
+});
+
+describe('assembleReply — 손님 번호 안내 (2027-01)', () => {
+  const HINT = 'Mention this code so we can find your chat: 4827';
+  const withNumber: AssembleArgs = { ...base, guestNumber: '4827' };
+
+  it('AI가 병원 WeChat 아이디를 적었으면 맨 끝에 손님 번호를 보내 달라는 한 줄이 붙는다', () => {
+    const a = assembleReply({ ...withNumber, reply: 'You can add us on WeChat: livps0414\nWhat date would you prefer?' });
+    expect(a.text).toBe(['You can add us on WeChat: livps0414', 'What date would you prefer?', HINT].join('\n'));
+  });
+
+  it('이력용 글에는 번호 숫자를 남기지 않는다 (AI가 숫자를 따라 쓰지 않게)', () => {
+    const a = assembleReply({ ...withNumber, reply: 'Our WeChat ID is livps0414.' });
+    expect(a.historyText).toBe(
+      'Our WeChat ID is livps0414.\n[asked the visitor to send their chat code when they message us on a messenger — the system adds the code]'
+    );
+    expect(a.historyText).not.toContain('4827');
+  });
+
+  it('병원 WhatsApp 번호(띄어 쓴 꼴) · LINE 친구 추가 링크가 들어 있어도 붙는다', () => {
+    for (const reply of [
+      'Our WhatsApp is +82 10-6888-2773.',
+      'WhatsApp: 010 6888 2773',
+      'Message us here: https://wa.me/821068882773',
+      'Add us on LINE: https://line.me/ti/p/VJYu9BSnsX',
+    ]) {
+      expect(assembleReply({ ...withNumber, reply }).text, reply).toBe(`${reply}\n${HINT}`);
+    }
+  });
+
+  it('LINE 을 남긴 손님의 가예약 요약(병원 LINE 링크가 붙는다) 뒤에도 붙는다', () => {
+    const a = assembleReply({
+      ...withNumber,
+      reply: 'Thank you, Emma.',
+      bookingEvent: 'requested',
+      booking: BOOKING,
+      contact: { channel: 'line', handle: 'emma_line' },
+    });
+    const lines = a.text.split('\n');
+    expect(lines[lines.length - 2]).toContain('https://line.me/ti/p/VJYu9BSnsX');
+    expect(lines[lines.length - 1]).toBe(HINT);
+  });
+
+  it('병원 메신저 연락처가 없는 답에는 붙지 않는다 — 손님의 연락처만 있는 가예약 요약도 마찬가지', () => {
+    expect(assembleReply({ ...withNumber, reply: 'Ulthera takes about an hour.' }).text).toBe('Ulthera takes about an hour.');
+    const booked = assembleReply({ ...withNumber, reply: 'Thank you, Emma.', bookingEvent: 'requested', booking: BOOKING, contact: WHATSAPP });
+    expect(booked.text).toContain('+65 9123 4567');
+    expect(booked.text).not.toContain('Mention this code');
+  });
+
+  it('손님 번호를 넘기지 않으면 붙지 않는다', () => {
+    expect(assembleReply({ ...base, reply: 'Our WeChat ID is livps0414.' }).text).toBe('Our WeChat ID is livps0414.');
+    expect(assembleReply({ ...base, guestNumber: null, reply: 'Our WeChat ID is livps0414.' }).text).toBe('Our WeChat ID is livps0414.');
+  });
+
+  it('손님 언어로 붙는다', () => {
+    const ja = assembleReply({ ...withNumber, locale: 'ja', reply: 'WeChat ID: livps0414' });
+    expect(ja.text).toBe('WeChat ID: livps0414\nこのコードをお送りいただければ、相談内容を引き継ぎます：4827');
+    const zh = assembleReply({ ...withNumber, locale: 'zh', reply: '微信号：livps0414' });
+    expect(zh.text).toBe('微信号：livps0414\n发送此代码，我们即可接续您的咨询记录：4827');
+  });
+
+  it('붙이면 길이 한도를 넘는 답에는 붙이지 않는다', () => {
+    const body = `WeChat: livps0414 ${'a'.repeat(MAX_ASSEMBLED_CHARS - 30)}`;
+    const a = assembleReply({ ...withNumber, reply: body });
+    expect(a.text).toBe(body);
+    expect(a.text.length).toBeLessThanOrEqual(MAX_ASSEMBLED_CHARS);
+  });
+});
+
+describe('mentionsClinicMessenger — 병원 메신저 연락처가 글에 있는가', () => {
+  it('WeChat 아이디(대소문자 무시) · WhatsApp 번호 · LINE 링크 · wa.me 링크', () => {
+    for (const text of ['livps0414', 'LIVPS0414', '+82 10-6888-2773', '+82 (10) 6888 2773', '01068882773', 'https://line.me/ti/p/VJYu9BSnsX', 'wa.me/821068882773']) {
+      expect(mentionsClinicMessenger(text), text).toBe(true);
+    }
+  });
+  it('금액 · 날짜 · 손님의 번호 · 다른 전화번호는 아니다', () => {
+    for (const text of [
+      'KRW 2,400,000 (KRW 2,640,000 incl. VAT)',
+      'October 14, 14:00',
+      '+65 9123 4567',
+      // 숫자가 글 여기저기에 흩어져 있을 뿐이다 — 이어 붙여 병원 번호로 읽지 않는다
+      'Room 10, 6888 shots in total, code 2773',
+      'Please call 02-544-4888',
+      'LINE ID: emma_line',
+    ]) {
+      expect(mentionsClinicMessenger(text), text).toBe(false);
+    }
   });
 });

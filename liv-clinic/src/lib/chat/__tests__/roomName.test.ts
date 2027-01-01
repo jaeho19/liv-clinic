@@ -4,6 +4,8 @@ import {
   guestNickname,
   guestNumber,
   isDatedRoomName,
+  isNumberedRoomName,
+  numberedRoomNameCandidates,
   legacyAsciiSlug,
   legacyRoomName,
   roomCode6,
@@ -159,6 +161,33 @@ describe('guestNumber — 손님 번호', () => {
   it('방 이름의 끝과 같은 번호다', () => {
     const name = roomNameCandidates({ visitorName: 'Emma', visitorLocale: 'en', sessionId: SESSION_ID, at: AT })[0];
     expect(name.endsWith(`-${guestNumber(SESSION_ID)}`)).toBe(true);
+  });
+});
+
+describe('이미 있는 방에 손님 번호 붙이기 (이름 바꾸기 스크립트)', () => {
+  it('isNumberedRoomName: 날짜 꼴이고 그 대화의 손님 번호로 끝나야 한다', () => {
+    expect(isNumberedRoomName('10월01일-thu-nguyen-6153', SESSION_ID)).toBe(true);
+    expect(isNumberedRoomName('10월01일-thu-nguyen-6153-2', SESSION_ID)).toBe(true);
+    expect(isNumberedRoomName('10월01일-thu-nguyen-6153-111111', SESSION_ID)).toBe(true);
+    // 번호가 없다 · 다른 대화의 번호다 · 예전 꼴이다
+    expect(isNumberedRoomName('10월01일-thu-nguyen', SESSION_ID)).toBe(false);
+    expect(isNumberedRoomName('10월01일-thu-nguyen-5316', SESSION_ID)).toBe(false);
+    expect(isNumberedRoomName('chat-thu-nguyen-111111', SESSION_ID)).toBe(false);
+    expect(isNumberedRoomName(null, SESSION_ID)).toBe(false);
+  });
+  it('numberedRoomNameCandidates: 지금 이름 뒤에 손님 번호만 붙인다(날짜와 이름은 그대로)', () => {
+    expect(numberedRoomNameCandidates('10월01일-fiona', SESSION_ID)).toEqual([
+      '10월01일-fiona-6153',
+      '10월01일-fiona-6153-2',
+      '10월01일-fiona-6153-3',
+      '10월01일-fiona-6153-111111',
+    ]);
+    // 붙인 이름은 번호가 붙은 이름으로 읽힌다(다시 돌려도 건너뛴다)
+    for (const n of numberedRoomNameCandidates('10월01일-fiona', SESSION_ID)) expect(isNumberedRoomName(n, SESSION_ID)).toBe(true);
+    // 아주 긴 이름도 80글자를 넘지 않는다
+    for (const n of numberedRoomNameCandidates(`10월01일-${'가'.repeat(73)}`, SESSION_ID)) {
+      expect(Array.from(n).length).toBeLessThanOrEqual(ROOM_NAME_MAX);
+    }
   });
 });
 

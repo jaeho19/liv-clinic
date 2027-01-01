@@ -5,6 +5,8 @@ import { adminBookingLine, adminCrmResultOf } from '@/lib/chat/adminBooking';
 import { sessionContactOf } from '@/lib/chat/ai/booking';
 import { loadBooking } from '@/lib/chat/ai/bookingStore';
 import { guestNickname } from '@/lib/chat/roomName';
+import { linkedMessengerLabel } from '@/lib/chat/messengerLink';
+import { readStoredSummaries } from '@/lib/chat/ai/summaryStore';
 import { findPriorSessions } from '@/lib/chat/visitorHistory';
 import { describeUserAgent, kstMonthDay } from '@/lib/chat/visitorInfo';
 import ChatDetailClient from './ChatDetailClient';
@@ -79,6 +81,15 @@ export default async function AdminChatDetailPage({
   const aiNotes = ((noteRows ?? []) as Array<{ created_at: string; staff_note_ko: string | null }>)
     .map((r) => ({ at: r.created_at, note: (r.staff_note_ko ?? '').trim() }))
     .filter((r) => r.note.length > 0);
+  // 메신저에서 찾은 손님 이름과 AI 응대 요약(059) — 따로 읽는다. 칸이 아직 없으면 조회만 실패하고 그 줄만 빠진다.
+  const { data: extraRow } = await admin
+    .from('chat_sessions')
+    .select('linked_messenger_channel, linked_messenger_name, ai_summaries')
+    .eq('id', sessionId)
+    .maybeSingle();
+  const extra = extraRow as { linked_messenger_channel?: string | null; linked_messenger_name?: string | null; ai_summaries?: unknown } | null;
+  const linkedLabel = linkedMessengerLabel(extra?.linked_messenger_channel, extra?.linked_messenger_name);
+  const aiSummaries = readStoredSummaries(extra?.ai_summaries);
   // 메신저(위챗 · 라인 · 카카오톡)에 이 손님을 저장할 때 쓰는 이름 — Slack 방에 올라가는 것과 같은 규칙
   const nickname = guestNickname({
     sessionId,
@@ -109,6 +120,8 @@ export default async function AdminChatDetailPage({
       staffChecks={staffChecks}
       nickname={nickname}
       aiNotes={aiNotes}
+      linkedLabel={linkedLabel}
+      aiSummaries={aiSummaries}
     />
   );
 }

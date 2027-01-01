@@ -517,6 +517,33 @@ export function lineHint(locale: VisitorLocale): string {
   return t(locale).lineHint(SOCIAL_LINKS.line);
 }
 
+// ── 손님 번호 안내 (2027-01) ─────────────────────────────────────────────
+// 답에 병원 메신저 연락처가 들어가면 프로그램이 이 한 줄을 붙인다(assemble.ts) — 손님이 메신저에서 보낸 번호로 직원이 이 대화를 찾는다.
+// 새 번역이 아니다: 손님 화면의 연락처 카드에 이미 나가고 있는 문장(messages/*.json 의 chat.captureCodeInstruction)과
+// 글자 하나까지 같다(replyTemplates.test.ts 가 견준다). 번호는 프로그램이 넣는다 — AI는 이 번호를 모른다.
+const GUEST_NUMBER_HINT: Record<VisitorLocale, string> = {
+  en: 'Mention this code so we can find your chat: {code}',
+  ja: 'このコードをお送りいただければ、相談内容を引き継ぎます：{code}',
+  zh: '发送此代码，我们即可接续您的咨询记录：{code}',
+  'zh-TW': '傳送此代碼，我們即可接續您的諮詢紀錄：{code}',
+  vi: 'Gửi mã này để chúng tôi tiếp nối cuộc tư vấn của bạn: {code}',
+  th: 'ส่งรหัสนี้เพื่อให้เราติดตามบทสนทนาของคุณ: {code}',
+  ru: 'Отправьте этот код, чтобы мы нашли вашу переписку: {code}',
+  fr: 'Mentionnez ce code pour que nous retrouvions votre conversation : {code}',
+  mn: 'Энэ кодыг илгээвэл бид таны зөвлөгөөг үргэлжлүүлнэ: {code}',
+  ar: 'أرسل هذا الرمز لنتابع محادثتك: {code}',
+};
+
+/** 손님 번호 안내 문장의 틀(`{code}` 자리 포함) — 테스트가 카드 문구와 견줄 때 쓴다 */
+export function guestNumberHintTemplate(locale: VisitorLocale): string {
+  return GUEST_NUMBER_HINT[locale] ?? GUEST_NUMBER_HINT.en;
+}
+
+/** "메신저에서 이 번호를 보내 주시면 상담을 이어 드립니다: 4827" — 손님 언어로. */
+export function guestNumberHint(locale: VisitorLocale, number: string): string {
+  return guestNumberHintTemplate(locale).replace('{code}', number);
+}
+
 /** "사람인가요, AI인가요?"의 답. 고지 한 줄(CHAT_AI_NOTICE)의 서버 쪽 문장이기도 하다. */
 export function identityAnswer(locale: VisitorLocale): string {
   return t(locale).identity;

@@ -3,6 +3,8 @@ import { createChatAdminClient } from '@/lib/chat/db';
 import { isFollowupDue } from '@/lib/chat/followupDigest';
 import { parseChatSearch, searchChatSessions, type SearchableBooking } from '@/lib/chat/adminSearch';
 import { guestNumber } from '@/lib/chat/roomName';
+import { linkedMessengerLabel } from '@/lib/chat/messengerLink';
+import type { ChatAdminClient } from '@/lib/chat/db';
 import type { VisitorLocale } from '@/lib/chat/chatApi';
 
 export const dynamic = 'force-dynamic';
@@ -21,6 +23,9 @@ interface SessionRow {
   assigned_label: string | null;
   resolved_at: string | null;
   awaiting_since: string | null;
+  /** 직원이 메신저에서 찾아 적어 둔 이름(059) — 따로 읽어 붙인다 */
+  linked_messenger_channel?: string | null;
+  linked_messenger_name?: string | null;
 }
 
 const SESSION_COLUMNS =
@@ -77,6 +82,28 @@ function statusLabel(s: Pick<SessionRow, 'status' | 'resolved_at'>): string {
 
 type Tab = 'open' | 'resolved' | 'closed';
 
+/**
+ * 메신저 이름(059 의 칸)을 따로 읽어 줄에 붙인다 — 칸이 아직 없으면(059 적용 전) 조회만 실패하고 목록은 그대로 나온다.
+ * 메신저 이름이 적힌 대화만 읽는다(적은 수).
+ */
+async function withLinkedNames(admin: ChatAdminClient, rows: SessionRow[]): Promise<SessionRow[]> {
+  if (rows.length === 0) return rows;
+  const { data, error } = await admin
+    .from('chat_sessions')
+    .select('id, linked_messenger_channel, linked_messenger_name')
+    .not('linked_messenger_name', 'is', null)
+    .order('linked_messenger_at', { ascending: false })
+    .limit(SEARCH_POOL);
+  if (error || !data) return rows;
+  const byId = new Map(
+    (data as Array<{ id: string; linked_messenger_channel: string | null; linked_messenger_name: string | null }>).map((r) => [r.id, r])
+  );
+  return rows.map((r) => {
+    const linked = byId.get(r.id);
+    return linked ? { ...r, linked_messenger_channel: linked.linked_messenger_channel, linked_messenger_name: linked.linked_messenger_name } : r;
+  });
+}
+
 async function loadSessions(tab: Tab): Promise<SessionRow[]> {
   const admin = createChatAdminClient();
   let query = admin.from('chat_sessions').select(SESSION_COLUMNS);
@@ -91,7 +118,7 @@ async function loadSessions(tab: Tab): Promise<SessionRow[]> {
     console.error('[admin/chat] list failed:', error);
     return [];
   }
-  return (data ?? []) as SessionRow[];
+  return withLinkedNames(admin, (data ?? []) as SessionRow[]);
 }
 
 /** 손님 찾기가 견줄 자료 — 상태와 상관없이 최근 대화와, 가예약에 적힌 이름 · 시술. */
@@ -113,7 +140,7 @@ async function loadSearchPool(): Promise<{ sessions: SessionRow[]; bookings: Arr
     .order('updated_at', { ascending: false })
     .limit(SEARCH_POOL);
   return {
-    sessions: (data ?? []) as SessionRow[],
+    sessions: await withLinkedNames(admin, (data ?? []) as SessionRow[]),
     bookings: (bookingRows ?? []) as Array<SearchableBooking & { treatment_ko: string | null }>,
   };
 }
@@ -141,6 +168,12 @@ function SessionItem({ s, note }: { s: SessionRow; note?: string }) {
             {s.visitor_messenger_handle && (
               <div className="text-xs text-emerald-700 truncate">
                 📱 {messengerLabel(s.visitor_messenger_channel)} {s.visitor_messenger_handle}
+              </div>
+            )}
+            {/* 직원이 메신저에서 찾아 적어 둔 이름 — Slack 방에 「연결 위챗 小雨」라고 쓰면 적힌다 */}
+            {s.linked_messenger_name && (
+              <div className="text-xs text-emerald-700 truncate">
+                🔗 {linkedMessengerLabel(s.linked_messenger_channel, s.linked_messenger_name)}
               </div>
             )}
             {note && <div className="text-xs text-gray-500 truncate">{note}</div>}
@@ -235,7 +268,7 @@ export default async function AdminChatListPage({
           name="q"
           defaultValue={rawQuery}
           maxLength={100}
-          placeholder="손님 번호, 이름, 연락처로 찾기"
+          placeholder="손님 번호, 이름, 연락처, 메신저 이름으로 찾기"
           aria-label="손님 찾기"
           enterKeyHint="search"
           className="flex-1 min-w-0 px-3 h-11 text-sm bg-white border border-[#e5e5e5] rounded-md focus:outline-none focus:border-[#b4988d]"
@@ -258,7 +291,7 @@ export default async function AdminChatListPage({
         {query ? (
           hits.length === 0 ? (
             <div className="p-8 text-center text-sm text-gray-400">
-              찾은 대화가 없습니다. 손님 번호 네 자리나 이름, 위챗 아이디, 전화번호, 이메일의 일부로 찾아 보세요.
+              찾은 대화가 없습니다. 손님 번호 네 자리나 이름, 위챗 아이디, 전화번호, 이메일, 메신저에 보이는 이름의 일부로 찾아 보세요.
             </div>
           ) : (
             <ul className="divide-y divide-[#e5e5e5]">

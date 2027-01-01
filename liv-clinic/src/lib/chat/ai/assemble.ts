@@ -1,11 +1,12 @@
 import type { VisitorLocale } from '@/lib/chat/chatApi';
+import { SOCIAL_LINKS, WECHAT_ID, WHATSAPP_NUMBER } from '@/lib/constants';
 import type { BookingEvent, BookingFields, ContactRef } from './booking';
 import { bookingWhenKo } from './booking';
 import type { ReplyPromise } from './calendar';
 import { promoRowsIncluding, TAG_LINE_REST_RE, type OfferRow, type PriceRow } from './knowledge';
 import { BENEFIT_TAG, offerClosing, offerLead } from './knowledge/offers';
 import { VAT_DISPLAY, type VatDisplay } from './knowledge/scope';
-import { estimateLine, identityAnswer, priceCaveat, relatedPromotionsLead, renderBookingBlock, renderPriceLine } from './replyTemplates';
+import { estimateLine, guestNumberHint, identityAnswer, priceCaveat, relatedPromotionsLead, renderBookingBlock, renderPriceLine } from './replyTemplates';
 
 // AI가 쓴 글을 손님에게 나갈 글로 조립한다 (스펙 2026-10-02 chat-ai-first-response §4.5, 2026-12-18 chat-ai-staff-feedback §2). 순수 함수.
 //   꼬리표 {{P031}}  → 금액 줄 (이름과 금액은 가격표에서)
@@ -17,6 +18,7 @@ import { estimateLine, identityAnswer, priceCaveat, relatedPromotionsLead, rende
 //   시술 금액 줄이 있으면 → 마지막 금액 줄 바로 아래에 금액 안내 한 줄 (상담비 줄만 있으면 붙이지 않는다)
 //   정체를 물었으면   → 맨 앞에 "자동 응대가 먼저 답하고 …"
 //   가예약이 찼거나 바뀌었으면 → 맨 끝에 가예약 요약 + (채팅 예약 혜택 한 줄) + 확정 약속
+//   답에 병원 메신저 연락처가 들어 있으면 → 맨 끝에 "이 번호를 보내 주세요: 4827" (2027-01 — 손님 번호는 프로그램이 넣는다)
 
 /** 조립한 글의 길이 한도 (043 의 글 길이 한도 4000 안쪽) — 계산 줄과 관련 프로모션 줄이 늘어 3000 에서 올렸다 */
 export const MAX_ASSEMBLED_CHARS = 3600;
@@ -56,6 +58,8 @@ export interface AssembleArgs {
   totalRequested?: boolean;
   /** 이 대화에서 이미 보여 준 프로모션 줄의 key — 프로그램이 다시 붙이지 않는다 */
   shownPromoKeys?: ReadonlySet<string>;
+  /** 이 대화의 손님 번호(roomName.guestNumber). 답에 병원 메신저 연락처가 들어가면 이 번호를 보내 달라는 한 줄을 붙인다. 없으면 붙이지 않는다 */
+  guestNumber?: string | null;
 }
 
 export interface Assembled {
@@ -91,6 +95,22 @@ const ESTIMATE_HISTORY = {
   ask: '[told the visitor that our team will confirm whether the 5% discount applies to this offer]',
   no: '[told the visitor that the 5% discount does not apply to this offer]',
 } as const;
+
+const GUEST_NUMBER_HISTORY = '[asked the visitor to send their chat code when they message us on a messenger — the system adds the code]';
+/** 병원 WhatsApp 번호에서 나라 번호를 뺀 뒷자리 — `+82 10-6888-2773` · `010 6888 2773` 어느 쪽으로 적어도 들어 있다 */
+const CLINIC_WHATSAPP_TAIL = WHATSAPP_NUMBER.replace(/^82/, '');
+const CLINIC_LINE_URL = SOCIAL_LINKS.line.toLowerCase();
+
+/**
+ * 글에 병원 메신저 연락처가 들어 있는가 — WeChat 아이디 · WhatsApp 번호(띄어 쓴 꼴 포함) · LINE 친구 추가 링크 · wa.me 링크.
+ * 손님이 그 메신저로 병원에 먼저 말을 걸 것이라는 신호다.
+ */
+export function mentionsClinicMessenger(text: string): boolean {
+  const lower = text.toLowerCase();
+  if (lower.includes(WECHAT_ID.toLowerCase()) || lower.includes(CLINIC_LINE_URL) || lower.includes('wa.me/')) return true;
+  // 숫자 사이의 공백 · 붙임표 · 괄호만 걷어 내고 견준다(글 전체의 숫자를 이어 붙이지 않는다 — 금액과 날짜가 우연히 이어지지 않게)
+  return text.replace(/(?<=\d)[\s\-().]+(?=\d)/g, '').includes(CLINIC_WHATSAPP_TAIL);
+}
 
 export function assembleReply(args: AssembleArgs): Assembled {
   const { locale, rowById } = args;
@@ -259,9 +279,21 @@ export function assembleReply(args: AssembleArgs): Assembled {
     }
   }
 
+  let text = parts.filter((p) => p.trim().length > 0).join('\n');
+  let historyText = historyParts.filter((p) => p.trim().length > 0).join('\n');
+  // 병원 메신저 연락처가 나간 답(AI가 적었거나 LINE 안내가 붙었다)에는 손님 번호를 보내 달라는 한 줄을 붙인다.
+  // 손님이 메신저에서 이 번호를 보내면 직원이 Slack 방과 관리자 화면에서 이 대화를 찾는다. 길이 한도를 넘기면 붙이지 않는다.
+  if (args.guestNumber && mentionsClinicMessenger(text)) {
+    const hint = guestNumberHint(locale, args.guestNumber);
+    if (text.length + hint.length + 1 <= MAX_ASSEMBLED_CHARS) {
+      text = `${text}\n${hint}`;
+      historyText = historyText ? `${historyText}\n${GUEST_NUMBER_HISTORY}` : GUEST_NUMBER_HISTORY;
+    }
+  }
+
   return {
-    text: parts.filter((p) => p.trim().length > 0).join('\n'),
-    historyText: historyParts.filter((p) => p.trim().length > 0).join('\n'),
+    text,
+    historyText,
     usedRows,
     usedOffers,
     shownKeys: [...shownKeys],

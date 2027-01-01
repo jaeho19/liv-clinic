@@ -50,6 +50,31 @@ describe('관리자 채팅 상세 머리말', () => {
     expect(render()).not.toContain('메신저 저장 이름');
   });
 
+  it('메신저에서 찾은 이름 — 직원이 Slack 방에 「연결 위챗 小雨」라고 써서 적어 둔 것', () => {
+    expect(render({ linkedLabel: 'WeChat 小雨' })).toContain('🔗 메신저에서 찾은 이름: WeChat 小雨');
+    expect(render()).not.toContain('메신저에서 찾은 이름');
+  });
+
+  it('상담 요약 — 대화가 멈출 때마다 남긴 AI 요약(물은 것 · 답한 것 · 직원이 할 일). 요약이 있으면 요지는 접는다', () => {
+    const html = render({
+      aiSummaries: [
+        { at: '2026-12-18T07:30:00Z', from: '2026-12-18T07:21:00Z', visitorMessages: 3, asked: '울쎄라 300샷 가격', answered: '이벤트가 안내', todo: '예약 확정 연락' },
+        { at: '2026-12-19T01:00:00Z', from: '2026-12-19T00:50:00Z', visitorMessages: 1, notes: ['방문일을 1월 16일로 바꿈'] },
+      ],
+      aiNotes: [{ at: '2026-12-18T07:22:00Z', note: '울쎄라 300샷 가격을 물어 이벤트가를 안내' }],
+    });
+    expect(html).toContain('상담 요약 2개');
+    expect(html).toContain('손님 글 3개');
+    expect(html).toContain('물은 것: 울쎄라 300샷 가격');
+    expect(html).toContain('답한 것: 이벤트가 안내');
+    expect(html).toContain('직원이 할 일: 예약 확정 연락');
+    expect(html).toContain('방문일을 1월 16일로 바꿈');
+    // 요약은 펼치고 요지는 접는다
+    expect(html).toMatch(/<details class="text-xs text-gray-600 mt-1" open=""><summary[^>]*>상담 요약 2개/);
+    expect(html).toMatch(/<details class="text-xs text-gray-600 mt-1"><summary[^>]*>상담 요지 1줄/);
+    expect(render()).not.toContain('상담 요약');
+  });
+
   it('상담 요지 — AI가 답하며 적은 줄을 시간 순으로, 펼친 채로', () => {
     const html = render({
       aiNotes: [

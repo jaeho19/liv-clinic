@@ -27,6 +27,8 @@ import {
   EVENT_HINT_SHORT,
   localeKoName,
   messengerClickParts,
+  MESSENGER_LINK_FAILED,
+  messengerLinkedHeadline,
   ROOM_REOPENED_LEAD,
   roomFirstNoticeHeadline,
   staffAnsweredNote,
@@ -280,6 +282,17 @@ export function styledContactNotice(args: ContactNoticeArgs): StyledMessage {
 
 export function styledMessengerClick(args: MessengerClickArgs): StyledMessage {
   return notice('contact', messengerClickParts(args).headline, buildMessengerClickText(args));
+}
+
+/** 직원이 「연결 위챗 小雨」로 메신저 이름을 적어 뒀다 — 초록 막대 한 줄. 손님에게 가지 않았음을 같은 줄에 적는다. */
+export function styledMessengerLinked(label: string, name: string): StyledMessage {
+  const headline = messengerLinkedHeadline(label, name);
+  return notice('contact', headline, headline);
+}
+
+/** 메신저 이름을 적어 두지 못했다 — 빨간 막대 한 줄. */
+export function styledMessengerLinkFailed(): StyledMessage {
+  return notice('alert', MESSENGER_LINK_FAILED, MESSENGER_LINK_FAILED);
 }
 
 export function styledEventHint(url: string): StyledMessage {

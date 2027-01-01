@@ -1266,3 +1266,124 @@ describe('postStyled — 꾸민 글 올리기와 글자만 재게시', () => {
     warn.mockRestore();
   });
 });
+
+describe('relaySlackReplyToVisitor — 「연결 위챗 小雨」: 메신저 이름을 적어 두는 직원 메모', () => {
+  const postMock = vi.mocked(postSlackMessage);
+  const adminMock = vi.mocked(createChatAdminClient);
+  const translateMock = vi.mocked(translate);
+
+  function adminFor(over?: (op: FakeOp) => { data?: unknown; error?: { code: string } } | undefined) {
+    const admin = fakeAdmin((op: FakeOp) => {
+      const custom = over?.(op);
+      if (custom) return custom;
+      if (op.table === 'chat_sessions' && op.op === 'select' && hasFilter(op, 'slack_channel_id', 'C0ROOM')) return { data: ROOM_ROW };
+      if (op.table === 'chat_sessions' && op.op === 'select' && hasFilter(op, 'slack_thread_ts', THREAD_TS)) return { data: THREAD_ROW };
+      if (op.table === 'chat_messages' && op.op === 'insert') return { data: { id: 'm-new' } };
+      if (op.op === 'update') return { data: [{ id: SESSION_ID }] };
+      return { data: null };
+    });
+    adminMock.mockReturnValue(admin as never);
+    return admin;
+  }
+  const BODY = { channel: 'C0ROOM', slackTs: '3.0', threadTs: null, isTopLevel: true, isBroadcast: false, slackUserId: 'U0AAA' };
+  const THREAD = { ...BODY, threadTs: '2.0', isTopLevel: false };
+  const linkUpdate = (admin: ReturnType<typeof fakeAdmin>) =>
+    admin.ops.find((o) => o.op === 'update' && 'linked_messenger_name' in (o.payload as Record<string, unknown>));
+  const inserted = (admin: ReturnType<typeof fakeAdmin>) => admin.ops.some((o) => o.table === 'chat_messages' && o.op === 'insert');
+
+  beforeEach(() => {
+    setSlackEnv();
+    postMock.mockReset();
+    postMock.mockResolvedValue({ ok: true, ts: '9.9', channel: 'C0ROOM' });
+    translateMock.mockClear();
+  });
+  afterEach(clearSlackEnv);
+
+  it('방 본문에 쓰면: 손님에게 보내지 않고 메신저 이름으로 적어 두고, 방에 초록 막대 한 줄로 알린다', async () => {
+    const admin = adminFor();
+    expect(await relaySlackReplyToVisitor({ ...BODY, text: '연결 위챗 小雨' })).toBe('linked');
+
+    // 손님에게 가는 길(번역 · 글 저장)은 한 번도 타지 않는다
+    expect(translateMock).not.toHaveBeenCalled();
+    expect(inserted(admin)).toBe(false);
+    const update = linkUpdate(admin)!;
+    expect(update.table).toBe('chat_sessions');
+    expect(hasFilter(update, 'id', SESSION_ID)).toBe(true);
+    expect(update.payload).toMatchObject({ linked_messenger_channel: 'wechat', linked_messenger_name: '小雨' });
+    expect(typeof (update.payload as { linked_messenger_at: string }).linked_messenger_at).toBe('string');
+
+    expect(postMock).toHaveBeenCalledTimes(1);
+    const notice = postMock.mock.calls[0][0];
+    expect(notice).toMatchObject({ channelId: 'C0ROOM', username: 'LIV 알림', text: '' });
+    expect(notice.threadTs ?? null).toBeNull();
+    expect(barOf(notice)).toEqual({
+      color: BAR_COLOR.contact,
+      headline: '🔗 *메신저 이름을 적어 두었습니다* — WeChat: 小雨 (손님에게 보내지 않음)',
+      notes: [],
+    });
+  });
+
+  it('방 안의 스레드(내부 메모)에 써도 적어 두고, 그 스레드에 알린다', async () => {
+    const admin = adminFor();
+    expect(await relaySlackReplyToVisitor({ ...THREAD, text: '연결 라인 Yuki Tanaka' })).toBe('linked');
+    expect(linkUpdate(admin)!.payload).toMatchObject({ linked_messenger_channel: 'line', linked_messenger_name: 'Yuki Tanaka' });
+    expect(inserted(admin)).toBe(false);
+    expect(postMock.mock.calls[0][0]).toMatchObject({ channelId: 'C0ROOM', threadTs: '2.0' });
+    expect(barOf(postMock.mock.calls[0][0]).headline).toContain('LINE: Yuki Tanaka');
+  });
+
+  it('스레드의 보통 메모는 지금처럼 조용히 넘긴다(대화 조회도 하지 않는다)', async () => {
+    const admin = adminFor();
+    expect(await relaySlackReplyToVisitor({ ...THREAD, text: '이 손님 내일 오전에 다시 연락' })).toBe('internal_note');
+    expect(admin.ops).toHaveLength(0);
+    expect(postMock).not.toHaveBeenCalled();
+  });
+
+  it('「연결」로 시작해도 다음 낱말이 메신저가 아니면 보통 답글이다 — 손님에게 전달한다', async () => {
+    const admin = adminFor();
+    expect(await relaySlackReplyToVisitor({ ...BODY, text: '연결 상태가 좋지 않아 다시 보내 드립니다.' })).toBe('delivered');
+    expect(inserted(admin)).toBe(true);
+    expect(linkUpdate(admin)).toBeUndefined();
+  });
+
+  it('적어 두지 못해도(059 적용 전) 그 글은 손님에게 가지 않고, 빨간 막대로 알린다', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const admin = adminFor((op) => (op.op === 'update' ? { error: { code: '42703' } } : undefined));
+    expect(await relaySlackReplyToVisitor({ ...BODY, text: '연결 위챗 小雨' })).toBe('linked');
+    expect(inserted(admin)).toBe(false);
+    expect(translateMock).not.toHaveBeenCalled();
+    expect(barOf(postMock.mock.calls[0][0])).toEqual({
+      color: BAR_COLOR.alert,
+      headline: '⚠️ *메신저 이름을 적어 두지 못했습니다* — 손님에게는 보내지 않았습니다. 잠시 뒤 다시 써 주세요.',
+      notes: [],
+    });
+    warn.mockRestore();
+  });
+
+  it('스레드 방식 대화(#해외문의 스레드)에서도 적어 두고, 그 스레드에 글자만으로 알린다', async () => {
+    const admin = adminFor();
+    const outcome = await relaySlackReplyToVisitor({ ...THREAD, channel: 'C0FEED', threadTs: THREAD_TS, text: '연결 카톡 에마' });
+    expect(outcome).toBe('linked');
+    expect(linkUpdate(admin)!.payload).toMatchObject({ linked_messenger_channel: 'kakao', linked_messenger_name: '에마' });
+    expect(inserted(admin)).toBe(false);
+    expect(postMock.mock.calls[0][0]).toEqual({
+      text: '🔗 *메신저 이름을 적어 두었습니다* — 카카오톡: 에마 (손님에게 보내지 않음)',
+      channelId: 'C0FEED',
+      threadTs: THREAD_TS,
+    });
+  });
+
+  it('손님 방이 아닌 채널에서는 아무것도 적지 않는다', async () => {
+    const admin = adminFor();
+    expect(await relaySlackReplyToVisitor({ ...BODY, channel: 'C0OTHER', text: '연결 위챗 小雨' })).toBe('unknown_channel');
+    expect(await relaySlackReplyToVisitor({ ...THREAD, channel: 'C0OTHER', text: '연결 위챗 小雨' })).toBe('internal_note');
+    expect(linkUpdate(admin)).toBeUndefined();
+    expect(postMock).not.toHaveBeenCalled();
+  });
+
+  it('알림 없이 넘기는 결과다 — 전달 실패 알림(⚠️)을 올리지 않는다', async () => {
+    adminFor();
+    await notifyDeliveryFailure({ ...BODY, text: '연결 위챗 小雨' }, 'linked');
+    expect(postMock).not.toHaveBeenCalled();
+  });
+});

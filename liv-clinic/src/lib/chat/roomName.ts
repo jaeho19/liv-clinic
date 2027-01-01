@@ -174,9 +174,27 @@ export function guestNickname(a: GuestNicknameInput): string {
   return parts.join(' ');
 }
 
-/** 이미 새 꼴(`NN월NN일-…`)인 방 이름인가 — 이름 바꾸기 스크립트가 건너뛸 방을 고를 때 쓴다. */
+/** 이미 새 꼴(`NN월NN일-…`)인 방 이름인가 — 이름 바꾸기 스크립트가 쓴다. */
 export function isDatedRoomName(name: string | null | undefined): boolean {
   return /^\d{2}월\d{2}일-/.test(name ?? '');
+}
+
+/**
+ * 날짜 꼴이고 그 대화의 손님 번호까지 붙은 방 이름인가(`12월18일-emma-4827`, 겹쳐서 `-2` 가 더 붙은 것 포함) —
+ * 이름 바꾸기 스크립트가 건너뛸 방을 고를 때 쓴다.
+ */
+export function isNumberedRoomName(name: string | null | undefined, sessionId: string): boolean {
+  if (!isDatedRoomName(name)) return false;
+  return new RegExp(`-${guestNumber(sessionId)}(-[0-9a-z]+)?$`).test(name ?? '');
+}
+
+/**
+ * 날짜 꼴인데 손님 번호가 없는 방(2027-01 전에 만든 방)의 새 이름 후보 — 지금 이름 뒤에 손님 번호만 붙인다.
+ * 날짜와 이름 조각을 다시 만들지 않는다: 방 이름의 날짜는 첫 글의 날이라 대화를 시작한 날과 하루 다를 수 있다.
+ */
+export function numberedRoomNameCandidates(currentName: string, sessionId: string): string[] {
+  const base = `${Array.from(currentName).slice(0, ROOM_NAME_MAX - 12).join('')}-${guestNumber(sessionId)}`;
+  return [base, `${base}-2`, `${base}-3`, `${base}-${roomCode6(sessionId)}`];
 }
 
 // ── 예전 꼴 (2026-09-03 규칙) — Slack이 새 이름을 invalid_name… 으로 거부할 때만 쓴다 ─────────

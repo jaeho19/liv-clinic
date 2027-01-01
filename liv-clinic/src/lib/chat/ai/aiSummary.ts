@@ -4,7 +4,9 @@ import { createChatAdminClient, type ChatAdminClient } from '@/lib/chat/db';
 import { formatKstTime } from '@/lib/chat/kst';
 import { isSlackRelayConfigured } from '@/lib/chat/slack';
 import { relayAiSummaryToSlack } from '@/lib/chat/slackRelay';
+import type { Json } from '@/types/supabase';
 import { callChatAi, readAiCallConfig, type AiMessage } from './openai';
+import { appendStoredSummary, type StoredAiSummary } from './summaryStore';
 
 // 대화가 멈추면 AI 응대 요약 1개 (스펙 2026-10-22 chat-ai-slack-transcript §2). throw 하지 않는다.
 // 운영 작업(/api/chat/ops)이 15분마다 부른다 — AI는 밤 · 주말에도 답하므로 영업시간 밖에도.
@@ -125,7 +127,29 @@ async function segmentNotes(admin: ChatAdminClient, aiMessageIds: string[]): Pro
     .filter(Boolean);
 }
 
-/** 한 대화: 선점 → 구간 글 → AI 요약(실패하면 요지) → 게시. */
+/**
+ * 요약을 대화에 남겨 둔다(chat_sessions.ai_summaries — 059) — 관리자 화면에서도 보게. throw 하지 않는다.
+ * 칸이 아직 없으면(059 적용 전) 읽기에서 실패해 건너뛴다. Slack 게시와는 따로다: 게시가 실패해도 남기고, 남기지 못해도 게시는 간다.
+ */
+async function storeSummary(admin: ChatAdminClient, sessionId: string, entry: StoredAiSummary): Promise<void> {
+  try {
+    const { data, error } = await admin.from('chat_sessions').select('ai_summaries').eq('id', sessionId).maybeSingle();
+    if (error) {
+      console.warn('[chat ai summary] stored summaries read failed:', error.code ?? 'unknown');
+      return;
+    }
+    const next = appendStoredSummary((data as { ai_summaries?: unknown } | null)?.ai_summaries, entry);
+    const { error: writeError } = await admin
+      .from('chat_sessions')
+      .update({ ai_summaries: next as unknown as Json })
+      .eq('id', sessionId);
+    if (writeError) console.warn('[chat ai summary] stored summaries write failed:', writeError.code ?? 'unknown');
+  } catch (e) {
+    console.warn('[chat ai summary] stored summaries threw:', e);
+  }
+}
+
+/** 한 대화: 선점 → 구간 글 → AI 요약(실패하면 요지) → 대화에 남김 → 게시. */
 async function summarizeOne(admin: ChatAdminClient, s: SummarySession): Promise<'summary' | 'fallback' | 'skipped'> {
   // 조건부 선점 — 읽은 ai_summary_at 이 그대로일 때만 1행('오늘 연락할 손님'의 followup_digest_at 과 같은 방식).
   // 크론이 겹쳐도 두 번 올리지 않는다. 선점 뒤 게시가 실패해도 다시 시도하지 않는다(실제 답은 방에 다 있다).
@@ -167,15 +191,17 @@ async function summarizeOne(admin: ChatAdminClient, s: SummarySession): Promise<
         messages.filter((m) => m.source === 'ai' && within(m.created_at, s.ai_summary_at, s.last_message_at)).map((m) => m.id)
       );
 
+  const from = lines[0]?.at ?? s.last_message_at;
+  const until = lines[lines.length - 1]?.at ?? s.last_message_at;
+  const visitorMessages = lines.filter((l) => l.who === '손님').length;
+  // 요약이든 요지든 내용이 있으면 대화에 남긴다 — Slack 방에 올리는 것과 같은 내용이다
+  if (summary || notes.length > 0) {
+    await storeSummary(admin, s.id, summary ? { at: until, from, visitorMessages, ...summary } : { at: until, from, visitorMessages, notes });
+  }
+
   const posted = await relayAiSummaryToSlack({
     session: s,
-    summary: {
-      from: lines[0]?.at ?? s.last_message_at,
-      until: lines[lines.length - 1]?.at ?? s.last_message_at,
-      visitorMessages: lines.filter((l) => l.who === '손님').length,
-      summary,
-      notes,
-    },
+    summary: { from, until, visitorMessages, summary, notes },
   });
   if (!posted) return 'skipped';
   return summary ? 'summary' : 'fallback';

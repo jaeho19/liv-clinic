@@ -239,4 +239,57 @@ describe('runAiSummaries', () => {
     relayMock.mockResolvedValueOnce(false);
     expect(await runAiSummaries(NOW)).toEqual({ summarized: 0, fallback: 0 });
   });
+
+  // ── 요약을 대화에 남긴다 (2027-01, chat_sessions.ai_summaries — 059) ──────────────
+  const storedRead = () => ops.find((o) => o.table === 'chat_sessions' && o.op === 'select' && o.columns === 'ai_summaries');
+  const storedWrite = () => ops.find((o) => o.op === 'update' && 'ai_summaries' in (o.payload as Record<string, unknown>));
+  const ENTRY = {
+    at: '2026-10-22T01:49:28Z',
+    from: '2026-10-22T01:43:13Z',
+    visitorMessages: 1,
+    asked: '울쎄라 가격',
+    answered: '부위별 가격 안내',
+    todo: '연락',
+  };
+
+  it('요약을 방에 올리면서 대화에도 남긴다 — 관리자 화면에서 본다', async () => {
+    useAdmin();
+    expect(await runAiSummaries(NOW)).toEqual({ summarized: 1, fallback: 0 });
+    expect(hasFilter(storedRead()!, 'id', S)).toBe(true);
+    const write = storedWrite()!;
+    expect(hasFilter(write, 'id', S)).toBe(true);
+    expect(write.payload).toEqual({ ai_summaries: [ENTRY] });
+  });
+
+  it('이미 남긴 요약 뒤에 보탠다', async () => {
+    const old = { at: '2026-10-21T05:00:00Z', from: '2026-10-21T04:50:00Z', visitorMessages: 2, asked: '써마지 가격', answered: '정가 안내', todo: '' };
+    useAdmin((op) => (op.table === 'chat_sessions' && op.op === 'select' && op.columns === 'ai_summaries' ? { data: { ai_summaries: [old] } } : undefined));
+    await runAiSummaries(NOW);
+    expect(storedWrite()!.payload).toEqual({ ai_summaries: [old, ENTRY] });
+  });
+
+  it('요약에 실패한 구간은 차례별 요지를 남긴다', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    useAdmin();
+    aiMock.mockResolvedValueOnce({ ok: false, error: 'timeout', latencyMs: 15_000 });
+    await runAiSummaries(NOW);
+    expect(storedWrite()!.payload).toEqual({
+      ai_summaries: [{ at: ENTRY.at, from: ENTRY.from, visitorMessages: 1, notes: ['울쎄라 가격을 안내했습니다.'] }],
+    });
+  });
+
+  it('칸이 아직 없으면(059 적용 전) 남기기만 건너뛰고 요약은 방에 올라간다', async () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    useAdmin((op) => (op.table === 'chat_sessions' && op.op === 'select' && op.columns === 'ai_summaries' ? { error: { code: '42703' } } : undefined));
+    expect(await runAiSummaries(NOW)).toEqual({ summarized: 1, fallback: 0 });
+    expect(storedWrite()).toBeUndefined();
+    expect(relayMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('Slack 게시가 실패해도 대화에는 남긴다', async () => {
+    useAdmin();
+    relayMock.mockResolvedValueOnce(false);
+    await runAiSummaries(NOW);
+    expect(storedWrite()!.payload).toEqual({ ai_summaries: [ENTRY] });
+  });
 });

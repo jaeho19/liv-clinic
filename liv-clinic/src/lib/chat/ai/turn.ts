@@ -6,6 +6,7 @@ import type { ContactChannel } from '@/lib/chat/contactChannels';
 import { saveVisitorContact } from '@/lib/chat/contactService';
 import type { ChatAdminClient } from '@/lib/chat/db';
 import { checkContactSaveLimit } from '@/lib/chat/rateLimit';
+import { guestNumber } from '@/lib/chat/roomName';
 import { assembleReply, MAX_ASSEMBLED_CHARS, type Assembled } from './assemble';
 import {
   bookingEvent,
@@ -486,6 +487,7 @@ export async function runAiTurn(admin: ChatAdminClient, args: RunAiTurnArgs): Pr
             booking: merged.next,
             contact,
             promise,
+            guestNumber: guestNumber(ctx.sessionId),
           });
           if (assembled.text.length > MAX_ASSEMBLED_CHARS) issues.push(`too_long:${assembled.text.length}`);
           else if (!assembled.text.trim()) issues.push('empty_after_caps');

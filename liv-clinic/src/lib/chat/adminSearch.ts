@@ -1,6 +1,6 @@
 // 관리자 채팅 화면의 손님 찾기 — 순수 함수. 페이지(app/admin/(authenticated)/chat/page.tsx)가 최근 대화를 읽어 여기에 넘긴다.
 // 메신저(위챗 · 라인 · 카카오톡)로 넘어온 손님을 휴대폰에서 찾는 데 쓴다:
-//   손님 번호(숫자 네 자리) · 메신저 저장 이름(`1218 Emma 4827 울쎄라`) · 예전 8자리 코드 · 이름 · 연락처.
+//   손님 번호(숫자 네 자리) · 메신저 저장 이름(`1218 Emma 4827 울쎄라`) · 예전 8자리 코드 · 이름 · 연락처 · 메신저에 보이는 이름(小雨).
 // 대화 수가 적어(한 달에 수십 건) DB에서 거르지 않고 읽어 온 줄을 여기서 견준다 — 검색어를 쿼리 식에 끼워 넣지 않는다.
 import { buildChatRefCode } from '@/lib/chat/contactChannels';
 import { guestNumber } from '@/lib/chat/roomName';
@@ -14,6 +14,8 @@ export interface SearchableSession {
   visitor_name: string | null;
   visitor_email: string | null;
   visitor_messenger_handle: string | null;
+  /** 직원이 메신저에서 찾아 적어 둔 손님 이름(059 — Slack 방의 「연결 위챗 小雨」). 칸이 없거나 안 읽었으면 비운다 */
+  linked_messenger_name?: string | null;
 }
 
 /** 가예약에 적힌 이름 — AI가 대화에서 받은 이름은 대화 행이 아니라 가예약에 있다 */
@@ -73,7 +75,7 @@ function contains(value: string | null | undefined, needle: string): boolean {
 
 function textMatch(text: string, s: SearchableSession, bookingName: string | null): ChatSearchMatch | null {
   if (contains(s.visitor_name, text) || contains(bookingName, text)) return 'name';
-  if (contains(s.visitor_email, text) || contains(s.visitor_messenger_handle, text)) return 'contact';
+  if (contains(s.visitor_email, text) || contains(s.visitor_messenger_handle, text) || contains(s.linked_messenger_name, text)) return 'contact';
   return null;
 }
 

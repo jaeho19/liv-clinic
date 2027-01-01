@@ -250,6 +250,18 @@ export function buildMessengerClickText(args: MessengerClickArgs): string {
   return [p.headline, ...p.notes].join(' ');
 }
 
+/**
+ * 직원이 방에 「연결 위챗 小雨」라고 써서 메신저 이름을 적어 뒀을 때의 확인 한 줄 (messengerLink.ts).
+ * 그 글이 손님에게 가지 않았음을 같은 줄에서 알린다 — 방 본문에 쓴 글은 보통 손님에게 가기 때문이다.
+ * 이 줄이 방에 남아 있어 Slack 검색창에 메신저 이름(小雨)을 넣어도 방이 찾아진다.
+ */
+export function messengerLinkedHeadline(label: string, name: string): string {
+  return `🔗 *메신저 이름을 적어 두었습니다* — ${escapeSlackText(label)}: ${escapeSlackText(name)} (손님에게 보내지 않음)`;
+}
+
+/** 메신저 이름을 DB에 적지 못했을 때(059 적용 전 · 일시 오류). 그 글은 이 경우에도 손님에게 보내지 않는다 */
+export const MESSENGER_LINK_FAILED = '⚠️ *메신저 이름을 적어 두지 못했습니다* — 손님에게는 보내지 않았습니다. 잠시 뒤 다시 써 주세요.';
+
 /** 직원 답글의 번역본 — 번역문만 담는다. 휴대폰 Slack의 "텍스트 복사"가 메시지 전체를 복사하므로 머리말·꾸밈을 붙이지 않는다 (§4.5 d). */
 export function buildTranslationCopyText(translated: string): string {
   return escapeSlackText(translated);

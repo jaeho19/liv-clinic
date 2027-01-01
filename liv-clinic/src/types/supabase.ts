@@ -519,6 +519,7 @@ export type Database = {
           ad_consent: boolean | null
           ad_consent_at: string | null
           ai_handoff_at: string | null
+          ai_summaries: Json
           ai_summary_at: string | null
           assigned_admin_id: string | null
           assigned_at: string | null
@@ -534,6 +535,9 @@ export type Database = {
           id: string
           ip_hash: string | null
           last_message_at: string | null
+          linked_messenger_at: string | null
+          linked_messenger_channel: string | null
+          linked_messenger_name: string | null
           resolved_at: string | null
           resolved_label: string | null
           session_token: string
@@ -558,6 +562,7 @@ export type Database = {
           ad_consent?: boolean | null
           ad_consent_at?: string | null
           ai_handoff_at?: string | null
+          ai_summaries?: Json
           ai_summary_at?: string | null
           assigned_admin_id?: string | null
           assigned_at?: string | null
@@ -573,6 +578,9 @@ export type Database = {
           id?: string
           ip_hash?: string | null
           last_message_at?: string | null
+          linked_messenger_at?: string | null
+          linked_messenger_channel?: string | null
+          linked_messenger_name?: string | null
           resolved_at?: string | null
           resolved_label?: string | null
           session_token?: string
@@ -597,6 +605,7 @@ export type Database = {
           ad_consent?: boolean | null
           ad_consent_at?: string | null
           ai_handoff_at?: string | null
+          ai_summaries?: Json
           ai_summary_at?: string | null
           assigned_admin_id?: string | null
           assigned_at?: string | null
@@ -612,6 +621,9 @@ export type Database = {
           id?: string
           ip_hash?: string | null
           last_message_at?: string | null
+          linked_messenger_at?: string | null
+          linked_messenger_channel?: string | null
+          linked_messenger_name?: string | null
           resolved_at?: string | null
           resolved_label?: string | null
           session_token?: string

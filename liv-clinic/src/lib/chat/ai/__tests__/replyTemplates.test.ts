@@ -8,6 +8,8 @@ import {
   estimateTotals,
   formatDate,
   formatKrw,
+  guestNumberHint,
+  guestNumberHintTemplate,
   identityAnswer,
   lineHint,
   priceCaveat,
@@ -428,6 +430,21 @@ describe('관련 프로모션 묶음의 머리 줄', () => {
     for (const locale of CHAT_VISITOR_LOCALES) {
       expect(relatedPromotionsLead(locale).length, locale).toBeGreaterThan(3);
       expect(relatedPromotionsLead(locale), locale).not.toMatch(/\d|%/);
+    }
+  });
+});
+
+describe('손님 번호 안내 (2027-01)', () => {
+  it('번호가 문장 끝에 들어간다', () => {
+    expect(guestNumberHint('en', '4827')).toBe('Mention this code so we can find your chat: 4827');
+    expect(guestNumberHint('zh-TW', '4827')).toBe('傳送此代碼，我們即可接續您的諮詢紀錄：4827');
+  });
+
+  it('문장은 손님 화면의 연락처 카드에 나가는 문구와 글자 하나까지 같다 — 새 번역을 만들지 않았다', async () => {
+    for (const locale of CHAT_VISITOR_LOCALES) {
+      const messages = (await import(`@/messages/${locale}.json`)).default as { chat: { captureCodeInstruction: string } };
+      expect(guestNumberHintTemplate(locale), locale).toBe(messages.chat.captureCodeInstruction);
+      expect(guestNumberHintTemplate(locale), locale).toContain('{code}');
     }
   });
 });

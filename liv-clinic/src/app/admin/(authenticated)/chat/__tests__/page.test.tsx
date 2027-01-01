@@ -84,7 +84,7 @@ describe('관리자 채팅 목록', () => {
     const html = await render({});
     expect(html).toContain('action="/admin/chat"');
     expect(html).toContain('name="q"');
-    expect(html).toContain('placeholder="손님 번호, 이름, 연락처로 찾기"');
+    expect(html).toContain('placeholder="손님 번호, 이름, 연락처, 메신저 이름으로 찾기"');
   });
 
   it('손님 번호로 찾으면 상태와 상관없이 그 대화가 나오고, 시작한 날 · 상태 · 시술이 붙는다', async () => {
@@ -129,6 +129,36 @@ describe('관리자 채팅 목록', () => {
     const html = await render({ q: 'E' });
     expect(html).toContain('찾을 말을 두 글자 이상 넣어 주세요.');
     expect(html).toContain(`href="/admin/chat/${EMMA.id}"`);
+  });
+
+  it('직원이 메신저에서 찾아 적어 둔 이름이 줄에 보이고, 그 이름으로도 찾는다', async () => {
+    const admin = fakeAdmin((op: FakeOp) => {
+      if (op.table === 'chat_bookings') return { data: [] };
+      // 메신저 이름은 따로 읽는다(059 의 칸)
+      if (op.columns === 'id, linked_messenger_channel, linked_messenger_name') {
+        return { data: [{ id: THU.id, linked_messenger_channel: 'wechat', linked_messenger_name: '小雨' }] };
+      }
+      return { data: [EMMA, THU] };
+    });
+    vi.mocked(createChatAdminClient).mockReturnValue(admin as never);
+    const html = await render({ q: '小雨' });
+    expect(html).toContain('찾은 대화 1건');
+    expect(html).toContain(`href="/admin/chat/${THU.id}"`);
+    expect(html).toContain('🔗 WeChat 小雨');
+    expect(html).not.toContain(`href="/admin/chat/${EMMA.id}"`);
+  });
+
+  it('메신저 이름 칸이 아직 없어도(059 적용 전) 목록과 찾기는 그대로 된다', async () => {
+    const admin = fakeAdmin((op: FakeOp) => {
+      if (op.table === 'chat_bookings') return { data: [] };
+      if (op.columns === 'id, linked_messenger_channel, linked_messenger_name') return { error: { code: '42703' } };
+      return { data: [EMMA, THU] };
+    });
+    vi.mocked(createChatAdminClient).mockReturnValue(admin as never);
+    expect(await render({})).toContain('번호 5316');
+    const html = await render({ q: '5316' });
+    expect(html).toContain(`href="/admin/chat/${EMMA.id}"`);
+    expect(html).not.toContain('🔗');
   });
 
   it('가예약을 읽지 못해도(043 적용 전) 찾기는 된다', async () => {

@@ -91,6 +91,11 @@ export async function POST(req: NextRequest) {
       debug('delivered to visitor:', decision.channel);
       return;
     }
+    // 「연결 위챗 小雨」 — 메신저 이름을 적어 두는 직원 메모다. 손님에게 보내지 않는 것이 맞다(방에 확인 한 줄이 올라갔다)
+    if (outcome === 'linked') {
+      debug('messenger link recorded:', decision.channel);
+      return;
+    }
     // event_id를 이미 선점했으므로 Slack 재시도로는 복구되지 않는다 — 로그 + 같은 방/스레드에 ⚠️ 알림.
     console.warn(
       `[slack/events] reply not delivered (${outcome}) event_id=${decision.eventId} channel=${decision.channel}`
