@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import {
   anonymousRoomLabel,
+  guestNickname,
+  guestNumber,
   isDatedRoomName,
   legacyAsciiSlug,
   legacyRoomName,
@@ -108,34 +110,83 @@ describe('anonymousRoomLabel — 이름을 안 적은 손님', () => {
 });
 
 describe('roomNameCandidates — 방을 만들 때 차례로 시도할 이름', () => {
-  it('날짜-이름 → -2 → -3 → -참조코드', () => {
+  it('날짜-이름-손님 번호 → -2 → -3 → -참조코드', () => {
     expect(
       roomNameCandidates({ visitorName: 'Thu Nguyen', visitorLocale: 'vi', sessionId: SESSION_ID, at: AT })
     ).toEqual([
-      '10월01일-thu-nguyen',
-      '10월01일-thu-nguyen-2',
-      '10월01일-thu-nguyen-3',
-      '10월01일-thu-nguyen-111111',
+      '10월01일-thu-nguyen-6153',
+      '10월01일-thu-nguyen-6153-2',
+      '10월01일-thu-nguyen-6153-3',
+      '10월01일-thu-nguyen-6153-111111',
     ]);
   });
   it('이름이 없으면 언어로 부른다', () => {
     expect(roomNameCandidates({ visitorName: null, visitorLocale: 'en', sessionId: SESSION_ID, at: AT })[0]).toBe(
-      '10월01일-영어손님'
+      '10월01일-영어손님-6153'
     );
   });
   it('글자가 하나도 안 남는 이름도 언어로 부른다', () => {
     expect(roomNameCandidates({ visitorName: '😊', visitorLocale: 'zh-TW', sessionId: SESSION_ID, at: AT })[0]).toBe(
-      '10월01일-중국어번체손님'
+      '10월01일-중국어번체손님-6153'
     );
   });
   it('한자 이름은 그대로 쓴다', () => {
     expect(roomNameCandidates({ visitorName: '山田花子', visitorLocale: 'ja', sessionId: SESSION_ID, at: AT })[0]).toBe(
-      '10월01일-山田花子'
+      '10월01일-山田花子-6153'
     );
   });
   it('가장 긴 이름(60자)에도 80글자를 넘지 않는다', () => {
     const names = roomNameCandidates({ visitorName: '가'.repeat(60), visitorLocale: 'en', sessionId: SESSION_ID, at: AT });
     for (const n of names) expect(Array.from(n).length).toBeLessThanOrEqual(ROOM_NAME_MAX);
+  });
+});
+
+describe('guestNumber — 손님 번호', () => {
+  it('대화 번호 앞 8자에서 만든 숫자 네 자리 (1000~9999)', () => {
+    expect(guestNumber(SESSION_ID)).toBe('6153');
+    expect(guestNumber('a1b2c3d4-0000-0000-0000-000000000000')).toBe('5316');
+    expect(guestNumber('00000000-0000-0000-0000-000000000000')).toBe('1000');
+    expect(guestNumber('ffffffff-0000-0000-0000-000000000000')).toBe('6295');
+  });
+  it('대문자 · 소문자 · 붙임표 유무와 상관없이 같은 번호다', () => {
+    expect(guestNumber('A1B2C3D4-0000-0000-0000-000000000000')).toBe('5316');
+    expect(guestNumber('a1b2c3d4000000000000000000000000')).toBe('5316');
+  });
+  it('대화 번호 꼴이 아니어도 네 자리 숫자를 돌려준다', () => {
+    expect(guestNumber('')).toBe('1000');
+    expect(guestNumber('zzzz')).toBe('1000');
+  });
+  it('방 이름의 끝과 같은 번호다', () => {
+    const name = roomNameCandidates({ visitorName: 'Emma', visitorLocale: 'en', sessionId: SESSION_ID, at: AT })[0];
+    expect(name.endsWith(`-${guestNumber(SESSION_ID)}`)).toBe(true);
+  });
+});
+
+describe('guestNickname — 메신저에 손님을 저장할 때 쓰는 이름', () => {
+  const base = { sessionId: SESSION_ID, visitorLocale: 'en', at: AT };
+  it('날짜 · 이름 · 손님 번호 · 시술', () => {
+    expect(guestNickname({ ...base, visitorName: 'Emma', treatment: '울쎄라' })).toBe('1001 Emma 6153 울쎄라');
+  });
+  it('시술을 모르면 번호에서 끝난다', () => {
+    expect(guestNickname({ ...base, visitorName: 'Emma' })).toBe('1001 Emma 6153');
+    expect(guestNickname({ ...base, visitorName: 'Emma', treatment: '  ' })).toBe('1001 Emma 6153');
+  });
+  it('이름이 없거나 연락처처럼 보이면 언어로 부른다', () => {
+    expect(guestNickname({ ...base, visitorName: null })).toBe('1001 영어손님 6153');
+    expect(guestNickname({ ...base, visitorName: '+65 9123 4567', visitorLocale: 'zh' })).toBe('1001 중국어손님 6153');
+  });
+  it('이름은 대소문자 그대로, 공백은 하나로, 12글자까지', () => {
+    expect(guestNickname({ ...base, visitorName: '  Thu   Nguyen ' })).toBe('1001 Thu Nguyen 6153');
+    expect(guestNickname({ ...base, visitorName: 'Alexandria Montgomery' })).toBe('1001 Alexandria M 6153');
+    expect(guestNickname({ ...base, visitorName: '山田花子' })).toBe('1001 山田花子 6153');
+  });
+  it('시술이 여러 개면 첫 것만, 낱말 단위로 10글자 안쪽', () => {
+    expect(guestNickname({ ...base, visitorName: 'Emma', treatment: '써마지 FLX 600샷, 울쎄라 300샷' })).toBe('1001 Emma 6153 써마지 FLX');
+    expect(guestNickname({ ...base, visitorName: 'Emma', treatment: '울쎄라피프라임전체얼굴600샷' })).toBe('1001 Emma 6153 울쎄라피프라임전체얼');
+  });
+  it('날짜는 한국 시각이다', () => {
+    expect(guestNickname({ ...base, visitorName: 'Emma', at: '2026-12-17T15:00:00Z' })).toBe('1218 Emma 6153');
+    expect(guestNickname({ ...base, visitorName: 'Emma', at: new Date('2026-12-17T14:59:59Z') })).toBe('1217 Emma 6153');
   });
 });
 
@@ -186,10 +237,10 @@ describe('별명 칸에 연락처를 적은 손님 — 방 이름에 개인정�
   it('그런 별명은 방 이름에 쓰지 않고 언어 이름으로 대신한다', () => {
     const at = '2026-12-18T07:21:00Z';
     expect(roomNameCandidates({ visitorName: '+65 9123 4567', visitorLocale: 'en', sessionId: '47f8a01a-0000-0000-0000-000000000000', at })[0]).toBe(
-      '12월18일-영어손님'
+      '12월18일-영어손님-1250'
     );
     expect(roomNameCandidates({ visitorName: 'emma@example.com', visitorLocale: 'zh', sessionId: '47f8a01a-0000-0000-0000-000000000000', at })[0]).toBe(
-      '12월18일-중국어손님'
+      '12월18일-중국어손님-1250'
     );
     expect(legacyRoomName({ visitorName: '010-1234-5678', visitorLocale: 'en', sessionId: '47f8a01a-0000-0000-0000-000000000000' })).toBe('chat-en-47f8a0');
   });

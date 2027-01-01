@@ -6,13 +6,13 @@ import { useTranslations } from 'next-intl';
 import {
   CONTACT_CHANNEL_LABELS,
   CONTACT_FORM_CHANNELS,
-  buildChatRefCode,
   defaultFormChannel,
   orderedLinkChannels,
   validateContactHandle,
   type ContactChannel,
   type ContactFormChannel,
 } from '@/lib/chat/contactChannels';
+import { guestNumber } from '@/lib/chat/roomName';
 import { buildWhatsAppLink, LINE_LINK } from '@/lib/messengerLinks';
 import { CHAT_CONTACT_EMAIL, WECHAT_ID, WECHAT_QR_IMAGE } from '@/lib/constants';
 import { saveContact, reportContactClick, ChatApiError, type VisitorLocale } from '@/lib/chat/chatApi';
@@ -27,6 +27,7 @@ import WeChatQRModal from '@/components/ui/WeChatQRModal';
 
 // 연락처 카드 (스펙 2026-10-01 §4.2). 손님이 답을 기다리는 동안 대화 아래에 뜬다 — 띄울지는 ChatPanel 이 정한다.
 //   위: 병원으로 바로 연락하기 — WhatsApp·WeChat·LINE·이메일 단추 네 개(아이콘 + 이름)
+//   가운데: 메신저에서 보낼 첫 인사말 — 손님 번호가 들어 있다. 단추 하나로 복사한다(WhatsApp · 이메일은 저절로 들어간다)
 //   아래: 연락처 남기기 — WhatsApp 번호·WeChat ID·이메일 (LINE ID 는 받지 않는다)
 // 단추를 눌러도 카드는 닫히지 않는다. 저장에 성공하면 onSaved 로 알리고 카드가 사라진다(확인은 대화창의 시스템 메시지).
 
@@ -44,6 +45,8 @@ interface Props {
 }
 
 type ExpandedPanel = 'wechat' | 'email' | null;
+/** 방금 복사한 것 — 단추 글자를 잠깐 "복사됨"으로 바꾼다 */
+type CopiedTarget = 'wechat' | 'email' | 'greeting' | null;
 
 // 단추의 아이콘 색 — 브랜드 색. 선택된 칩 안에서는 흰색으로 바뀐다.
 const ICON_COLOR: Record<ContactChannel, string> = {
@@ -95,7 +98,7 @@ export default function ChatCaptureBlock({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [qrOpen, setQrOpen] = useState(false);
-  const [copied, setCopied] = useState<ExpandedPanel>(null);
+  const [copied, setCopied] = useState<CopiedTarget>(null);
   const shownTrackedRef = useRef(false);
   const reportedRef = useRef<Set<ContactChannel>>(new Set());
   const copiedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -115,9 +118,10 @@ export default function ChatCaptureBlock({
     []
   );
 
-  const refCode = buildChatRefCode(sessionId);
-  const codeLabel = `#${refCode}`;
-  const prefill = t('whatsappPrefillChat', { code: refCode });
+  // 손님 번호(숫자 네 자리) — 손님이 메신저에서 이 번호를 보내면 직원이 Slack 방과 관리자 화면에서 이 대화를 찾는다
+  const codeLabel = guestNumber(sessionId);
+  /** 메신저에서 보낼 첫 인사말. WhatsApp 링크와 이메일 본문에는 저절로 들어가고, WeChat · LINE 은 손님이 복사해 붙여 넣는다 */
+  const prefill = t('whatsappPrefillChat', { code: codeLabel });
 
   const kst = nextOpenAt ? formatReturnTime(nextOpenAt, locale, 'Asia/Seoul') : null;
   const local = nextOpenAt ? formatReturnTime(nextOpenAt, locale) : null;
@@ -142,6 +146,14 @@ export default function ChatCaptureBlock({
     reportClick(panel);
     if (!(await copyText(value))) return;
     setCopied(panel);
+    if (copiedTimerRef.current) clearTimeout(copiedTimerRef.current);
+    copiedTimerRef.current = setTimeout(() => setCopied(null), 2000);
+  };
+
+  /** 첫 인사말 복사 — 병원 연락 단추를 누른 것으로 치지 않는다(직원에게 알리지 않는다). */
+  const handleCopyGreeting = async () => {
+    if (!(await copyText(prefill))) return;
+    setCopied('greeting');
     if (copiedTimerRef.current) clearTimeout(copiedTimerRef.current);
     copiedTimerRef.current = setTimeout(() => setCopied(null), 2000);
   };
@@ -171,7 +183,7 @@ export default function ChatCaptureBlock({
   };
 
   const mailtoHref = `mailto:${CHAT_CONTACT_EMAIL}?subject=${encodeURIComponent(
-    `LIV Plastic Surgery ${codeLabel}`
+    `LIV Plastic Surgery #${codeLabel}`
   )}&body=${encodeURIComponent(prefill)}`;
 
   const tileClass = (active: boolean) =>
@@ -293,9 +305,21 @@ export default function ChatCaptureBlock({
         </p>
       )}
 
-      <p className="mt-1.5 text-[10px] text-gray-400 text-center">
-        {t('captureCodeInstruction', { code: codeLabel })}
-      </p>
+      {/* 메신저에서 보낼 첫 인사말 — WeChat · LINE 은 글이 저절로 들어가지 않아, 복사해 붙여 넣게 한다 */}
+      <div className="mt-2 rounded-lg bg-gray-50 px-3 py-2">
+        <p className="text-[11px] text-gray-500 leading-relaxed">{t('captureCodeInstruction', { code: codeLabel })}</p>
+        <div className="mt-1.5 flex items-center gap-2">
+          <span className="flex-1 min-w-0 text-[12px] leading-snug text-[#6d4e42] break-words select-all">{prefill}</span>
+          <button
+            type="button"
+            onClick={() => void handleCopyGreeting()}
+            className={`${copyButtonClass} flex-shrink-0`}
+            aria-live="polite"
+          >
+            {copied === 'greeting' ? t('captureCopied') : t('captureCopy')}
+          </button>
+        </div>
+      </div>
 
       {/* 연락처 남기기 */}
       <p className="text-[11px] text-gray-600 mt-2.5 font-medium">{t('captureContactLead')}</p>

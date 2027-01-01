@@ -33,6 +33,7 @@ import { archiveChannel, fetchThreadParent, getBotUserId, postSlackMessage, setC
 import { ensureRoom } from '../slackRooms';
 import { translate } from '../translation';
 import {
+  _resetNicknameMemoForTesting,
   notifyDeliveryFailure,
   postStyled,
   relayChatMessageToSlack,
@@ -278,10 +279,17 @@ const ROOM_ROW = {
   assigned_slack_user_id: null,
   assigned_label: null,
   resolved_at: null,
+  // 2026-10-05(월) 12:00 KST — 메신저 저장 이름의 날짜(1005)가 된다
+  created_at: '2026-10-05T03:00:00Z',
 };
+/** 이 대화(이름 없음 · 중국어 · 10/05 시작)의 메신저 저장 이름 — 손님 번호 2858 */
+const NICKNAME = '1005 중국어손님 2858';
 const THREAD_TS = '1788966626.694829';
 const THREAD_ROW = { ...ROOM_ROW, slack_mode: 'thread', slack_channel_id: 'C0FEED', slack_thread_ts: THREAD_TS };
 const UNASSIGNED_ROW = { ...ROOM_ROW, slack_mode: null, slack_channel_id: null };
+
+// 메신저 저장 이름은 대화마다 한 번만 올린다(인스턴스 메모리) — 테스트끼리 섞이지 않게 비운다
+beforeEach(() => _resetNicknameMemoForTesting());
 
 function setSlackEnv() {
   process.env.SLACK_BOT_TOKEN = 'xoxb-test';
@@ -474,11 +482,11 @@ describe('relayContactToSlack — 연락처 알림', () => {
   });
   afterEach(clearSlackEnv);
 
-  it('방: LIV 알림의 초록 막대(큰 줄만)를 방에, 피드에 "연락처 남김" 한 줄', async () => {
+  it('방: LIV 알림의 초록 막대(큰 줄만)를 방에, 그 아래 메신저 저장 이름, 피드에 "연락처 남김" 한 줄', async () => {
     adminFor(ROOM_ROW);
     await relayContactToSlack({ sessionId: SESSION_ID, channel: 'email', handle: 'guest@example.com' });
 
-    expect(postMock).toHaveBeenCalledTimes(2);
+    expect(postMock).toHaveBeenCalledTimes(3);
     const room = postMock.mock.calls[0][0];
     expect(room).toMatchObject({ channelId: 'C0ROOM', username: 'LIV 알림', iconEmoji: ':bell:', text: '' });
     // 설명 줄 없이 큰 줄 하나 (slack-room-notice-trim)
@@ -487,19 +495,86 @@ describe('relayContactToSlack — 연락처 알림', () => {
       headline: '📱 *손님이 연락처를 남겼습니다* — 이메일: guest@example.com',
       notes: [],
     });
-    const feed = postMock.mock.calls[1][0];
+    // 연락처 알림 바로 아래: 이 손님을 위챗 · 라인 · 카카오톡에 저장할 이름 — 본문은 그 이름뿐이다(휴대폰의 "텍스트 복사"가 본문 전체를 복사한다)
+    const nickname = postMock.mock.calls[1][0];
+    expect(nickname).toMatchObject({ channelId: 'C0ROOM', username: '메신저 저장 이름 · 복사용', iconEmoji: ':bookmark_tabs:', text: NICKNAME });
+    expect(nickname.attachments).toBeUndefined();
+    const feed = postMock.mock.calls[2][0];
     expect(feed.channelId).toBe('C0FEED');
     expect(feed.text.startsWith('📋 연락처 남김 · 🇨🇳 익명 · 이메일 · <#C0ROOM> · ')).toBe(true);
     expect(feed.username).toBeUndefined();
+  });
+
+  it('메신저 저장 이름: 날짜 · 이름 · 손님 번호 · 가예약의 시술. 이름이 없으면 가예약에 적힌 이름을 쓴다', async () => {
+    const admin = fakeAdmin((op: FakeOp) => {
+      if (op.table === 'chat_sessions' && op.op === 'select' && hasFilter(op, 'id', SESSION_ID)) return { data: { ...ROOM_ROW, visitor_name: 'Li Wei' } };
+      if (op.table === 'chat_bookings') return { data: { treatment_ko: '써마지 FLX 600샷', visitor_name: 'Wei' } };
+      return { data: null };
+    });
+    adminMock.mockReturnValue(admin as never);
+    await relayContactToSlack({ sessionId: SESSION_ID, channel: 'wechat', handle: 'liwei88' });
+    expect(postMock.mock.calls[1][0].text).toBe('1005 Li Wei 2858 써마지 FLX');
+
+    _resetNicknameMemoForTesting();
+    postMock.mockClear();
+    const anonymous = fakeAdmin((op: FakeOp) => {
+      if (op.table === 'chat_sessions' && op.op === 'select' && hasFilter(op, 'id', SESSION_ID)) return { data: ROOM_ROW };
+      if (op.table === 'chat_bookings') return { data: { treatment_ko: null, visitor_name: 'Wei' } };
+      return { data: null };
+    });
+    adminMock.mockReturnValue(anonymous as never);
+    await relayContactToSlack({ sessionId: SESSION_ID, channel: 'wechat', handle: 'liwei88' });
+    expect(postMock.mock.calls[1][0].text).toBe('1005 Wei 2858');
+  });
+
+  it('메신저 저장 이름: 같은 이름은 한 번만 올리고, 이름이 달라지면(시술을 알게 됨) 다시 올린다', async () => {
+    adminFor(ROOM_ROW);
+    await relayContactToSlack({ sessionId: SESSION_ID, channel: 'email', handle: 'guest@example.com' });
+    await relayContactToSlack({ sessionId: SESSION_ID, channel: 'wechat', handle: 'liwei88' });
+    const nicknames = () => postMock.mock.calls.map((c) => c[0]).filter((p) => p.username === '메신저 저장 이름 · 복사용');
+    expect(nicknames()).toHaveLength(1);
+
+    const admin = fakeAdmin((op: FakeOp) => {
+      if (op.table === 'chat_sessions' && op.op === 'select' && hasFilter(op, 'id', SESSION_ID)) return { data: ROOM_ROW };
+      if (op.table === 'chat_bookings') return { data: { treatment_ko: '울쎄라', visitor_name: null } };
+      return { data: null };
+    });
+    adminMock.mockReturnValue(admin as never);
+    await relayContactToSlack({ sessionId: SESSION_ID, channel: 'wechat', handle: 'liwei88' });
+    expect(nicknames().map((p) => p.text)).toEqual([NICKNAME, `${NICKNAME} 울쎄라`]);
+  });
+
+  it('메신저 저장 이름: 가예약을 읽지 못해도(043 적용 전) 이름은 올라가고, 게시가 실패해도 피드 줄까지 간다', async () => {
+    const admin = fakeAdmin((op: FakeOp) => {
+      if (op.table === 'chat_sessions' && op.op === 'select' && hasFilter(op, 'id', SESSION_ID)) return { data: ROOM_ROW };
+      if (op.table === 'chat_bookings') return { error: { code: '42P01' } };
+      return { data: null };
+    });
+    adminMock.mockReturnValue(admin as never);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    postMock.mockResolvedValueOnce({ ok: true, ts: '9.9', channel: 'C0ROOM' }).mockResolvedValueOnce({ ok: false, error: 'channel_not_found' });
+    await relayContactToSlack({ sessionId: SESSION_ID, channel: 'email', handle: 'guest@example.com' });
+    expect(postMock.mock.calls[1][0].text).toBe(NICKNAME);
+    expect(postMock.mock.calls[2][0].channelId).toBe('C0FEED');
+    warn.mockRestore();
+  });
+
+  it('메신저 저장 이름: 스레드 방식과 단독 게시에는 올리지 않는다', async () => {
+    adminFor({ ...ROOM_ROW, slack_mode: 'thread', slack_channel_id: 'C0FEED', slack_thread_ts: '1.0' });
+    await relayContactToSlack({ sessionId: SESSION_ID, channel: 'email', handle: 'guest@example.com' });
+    adminFor(UNASSIGNED_ROW);
+    await relayContactToSlack({ sessionId: SESSION_ID, channel: 'email', handle: 'guest@example.com' });
+    expect(postMock.mock.calls.some((c) => c[0].username === '메신저 저장 이름 · 복사용')).toBe(false);
   });
 
   it('메신저 채널은 브랜드명으로 적는다 — 위챗은 아이디인지 표시 이름인지까지 (스펙 2026-12-18 §4.3)', async () => {
     adminFor(ROOM_ROW);
     await relayContactToSlack({ sessionId: SESSION_ID, channel: 'wechat', handle: 'liwei88' });
     expect(barOf(postMock.mock.calls[0][0]).headline).toBe('📱 *손님이 연락처를 남겼습니다* — WeChat ID: liwei88');
-    // 피드 줄에는 채널 이름만(연락처 값은 적지 않는다)
-    expect(postMock.mock.calls[1][0].text).toContain(' · WeChat · <#C0ROOM>');
+    // 피드 줄에는 채널 이름만(연락처 값은 적지 않는다). 그 앞의 글은 메신저 저장 이름이다
+    expect(postMock.mock.calls[2][0].text).toContain(' · WeChat · <#C0ROOM>');
 
+    // 같은 대화의 저장 이름은 이미 올라갔다 → 이후에는 연락처 알림과 피드 줄만
     postMock.mockClear();
     await relayContactToSlack({ sessionId: SESSION_ID, channel: 'wechat', handle: '小美 Emma' });
     expect(barOf(postMock.mock.calls[0][0]).headline).toBe('📱 *손님이 연락처를 남겼습니다* — WeChat 이름: 小美 Emma');
@@ -514,7 +589,7 @@ describe('relayContactToSlack — 연락처 알림', () => {
     await relayContactToSlack({ sessionId: SESSION_ID, channel: 'wechat', handle: 'liwei88' });
     expect(topicMock).toHaveBeenCalledTimes(1);
     expect(topicMock.mock.calls[0][0]).toBe('C0ROOM');
-    expect(topicMock.mock.calls[0][1]).toContain('🇨🇳 Li Wei · 중국어(간체) · #5B0C7C1A · WeChat ID liwei88');
+    expect(topicMock.mock.calls[0][1]).toContain('🇨🇳 Li Wei · 중국어(간체) · 손님 번호 2858 · WeChat ID liwei88');
 
     topicMock.mockClear();
     adminFor({ ...ROOM_ROW, slack_mode: 'thread', slack_channel_id: 'C0FEED', slack_thread_ts: '1.0' });
@@ -606,22 +681,27 @@ describe('relayMessengerClickToSlack · relayEventHintNoteToSlack — 방에 한
   });
   afterEach(clearSlackEnv);
 
-  it('단추 클릭: 방에 LIV 알림의 초록 막대 (큰 줄만)', async () => {
+  it('단추 클릭: 방에 LIV 알림의 초록 막대 (큰 줄만), 그 아래 메신저 저장 이름', async () => {
     adminFor(ROOM_ROW);
     await relayMessengerClickToSlack({ sessionId: SESSION_ID, channel: 'whatsapp' });
-    expect(postMock).toHaveBeenCalledTimes(1);
+    expect(postMock).toHaveBeenCalledTimes(2);
+    // 손님이 병원 메신저로 말을 걸어 오면 이 이름으로 저장한다. 다른 단추를 또 눌러도 이름은 다시 올리지 않는다
+    expect(postMock.mock.calls[1][0]).toMatchObject({ channelId: 'C0ROOM', username: '메신저 저장 이름 · 복사용', text: NICKNAME });
+    await relayMessengerClickToSlack({ sessionId: SESSION_ID, channel: 'line' });
+    expect(postMock).toHaveBeenCalledTimes(3);
     expect(postMock.mock.calls[0][0]).toMatchObject({ channelId: 'C0ROOM', username: 'LIV 알림', text: '' });
     expect(barOf(postMock.mock.calls[0][0])).toEqual({
       color: BAR_COLOR.contact,
       headline:
-        '📲 손님이 WhatsApp으로 이어가기를 눌렀습니다 — 병원 WhatsApp에서 코드 #5B0C7C1A 가 담긴 메시지를 확인해 주세요.',
+        '📲 손님이 WhatsApp으로 이어가기를 눌렀습니다 — 병원 WhatsApp에서 손님 번호 2858 가 담긴 메시지를 확인해 주세요.',
       notes: [],
     });
   });
 
-  it('단추 클릭: 스레드 모드는 스레드에, 번역본 안내 없이', async () => {
+  it('단추 클릭: 스레드 모드는 스레드에, 번역본 안내도 메신저 저장 이름도 없이', async () => {
     adminFor(THREAD_ROW);
     await relayMessengerClickToSlack({ sessionId: SESSION_ID, channel: 'line' });
+    expect(postMock).toHaveBeenCalledTimes(1);
     expect(postMock.mock.calls[0][0]).toMatchObject({ channelId: 'C0FEED', threadTs: THREAD_TS });
     expect(postMock.mock.calls[0][0].text).not.toContain('번역본');
   });
@@ -749,7 +829,7 @@ describe('relayChatMessageToSlack — 방의 첫 글: 손님 글과 새 문의 �
   // 큰 줄 아래에 손님 정보 한 줄(작은 글씨)이 붙는다 (스펙 2026-12-18 §4.1)
   const NEW_INQUIRY_BAR = {
     color: BAR_COLOR.info,
-    headline: '*새 문의* · 📥 10/05(월) 12:00 KST · 참조코드 `#5B0C7C1A`',
+    headline: '*새 문의* · 📥 10/05(월) 12:00 KST · 손님 번호 `2858`',
     blocks: 2,
   };
   const infoLineOf = (call: number): string =>
@@ -786,7 +866,7 @@ describe('relayChatMessageToSlack — 방의 첫 글: 손님 글과 새 문의 �
     expect(notice.attachments![0].color).toBe(BAR_COLOR.info);
     expect(notice.attachments![0].blocks[0]).toEqual({
       type: 'section',
-      text: { type: 'mrkdwn', text: '*새 문의* · 📥 10/05(월) 12:00 KST · 참조코드 `#5B0C7C1A`' },
+      text: { type: 'mrkdwn', text: '*새 문의* · 📥 10/05(월) 12:00 KST · 손님 번호 `2858`' },
     });
     // 큰 줄 하나(slack-room-notice-trim) + 손님 정보 한 줄
     expect(noticeBars(1)).toEqual([NEW_INQUIRY_BAR]);
@@ -846,13 +926,28 @@ describe('relayChatMessageToSlack — 방의 첫 글: 손님 글과 새 문의 �
   it('시작 화면에서 이메일을 넣은 손님: 새 문의 알림에 초록 막대 한 줄(연락처)이 따라붙는다', async () => {
     adminFor({ ...UNASSIGNED_ROW, visitor_email: 'guest@example.com' });
     await relayChatMessageToSlack(FIRST);
-    // 손님 글, 알림(막대 두 개), 피드 줄 — 게시 횟수는 늘지 않는다
-    expect(postMock).toHaveBeenCalledTimes(3);
+    // 손님 글, 알림(막대 두 개), 메신저 저장 이름, 피드 줄
+    expect(postMock).toHaveBeenCalledTimes(4);
     expect(postMock.mock.calls[0][0].text).toBe(VISITOR_TEXT);
     expect(noticeBars(1)).toEqual([
       NEW_INQUIRY_BAR,
       { color: BAR_COLOR.contact, headline: '📱 *손님이 연락처를 남겼습니다* — 이메일: guest@example.com', blocks: 1 },
     ]);
+    // 연락처를 이미 남긴 손님이라 메신저 저장 이름도 바로 올린다
+    expect(postMock.mock.calls[2][0]).toMatchObject({ channelId: 'C0NEW', username: '메신저 저장 이름 · 복사용', text: NICKNAME });
+    expect(postMock.mock.calls[3][0].channelId).toBe('C0FEED');
+  });
+
+  it('같은 브라우저의 이전 연락처(메신저)를 물려받은 손님에게도 메신저 저장 이름을 올린다. 연락처가 없는 손님에게는 올리지 않는다', async () => {
+    adminFor({ ...UNASSIGNED_ROW, visitor_messenger_channel: 'wechat', visitor_messenger_handle: 'liwei88' });
+    await relayChatMessageToSlack(FIRST);
+    expect(postMock.mock.calls[2][0]).toMatchObject({ username: '메신저 저장 이름 · 복사용', text: NICKNAME });
+
+    _resetNicknameMemoForTesting();
+    postMock.mockClear();
+    adminFor(UNASSIGNED_ROW);
+    await relayChatMessageToSlack(FIRST);
+    expect(postMock.mock.calls.some((c) => c[0].username === '메신저 저장 이름 · 복사용')).toBe(false);
   });
 
   it('이메일이 없는 손님에게는 붙지 않는다', async () => {

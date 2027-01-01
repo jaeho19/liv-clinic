@@ -21,7 +21,8 @@ const SESSION = {
 };
 // 2026-10-01(목) 16:40 KST
 const AT = '2026-10-01T07:40:00Z';
-const NAME = '10월01일-thu-nguyen';
+// 끝의 6153 = 이 대화의 손님 번호(roomName.guestNumber)
+const NAME = '10월01일-thu-nguyen-6153';
 
 function fakeDeps(overrides: Partial<RoomDeps> = {}): RoomDeps & { calls: string[] } {
   const calls: string[] = [];
@@ -69,9 +70,9 @@ describe('ensureRoom', () => {
   });
 
   it('이름을 안 적은 손님의 방은 언어로 부른다', async () => {
-    vi.mocked(createPrivateChannel).mockResolvedValue(ok({ channel: { id: 'C9', name: '10월01일-영어손님' } }));
+    vi.mocked(createPrivateChannel).mockResolvedValue(ok({ channel: { id: 'C9', name: '10월01일-영어손님-6153' } }));
     await ensureRoom({ ...SESSION, visitorName: null, visitorLocale: 'en' }, fakeDeps(), AT);
-    expect(triedNames()).toEqual(['10월01일-영어손님']);
+    expect(triedNames()).toEqual(['10월01일-영어손님-6153']);
   });
 
   it('name_taken이면 -2 접미로 다시 만든다', async () => {

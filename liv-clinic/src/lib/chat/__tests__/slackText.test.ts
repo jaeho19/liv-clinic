@@ -281,26 +281,26 @@ describe('buildMessengerClickText — 손님이 카드의 병원 연락 단추�
 
   it('WhatsApp', () => {
     expect(buildMessengerClickText({ channel: 'whatsapp', sessionId, copyHint: true })).toBe(
-      '📲 손님이 WhatsApp으로 이어가기를 눌렀습니다 — 병원 WhatsApp에서 코드 #A1B2C3D4 가 담긴 메시지를 확인해 주세요. 이 방에 답을 쓰면 번역본이 아래에 올라옵니다.'
+      '📲 손님이 WhatsApp으로 이어가기를 눌렀습니다 — 병원 WhatsApp에서 손님 번호 5316 가 담긴 메시지를 확인해 주세요. 이 방에 답을 쓰면 번역본이 아래에 올라옵니다.'
     );
   });
 
   it('LINE도 같은 형식', () => {
     expect(buildMessengerClickText({ channel: 'line', sessionId, copyHint: true })).toBe(
-      '📲 손님이 LINE으로 이어가기를 눌렀습니다 — 병원 LINE에서 코드 #A1B2C3D4 가 담긴 메시지를 확인해 주세요. 이 방에 답을 쓰면 번역본이 아래에 올라옵니다.'
+      '📲 손님이 LINE으로 이어가기를 눌렀습니다 — 병원 LINE에서 손님 번호 5316 가 담긴 메시지를 확인해 주세요. 이 방에 답을 쓰면 번역본이 아래에 올라옵니다.'
     );
   });
 
   it('WeChat은 아이디·QR 확인', () => {
     expect(buildMessengerClickText({ channel: 'wechat', sessionId, copyHint: true })).toBe(
-      '📲 손님이 병원 WeChat 아이디·QR을 확인했습니다 — 업무폰 WeChat에서 친구 요청과 코드 #A1B2C3D4 메시지를 확인해 주세요. 이 방에 답을 쓰면 번역본이 아래에 올라옵니다.'
+      '📲 손님이 병원 WeChat 아이디·QR을 확인했습니다 — 업무폰 WeChat에서 친구 요청과 손님 번호 5316 메시지를 확인해 주세요. 이 방에 답을 쓰면 번역본이 아래에 올라옵니다.'
     );
   });
 
   it('이메일은 병원 주소가 들어간다', () => {
     const text = buildMessengerClickText({ channel: 'email', sessionId, copyHint: true });
     expect(text).toBe(
-      `📲 손님이 병원 이메일 주소를 확인했습니다 — ${CHAT_CONTACT_EMAIL} 메일함에서 코드 #A1B2C3D4 가 담긴 메일을 확인해 주세요. 이 방에 답을 쓰면 번역본이 아래에 올라옵니다.`
+      `📲 손님이 병원 이메일 주소를 확인했습니다 — ${CHAT_CONTACT_EMAIL} 메일함에서 손님 번호 5316 가 담긴 메일을 확인해 주세요. 이 방에 답을 쓰면 번역본이 아래에 올라옵니다.`
     );
     expect(text).toContain('jaeho19@gmail.com');
   });
@@ -454,7 +454,7 @@ describe('buildRoomTopic', () => {
     else process.env.NEXT_PUBLIC_SITE_URL = originalUrl;
   });
 
-  it('국기·이름·한국어 언어명·참조코드·이메일·관리자 링크를 · 로 잇는다', () => {
+  it('국기·이름·한국어 언어명·손님 번호·이메일·관리자 링크를 · 로 잇는다', () => {
     process.env.NEXT_PUBLIC_SITE_URL = 'https://liv-clinic.net/';
     const topic = buildRoomTopic({
       sessionId: '11111111-2222-3333-4444-555555555555',
@@ -463,7 +463,7 @@ describe('buildRoomTopic', () => {
       visitorEmail: 'thu@example.com',
     });
     expect(topic).toBe(
-      '🇻🇳 Thu Nguyen · 베트남어 · #11111111 · thu@example.com · <https://liv-clinic.net/admin/chat/11111111-2222-3333-4444-555555555555|관리자 화면에서 열기>'
+      '🇻🇳 Thu Nguyen · 베트남어 · 손님 번호 6153 · thu@example.com · <https://liv-clinic.net/admin/chat/11111111-2222-3333-4444-555555555555|관리자 화면에서 열기>'
     );
   });
 
@@ -475,7 +475,7 @@ describe('buildRoomTopic', () => {
       visitorLocale: 'xx',
       visitorEmail: null,
     });
-    expect(topic).toBe('🌐 익명 · xx · #11111111');
+    expect(topic).toBe('🌐 익명 · xx · 손님 번호 6153');
   });
 
   it('250자를 넘지 않는다', () => {
@@ -617,7 +617,7 @@ describe('messengerClickParts — 병원 연락 단추 알림의 조각', () => 
   it('번역본 안내는 설명 줄로 뺀다', () => {
     expect(messengerClickParts({ channel: 'whatsapp', sessionId, copyHint: true })).toEqual({
       headline:
-        '📲 손님이 WhatsApp으로 이어가기를 눌렀습니다 — 병원 WhatsApp에서 코드 #A1B2C3D4 가 담긴 메시지를 확인해 주세요.',
+        '📲 손님이 WhatsApp으로 이어가기를 눌렀습니다 — 병원 WhatsApp에서 손님 번호 5316 가 담긴 메시지를 확인해 주세요.',
       notes: ['이 방에 답을 쓰면 번역본이 아래에 올라옵니다.'],
     });
   });
@@ -640,7 +640,7 @@ describe('buildRoomFirstNoticeText — 첫 알림의 글자만 문구', () => {
 
   it('🔴 머리 + 기울임 설명 (꾸민 알림이 거부됐을 때만 쓴다)', () => {
     expect(buildRoomFirstNoticeText(base)).toBe(
-      `🔴 *새 문의* · 📥 10/01(목) 16:40 KST · 참조코드 #40E56969\n${ROOM_FOOTER}\n${ROOM_AUTO_ACK_NOTE}`
+      `🔴 *새 문의* · 📥 10/01(목) 16:40 KST · 손님 번호 2553\n${ROOM_FOOTER}\n${ROOM_AUTO_ACK_NOTE}`
     );
     expect(buildRoomFirstNoticeText({ ...base, contactNote: ROOM_EMAIL_CONTACT_NOTE }).endsWith(ROOM_EMAIL_CONTACT_NOTE)).toBe(
       true
@@ -703,10 +703,10 @@ describe('EVENT_HINT_SHORT', () => {
 });
 
 describe('roomFirstNoticeHeadline — 방의 첫 알림(새 문의)의 큰 줄', () => {
-  it('접수 시각과 참조코드 (코드는 백틱으로 감싼다)', () => {
+  it('접수 시각과 손님 번호 (번호는 백틱으로 감싼다)', () => {
     expect(
       roomFirstNoticeHeadline({ receivedAt: '2026-10-01T07:40:00Z', sessionId: '40e56969-aaaa-bbbb-cccc-dddddddddddd' })
-    ).toBe('*새 문의* · 📥 10/01(목) 16:40 KST · 참조코드 `#40E56969`');
+    ).toBe('*새 문의* · 📥 10/01(목) 16:40 KST · 손님 번호 `2553`');
   });
 });
 
@@ -749,11 +749,11 @@ describe('손님 식별 (스펙 2026-12-18 §4.1)', () => {
   it('방 주제: 메신저 연락처가 있으면 이메일 자리에 연락처를 적는다 — 방 위쪽에서 늘 보인다', () => {
     delete process.env.NEXT_PUBLIC_SITE_URL;
     expect(buildRoomTopic({ sessionId: SID, visitorName: 'Emma', visitorLocale: 'en', visitorEmail: null, visitorContact: 'WeChat ID emma_0328' })).toBe(
-      '🇬🇧 Emma · 영어 · #47F8A01A · WeChat ID emma_0328'
+      '🇬🇧 Emma · 영어 · 손님 번호 1250 · WeChat ID emma_0328'
     );
     expect(
       buildRoomTopic({ sessionId: SID, visitorName: 'Emma', visitorLocale: 'en', visitorEmail: 'emma@example.com', visitorContact: 'WeChat 이름 小美 · 이메일 emma@example.com' })
-    ).toBe('🇬🇧 Emma · 영어 · #47F8A01A · WeChat 이름 小美 · 이메일 emma@example.com');
+    ).toBe('🇬🇧 Emma · 영어 · 손님 번호 1250 · WeChat 이름 小美 · 이메일 emma@example.com');
   });
 
   it('#해외문의 줄: 별명 칸에 전화번호 · 메일을 적은 손님은 익명으로 적는다', () => {
@@ -776,6 +776,6 @@ describe('손님 식별 (스펙 2026-12-18 §4.1)', () => {
   it('첫 알림의 글자만 문구: 손님 정보 줄이 있으면 새 문의 줄 바로 아래에 붙는다', () => {
     const info = '손님 정보 · 영어 사이트 · iPhone · Safari · 연락처 없음 · 이전 상담 없음';
     const text = buildRoomFirstNoticeText({ sessionId: SID, receivedAt: '2026-12-18T07:21:00Z', infoLine: info });
-    expect(text.split('\n').slice(0, 2)).toEqual(['🔴 *새 문의* · 📥 12/18(금) 16:21 KST · 참조코드 #47F8A01A', info]);
+    expect(text.split('\n').slice(0, 2)).toEqual(['🔴 *새 문의* · 📥 12/18(금) 16:21 KST · 손님 번호 1250', info]);
   });
 });

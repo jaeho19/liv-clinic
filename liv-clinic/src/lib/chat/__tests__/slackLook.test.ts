@@ -15,6 +15,7 @@ import {
   styledReopenedNotice,
   styledRoomFirstNotice,
   styledRoomFirstVisitor,
+  styledNicknameCopy,
   styledRoomVisitor,
   styledTranslationCopy,
   visitorLook,
@@ -162,7 +163,7 @@ describe('손님 글 (1·3)', () => {
 });
 
 describe('알림 (2·4·8·9·10·11·12·13) — LIV 알림 + 색 막대', () => {
-  it('첫 알림: 회색, 큰 줄 하나 — 접수 시각과 참조코드 (설명 줄 없음)', () => {
+  it('첫 알림: 회색, 큰 줄 하나 — 접수 시각과 손님 번호 (설명 줄 없음)', () => {
     const m = styledRoomFirstNotice({ sessionId: SESSION_ID, receivedAt: AT });
     expect(m.username).toBe('LIV 알림');
     expect(m.iconEmoji).toBe(':bell:');
@@ -170,9 +171,9 @@ describe('알림 (2·4·8·9·10·11·12·13) — LIV 알림 + 색 막대', () =
     expect(m.attachments).toEqual([
       {
         color: BAR_COLOR.info,
-        fallback: '새 문의 · 📥 10/01(목) 16:40 KST · 참조코드 #40E56969',
+        fallback: '새 문의 · 📥 10/01(목) 16:40 KST · 손님 번호 2553',
         blocks: [
-          { type: 'section', text: { type: 'mrkdwn', text: '*새 문의* · 📥 10/01(목) 16:40 KST · 참조코드 `#40E56969`' } },
+          { type: 'section', text: { type: 'mrkdwn', text: '*새 문의* · 📥 10/01(목) 16:40 KST · 손님 번호 `2553`' } },
         ],
       },
     ]);
@@ -183,7 +184,7 @@ describe('알림 (2·4·8·9·10·11·12·13) — LIV 알림 + 색 막대', () =
     const m = styledRoomFirstNotice({ sessionId: SESSION_ID, receivedAt: AT, infoLine: info });
     expect(m.attachments).toHaveLength(1);
     expect(m.attachments![0].blocks).toEqual([
-      { type: 'section', text: { type: 'mrkdwn', text: '*새 문의* · 📥 10/01(목) 16:40 KST · 참조코드 `#40E56969`' } },
+      { type: 'section', text: { type: 'mrkdwn', text: '*새 문의* · 📥 10/01(목) 16:40 KST · 손님 번호 `2553`' } },
       { type: 'context', elements: [{ type: 'mrkdwn', text: info }] },
     ]);
     expect(m.plainText).toBe(buildRoomFirstNoticeText({ sessionId: SESSION_ID, receivedAt: AT, infoLine: info }));
@@ -232,7 +233,7 @@ describe('알림 (2·4·8·9·10·11·12·13) — LIV 알림 + 색 막대', () =
         type: 'section',
         text: {
           type: 'mrkdwn',
-          text: '📲 손님이 WhatsApp으로 이어가기를 눌렀습니다 — 병원 WhatsApp에서 코드 #40E56969 가 담긴 메시지를 확인해 주세요.',
+          text: '📲 손님이 WhatsApp으로 이어가기를 눌렀습니다 — 병원 WhatsApp에서 손님 번호 2553 가 담긴 메시지를 확인해 주세요.',
         },
       },
     ]);
@@ -317,5 +318,17 @@ describe('직원 답의 사본과 번역본 (5·6·7)', () => {
     const m = styledTranslationCopy('您好，价格是100万韩元。');
     expect(m).toEqual({ ...COPY_LOOK, text: '您好，价格是100万韩元。', plainText: '您好，价格是100万韩元。' });
     expect(COPY_LOOK).toEqual({ username: '번역본 · 복사용', iconEmoji: ':clipboard:' });
+  });
+  it('메신저 저장 이름: 이름표만 붙고 본문은 그 이름 한 줄 — 막대도 멘션도 없다', () => {
+    const m = styledNicknameCopy('1218 Emma 4827 울쎄라');
+    expect(m).toEqual({
+      username: '메신저 저장 이름 · 복사용',
+      iconEmoji: ':bookmark_tabs:',
+      text: '1218 Emma 4827 울쎄라',
+      plainText: '1218 Emma 4827 울쎄라',
+    });
+  });
+  it('메신저 저장 이름: 손님 이름의 <, >, & 는 Slack 글자로 바꿔 올린다(멘션 · 링크로 읽히지 않게)', () => {
+    expect(styledNicknameCopy('1218 <@U1> & co 4827').text).toBe('1218 &lt;@U1&gt; &amp; co 4827');
   });
 });

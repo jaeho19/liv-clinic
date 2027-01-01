@@ -37,7 +37,10 @@ export function validateContactHandle(channel: ContactChannel, handle: string): 
   return ID_HANDLE_RE.test(trimmed);
 }
 
-/** 메신저 대화 ↔ 웹챗 기록을 잇는 짧은 참조코드 (uuid 첫 세그먼트 대문자). */
+/**
+ * 예전 참조코드 (uuid 첫 세그먼트 대문자 — `A1B2C3D4`). 2027-01 부터 손님과 직원에게는 손님 번호(roomName.guestNumber, 숫자 네 자리)를 보여 준다.
+ * 그 전에 이 코드를 받은 손님이 메신저로 보내 올 수 있어, 관리자 화면의 손님 찾기(adminSearch.ts)가 이 코드로도 찾는다.
+ */
 export function buildChatRefCode(sessionId: string): string {
   return sessionId.replace(/-/g, '').slice(0, 8).toUpperCase();
 }

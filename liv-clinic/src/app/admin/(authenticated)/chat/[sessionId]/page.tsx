@@ -4,6 +4,7 @@ import type { ChatMessage, VisitorLocale } from '@/lib/chat/chatApi';
 import { adminBookingLine, adminCrmResultOf } from '@/lib/chat/adminBooking';
 import { sessionContactOf } from '@/lib/chat/ai/booking';
 import { loadBooking } from '@/lib/chat/ai/bookingStore';
+import { guestNickname } from '@/lib/chat/roomName';
 import { findPriorSessions } from '@/lib/chat/visitorHistory';
 import { describeUserAgent, kstMonthDay } from '@/lib/chat/visitorInfo';
 import ChatDetailClient from './ChatDetailClient';
@@ -67,6 +68,25 @@ export default async function AdminChatDetailPage({
     .limit(1)
     .maybeSingle();
   const staffChecks = ((checkRow as { staff_checks_ko?: string[] | null } | null)?.staff_checks_ko ?? []).filter((c) => typeof c === 'string');
+  // 상담 요지 — AI가 답할 때마다 적은 한 줄(chat_ai_turns.staff_note_ko). 메신저로 넘어온 손님과 앞에서 무슨 이야기를 했는지 빨리 본다.
+  // 읽지 못하면(043 적용 전 등) 그 칸만 빠진다.
+  const { data: noteRows } = await admin
+    .from('chat_ai_turns')
+    .select('created_at, staff_note_ko')
+    .eq('session_id', sessionId)
+    .order('created_at', { ascending: true })
+    .limit(40);
+  const aiNotes = ((noteRows ?? []) as Array<{ created_at: string; staff_note_ko: string | null }>)
+    .map((r) => ({ at: r.created_at, note: (r.staff_note_ko ?? '').trim() }))
+    .filter((r) => r.note.length > 0);
+  // 메신저(위챗 · 라인 · 카카오톡)에 이 손님을 저장할 때 쓰는 이름 — Slack 방에 올라가는 것과 같은 규칙
+  const nickname = guestNickname({
+    sessionId,
+    visitorName: session.visitor_name || booking?.fields.name || null,
+    visitorLocale: session.visitor_locale,
+    at: session.created_at,
+    treatment: booking?.fields.treatmentKo ?? null,
+  });
 
   return (
     <ChatDetailClient
@@ -87,6 +107,8 @@ export default async function AdminChatDetailPage({
       accessLabel={describeUserAgent(trailRow?.user_agent ?? null)}
       priorSessions={previous.map((p) => ({ id: p.id, day: kstMonthDay(p.createdAt) }))}
       staffChecks={staffChecks}
+      nickname={nickname}
+      aiNotes={aiNotes}
     />
   );
 }

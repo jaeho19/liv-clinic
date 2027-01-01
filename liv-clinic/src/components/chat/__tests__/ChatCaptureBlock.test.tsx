@@ -93,7 +93,7 @@ describe('ChatCaptureBlock — 병원으로 바로 연락하기 단추 네 개',
   it('WhatsApp·LINE 은 병원 계정을 새 창으로 여는 링크다', () => {
     const html = render('en');
     expect(html).toContain('href="https://wa.me/821068882773?text=');
-    expect(html).toContain(encodeURIComponent('(code: A1B2C3D4)'));
+    expect(html).toContain(encodeURIComponent('(code: 5316)'));
     expect(html).toContain('href="https://line.me/ti/p/VJYu9BSnsX"');
     expect(html).not.toContain('weixin://');
   });
@@ -112,7 +112,7 @@ describe('ChatCaptureBlock — 병원 WeChat QR·아이디, 병원 이메일', (
     expect(html).toContain('livps0414');
     expect(html).toContain('微信号');
     expect(html).toContain('复制');
-    expect(html).toContain('然后发送代码 #A1B2C3D4。');
+    expect(html).toContain('然后发送代码 5316。');
   });
 
   it('다른 화면에서는 눌러야 펼쳐진다 — 처음에는 QR 이 없다', () => {
@@ -165,8 +165,21 @@ describe('ChatCaptureBlock — 안내 문구', () => {
     const html = render('en');
     expect(html).toContain('Don&#x27;t miss our reply');
     expect(html).toContain('Reach us wherever is easiest for you:');
-    expect(html).toContain('Mention this code so we can find your chat: #A1B2C3D4');
+    expect(html).toContain('Mention this code so we can find your chat: 5316');
     expect(html).toContain('We use your contact only to reply to this inquiry.');
+  });
+
+  it('메신저에서 보낼 첫 인사말과 복사 단추 — 손님 번호(숫자 네 자리)가 들어 있다', () => {
+    // WeChat · LINE 은 글이 저절로 들어가지 않는다 → 손님이 이 인사말을 복사해 붙여 넣는다
+    const en = render('en');
+    expect(en).toContain('Hello LIV, I&#x27;d like to continue my chat. (code: 5316)');
+    expect(en).toMatch(/\(code: 5316\)<\/span><button type="button"[^>]*>Copy<\/button>/);
+    expect(render('zh')).toContain('您好，我想继续在LIV的咨询。（代码：5316）');
+    expect(render('ja')).toContain('こんにちは。LIVのチャット相談を続けたいです。（コード：5316）');
+  });
+
+  it('예전 8자리 코드는 손님 화면에 나오지 않는다', () => {
+    for (const locale of ['en', 'ja', 'zh'] as const) expect(render(locale)).not.toContain('A1B2C3D4');
   });
 
   it('단추를 누르기 전에는 "그곳에서 코드를 보내 주세요" 안내와 저장 완료 표시가 없다', () => {

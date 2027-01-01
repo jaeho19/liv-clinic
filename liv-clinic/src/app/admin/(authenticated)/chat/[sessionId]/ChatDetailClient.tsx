@@ -13,7 +13,7 @@ import {
   type VisitorLocale,
 } from '@/lib/chat/chatApi';
 import { operatorSourceLabel } from '@/lib/chat/adminView';
-import { buildChatRefCode } from '@/lib/chat/contactChannels';
+import { guestNumber } from '@/lib/chat/roomName';
 import { trackChatClose } from '@/lib/analytics-events';
 
 interface SessionMeta {
@@ -48,6 +48,10 @@ interface Props {
   priorSessions?: Array<{ id: string; day: string }>;
   /** AI가 마지막으로 낸 「직원 확인 필요」 목록 — 화면을 열 때의 값이다 */
   staffChecks?: string[];
+  /** 메신저(위챗 · 라인 · 카카오톡)에 이 손님을 저장할 때 쓰는 이름 — `1218 Emma 4827 울쎄라` */
+  nickname?: string | null;
+  /** 상담 요지 — AI가 답할 때마다 적은 한 줄, 시간 순 */
+  aiNotes?: Array<{ at: string; note: string }>;
 }
 
 const MAX_LEN = 1000;
@@ -76,7 +80,10 @@ export default function ChatDetailClient({
   accessLabel = null,
   priorSessions = [],
   staffChecks = [],
+  nickname = null,
+  aiNotes = [],
 }: Props) {
+  const [nicknameCopied, setNicknameCopied] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
   const [text, setText] = useState('');
   const [sending, setSending] = useState(false);
@@ -244,9 +251,9 @@ export default function ChatDetailClient({
                 <span className="text-xs text-gray-400 whitespace-nowrap">
                   {LOCALE_LABEL[session.visitor_locale] ?? `🌐 ${session.visitor_locale}`}
                 </span>
-                {/* 메신저 대화(WhatsApp 프리필 등)와 이 세션을 잇는 참조코드 */}
-                <span className="text-xs text-gray-400 whitespace-nowrap font-mono">
-                  #{buildChatRefCode(session.id)}
+                {/* 손님 번호 — 손님이 메신저에서 보내는 번호이고 Slack 방 이름 끝에도 붙는다 */}
+                <span className="text-xs text-[#6d4e42] whitespace-nowrap font-mono">
+                  손님 번호 {guestNumber(session.id)}
                 </span>
               </div>
               <div className="text-xs text-gray-500 mt-1 break-all">
@@ -268,6 +275,24 @@ export default function ChatDetailClient({
                     className="ml-2 text-[11px] text-gray-400 underline underline-offset-2"
                   >
                     복사
+                  </button>
+                </div>
+              )}
+              {/* 메신저에 이 손님을 저장할 이름 — 휴대폰 대화 목록에서 누구인지 보이게 */}
+              {nickname && (
+                <div className="text-xs text-gray-600 mt-0.5 break-all">
+                  메신저 저장 이름: <span className="font-medium text-[#6d4e42] select-all">{nickname}</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void navigator.clipboard?.writeText(nickname).then(() => {
+                        setNicknameCopied(true);
+                        setTimeout(() => setNicknameCopied(false), 2000);
+                      });
+                    }}
+                    className="ml-2 text-[11px] text-gray-400 underline underline-offset-2"
+                  >
+                    {nicknameCopied ? '복사됨' : '복사'}
                   </button>
                 </div>
               )}
@@ -302,6 +327,19 @@ export default function ChatDetailClient({
                     ))}
                   </ul>
                 </div>
+              )}
+              {/* 상담 요지 — 메신저로 넘어온 손님과 앞에서 무슨 이야기를 했는지 */}
+              {aiNotes.length > 0 && (
+                <details className="text-xs text-gray-600 mt-1" open>
+                  <summary className="cursor-pointer font-medium text-[#6d4e42]">상담 요지 {aiNotes.length}줄</summary>
+                  <ul className="mt-0.5 space-y-0.5">
+                    {aiNotes.map((n) => (
+                      <li key={n.at} className="break-words">
+                        <span className="text-gray-400">{formatTime(n.at)}</span> {n.note}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
               )}
               <div className="text-[11px] text-gray-400 mt-0.5 sm:hidden">
                 시작 {formatTime(session.created_at)}

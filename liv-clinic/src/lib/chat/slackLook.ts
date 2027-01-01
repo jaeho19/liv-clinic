@@ -75,6 +75,8 @@ export type BarKind = keyof typeof BAR_COLOR;
 
 export const NOTICE_LOOK: SlackLook = { username: 'LIV 알림', iconEmoji: ':bell:' };
 export const COPY_LOOK: SlackLook = { username: '번역본 · 복사용', iconEmoji: ':clipboard:' };
+/** 메신저(위챗 · 라인 · 카카오톡)에 손님을 저장할 때 쓰는 이름 — 본문은 그 이름 한 줄뿐이다 */
+export const NICKNAME_LOOK: SlackLook = { username: '메신저 저장 이름 · 복사용', iconEmoji: ':bookmark_tabs:' };
 /** AI 응대 글(손님에게 나간 답의 번역 전문)과 대화 요약의 이름표 (스펙 2026-10-22 chat-ai-slack-transcript) — 직원만 본다 */
 export const AI_LOOK: SlackLook = { username: 'AI 응대', iconEmoji: ':speech_balloon:' };
 
@@ -186,7 +188,7 @@ export function styledRoomFirstVisitor(
 }
 
 /**
- * 첫 손님 글 바로 뒤의 새 문의 알림 — 접수 시각·참조코드 한 줄.
+ * 첫 손님 글 바로 뒤의 새 문의 알림 — 접수 시각과 손님 번호 한 줄.
  * contactEmail(시작 화면에서 이메일을 넣은 손님)이 있으면 같은 글에 초록 막대 한 줄을 더 단다 — 연락처는 언제나 초록 한 줄로 보인다.
  */
 export function styledRoomFirstNotice(args: RoomFirstNoticeArgs & { contactEmail?: string | null }): StyledMessage {
@@ -256,6 +258,15 @@ export function styledFeedReplyCopy(args: { senderLabel: string | null; text: st
 export function styledTranslationCopy(translated: string): StyledMessage {
   const text = buildTranslationCopyText(translated);
   return { ...COPY_LOOK, text, plainText: text };
+}
+
+/**
+ * 메신저에 손님을 저장할 때 쓰는 이름(roomName.guestNickname — `1218 Emma 4827 울쎄라`).
+ * 번역본과 같은 까닭으로 본문은 그 이름만 담는다 — 휴대폰의 "텍스트 복사"가 본문 전체를 복사한다.
+ */
+export function styledNicknameCopy(nickname: string): StyledMessage {
+  const text = escapeSlackText(nickname);
+  return { ...NICKNAME_LOOK, text, plainText: text };
 }
 
 // ── 알림 ────────────────────────────────────────────────────────────────

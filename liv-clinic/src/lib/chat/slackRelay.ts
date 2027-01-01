@@ -16,6 +16,7 @@ import {
   styledEventHint,
   styledFeedReplyCopy,
   styledMessengerClick,
+  styledNicknameCopy,
   styledReopenedNotice,
   styledRoomFirstNotice,
   styledRoomFirstVisitor,
@@ -41,6 +42,7 @@ import { findPriorSessions } from '@/lib/chat/visitorHistory';
 import { buildVisitorInfoLine, contactSummaryKo, type PriorSession } from '@/lib/chat/visitorInfo';
 import { loadStaffDirectory, mentionOf, resolveStaffLabel, type StaffDirectory } from '@/lib/chat/slackStaff';
 import { ensureRoom, type RoomDeps } from '@/lib/chat/slackRooms';
+import { guestNickname } from '@/lib/chat/roomName';
 import { routeInbound } from '@/lib/chat/slackEvents';
 import {
   adminSessionUrl,
@@ -92,6 +94,8 @@ export interface RelaySessionRow {
   assigned_slack_user_id: string | null;
   assigned_label: string | null;
   resolved_at: string | null;
+  /** 대화를 시작한 시각 — 메신저 저장 이름의 날짜가 된다 */
+  created_at?: string | null;
   /** 손님 정보 줄 · 방 주제에 쓴다 (스펙 2026-12-18 §4.1) — 028 · 037 의 칸 */
   user_agent?: string | null;
   visitor_messenger_channel?: string | null;
@@ -99,7 +103,7 @@ export interface RelaySessionRow {
 }
 
 export const RELAY_SESSION_COLUMNS =
-  'id, visitor_name, visitor_email, visitor_locale, status, slack_mode, slack_channel_id, slack_thread_ts, assigned_slack_user_id, assigned_label, resolved_at, user_agent, visitor_messenger_channel, visitor_messenger_handle';
+  'id, visitor_name, visitor_email, visitor_locale, status, slack_mode, slack_channel_id, slack_thread_ts, assigned_slack_user_id, assigned_label, resolved_at, created_at, user_agent, visitor_messenger_channel, visitor_messenger_handle';
 
 export type SlackTarget =
   | { mode: 'room'; channelId: string }
@@ -521,6 +525,11 @@ async function postInRoom(
         channelId,
         'first notice'
       );
+      // 연락처를 이미 남긴 손님(시작 화면의 이메일 · 같은 브라우저의 이전 연락처)이면 메신저 저장 이름도 올린다.
+      // 이 글에서 방금 저장됐으면 뒤따르는 연락처 알림이 올린다.
+      if ((session.visitor_email || session.visitor_messenger_handle) && !args.contactJustSaved) {
+        await postNicknameCopy(admin, session, channelId);
+      }
     } else if (reopened) {
       await postRoomNotice(styledReopenedNotice(), channelId, 'reopened notice');
     }
@@ -602,6 +611,55 @@ async function postToSessionTarget(target: SlackTarget, msg: StyledMessage): Pro
   return null;
 }
 
+// ── 메신저 저장 이름 (복사용) ─────────────────────────────────────────────
+// 손님이 메신저로 넘어갈 때(연락처를 남김 · 병원 연락 단추를 누름) 직원이 그 손님을 위챗 · 라인 · 카카오톡에
+// `1218 Emma 4827 울쎄라` 꼴로 저장하게, 그 이름만 담은 글을 방에 올린다. 휴대폰 대화 목록에서 누구인지 보이고
+// 손님 번호로 이 방과 관리자 화면을 찾는다.
+
+/** 대화마다 마지막으로 올린 이름 — 같은 이름을 다시 올리지 않는다. 인스턴스 메모리라 새 인스턴스에서는 한 번 더 올라갈 수 있다(해가 없다). */
+const nicknamePosted = new Map<string, string>();
+const NICKNAME_MEMO_MAX = 500;
+
+export function _resetNicknameMemoForTesting(): void {
+  nicknamePosted.clear();
+}
+
+/** 가예약에 적힌 시술과 이름 — 메신저 저장 이름에 보탠다. 읽지 못하면(043 적용 전 등) 없는 것으로 본다. */
+async function bookingHintOf(admin: ChatAdminClient, sessionId: string): Promise<{ treatment: string | null; name: string | null }> {
+  try {
+    const { data, error } = await admin.from('chat_bookings').select('treatment_ko, visitor_name').eq('session_id', sessionId).maybeSingle();
+    if (error) return { treatment: null, name: null };
+    const row = data as { treatment_ko?: string | null; visitor_name?: string | null } | null;
+    return { treatment: row?.treatment_ko ?? null, name: row?.visitor_name ?? null };
+  } catch {
+    return { treatment: null, name: null };
+  }
+}
+
+/** 방에 메신저 저장 이름 한 줄을 올린다. 방 모드에서만, 같은 이름은 한 번만. throw 하지 않는다. */
+async function postNicknameCopy(admin: ChatAdminClient, session: RelaySessionRow, channelId: string): Promise<void> {
+  try {
+    const hint = await bookingHintOf(admin, session.id);
+    const nickname = guestNickname({
+      sessionId: session.id,
+      visitorName: session.visitor_name || hint.name,
+      visitorLocale: session.visitor_locale,
+      at: session.created_at ?? new Date(),
+      treatment: hint.treatment,
+    });
+    if (nicknamePosted.get(session.id) === nickname) return;
+    const r = await postStyled(styledNicknameCopy(nickname), { channelId });
+    if (!r.ok) {
+      console.warn('[slack relay] nickname copy failed:', r.error);
+      return;
+    }
+    if (nicknamePosted.size >= NICKNAME_MEMO_MAX) nicknamePosted.clear();
+    nicknamePosted.set(session.id, nickname);
+  } catch (e) {
+    console.warn('[slack relay] nickname copy threw:', e);
+  }
+}
+
 /**
  * 손님이 남긴 연락처(메신저·이메일)를 세션의 방/스레드에 게시하고, 방이면 #해외문의 피드에도 한 줄 남긴다. throw-free.
  * 카드에서 저장했을 때와 손님 글 속 이메일을 자동 저장했을 때 모두 이 함수를 쓴다 (스펙 2026-10-01 §4.3·§4.5 b).
@@ -641,6 +699,8 @@ export async function relayContactToSlack(args: {
         channelId: (target.mode === 'thread' ? target.channelId : null) ?? undefined,
       }));
     if (!result.ok) console.warn('[slack relay] contact post failed:', result.error);
+    // 이 손님을 메신저에 저장할 이름 — 연락처 알림 바로 아래에 둔다
+    if (target.mode === 'room' && result.ok) await postNicknameCopy(admin, withContact, target.channelId);
     // 방 주제에 연락처를 적는다 — 방 위쪽에서 늘 보인다(방은 비공개 채널이다)
     if (target.mode === 'room') {
       const topic = await setChannelTopic(target.channelId, buildRoomTopic(sessionInfo(withContact)));
@@ -679,6 +739,8 @@ export async function relayMessengerClickToSlack(args: { sessionId: string; chan
     });
     const result = await postToSessionTarget(target, msg);
     if (result && !result.ok) console.warn('[slack relay] messenger click post failed:', result.error);
+    // 손님이 병원 메신저로 말을 걸어 올 것이다 — 친구로 받은 뒤 저장할 이름을 알림 바로 아래에 둔다
+    if (target.mode === 'room' && result?.ok) await postNicknameCopy(admin, session, target.channelId);
   } catch (e) {
     console.warn('[slack relay] messenger click relay failed:', e);
   }

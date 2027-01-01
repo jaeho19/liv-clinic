@@ -1,4 +1,5 @@
-// Slack 손님 방 이름 규칙 (스펙 2026-10-01 slack-room-look §3.1). 순수 함수만 있다.
+// Slack 손님 방 이름 규칙 (스펙 2026-10-01 slack-room-look §3.1)과, 손님 번호 · 메신저 저장 이름(2027-01). 순수 함수만 있다.
+// 손님 번호(guestNumber)는 손님 화면의 카드 · Slack · 관리자 화면이 함께 쓴다 — 브라우저 쪽 코드도 이 파일을 불러온다.
 //
 // ⚠️ 이 파일은 다른 파일을 import하지 않는다. 운영 스크립트(scripts/slack-rename-open-rooms.mjs)가
 //    node로 이 .ts를 바로 불러 같은 규칙을 쓴다 — 'server-only'·'@/…' 별칭·상대 import를 넣으면 그 스크립트가 깨진다.
@@ -106,10 +107,71 @@ export interface RoomNameInput {
   at: string | Date;
 }
 
-/** 방을 만들 때 차례로 시도할 이름: `10월01일-이름` → `-2` → `-3` → `-참조코드6자`. Slack이 name_taken을 주면 다음 것. */
+/**
+ * 손님 번호 — 숫자 네 자리(1000~9999). 대화 번호(세션 ID)의 앞 8자에서 만들므로 DB 칸이 없어도 어느 화면에서나 같은 값이 나온다.
+ * 손님 화면의 카드, Slack 방 이름과 알림, 관리자 화면이 모두 이 번호를 쓴다 — 메신저로 넘어온 손님을 방과 잇는 열쇠다.
+ * 9,000가지뿐이라 날짜가 다른 손님과 겹칠 수 있다. 그래서 방 이름과 메신저 저장 이름에는 날짜를 함께 적고, 검색은 겹친 대화를 모두 보여 준다.
+ */
+export function guestNumber(sessionId: string): string {
+  const n = Number.parseInt(sessionId.replace(/-/g, '').slice(0, 8), 16);
+  return String(1000 + ((Number.isFinite(n) ? n : 0) % 9000));
+}
+
+/** 방을 만들 때 차례로 시도할 이름: `10월01일-이름-번호` → `-2` → `-3` → `-참조코드6자`. Slack이 name_taken을 주면 다음 것. */
 export function roomNameCandidates(a: RoomNameInput): string[] {
-  const base = `${roomDateLabel(a.at)}-${slugifyRoomName(publicVisitorName(a.visitorName)) || anonymousRoomLabel(a.visitorLocale)}`;
+  const base = `${roomDateLabel(a.at)}-${slugifyRoomName(publicVisitorName(a.visitorName)) || anonymousRoomLabel(a.visitorLocale)}-${guestNumber(a.sessionId)}`;
   return [base, `${base}-2`, `${base}-3`, `${base}-${roomCode6(a.sessionId)}`];
+}
+
+const NICKNAME_NAME_MAX = 12;
+const NICKNAME_TREATMENT_MAX = 10;
+
+/** 한국 시각의 날짜 네 자리 `1218` */
+function monthDay4(at: string | Date): string {
+  const parsed = typeof at === 'string' ? Date.parse(at) : at.getTime();
+  const ms = Number.isFinite(parsed) ? parsed : Date.now();
+  const d = new Date(ms + KST_OFFSET_MS);
+  return `${pad2(d.getUTCMonth() + 1)}${pad2(d.getUTCDate())}`;
+}
+
+/** 시술 이름을 짧게 — 여러 개면 첫 것만, 낱말 단위로 10글자 안쪽. 첫 낱말이 길면 그 낱말을 자른다. */
+function shortTreatment(raw: string | null | undefined): string {
+  const first = (raw ?? '').split(/[,，、+/·\n]/)[0].replace(/\s+/g, ' ').trim();
+  if (!first) return '';
+  let out = '';
+  for (const word of first.split(' ')) {
+    const next = out ? `${out} ${word}` : word;
+    if (Array.from(next).length > NICKNAME_TREATMENT_MAX) break;
+    out = next;
+  }
+  return out || Array.from(first).slice(0, NICKNAME_TREATMENT_MAX).join('');
+}
+
+export interface GuestNicknameInput {
+  sessionId: string;
+  /** 시작 화면의 별명. 없으면 AI가 대화에서 받은 이름을 넘겨도 된다 */
+  visitorName: string | null;
+  visitorLocale: string;
+  /** 대화를 시작한 시각 */
+  at: string | Date;
+  /** 손님이 물은 시술(가예약의 한국어 이름). 모르면 비운다 */
+  treatment?: string | null;
+}
+
+/**
+ * 메신저(위챗 · 라인 · 카카오톡 · 왓츠앱)에 손님을 저장할 때 쓰는 이름: `1218 Emma 4827 울쎄라`.
+ * 날짜 · 이름 · 손님 번호 · (알면) 시술. 이름이 없거나 연락처처럼 보이면 `영어손님` 꼴로 대신한다.
+ * 직원이 이 이름으로 저장해 두면 휴대폰 대화 목록에서 누구인지 보이고, 번호로 Slack 방과 관리자 화면을 찾는다.
+ */
+export function guestNickname(a: GuestNicknameInput): string {
+  const name = Array.from((publicVisitorName(a.visitorName) ?? '').replace(/\s+/g, ' ').trim())
+    .slice(0, NICKNAME_NAME_MAX)
+    .join('')
+    .trim();
+  const parts = [monthDay4(a.at), name || anonymousRoomLabel(a.visitorLocale), guestNumber(a.sessionId)];
+  const treatment = shortTreatment(a.treatment);
+  if (treatment) parts.push(treatment);
+  return parts.join(' ');
 }
 
 /** 이미 새 꼴(`NN월NN일-…`)인 방 이름인가 — 이름 바꾸기 스크립트가 건너뛸 방을 고를 때 쓴다. */

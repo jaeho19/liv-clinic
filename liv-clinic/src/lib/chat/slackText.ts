@@ -1,8 +1,8 @@
 import 'server-only';
 import { escapeSlackText } from '@/lib/chat/slack';
 import { formatKst, formatKstTime } from '@/lib/chat/kst';
-import { buildChatRefCode, CONTACT_CHANNEL_LABELS, validateContactHandle, type ContactChannel } from '@/lib/chat/contactChannels';
-import { publicVisitorName } from '@/lib/chat/roomName';
+import { CONTACT_CHANNEL_LABELS, validateContactHandle, type ContactChannel } from '@/lib/chat/contactChannels';
+import { guestNumber, publicVisitorName } from '@/lib/chat/roomName';
 import { CHAT_CONTACT_EMAIL } from '@/lib/constants';
 
 // Slack에 보내는 모든 문구는 여기서만 만든다 — I/O 없음, 전부 Vitest로 고정.
@@ -230,15 +230,16 @@ export interface MessengerClickArgs {
 
 /** 손님이 카드에서 병원 연락 단추를 눌렀을 때 방/스레드에 올리는 글의 조각 (§4.5 b). */
 export function messengerClickParts(args: MessengerClickArgs): NoticeParts {
-  const code = `#${buildChatRefCode(args.sessionId)}`;
+  // 손님 화면의 카드가 "이 번호를 보내 달라"고 안내한다 — 메신저에 온 첫 글에서 이 번호를 찾는다
+  const number = guestNumber(args.sessionId);
   let headline: string;
   if (args.channel === 'wechat') {
-    headline = `📲 손님이 병원 WeChat 아이디·QR을 확인했습니다 — 업무폰 WeChat에서 친구 요청과 코드 ${code} 메시지를 확인해 주세요.`;
+    headline = `📲 손님이 병원 WeChat 아이디·QR을 확인했습니다 — 업무폰 WeChat에서 친구 요청과 손님 번호 ${number} 메시지를 확인해 주세요.`;
   } else if (args.channel === 'email') {
-    headline = `📲 손님이 병원 이메일 주소를 확인했습니다 — ${CHAT_CONTACT_EMAIL} 메일함에서 코드 ${code} 가 담긴 메일을 확인해 주세요.`;
+    headline = `📲 손님이 병원 이메일 주소를 확인했습니다 — ${CHAT_CONTACT_EMAIL} 메일함에서 손님 번호 ${number} 가 담긴 메일을 확인해 주세요.`;
   } else {
     const label = CONTACT_CHANNEL_LABELS[args.channel];
-    headline = `📲 손님이 ${label}으로 이어가기를 눌렀습니다 — 병원 ${label}에서 코드 ${code} 가 담긴 메시지를 확인해 주세요.`;
+    headline = `📲 손님이 ${label}으로 이어가기를 눌렀습니다 — 병원 ${label}에서 손님 번호 ${number} 가 담긴 메시지를 확인해 주세요.`;
   }
   return { headline, notes: args.copyHint ? ['이 방에 답을 쓰면 번역본이 아래에 올라옵니다.'] : [] };
 }
@@ -275,14 +276,14 @@ export interface RoomSessionInfo {
 }
 
 /**
- * 채널 주제: 🇻🇳 Thu Nguyen · 베트남어 · #A1B2C3D4 · thu@example.com · <관리자 링크> (250자 절단).
+ * 채널 주제: 🇻🇳 Thu Nguyen · 베트남어 · 손님 번호 4827 · thu@example.com · <관리자 링크> (250자 절단).
  * 손님이 연락처를 남기면 주제를 다시 쓴다 — 방 위쪽에서 늘 보인다(방은 비공개 채널이라 방 멤버만 본다).
  */
 export function buildRoomTopic(s: RoomSessionInfo): string {
   const parts = [
     `${localeFlag(s.visitorLocale)} ${escapeSlackText(s.visitorName || '익명')}`,
     localeKoName(s.visitorLocale),
-    `#${buildChatRefCode(s.sessionId)}`,
+    `손님 번호 ${guestNumber(s.sessionId)}`,
   ];
   if (s.visitorContact) parts.push(escapeSlackText(s.visitorContact));
   else if (s.visitorEmail) parts.push(escapeSlackText(s.visitorEmail));
@@ -342,16 +343,15 @@ export interface RoomFirstNoticeArgs {
 /**
  * 방의 첫 알림(새 문의)의 큰 줄 — 손님 글을 손님 이름표로 따로 올릴 때 그 바로 뒤에 붙는다 (slack-room-look §3.4).
  * 손님 방의 색 막대에는 이 한 줄만 올린다 (스펙 2026-10-02 slack-room-notice-trim).
- * 참조코드는 방 이름에서 빠졌으므로 여기와 방 주제에 남긴다(검색으로 방을 찾는다). 백틱 = 코드 글씨.
+ * 손님 번호는 방 이름, 여기, 방 주제에 적는다(검색으로 방을 찾는다). 백틱 = 코드 글씨.
  */
 export function roomFirstNoticeHeadline(args: { receivedAt: string; sessionId: string }): string {
-  return `*새 문의* · 📥 ${formatKst(args.receivedAt)} · 참조코드 \`#${buildChatRefCode(args.sessionId)}\``;
+  return `*새 문의* · 📥 ${formatKst(args.receivedAt)} · 손님 번호 \`${guestNumber(args.sessionId)}\``;
 }
 
 /** 첫 알림을 글자만으로 — 꾸민 알림이 거부됐을 때만 쓴다(손님 글은 이미 이름표로 올라가 있다). */
 export function buildRoomFirstNoticeText(args: RoomFirstNoticeArgs): string {
-  const code = buildChatRefCode(args.sessionId);
-  const lines = [`🔴 *새 문의* · 📥 ${formatKst(args.receivedAt)} · 참조코드 #${code}`];
+  const lines = [`🔴 *새 문의* · 📥 ${formatKst(args.receivedAt)} · 손님 번호 ${guestNumber(args.sessionId)}`];
   if (args.infoLine) lines.push(args.infoLine);
   lines.push(ROOM_FOOTER, ROOM_AUTO_ACK_NOTE);
   if (args.contactNote) lines.push(args.contactNote);
