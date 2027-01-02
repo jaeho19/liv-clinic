@@ -310,7 +310,7 @@ export default function LeadRowCard({ lead, supabase, showDate, onChanged, onEdi
 
       {panel === 'path' && (
         <div className="mt-3 bg-amber-50/60 border border-amber-200 rounded-lg p-3">
-          <p className="text-xs text-[#575756] mb-2">어디서 보고 오셨는지 여쭤보고, 본 순서대로 눌러 주세요.</p>
+          <p className="text-xs text-[#575756] mb-2">어디서 보고 오셨는지 여쭤보고, 처음 본 곳부터 눌러 주세요.</p>
           <SeenPicker value={seen} onChange={setSeen} />
           <div className="flex gap-2 mt-3">
             <button type="button" onClick={savePath} className="min-h-[32px] px-3 text-xs bg-[#b4988d] text-white rounded-lg cursor-pointer hover:bg-[#a08474]">

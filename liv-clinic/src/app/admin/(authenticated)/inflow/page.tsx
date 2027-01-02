@@ -10,6 +10,7 @@ import LeadContentLinks from '@/components/admin/inflow/LeadContentLinks';
 import LeadRowCard from '@/components/admin/inflow/LeadRowCard';
 import QuickEntry from '@/components/admin/inflow/QuickEntry';
 import DayClose from '@/components/admin/inflow/DayClose';
+import { useStaffList } from '@/hooks/useStaffList';
 import type { DailyCounts } from '@/lib/inflow/dailyReport';
 import { applyAgencyAutoFill } from '@/lib/inflow/quickEntry';
 import {
@@ -194,7 +195,6 @@ export default function InflowPage() {
           contents={contents}
           defaultDate={todayStr()}
           editTarget={editLead}
-          managerOptions={Array.from(new Set(leads.map((l) => l.manager).filter(Boolean))) as string[]}
           onClose={() => setEditLead(null)}
           onSaved={() => {
             setEditLead(null);
@@ -229,10 +229,7 @@ function EntryTab({
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
   const [showOverdue, setShowOverdue] = useState(false);
 
-  const managerOptions = useMemo(
-    () => Array.from(new Set(leads.map((l) => l.manager).filter(Boolean))) as string[],
-    [leads]
-  );
+  const { names: staffNames, status: staffStatus, addStaff } = useStaffList();
   // 많이 쓴 에이전시부터 (빠른 입력의 단추로 쓴다)
   const agencyOptions = useMemo(() => {
     const n = new Map<string, number>();
@@ -358,7 +355,9 @@ function EntryTab({
       <QuickEntry
         supabase={supabase}
         date={date}
-        managerOptions={managerOptions}
+        staffNames={staffNames}
+        staffStatus={staffStatus}
+        onAddStaff={addStaff}
         agencyOptions={agencyOptions}
         onSaved={onChanged}
       />
@@ -458,7 +457,6 @@ function EntryTab({
           contents={contents}
           defaultDate={date}
           editTarget={editTarget}
-          managerOptions={Array.from(new Set(leads.map((l) => l.manager).filter(Boolean))) as string[]}
           onClose={() => setModalOpen(false)}
           onSaved={() => {
             setModalOpen(false);
@@ -496,7 +494,6 @@ function LeadFormModal({
   editTarget,
   onClose,
   onSaved,
-  managerOptions = [],
 }: {
   supabase: ReturnType<typeof createClient>;
   campaigns: MarketingCampaignRow[];
@@ -505,8 +502,8 @@ function LeadFormModal({
   editTarget: InflowLeadRow | null;
   onClose: () => void;
   onSaved: () => void;
-  managerOptions?: string[];
 }) {
+  const { names: staffNames } = useStaffList();
   const [form, setForm] = useState<InflowLeadInsert>(() => ({
     contact_date: editTarget?.contact_date ?? defaultDate,
     channel: editTarget?.channel ?? 'wechat',
@@ -706,7 +703,7 @@ function LeadFormModal({
               className={INPUT_CLS}
             />
             <datalist id="manager-presets">
-              {managerOptions.map((m) => (
+              {staffNames.map((m) => (
                 <option key={m} value={m} />
               ))}
             </datalist>

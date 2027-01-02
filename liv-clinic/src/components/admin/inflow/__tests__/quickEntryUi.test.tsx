@@ -53,42 +53,40 @@ const row = (p: Partial<InflowLeadRow> = {}) =>
 const allButtonsTyped = (html: string) => (html.match(/<button/g) ?? []).length === (html.match(/<button type="button"/g) ?? []).length;
 
 describe('SeenPicker', () => {
-  it('선택지를 모두 보이고 사유 두 가지와 순서 모름을 함께 둔다', () => {
-    const html = renderToStaticMarkup(<SeenPicker value={{ seen: [], orderKnown: true, status: null }} onChange={noop} />);
+  it('선택지를 모두 보이고 사유 두 가지를 함께 둔다', () => {
+    const html = renderToStaticMarkup(<SeenPicker value={{ seen: [], status: null }} onChange={noop} />);
     for (const p of SEEN_PLACES) expect(html).toContain(p.label);
     expect(html).toContain('아직 못 물어봄');
     expect(html).toContain('손님이 모름');
-    expect(html).toContain('순서 모름');
+    expect(html).not.toContain('순서 모름');
     expect(allButtonsTyped(html)).toBe(true);
   });
 
   it('맨 처음 누른 곳에 「처음」, 그다음부터는 번호가 붙는다', () => {
     const html = renderToStaticMarkup(
-      <SeenPicker value={{ seen: ['instagram', 'homepage'], orderKnown: true, status: null }} onChange={noop} />
+      <SeenPicker value={{ seen: ['instagram', 'homepage'], status: null }} onChange={noop} />
     );
     expect(html).toMatch(/처음<\/span>인스타그램/);
     expect(html).toMatch(/>2<\/span>홈페이지/);
-  });
-
-  it('순서 모름이면 번호를 붙이지 않는다', () => {
-    const html = renderToStaticMarkup(
-      <SeenPicker value={{ seen: ['instagram', 'homepage'], orderKnown: false, status: null }} onChange={noop} />
-    );
-    expect(html).not.toContain('처음</span>');
   });
 });
 
 describe('QuickEntry', () => {
   const html = renderToStaticMarkup(
-    <QuickEntry supabase={supabase} date="2027-01-02" managerOptions={['김']} agencyOptions={['바이올렛', '핵사컴퍼니']} onSaved={noop} />
+    <QuickEntry supabase={supabase} date="2027-01-02" staffNames={['시험 직원']} staffStatus="ready" onAddStaff={async () => null} agencyOptions={['바이올렛', '핵사컴퍼니']} onSaved={noop} />
   );
 
   it('문의 수단, 에이전시, 본 곳, 관심 시술, 담당자를 한 번에 적는다', () => {
-    for (const text of ['새 문의 빠른 입력', '문의 수단', '이름이나 ID', '에이전시', '어디서 보셨나요', '국내 해외 구분', '관심 시술', '담당자']) {
+    for (const text of ['새 문의 빠른 입력', '문의 수단', '이름이나 ID', '에이전시', '어디서 보셨나요', '손님 구분', '내국인', '외국인', '관심 시술', '담당자']) {
       expect(html).toContain(text);
     }
     expect(html).toContain('바이올렛');
     expect(html).toContain('핵사컴퍼니');
+  });
+
+  it('담당자 단추는 직원 명단에서 나오고, 명단을 고치는 곳으로 가는 길이 있다', () => {
+    expect(html).toContain('시험 직원');
+    expect(html).toContain('/admin/settings?tab=staff');
   });
 
   it('단추는 모두 type="button" 이다', () => {

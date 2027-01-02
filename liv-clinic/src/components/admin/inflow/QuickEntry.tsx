@@ -6,16 +6,17 @@
  * 저장한 뒤 그 줄의 단추로 이어 적는다. 규칙은 src/lib/inflow/quickEntry.ts 에 있다.
  */
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
 import type { createClient } from '@/lib/supabase-browser';
 import { AGENCY_PRESETS, INFLOW_CHANNELS, INFLOW_CHANNEL_LABELS, type InflowChannel } from '@/types/admin';
 import {
   PATIENT_ORIGINS,
-  PATIENT_ORIGIN_LABELS,
   TREATMENT_TAGS,
   TREATMENT_TAG_LABELS,
   type PatientOrigin,
 } from '@/lib/inflow/taxonomy';
 import { buildQuickLead, deriveOrigin } from '@/lib/inflow/quickEntry';
+import type { StaffListStatus } from '@/hooks/useStaffList';
 import SeenPicker, { EMPTY_SEEN, type SeenValue } from './SeenPicker';
 
 const CHIP = 'min-h-[36px] px-3 text-xs rounded-full border transition-colors cursor-pointer';
@@ -23,20 +24,11 @@ const CHIP_OFF = 'border-[#e5e5e5] text-[#575756] hover:bg-[#f6f6f6]';
 const CHIP_ON = 'bg-[#6d4e42] text-white border-[#6d4e42]';
 const INPUT = 'h-9 px-3 text-sm border border-[#e5e5e5] rounded-lg outline-none focus:border-[#b4988d]';
 
-const STAFF_KEY = 'inflow_staff_names';
 const LAST_STAFF_KEY = 'inflow_last_manager';
+/** 빠른 입력에서는 손님을 내국인과 외국인으로 부른다 (통계 화면의 국내, 해외와 같은 값) */
+const GUEST_LABELS: Record<PatientOrigin, string> = { domestic: '내국인', foreign: '외국인' };
 /** 「다른 곳」을 골라 이름을 직접 적는 상태 */
 const OTHER_AGENCY = '__other__';
-
-function readStaff(): string[] {
-  if (typeof window === 'undefined') return [];
-  try {
-    const v = JSON.parse(localStorage.getItem(STAFF_KEY) ?? '[]');
-    return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
-  } catch {
-    return [];
-  }
-}
 
 function readLast(): string {
   if (typeof window === 'undefined') return '';
@@ -51,14 +43,25 @@ interface Props {
   supabase: ReturnType<typeof createClient>;
   /** 연락일 (보고 있는 날짜) */
   date: string;
-  /** 전에 적힌 담당자 이름 */
-  managerOptions: string[];
+  /** 담당자 단추로 보일 직원 이름 (설정 > 직원 관리의 명단) */
+  staffNames: string[];
+  staffStatus: StaffListStatus;
+  /** 직원 명단에 이름을 더한다. 잘되면 null, 아니면 화면에 보일 말 */
+  onAddStaff: (name: string) => Promise<string | null>;
   /** 전에 적힌 에이전시 이름 (많이 쓴 순서) */
   agencyOptions: string[];
   onSaved: () => void;
 }
 
-export default function QuickEntry({ supabase, date, managerOptions, agencyOptions, onSaved }: Props) {
+export default function QuickEntry({
+  supabase,
+  date,
+  staffNames,
+  staffStatus,
+  onAddStaff,
+  agencyOptions,
+  onSaved,
+}: Props) {
   const [channel, setChannel] = useState<InflowChannel>('wechat');
   const [ident, setIdent] = useState('');
   const [agencyChoice, setAgencyChoice] = useState('');
@@ -66,11 +69,12 @@ export default function QuickEntry({ supabase, date, managerOptions, agencyOptio
   const [seen, setSeen] = useState<SeenValue>(EMPTY_SEEN);
   const [originOverride, setOriginOverride] = useState<PatientOrigin | null>(null);
   const [tags, setTags] = useState<string[]>([]);
-  // 이 기기에서 쓰던 직원 이름과 마지막 담당자 (직원이 같은 계정을 함께 써서 로그인으로는 알 수 없다).
+  // 이 기기에서 마지막으로 고른 담당자 (직원이 같은 계정을 함께 써서 로그인으로는 알 수 없다).
   // 이 부품은 자료를 불러온 뒤 브라우저에서만 그려지므로 처음 값으로 바로 읽는다.
-  const [manager, setManager] = useState(() => readLast());
-  const [staff, setStaff] = useState<string[]>(() => readStaff());
+  const [pickedManager, setManager] = useState(() => readLast());
   const [newStaff, setNewStaff] = useState('');
+  const [addingStaff, setAddingStaff] = useState(false);
+  const [staffError, setStaffError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ kind: 'error' | 'done'; text: string } | null>(null);
 
@@ -79,16 +83,28 @@ export default function QuickEntry({ supabase, date, managerOptions, agencyOptio
     () => Array.from(new Set<string>([...AGENCY_PRESETS, ...agencyOptions])).slice(0, 5),
     [agencyOptions]
   );
-  const staffNames = useMemo(() => Array.from(new Set([...managerOptions, ...staff])), [managerOptions, staff]);
+  // 명단에서 지운 직원이 이 기기에 마지막 담당자로 남아 있으면 쓰지 않는다
+  const manager = staffNames.includes(pickedManager) ? pickedManager : '';
   const auto = deriveOrigin(channel, agency || null);
   const origin = originOverride ?? auto.origin;
 
-  const addStaff = () => {
-    const name = newStaff.trim();
-    if (!name) return;
-    const next = Array.from(new Set([...staff, name]));
-    setStaff(next);
-    localStorage.setItem(STAFF_KEY, JSON.stringify(next));
+  const pickOrigin = (o: PatientOrigin) => {
+    setOriginOverride(o);
+    if (o === 'domestic') {
+      // 에이전시로 오는 손님은 외국인뿐이라 내국인이면 에이전시를 비우고 묻지 않는다
+      setAgencyChoice('');
+      setAgencyText('');
+    }
+  };
+
+  const addStaff = async () => {
+    const name = newStaff.trim().replace(/\s+/g, ' ');
+    if (!name || addingStaff) return;
+    setAddingStaff(true);
+    const failed = await onAddStaff(name);
+    setAddingStaff(false);
+    setStaffError(failed);
+    if (failed) return;
     setManager(name);
     setNewStaff('');
   };
@@ -100,7 +116,6 @@ export default function QuickEntry({ supabase, date, managerOptions, agencyOptio
       ident,
       agency: agency || null,
       seen: seen.seen,
-      orderKnown: seen.orderKnown,
       status: seen.status,
       originOverride,
       tags,
@@ -159,72 +174,74 @@ export default function QuickEntry({ supabase, date, managerOptions, agencyOptio
           />
         </Row>
 
-        <Row label="에이전시">
-          <button
-            type="button"
-            aria-pressed={agencyChoice === ''}
-            onClick={() => setAgencyChoice('')}
-            className={`${CHIP} ${agencyChoice === '' ? CHIP_ON : CHIP_OFF}`}
-          >
-            없음
-          </button>
-          {agencies.map((a) => (
-            <button
-              key={a}
-              type="button"
-              aria-pressed={agencyChoice === a}
-              onClick={() => setAgencyChoice(a)}
-              className={`${CHIP} ${agencyChoice === a ? CHIP_ON : CHIP_OFF}`}
-            >
-              {a}
-            </button>
-          ))}
-          <button
-            type="button"
-            aria-pressed={agencyChoice === OTHER_AGENCY}
-            onClick={() => setAgencyChoice(OTHER_AGENCY)}
-            className={`${CHIP} border-dashed ${agencyChoice === OTHER_AGENCY ? CHIP_ON : CHIP_OFF}`}
-          >
-            다른 곳
-          </button>
-          {agencyChoice === OTHER_AGENCY && (
-            <input
-              type="text"
-              value={agencyText}
-              onChange={(e) => setAgencyText(e.target.value)}
-              placeholder="에이전시 이름"
-              aria-label="에이전시 이름"
-              className={`${INPUT} w-40`}
-            />
-          )}
-        </Row>
-
-        <Row label="어디서 보셨나요" hint={agency ? undefined : '본 순서대로 누릅니다'}>
-          {agency ? (
-            <p className="text-xs text-[#8a8a8a] py-2">
-              에이전시가 있어 묻지 않습니다. 유입 경로는 해외 대행사({agency})로 들어갑니다.
-            </p>
-          ) : (
-            <SeenPicker value={seen} onChange={setSeen} />
-          )}
-        </Row>
-
-        <Row label="국내 해외 구분">
+        <Row label="손님 구분">
           {PATIENT_ORIGINS.map((o) => (
             <button
               key={o}
               type="button"
               aria-pressed={origin === o}
-              onClick={() => setOriginOverride(o)}
+              onClick={() => pickOrigin(o)}
               className={`${CHIP} ${origin === o ? CHIP_ON : CHIP_OFF}`}
             >
-              {PATIENT_ORIGIN_LABELS[o]}
+              {GUEST_LABELS[o]}
             </button>
           ))}
           {!originOverride && auto.origin && (
             <span className="text-xs text-[#8a8a8a] self-center">
               {auto.certain ? '자동으로 골랐습니다' : '자동으로 골랐습니다. 다르면 눌러서 바꿉니다'}
             </span>
+          )}
+        </Row>
+
+        {origin === 'foreign' && (
+          <Row label="에이전시">
+            <button
+              type="button"
+              aria-pressed={agencyChoice === ''}
+              onClick={() => setAgencyChoice('')}
+              className={`${CHIP} ${agencyChoice === '' ? CHIP_ON : CHIP_OFF}`}
+            >
+              없음
+            </button>
+            {agencies.map((a) => (
+              <button
+                key={a}
+                type="button"
+                aria-pressed={agencyChoice === a}
+                onClick={() => setAgencyChoice(a)}
+                className={`${CHIP} ${agencyChoice === a ? CHIP_ON : CHIP_OFF}`}
+              >
+                {a}
+              </button>
+            ))}
+            <button
+              type="button"
+              aria-pressed={agencyChoice === OTHER_AGENCY}
+              onClick={() => setAgencyChoice(OTHER_AGENCY)}
+              className={`${CHIP} border-dashed ${agencyChoice === OTHER_AGENCY ? CHIP_ON : CHIP_OFF}`}
+            >
+              다른 곳
+            </button>
+            {agencyChoice === OTHER_AGENCY && (
+              <input
+                type="text"
+                value={agencyText}
+                onChange={(e) => setAgencyText(e.target.value)}
+                placeholder="에이전시 이름"
+                aria-label="에이전시 이름"
+                className={`${INPUT} w-40`}
+              />
+            )}
+          </Row>
+        )}
+
+        <Row label="어디서 보셨나요" hint={agency ? undefined : '처음 본 곳부터, 여러 곳'}>
+          {agency ? (
+            <p className="text-xs text-[#8a8a8a] py-2">
+              에이전시가 있어 묻지 않습니다. 유입 경로는 해외 대행사({agency})로 들어갑니다.
+            </p>
+          ) : (
+            <SeenPicker value={seen} onChange={setSeen} />
           )}
         </Row>
 
@@ -246,6 +263,11 @@ export default function QuickEntry({ supabase, date, managerOptions, agencyOptio
         </Row>
 
         <Row label="담당자">
+          {staffStatus === 'error' && (
+            <span className="text-xs text-red-600">
+              직원 명단을 불러오지 못했습니다. 담당자 없이도 저장할 수 있습니다.
+            </span>
+          )}
           {staffNames.map((n) => (
             <button
               key={n}
@@ -271,9 +293,17 @@ export default function QuickEntry({ supabase, date, managerOptions, agencyOptio
             aria-label="담당자 이름 추가"
             className={`${INPUT} w-28`}
           />
-          <button type="button" onClick={addStaff} className={`${CHIP} ${CHIP_OFF}`}>
+          <button type="button" onClick={addStaff} disabled={addingStaff} className={`${CHIP} ${CHIP_OFF}`}>
             추가
           </button>
+          <Link href="/admin/settings?tab=staff" className="text-xs text-[#8a8a8a] underline underline-offset-2 px-1 py-2">
+            직원 명단 고치기
+          </Link>
+          {staffError && (
+            <span role="alert" className="text-xs text-red-600">
+              {staffError}
+            </span>
+          )}
         </Row>
       </div>
 

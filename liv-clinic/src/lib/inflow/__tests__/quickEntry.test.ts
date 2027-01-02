@@ -6,6 +6,7 @@ import {
   derivePathFields,
   looksLikePhone,
   needsPathAsk,
+  ORIGIN_REQUIRED_MESSAGE,
   PATH_REQUIRED_MESSAGE,
   type QuickEntryInput,
 } from '../quickEntry';
@@ -18,7 +19,6 @@ const base: QuickEntryInput = {
   ident: '',
   agency: null,
   seen: [],
-  orderKnown: true,
   status: null,
   originOverride: null,
   tags: [],
@@ -39,7 +39,7 @@ describe('본 곳 선택지', () => {
 
 describe('derivePathFields', () => {
   test('에이전시가 적히면 해외 대행사로 채우고 본 곳은 묻지 않는다', () => {
-    expect(derivePathFields({ agency: ' 바이올렛 ', seen: ['instagram'], orderKnown: true, status: null })).toEqual({
+    expect(derivePathFields({ agency: ' 바이올렛 ', seen: ['instagram'], status: null })).toEqual({
       channel_category: 'foreign_agency',
       channel_detail: '바이올렛',
       touch_path: [],
@@ -49,7 +49,7 @@ describe('derivePathFields', () => {
   });
 
   test('누른 순서가 남고 맨 처음 누른 곳이 처음 본 곳이 된다', () => {
-    expect(derivePathFields({ agency: null, seen: ['instagram', 'homepage'], orderKnown: true, status: null })).toEqual({
+    expect(derivePathFields({ agency: null, seen: ['instagram', 'homepage'], status: null })).toEqual({
       channel_category: 'instagram',
       channel_detail: null,
       touch_path: ['instagram', 'homepage'],
@@ -59,41 +59,26 @@ describe('derivePathFields', () => {
   });
 
   test('세부 채널이 있는 곳은 세부 채널도 채운다', () => {
-    const f = derivePathFields({ agency: null, seen: ['gangnamunni'], orderKnown: true, status: null });
+    const f = derivePathFields({ agency: null, seen: ['gangnamunni'], status: null });
     expect(f).toMatchObject({ channel_category: 'app', channel_detail: '강남언니' });
   });
 
-  test('순서 모름이면 처음 본 곳을 비우고 본 곳만 남긴다', () => {
-    expect(derivePathFields({ agency: null, seen: ['instagram', 'homepage'], orderKnown: false, status: null })).toEqual({
-      channel_category: null,
-      channel_detail: null,
-      touch_path: ['instagram', 'homepage'],
-      touch_order_known: false,
-      path_status: 'known',
-    });
-  });
-
-  test('하나만 골랐으면 순서 모름을 눌렀어도 그곳이 처음 본 곳이다', () => {
-    const f = derivePathFields({ agency: null, seen: ['referral'], orderKnown: false, status: null });
-    expect(f).toMatchObject({ channel_category: 'referral', touch_order_known: true });
-  });
-
   test('모르는 key 와 두 번 들어온 key 는 버린다', () => {
-    const f = derivePathFields({ agency: null, seen: ['nope', 'youtube', 'youtube'], orderKnown: true, status: null });
+    const f = derivePathFields({ agency: null, seen: ['nope', 'youtube', 'youtube'], status: null });
     expect(f?.touch_path).toEqual(['youtube']);
   });
 
   test('아직 못 물어봄과 손님이 모름은 경로를 비운 채 사유만 남긴다', () => {
-    expect(derivePathFields({ agency: null, seen: [], orderKnown: true, status: 'not_asked' })).toMatchObject({
+    expect(derivePathFields({ agency: null, seen: [], status: 'not_asked' })).toMatchObject({
       channel_category: null,
       touch_path: [],
       path_status: 'not_asked',
     });
-    expect(derivePathFields({ agency: null, seen: [], orderKnown: true, status: 'unknown' })?.path_status).toBe('unknown');
+    expect(derivePathFields({ agency: null, seen: [], status: 'unknown' })?.path_status).toBe('unknown');
   });
 
   test('아무것도 고르지 않으면 저장할 값이 없다', () => {
-    expect(derivePathFields({ agency: '  ', seen: [], orderKnown: true, status: null })).toBeNull();
+    expect(derivePathFields({ agency: '  ', seen: [], status: null })).toBeNull();
   });
 });
 
@@ -117,6 +102,13 @@ describe('deriveOrigin', () => {
 describe('buildQuickLead', () => {
   test('빈칸으로는 저장되지 않는다', () => {
     expect(buildQuickLead(base)).toEqual({ ok: false, message: PATH_REQUIRED_MESSAGE });
+  });
+
+  test('내국인인지 외국인인지 알 수 없는 수단은 골라야 저장된다', () => {
+    const web = { ...base, channel: 'website', seen: ['homepage'] };
+    expect(buildQuickLead(web)).toEqual({ ok: false, message: ORIGIN_REQUIRED_MESSAGE });
+    const r = buildQuickLead({ ...web, originOverride: 'foreign' });
+    expect(r.ok && r.payload.patient_origin).toBe('foreign');
   });
 
   test('에이전시 문의: 경로와 국내 해외 구분이 자동으로 들어간다', () => {

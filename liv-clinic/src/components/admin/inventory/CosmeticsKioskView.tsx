@@ -4,9 +4,10 @@ import { useState, useCallback, useMemo, useEffect } from 'react';
 import {
   COSMETICS_SUBCATEGORIES,
   INVENTORY_SUBCATEGORY_LABELS,
-  COSMETICS_STAFF_OPTIONS,
 } from '@/types/admin';
 import type { InventoryItem } from '@/types/admin';
+import Link from 'next/link';
+import { useStaffList } from '@/hooks/useStaffList';
 import DailyUsageLog from './DailyUsageLog';
 import ExpiryBadge from './ExpiryBadge';
 import InventoryEditModal from './InventoryEditModal';
@@ -44,6 +45,7 @@ export default function CosmeticsKioskView({ items, loadData }: CosmeticsKioskVi
   const [usageItems, setUsageItems] = useState<UsageItem[]>([]);
   const [memo, setMemo] = useState('');
   const [confirmedBy, setConfirmedBy] = useState('');
+  const { names: staffNames, status: staffStatus } = useStaffList();
   const [submitting, setSubmitting] = useState(false);
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
   const [refetchKey, setRefetchKey] = useState(0);
@@ -397,12 +399,17 @@ export default function CosmeticsKioskView({ items, loadData }: CosmeticsKioskVi
                   <label className="block text-[10px] font-semibold text-[#a09080] mb-1.5 uppercase tracking-wider">
                     담당
                   </label>
-                  <div className="flex gap-1.5">
-                    {COSMETICS_STAFF_OPTIONS.map(name => (
+                  <div className="grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-1.5">
+                    {staffNames.length === 0 && staffStatus !== 'loading' && (
+                      <Link href="/admin/settings?tab=staff" className="col-span-full text-xs text-[#a09080] underline underline-offset-2 py-2.5">
+                        직원 명단에 이름을 추가해 주세요
+                      </Link>
+                    )}
+                    {staffNames.map(name => (
                       <button
                         key={name}
                         onClick={() => setConfirmedBy(confirmedBy === name ? '' : name)}
-                        className={`flex-1 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+                        className={`px-1 py-2.5 rounded-xl whitespace-nowrap text-sm font-medium transition-all cursor-pointer ${
                           confirmedBy === name
                             ? 'bg-[#6d4e42] text-white shadow-sm'
                             : 'bg-[#f6f4f2] text-[#575756] hover:bg-[#ebe7e4]'

@@ -13,6 +13,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createClient } from '@/lib/supabase-browser';
 import ConfirmDialog from '@/components/admin/ConfirmDialog';
+import { useStaffList } from '@/hooks/useStaffList';
 import type {
   LeadContentLinkRow,
   MarketingCampaignInsert,
@@ -301,6 +302,7 @@ function ContentFormModal({
   onClose: () => void;
   onSaved: () => void;
 }) {
+  const { names: staffNames } = useStaffList();
   const [form, setForm] = useState<MarketingContentInsert>(() => ({
     posted_at: editTarget?.posted_at ?? todayStr(),
     platform: editTarget?.platform ?? 'instagram',
@@ -432,7 +434,12 @@ function ContentFormModal({
             </select>
           </Field>
           <Field label="담당자">
-            <input type="text" value={form.manager ?? ''} onChange={(e) => set('manager', e.target.value)} className={INPUT_CLS} />
+            <input type="text" list="content-manager-presets" value={form.manager ?? ''} onChange={(e) => set('manager', e.target.value)} className={INPUT_CLS} />
+            <datalist id="content-manager-presets">
+              {staffNames.map((n) => (
+                <option key={n} value={n} />
+              ))}
+            </datalist>
           </Field>
 
           <Field label="제목" full>

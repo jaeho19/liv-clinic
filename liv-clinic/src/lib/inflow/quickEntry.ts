@@ -1,6 +1,7 @@
 /**
  * 유입 통계 「빠른 입력」의 규칙 (화면과 분리한 순수 함수).
  *
+ * - 내국인인지 외국인인지를 고른다. 에이전시는 외국인일 때만 묻는다(에이전시로 오는 손님은 외국인뿐이다).
  * - 에이전시가 적히면 유입 경로는 해외 대행사, 세부 채널은 에이전시 이름, 국내 해외 구분은 해외로 채운다.
  * - 에이전시가 없으면 손님이 본 곳을 누른 순서대로 남기고 맨 처음 누른 곳을 「처음 본 곳」으로 쓴다.
  * - 본 곳을 하나도 고르지 않았으면 「아직 못 물어봄」이나 「손님이 모름」을 골라야 저장된다(빈칸 저장 없음).
@@ -15,8 +16,6 @@ export interface PathInput {
   agency: string | null;
   /** 본 곳 key, 누른 순서대로 */
   seen: string[];
-  /** false = 「순서 모름」 */
-  orderKnown: boolean;
   /** 본 곳을 고르지 않았을 때의 사유 */
   status: 'not_asked' | 'unknown' | null;
 }
@@ -31,6 +30,8 @@ export interface PathFields {
 
 export const PATH_REQUIRED_MESSAGE =
   '본 곳을 누르거나 「아직 못 물어봄」, 「손님이 모름」 가운데 하나를 골라야 저장됩니다.';
+
+export const ORIGIN_REQUIRED_MESSAGE = '내국인인지 외국인인지 골라야 저장됩니다.';
 
 function clean(v: string | null | undefined): string | null {
   const s = (v ?? '').trim();
@@ -51,14 +52,12 @@ export function derivePathFields(input: PathInput): PathFields | null {
   }
   const seen = input.seen.filter((k, i, arr) => getSeenPlace(k) && arr.indexOf(k) === i);
   if (seen.length > 0) {
-    // 하나만 골랐으면 순서를 물을 필요가 없다
-    const orderKnown = input.orderKnown || seen.length === 1;
-    const first = orderKnown ? getSeenPlace(seen[0]) : null;
+    const first = getSeenPlace(seen[0]);
     return {
       channel_category: first ? first.category : null,
       channel_detail: first ? first.detail : null,
       touch_path: seen,
-      touch_order_known: orderKnown,
+      touch_order_known: true,
       path_status: 'known',
     };
   }
@@ -109,11 +108,12 @@ export type QuickEntryResult =
   | { ok: false; message: string };
 
 export function buildQuickLead(input: QuickEntryInput): QuickEntryResult {
+  const origin = input.originOverride ?? deriveOrigin(input.channel, input.agency).origin;
+  if (!origin) return { ok: false, message: ORIGIN_REQUIRED_MESSAGE };
   const path = derivePathFields(input);
   if (!path) return { ok: false, message: PATH_REQUIRED_MESSAGE };
   const ident = clean(input.ident);
   const phone = ident && looksLikePhone(ident) ? ident : null;
-  const origin = input.originOverride ?? deriveOrigin(input.channel, input.agency).origin;
   return {
     ok: true,
     payload: {

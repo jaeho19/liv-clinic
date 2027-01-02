@@ -5,7 +5,6 @@ import {
   PROCEDURE_CATALOG,
   PROCEDURE_CATEGORY_LABELS,
   PROCEDURE_RECIPE_MAP,
-  NURSE_OPTIONS,
 } from '@/types/admin';
 import type {
   InventoryItem,
@@ -18,6 +17,7 @@ import type {
 import Link from 'next/link';
 import DailyUsageLog from './DailyUsageLog';
 import { useShotTracking } from '@/hooks/useShotTracking';
+import { useStaffList } from '@/hooks/useStaffList';
 
 // ─── Types ──────────────────────────────────────
 interface UsageItem {
@@ -174,6 +174,7 @@ export default function KioskView({ items, recipes, loadData }: KioskViewProps) 
   const [patientName, setPatientName] = useState('');
   const [chartNumber, setChartNumber] = useState('');
   const [confirmedBy, setConfirmedBy] = useState('');
+  const { nurses, status: staffStatus } = useStaffList();
   const [usageItems, setUsageItems] = useState<UsageItem[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const optionPanelRef = useRef<HTMLDivElement>(null);
@@ -525,12 +526,17 @@ export default function KioskView({ items, recipes, loadData }: KioskViewProps) 
                 </div>
                 <div>
                   <label className="block text-[10px] font-semibold text-[#a09080] mb-1.5 uppercase tracking-wider">간호사</label>
-                  <div className="flex gap-1.5">
-                    {NURSE_OPTIONS.map(name => (
+                  <div className="grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-1.5">
+                    {nurses.length === 0 && staffStatus !== 'loading' && (
+                      <Link href="/admin/settings?tab=staff" className="col-span-full text-xs text-[#a09080] underline underline-offset-2 py-2.5">
+                        직원 명단에 간호 직원을 추가해 주세요
+                      </Link>
+                    )}
+                    {nurses.map(name => (
                       <button
                         key={name}
                         onClick={() => setConfirmedBy(confirmedBy === name ? '' : name)}
-                        className={`flex-1 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+                        className={`px-1 py-2.5 rounded-xl whitespace-nowrap text-sm font-medium transition-all cursor-pointer ${
                           confirmedBy === name
                             ? 'bg-[#6d4e42] text-white shadow-sm'
                             : 'bg-[#f6f4f2] text-[#575756] hover:bg-[#ebe7e4]'

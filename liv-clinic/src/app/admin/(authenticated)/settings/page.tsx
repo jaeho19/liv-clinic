@@ -1,6 +1,9 @@
 'use client';
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useSearchParams } from 'next/navigation';
+import ConfirmDialog from '@/components/admin/ConfirmDialog';
+import { STAFF_NAME_MAX, STAFF_POSITION_PRESETS } from '@/lib/staff/staffList';
 import {
   TREATMENT_MASTER_CATEGORY_LABELS,
   STAFF_ROLE_LABELS,
@@ -72,7 +75,11 @@ const TABS: { key: SettingsTab; label: string }[] = [
 
 // ─── 메인 컴포넌트 ──────────────────────────────────
 export default function SettingsPage() {
-  const [activeTab, setActiveTab] = useState<SettingsTab>('treatments');
+  // 다른 화면의 「직원 명단 고치기」가 /admin/settings?tab=staff 로 온다
+  const wanted = useSearchParams().get('tab');
+  const [activeTab, setActiveTab] = useState<SettingsTab>(
+    () => TABS.find((t) => t.key === wanted)?.key ?? 'treatments'
+  );
 
   return (
     <div>
@@ -450,6 +457,7 @@ function StaffTab() {
   const [staff, setStaff] = useState<StaffMember[]>([]);
   const [showModal, setShowModal] = useState(false);
   const [editTarget, setEditTarget] = useState<StaffMember | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<StaffMember | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -475,14 +483,14 @@ function StaffTab() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data),
         });
-        if (!res.ok) throw new Error('수정 실패');
+        if (!res.ok) throw new Error((await res.json().catch(() => null))?.message ?? '고치지 못했습니다.');
       } else {
         const res = await fetch('/api/admin/settings/staff', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(data),
         });
-        if (!res.ok) throw new Error('추가 실패');
+        if (!res.ok) throw new Error((await res.json().catch(() => null))?.message ?? '추가하지 못했습니다.');
       }
       setShowModal(false);
       setEditTarget(null);
@@ -507,6 +515,20 @@ function StaffTab() {
       alert(e instanceof Error ? e.message : '오류가 발생했습니다.');
     }
   }, [staff, loadData]);
+
+  const handleDelete = useCallback(async () => {
+    if (!deleteTarget) return;
+    try {
+      const res = await fetch(`/api/admin/settings/staff/${deleteTarget.id}`, { method: 'DELETE' });
+      // 404 는 다른 기기에서 먼저 지운 것이라 명단만 다시 읽는다
+      if (!res.ok && res.status !== 404) throw new Error('지우지 못했습니다. 잠시 뒤에 다시 눌러 주세요.');
+      setDeleteTarget(null);
+      await loadData();
+    } catch (e) {
+      setDeleteTarget(null);
+      alert(e instanceof Error ? e.message : '오류가 발생했습니다.');
+    }
+  }, [deleteTarget, loadData]);
 
   const activeCount = staff.filter((s) => s.isActive).length;
 
@@ -546,6 +568,17 @@ function StaffTab() {
         </button>
       </div>
 
+      <p className="text-xs text-[#8a8a8a] mb-4">
+        여기 적힌 이름이 유입 통계의 담당자와 물품 사용 기록의 단추에 나옵니다. 그만둔 직원은 삭제하면 됩니다. 지난 기록에 적힌
+        이름은 그대로 남습니다.
+      </p>
+
+      {staff.length === 0 && (
+        <p className="bg-white rounded-xl border border-[#e5e5e5] p-8 text-center text-sm text-[#8a8a8a]">
+          아직 적힌 직원이 없습니다. 「직원 추가」를 눌러 이름을 적어 주세요.
+        </p>
+      )}
+
       {/* 직원 카드 */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         {staff.map((s) => (
@@ -556,7 +589,7 @@ function StaffTab() {
             <div className="flex items-start justify-between mb-3">
               <div>
                 <h4 className="font-bold text-[#6d4e42]">{s.name}</h4>
-                <p className="text-xs text-[#8a8a8a] mt-0.5">{s.position}</p>
+                <p className="text-xs text-[#8a8a8a] mt-0.5">{s.position || '직책 없음'}</p>
               </div>
               <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${STAFF_ROLE_COLORS[s.role]}`}>
                 {STAFF_ROLE_LABELS[s.role]}
@@ -565,7 +598,7 @@ function StaffTab() {
             <div className="space-y-1.5 text-xs mb-4">
               <div className="flex items-center gap-2">
                 <span className="text-[#8a8a8a] w-12">이메일</span>
-                <span className="text-[#575756]">{s.email}</span>
+                <span className="text-[#575756]">{s.email || '–'}</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-[#8a8a8a] w-12">등록일</span>
@@ -595,6 +628,13 @@ function StaffTab() {
               >
                 {s.isActive ? '비활성화' : '활성화'}
               </button>
+              <button
+                onClick={() => setDeleteTarget(s)}
+                aria-label={`${s.name} 삭제`}
+                className="flex-1 py-1.5 text-xs text-red-500 border border-red-200 rounded-lg hover:bg-red-50 transition-colors cursor-pointer"
+              >
+                삭제
+              </button>
             </div>
           </div>
         ))}
@@ -608,6 +648,14 @@ function StaffTab() {
           onClose={() => { setShowModal(false); setEditTarget(null); }}
         />
       )}
+
+      <ConfirmDialog
+        open={!!deleteTarget}
+        title="직원 삭제"
+        message={`${deleteTarget?.name ?? ''} 님을 직원 명단에서 지울까요? 지난 기록에 적힌 이름은 그대로 남습니다.`}
+        onConfirm={handleDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }
@@ -632,7 +680,7 @@ function StaffModal({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.email.trim()) return;
+    if (!form.name.trim()) return;
     onSave({
       ...(initial ? { id: initial.id } : {}),
       name: form.name.trim(),
@@ -658,20 +706,20 @@ function StaffModal({
               type="text"
               value={form.name}
               onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+              maxLength={STAFF_NAME_MAX}
               className="w-full border border-[#e5e5e5] rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#b4988d]/30 focus:border-[#b4988d]"
               required
             />
           </div>
           <div>
             <label className="block text-sm font-medium text-[#575756] mb-1">
-              이메일 <span className="text-red-400">*</span>
+              이메일 <span className="text-xs text-[#8a8a8a]">없으면 비워 둡니다</span>
             </label>
             <input
               type="email"
               value={form.email}
               onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
               className="w-full border border-[#e5e5e5] rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#b4988d]/30 focus:border-[#b4988d]"
-              required
             />
           </div>
           <div className="grid grid-cols-2 gap-4">
@@ -691,13 +739,22 @@ function StaffModal({
               <label className="block text-sm font-medium text-[#575756] mb-1">직책</label>
               <input
                 type="text"
+                list="staff-positions"
                 value={form.position}
                 onChange={(e) => setForm((f) => ({ ...f, position: e.target.value }))}
-                placeholder="상담사, 간호사 등"
+                placeholder="코디, 간호 등"
                 className="w-full border border-[#e5e5e5] rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#b4988d]/30 focus:border-[#b4988d]"
               />
             </div>
           </div>
+          <datalist id="staff-positions">
+            {STAFF_POSITION_PRESETS.map((p) => (
+              <option key={p} value={p} />
+            ))}
+          </datalist>
+          <p className="text-xs text-[#8a8a8a]">
+            직책에 「간호」가 들어가야 물품 사용 기록의 간호사 단추에 나옵니다.
+          </p>
           <div className="flex items-center gap-2">
             <input
               type="checkbox"

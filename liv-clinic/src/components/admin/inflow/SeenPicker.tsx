@@ -2,18 +2,17 @@
 
 /**
  * 「어디서 보셨나요」 고르기.
- * 손님이 본 곳을 본 순서대로 누른다. 맨 처음 누른 곳이 「처음 본 곳」이다.
+ * 손님이 본 곳을 모두 누른다. 맨 처음 누른 곳이 「처음 본 곳」이다.
  * 본 곳을 모르면 「아직 못 물어봄」이나 「손님이 모름」을 고른다(빈칸으로는 저장되지 않는다).
  */
 import { SEEN_PLACES } from '@/lib/inflow/seenPlaces';
 
 export interface SeenValue {
   seen: string[];
-  orderKnown: boolean;
   status: 'not_asked' | 'unknown' | null;
 }
 
-export const EMPTY_SEEN: SeenValue = { seen: [], orderKnown: true, status: null };
+export const EMPTY_SEEN: SeenValue = { seen: [], status: null };
 
 const CHIP = 'inline-flex items-center gap-1 min-h-[36px] px-3 text-xs rounded-full border transition-colors cursor-pointer disabled:cursor-default disabled:opacity-40';
 const CHIP_OFF = 'border-[#e5e5e5] text-[#575756] hover:bg-[#f6f6f6]';
@@ -36,16 +35,14 @@ export default function SeenPicker({ value, onChange, disabled }: Props) {
     });
   };
   const setStatus = (status: 'not_asked' | 'unknown') =>
-    onChange({ seen: [], orderKnown: true, status: value.status === status ? null : status });
-
-  const showOrder = value.orderKnown && value.seen.length > 0;
+    onChange({ seen: [], status: value.status === status ? null : status });
 
   return (
     <div className="flex flex-wrap gap-1.5" role="group" aria-label="어디서 보셨나요">
       {SEEN_PLACES.map((p) => {
         const idx = value.seen.indexOf(p.key);
         const on = idx >= 0;
-        const first = on && idx === 0 && showOrder;
+        const first = idx === 0;
         return (
           <button
             key={p.key}
@@ -55,7 +52,7 @@ export default function SeenPicker({ value, onChange, disabled }: Props) {
             onClick={() => toggleSeen(p.key)}
             className={`${CHIP} ${first ? CHIP_FIRST : on ? CHIP_ON : CHIP_OFF}`}
           >
-            {on && showOrder && (
+            {on && (
               <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-white/90 text-[10px] text-[#6d4e42]">
                 {idx === 0 ? '처음' : idx + 1}
               </span>
@@ -64,15 +61,6 @@ export default function SeenPicker({ value, onChange, disabled }: Props) {
           </button>
         );
       })}
-      <button
-        type="button"
-        disabled={disabled || value.seen.length < 2}
-        aria-pressed={!value.orderKnown}
-        onClick={() => onChange({ ...value, orderKnown: !value.orderKnown })}
-        className={`${CHIP} border-dashed ${!value.orderKnown ? CHIP_ON : CHIP_OFF}`}
-      >
-        순서 모름
-      </button>
       <button
         type="button"
         disabled={disabled}

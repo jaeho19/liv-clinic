@@ -305,8 +305,6 @@ export function getStockStatus(item: InventoryItem): InventoryStockStatus {
   return 'normal';
 }
 
-export const NURSE_OPTIONS = ['김지연', '김수정'] as const;
-export const COSMETICS_STAFF_OPTIONS = ['최이연', '김태희'] as const;
 
 export const PROCEDURE_NAMES = [
   '리쥬란 HB 시술',
@@ -650,7 +648,7 @@ export const STAFF_ROLE_COLORS: Record<StaffRole, string> = {
 export interface StaffMember {
   id: string;
   name: string;
-  email: string;
+  email: string | null;
   role: StaffRole;
   position: string;
   isActive: boolean;
