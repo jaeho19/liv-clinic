@@ -312,6 +312,9 @@ export interface LeadClassificationFields {
   channel_category: string | null;
   treatment_tags: string[];
   classified_at: string | null;
+  /** 빠른 입력(060)에서 남기는 값. 없으면 예전 행으로 본다. */
+  touch_path?: string[] | null;
+  path_status?: string | null;
 }
 
 export type MissingField = 'origin' | 'channel' | 'treatment';
@@ -325,7 +328,9 @@ export const MISSING_FIELD_LABELS: Record<MissingField, string> = {
 export function getMissingFields(l: LeadClassificationFields): MissingField[] {
   const missing: MissingField[] = [];
   if (!l.patient_origin) missing.push('origin');
-  if (!l.channel_category) missing.push('channel');
+  // 본 곳이 적혀 있거나(순서 모름 포함) 손님이 모른다고 한 문의는 유입 경로가 빠진 것이 아니다
+  const pathSettled = (l.touch_path?.length ?? 0) > 0 || l.path_status === 'unknown';
+  if (!l.channel_category && !pathSettled) missing.push('channel');
   if (!l.treatment_tags || l.treatment_tags.length === 0) missing.push('treatment');
   return missing;
 }

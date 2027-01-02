@@ -1601,6 +1601,45 @@ export type Database = {
         }
         Relationships: []
       }
+      daily_counts: {
+        Row: {
+          closed_at: string | null
+          created_at: string
+          day: string
+          followup: number | null
+          no_show: number | null
+          paid: number | null
+          reserved: number | null
+          unpaid: number | null
+          updated_at: string
+          visited: number | null
+        }
+        Insert: {
+          closed_at?: string | null
+          created_at?: string
+          day: string
+          followup?: number | null
+          no_show?: number | null
+          paid?: number | null
+          reserved?: number | null
+          unpaid?: number | null
+          updated_at?: string
+          visited?: number | null
+        }
+        Update: {
+          closed_at?: string | null
+          created_at?: string
+          day?: string
+          followup?: number | null
+          no_show?: number | null
+          paid?: number | null
+          reserved?: number | null
+          unpaid?: number | null
+          updated_at?: string
+          visited?: number | null
+        }
+        Relationships: []
+      }
       inflow_leads: {
         Row: {
           agency: string | null
@@ -1635,6 +1674,12 @@ export type Database = {
           visited: boolean
           visited_date: string | null
           wechat_id: string | null
+          followup_count: number
+          last_followup_date: string | null
+          path_status: string | null
+          reserved_on: string | null
+          touch_order_known: boolean
+          touch_path: string[]
         }
         Insert: {
           agency?: string | null
@@ -1669,6 +1714,12 @@ export type Database = {
           visited?: boolean
           visited_date?: string | null
           wechat_id?: string | null
+          followup_count?: number
+          last_followup_date?: string | null
+          path_status?: string | null
+          reserved_on?: string | null
+          touch_order_known?: boolean
+          touch_path?: string[]
         }
         Update: {
           agency?: string | null
@@ -1703,6 +1754,12 @@ export type Database = {
           visited?: boolean
           visited_date?: string | null
           wechat_id?: string | null
+          followup_count?: number
+          last_followup_date?: string | null
+          path_status?: string | null
+          reserved_on?: string | null
+          touch_order_known?: boolean
+          touch_path?: string[]
         }
         Relationships: [
           {

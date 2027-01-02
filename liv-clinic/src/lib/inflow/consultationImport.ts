@@ -13,6 +13,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@/types/supabase';
 import type { UtmColumns } from '@/lib/utm';
 import { suggestTreatmentTags } from './classify';
+import { getSeenPlace, seenKeyFromUtmSource } from './seenPlaces';
 import type { PatientOrigin } from './taxonomy';
 
 export type ConsultationFormType = 'consultation' | 'contact' | 'quick';
@@ -84,6 +85,8 @@ export interface BuildOptions {
   formType: ConsultationFormType;
   locale: string | null;
   campaignId?: string | null;
+  /** 홈페이지로 넘어올 때 붙어 있던 출처. 알 수 있는 값이면 처음 본 곳으로 쓴다. */
+  utmSource?: string | null;
 }
 
 export function buildInflowLeadFromConsultation(
@@ -94,11 +97,19 @@ export function buildInflowLeadFromConsultation(
   const noteParts = ['홈페이지 문의 자동 연동'];
   if (c.source && c.source.startsWith('/')) noteParts.push(c.source);
   if (c.email) noteParts.push(`Email: ${c.email}`);
+  // 출처를 아는 방문이면 그곳이 처음 본 곳이고 홈페이지는 그다음에 본 곳이다.
+  // 이때는 세부 채널 칸이 처음 본 곳의 것이 되므로 어느 폼인지는 비고에 남긴다.
+  const firstKey = seenKeyFromUtmSource(opts.utmSource);
+  const first = firstKey && firstKey !== 'homepage' ? getSeenPlace(firstKey) : null;
+  if (first) noteParts.push(FORM_TYPE_DETAILS[opts.formType]);
   return {
     contact_date: kstDateOf(c.created_at),
     channel: 'website',
-    channel_category: 'homepage',
-    channel_detail: FORM_TYPE_DETAILS[opts.formType],
+    channel_category: first ? first.category : 'homepage',
+    channel_detail: first ? first.detail : FORM_TYPE_DETAILS[opts.formType],
+    touch_path: first ? [first.key, 'homepage'] : ['homepage'],
+    touch_order_known: true,
+    path_status: 'known',
     patient_origin: originFromLocale(opts.locale),
     is_returning: false,
     name: c.name || null,
@@ -141,6 +152,7 @@ export async function importConsultationToInflow(
       formType: opts.formType,
       locale: opts.locale,
       campaignId,
+      utmSource: opts.utm?.utm_source ?? null,
     });
     const { data: lead, error } = await admin.from('inflow_leads').insert(payload).select('id').single();
     if (error) {

@@ -105,3 +105,33 @@ describe('buildInflowLeadFromConsultation — 상담 → 유입 리드 매핑', 
     ).toBe('camp-9');
   });
 });
+
+describe('홈페이지 상담 폼 문의의 본 곳 (060)', () => {
+  const c = { id: 'c-2', name: null, phone: null, treatment_type: null, source: '/ko', created_at: '2027-01-02T02:00:00.000Z' };
+
+  test('출처를 모르면 홈페이지만 본 곳으로 남는다', () => {
+    expect(buildInflowLeadFromConsultation(c, { formType: 'quick', locale: 'ko' })).toMatchObject({
+      channel_category: 'homepage',
+      channel_detail: FORM_TYPE_DETAILS.quick,
+      touch_path: ['homepage'],
+      touch_order_known: true,
+      path_status: 'known',
+    });
+  });
+
+  test('표시가 붙은 링크로 넘어왔으면 그곳이 처음 본 곳이고 홈페이지가 그다음이다', () => {
+    const lead = buildInflowLeadFromConsultation(c, { formType: 'quick', locale: 'ko', utmSource: 'instagram' });
+    expect(lead).toMatchObject({ channel: 'website', channel_category: 'instagram', channel_detail: null, touch_path: ['instagram', 'homepage'] });
+    expect(lead.note).toContain(FORM_TYPE_DETAILS.quick);
+  });
+
+  test('AI 답변 화면에서 넘어온 문의', () => {
+    const lead = buildInflowLeadFromConsultation(c, { formType: 'contact', locale: 'en', utmSource: 'chatgpt.com' });
+    expect(lead).toMatchObject({ channel_category: 'ai_search', touch_path: ['ai_search', 'homepage'], patient_origin: 'foreign' });
+  });
+
+  test('모르는 출처는 처음 본 곳으로 쓰지 않는다', () => {
+    const lead = buildInflowLeadFromConsultation(c, { formType: 'quick', locale: 'ko', utmSource: 'newsletter' });
+    expect(lead).toMatchObject({ channel_category: 'homepage', touch_path: ['homepage'] });
+  });
+});

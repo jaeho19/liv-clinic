@@ -5,12 +5,16 @@ import { createClient } from '@/lib/supabase-browser';
 import ConfirmDialog from '@/components/admin/ConfirmDialog';
 import InflowDashboard from '@/components/admin/inflow/InflowDashboard';
 import InflowReviewTab from '@/components/admin/inflow/InflowReviewTab';
+import InflowReportTab from '@/components/admin/inflow/InflowReportTab';
 import LeadContentLinks from '@/components/admin/inflow/LeadContentLinks';
+import LeadRowCard from '@/components/admin/inflow/LeadRowCard';
+import QuickEntry from '@/components/admin/inflow/QuickEntry';
+import DayClose from '@/components/admin/inflow/DayClose';
+import type { DailyCounts } from '@/lib/inflow/dailyReport';
+import { applyAgencyAutoFill } from '@/lib/inflow/quickEntry';
 import {
   INFLOW_CHANNELS,
   INFLOW_CHANNEL_LABELS,
-  INFLOW_CHANNEL_COLORS,
-  getInflowChannelLabel,
   AGENCY_PRESETS,
   type InflowChannel,
   type InflowLeadRow,
@@ -33,13 +37,6 @@ import {
   type ChannelCategory,
 } from '@/lib/inflow/taxonomy';
 import { buildLeadsCsv } from '@/lib/inflow/csv';
-
-// 리브 CRM 이 상담 신청의 결과를 옮겨 둔 것(050, src/lib/crm/inflowResults.ts). 예약 · 내원 · 노쇼 · 취소만 CRM 이 채우고 결제는 채우지 않는다.
-const CRM_STATE_KO: Record<string, string> = { waiting: '대기', held: '가예약', confirmed: '예약 확정', visited: '내원', no_show: '노쇼', canceled: '취소' };
-function crmChipText(state: string, visitAt: string | null): string {
-  const when = visitAt && /^\d{4}-(\d{2})-(\d{2}) (\d{2}:\d{2})$/.exec(visitAt);
-  return `CRM ${CRM_STATE_KO[state] ?? state}${when ? ` ${Number(when[1])}/${Number(when[2])} ${when[3]}` : ''}`;
-}
 
 // ─── 날짜 유틸 (로컬 기준 YYYY-MM-DD) ────────────────
 function toDateStr(d: Date): string {
@@ -65,7 +62,8 @@ function formatMD(dateStr: string): string {
 const INPUT_CLS =
   'w-full h-9 px-3 text-sm border border-[#e5e5e5] rounded-lg outline-none focus:border-[#b4988d]';
 
-type Tab = 'entry' | 'stats' | 'review';
+type Tab = 'entry' | 'report' | 'stats' | 'review';
+const TABS: Tab[] = ['entry', 'report', 'stats', 'review'];
 
 // ─── 메인 페이지 ────────────────────────────────────
 export default function InflowPage() {
@@ -75,6 +73,7 @@ export default function InflowPage() {
   const [campaigns, setCampaigns] = useState<MarketingCampaignRow[]>([]);
   const [contents, setContents] = useState<MarketingContentRow[]>([]);
   const [links, setLinks] = useState<LeadContentLinkRow[]>([]);
+  const [counts, setCounts] = useState<DailyCounts[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   // 대시보드·검토 탭에서 여는 공용 수정 모달
@@ -92,7 +91,8 @@ export default function InflowPage() {
       supabase.from('marketing_campaigns').select('*').order('created_at', { ascending: false }),
       supabase.from('marketing_contents').select('*').order('posted_at', { ascending: false }),
       supabase.from('lead_content_links').select('*'),
-    ]).then(([leadsRes, campaignsRes, contentsRes, linksRes]) => {
+      supabase.from('daily_counts').select('*').order('day', { ascending: true }),
+    ]).then(([leadsRes, campaignsRes, contentsRes, linksRes, countsRes]) => {
       if (!isCurrent()) return;
       if (leadsRes.error) {
         setError('데이터를 불러오지 못했습니다. (테이블/권한 확인: supabase/migrations/038_marketing_attribution.sql)');
@@ -105,6 +105,8 @@ export default function InflowPage() {
       setCampaigns((campaignsRes.data ?? []) as MarketingCampaignRow[]);
       setContents((contentsRes.data ?? []) as MarketingContentRow[]);
       setLinks((linksRes.data ?? []) as LeadContentLinkRow[]);
+      // 하루 마감 표(060)도 없으면 빈 것으로 두고 나머지 화면은 그대로 돈다
+      setCounts((countsRes.data ?? []) as DailyCounts[]);
       setLoading(false);
     });
   }, [supabase]);
@@ -123,6 +125,8 @@ export default function InflowPage() {
           channel_category: l.channel_category ?? null,
           treatment_tags: l.treatment_tags ?? [],
           classified_at: l.classified_at ?? null,
+          touch_path: l.touch_path ?? [],
+          path_status: l.path_status ?? null,
         })
       ).length,
     [leads]
@@ -130,6 +134,7 @@ export default function InflowPage() {
 
   const TAB_LABELS: Record<Tab, string> = {
     entry: '일일 입력',
+    report: '보고',
     stats: '통계',
     review: '표준화 검토',
   };
@@ -145,7 +150,7 @@ export default function InflowPage() {
           </p>
         </div>
         <div className="flex items-center gap-1 bg-[#f6f6f6] rounded-lg p-1 self-start">
-          {(['entry', 'stats', 'review'] as Tab[]).map((t) => (
+          {TABS.map((t) => (
             <button
               key={t}
               onClick={() => setTab(t)}
@@ -173,7 +178,9 @@ export default function InflowPage() {
           <div className="inline-block w-8 h-8 border-4 border-[#b4988d] border-t-transparent rounded-full animate-spin" />
         </div>
       ) : tab === 'entry' ? (
-        <EntryTab leads={leads} supabase={supabase} campaigns={campaigns} contents={contents} onChanged={loadLeads} />
+        <EntryTab leads={leads} counts={counts} supabase={supabase} campaigns={campaigns} contents={contents} onChanged={loadLeads} />
+      ) : tab === 'report' ? (
+        <InflowReportTab leads={leads} counts={counts} />
       ) : tab === 'stats' ? (
         <InflowDashboard leads={leads} campaigns={campaigns} contents={contents} links={links} onEdit={setEditLead} />
       ) : (
@@ -202,12 +209,14 @@ export default function InflowPage() {
 // ─── 일일 입력 탭 ────────────────────────────────────
 function EntryTab({
   leads,
+  counts,
   supabase,
   campaigns,
   contents,
   onChanged,
 }: {
   leads: InflowLeadRow[];
+  counts: DailyCounts[];
   supabase: ReturnType<typeof createClient>;
   campaigns: MarketingCampaignRow[];
   contents: MarketingContentRow[];
@@ -218,7 +227,26 @@ function EntryTab({
   const [modalOpen, setModalOpen] = useState(false);
   const [editTarget, setEditTarget] = useState<InflowLeadRow | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
-  const [busyId, setBusyId] = useState<string | null>(null);
+  const [showOverdue, setShowOverdue] = useState(false);
+
+  const managerOptions = useMemo(
+    () => Array.from(new Set(leads.map((l) => l.manager).filter(Boolean))) as string[],
+    [leads]
+  );
+  // 많이 쓴 에이전시부터 (빠른 입력의 단추로 쓴다)
+  const agencyOptions = useMemo(() => {
+    const n = new Map<string, number>();
+    for (const l of leads) if (l.agency) n.set(l.agency, (n.get(l.agency) ?? 0) + 1);
+    return [...n.entries()].sort((a, b) => b[1] - a[1]).map(([name]) => name);
+  }, [leads]);
+  // 예약일이 지났는데 내원도 노쇼도 취소도 아닌 문의: 무슨 일이 있었는지 적게 한다
+  const overdue = useMemo(() => {
+    const today = todayStr();
+    return leads
+      .filter((l) => l.reserved && !l.visited && !l.outcome && !!l.reserved_date && l.reserved_date < today)
+      .sort((a, b) => (b.reserved_date ?? '').localeCompare(a.reserved_date ?? ''));
+  }, [leads]);
+  const dayCounts = useMemo(() => counts.find((c) => c.day === date) ?? null, [counts, date]);
 
   const q = search.trim().toLowerCase();
   const visibleLeads = useMemo(() => {
@@ -239,18 +267,6 @@ function EntryTab({
     const paid = leads.filter((l) => l.paid && l.paid_date === date).length;
     return { contacts, reserved, visited, paid };
   }, [leads, date]);
-
-  const toggleField = async (lead: InflowLeadRow, field: 'reserved' | 'visited' | 'paid') => {
-    setBusyId(lead.id);
-    const next = !lead[field];
-    const dateField = field === 'reserved' ? 'reserved_date' : field === 'visited' ? 'visited_date' : 'paid_date';
-    const patch: Record<string, unknown> = { [field]: next };
-    // 새로 체크 시 날짜 자동 기입(없을 때만), 해제 시 날짜 제거
-    patch[dateField] = next ? lead[dateField] ?? todayStr() : null;
-    await supabase.from('inflow_leads').update(patch).eq('id', lead.id);
-    setBusyId(null);
-    onChanged();
-  };
 
   const handleDelete = async () => {
     if (!deleteTarget) return;
@@ -330,12 +346,22 @@ function EntryTab({
               setEditTarget(null);
               setModalOpen(true);
             }}
-            className="h-9 px-4 text-sm bg-[#b4988d] text-white rounded-lg hover:bg-[#a08474] transition-colors cursor-pointer"
+            className="h-9 px-4 text-sm border border-[#b4988d] text-[#6d4e42] rounded-lg hover:bg-[#f6f2ef] transition-colors cursor-pointer"
+            title="칸을 모두 보면서 적는 창을 엽니다"
           >
-            + 신규 리드
+            자세히 적기
           </button>
         </div>
       </div>
+
+      {/* 새 문의 빠른 입력: 연락일은 위에서 고른 날짜 */}
+      <QuickEntry
+        supabase={supabase}
+        date={date}
+        managerOptions={managerOptions}
+        agencyOptions={agencyOptions}
+        onSaved={onChanged}
+      />
 
       {/* 검색 */}
       <input
@@ -356,20 +382,60 @@ function EntryTab({
         </div>
       )}
 
+      {/* 예약일이 지났는데 내원 표시가 없는 문의 */}
+      {!q && overdue.length > 0 && (
+        <div className="bg-amber-50/60 border border-amber-200 rounded-xl mb-4">
+          <button
+            type="button"
+            onClick={() => setShowOverdue(!showOverdue)}
+            aria-expanded={showOverdue}
+            className="w-full min-h-[44px] px-4 flex items-center justify-between text-sm text-amber-900 cursor-pointer"
+          >
+            <span>
+              예약일이 지났는데 내원 표시가 없는 문의 <b>{overdue.length}</b>건
+            </span>
+            <span className="text-xs">{showOverdue ? '접기' : '펼쳐서 내원이나 노쇼로 표시하기'}</span>
+          </button>
+          {showOverdue && (
+            <div className="bg-white border-t border-amber-200 rounded-b-xl divide-y divide-[#f0f0f0]">
+              {overdue.slice(0, 30).map((lead) => (
+                <LeadRowCard
+                  key={lead.id}
+                  lead={lead}
+                  supabase={supabase}
+                  showDate
+                  onChanged={onChanged}
+                  onEdit={() => {
+                    setEditTarget(lead);
+                    setModalOpen(true);
+                  }}
+                  onDelete={() => setDeleteTarget(lead.id)}
+                />
+              ))}
+              {overdue.length > 30 && (
+                <p className="p-3 text-xs text-[#8a8a8a]">
+                  예약일이 가까운 30건만 보입니다. 표시하면 다음 건이 올라옵니다.
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
       {/* 리스트 */}
       {visibleLeads.length === 0 ? (
         <div className="bg-white rounded-xl border border-[#e5e5e5] p-8 text-center text-[#8a8a8a] text-sm">
-          {q ? '검색 결과가 없습니다.' : `${formatMD(date)} 등록된 리드가 없습니다. "+ 신규 리드"로 추가하세요.`}
+          {q ? '검색 결과가 없습니다.' : `${formatMD(date)}에 적힌 문의가 없습니다. 위의 빠른 입력으로 적어 주세요.`}
         </div>
       ) : (
         <div className="bg-white rounded-xl border border-[#e5e5e5] divide-y divide-[#f0f0f0]">
           {visibleLeads.map((lead) => (
-            <LeadRow
+            <LeadRowCard
               key={lead.id}
               lead={lead}
-              busy={busyId === lead.id}
+              supabase={supabase}
               showDate={!!q}
-              onToggle={toggleField}
+              onChanged={onChanged}
               onEdit={() => {
                 setEditTarget(lead);
                 setModalOpen(true);
@@ -378,6 +444,11 @@ function EntryTab({
             />
           ))}
         </div>
+      )}
+
+      {/* 하루 마감: 전체 손님 숫자를 적으면 보고 탭의 표가 된다 */}
+      {!q && (
+        <DayClose supabase={supabase} date={date} newCount={dayStats.contacts} row={dayCounts} onSaved={onChanged} />
       )}
 
       {modalOpen && (
@@ -413,120 +484,6 @@ function DaySummaryCard({ label, value, color }: { label: string; value: number;
       <p className="text-xs text-[#8a8a8a] mb-1">{label}</p>
       <p className={`text-2xl font-bold ${color}`}>{value}</p>
     </div>
-  );
-}
-
-function LeadRow({
-  lead,
-  busy,
-  showDate,
-  onToggle,
-  onEdit,
-  onDelete,
-}: {
-  lead: InflowLeadRow;
-  busy: boolean;
-  showDate: boolean;
-  onToggle: (lead: InflowLeadRow, field: 'reserved' | 'visited' | 'paid') => void;
-  onEdit: () => void;
-  onDelete: () => void;
-}) {
-  const channelColor = INFLOW_CHANNEL_COLORS[lead.channel as InflowChannel] ?? 'bg-gray-300';
-  const ident = lead.name || lead.wechat_id || lead.kakao_id || lead.phone || '(이름 없음)';
-  return (
-    <div className={`p-3 lg:p-4 ${busy ? 'opacity-50' : ''}`}>
-      <div className="flex flex-wrap items-center gap-2 mb-2">
-        <span className={`text-[11px] px-2 py-0.5 rounded-full text-white ${channelColor}`}>
-          {getInflowChannelLabel(lead.channel)}
-        </span>
-        {lead.agency && (
-          <span className="text-[11px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-600">
-            {lead.agency}
-          </span>
-        )}
-        <span
-          className={`text-[11px] px-2 py-0.5 rounded-full ${
-            lead.is_returning ? 'bg-purple-100 text-purple-600' : 'bg-gray-100 text-gray-500'
-          }`}
-        >
-          {lead.is_returning ? '재진' : '신규'}
-        </span>
-        <span className="font-medium text-sm text-[#6d4e42]">{ident}</span>
-        {lead.treatment && <span className="text-xs text-[#8a8a8a]">· {lead.treatment}</span>}
-        {showDate && <span className="text-xs text-[#8a8a8a]">· 연락 {formatMD(lead.contact_date)}</span>}
-      </div>
-
-      <div className="flex flex-wrap items-center gap-2">
-        <ToggleChip
-          active={lead.reserved}
-          onClick={() => onToggle(lead, 'reserved')}
-          activeClass="bg-amber-500 text-white border-amber-500"
-          label={lead.reserved ? `예약 ✓ ${lead.reserved_date ? formatMD(lead.reserved_date) : ''}` : '예약'}
-        />
-        <ToggleChip
-          active={lead.visited}
-          onClick={() => onToggle(lead, 'visited')}
-          activeClass="bg-emerald-500 text-white border-emerald-500"
-          label={lead.visited ? `내원 ✓ ${lead.visited_date ? formatMD(lead.visited_date) : ''}` : '내원'}
-        />
-        <ToggleChip
-          active={lead.paid ?? false}
-          onClick={() => onToggle(lead, 'paid')}
-          activeClass="bg-purple-500 text-white border-purple-500"
-          label={lead.paid ? `결제 ✓ ${lead.paid_date ? formatMD(lead.paid_date) : ''}` : '결제'}
-        />
-        {lead.outcome && (
-          <span className="text-[11px] px-2 py-0.5 rounded-full bg-red-50 text-red-600">
-            {LEAD_OUTCOME_LABELS[lead.outcome as (typeof LEAD_OUTCOMES)[number]] ?? lead.outcome}
-          </span>
-        )}
-        {lead.crm_state && (
-          <span
-            className="text-[11px] px-2 py-0.5 rounded-full bg-sky-50 text-sky-700"
-            title="리브 CRM 이 자동으로 채운 예약 · 내원 · 노쇼 · 취소입니다(결제는 채우지 않습니다)"
-          >
-            {crmChipText(lead.crm_state, lead.crm_visit_at)}
-          </span>
-        )}
-        <div className="flex-1" />
-        {lead.note && <span className="text-xs text-[#8a8a8a] truncate max-w-[40%]">{lead.note}</span>}
-        <button
-          onClick={onEdit}
-          className="px-2.5 py-1 text-xs border border-[#e5e5e5] rounded-lg hover:bg-[#f6f6f6] transition-colors cursor-pointer"
-        >
-          수정
-        </button>
-        <button
-          onClick={onDelete}
-          className="px-2.5 py-1 text-xs border border-red-200 text-red-500 rounded-lg hover:bg-red-50 transition-colors cursor-pointer"
-        >
-          삭제
-        </button>
-      </div>
-    </div>
-  );
-}
-
-function ToggleChip({
-  active,
-  onClick,
-  label,
-  activeClass,
-}: {
-  active: boolean;
-  onClick: () => void;
-  label: string;
-  activeClass: string;
-}) {
-  return (
-    <button
-      onClick={onClick}
-      className={`px-3 py-1 text-xs rounded-full border transition-colors cursor-pointer ${
-        active ? activeClass : 'border-[#e5e5e5] text-[#8a8a8a] hover:bg-[#f6f6f6]'
-      }`}
-    >
-      {label}
-    </button>
   );
 }
 
@@ -625,10 +582,14 @@ function LeadFormModal({
       campaign_id: form.campaign_id || null,
       manager: clean(form.manager),
     };
+    // 에이전시가 적혀 있고 유입 경로가 비어 있으면 해외 대행사로 채운다 (빠른 입력과 같은 규칙).
+    // 유입 경로를 직접 고른 경우에는 「경로 묻기」 표시가 남지 않게 경로가 적혔다고 남긴다.
+    const filled = applyAgencyAutoFill(payload);
+    const toSave: InflowLeadInsert = filled.channel_category ? { ...filled, path_status: 'known' } : filled;
     if (editTarget) {
-      await supabase.from('inflow_leads').update(payload).eq('id', editTarget.id);
+      await supabase.from('inflow_leads').update(toSave).eq('id', editTarget.id);
     } else {
-      await supabase.from('inflow_leads').insert(payload);
+      await supabase.from('inflow_leads').insert(toSave);
     }
     setSaving(false);
     onSaved();
